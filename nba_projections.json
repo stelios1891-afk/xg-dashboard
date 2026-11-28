@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T20:22+00:00",
+ "generated": "2026-11-28T20:34+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -17585,12 +17585,12 @@
    "away": "Orlando Magic",
    "hcode": "WAS",
    "acode": "ORL",
-   "margin": 0.92,
-   "total": 220.5,
+   "margin": 0.94,
+   "total": 221.1,
    "total_src": "μοντελο",
-   "pts_h": 110.7,
-   "pts_a": 109.8,
-   "p_home": 0.527,
+   "pts_h": 111.0,
+   "pts_a": 110.1,
+   "p_home": 0.528,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -17605,10 +17605,18 @@
    "rl_a": "2026-11-24",
    "margin_base": -0.86,
    "total_base": 220.5,
-   "abs_dm": 1.77,
-   "abs_dt": -0.02,
-   "abs_shadow": 0.41,
-   "abs_h": [],
+   "abs_dm": 1.8,
+   "abs_dt": 0.59,
+   "abs_shadow": 1.47,
+   "abs_h": [
+    [
+     "Davis,Anthony",
+     34.6,
+     1,
+     "Questionable",
+     0.42
+    ]
+   ],
    "abs_a": [
     [
      "Banchero,Paolo",
@@ -17621,15 +17629,15 @@
      "Black,Anthony",
      34.8,
      1,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.872,
-   "abs_ld": 0.164,
-   "abs_lop": 0.967,
-   "abs_ldp": 0.468,
+   "abs_lo": 1.097,
+   "abs_ld": 0.888,
+   "abs_lop": 1.309,
+   "abs_ldp": 1.247,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
