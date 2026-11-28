@@ -13214,5 +13214,264 @@
 1.82,
 2.02
 ]
+},
+"5795538": {
+"seen": "2026-11-28T19:33",
+"lg": "EPL",
+"ko": "2026-12-02T19:30",
+"home": "Chelsea",
+"away": "Crystal Palace",
+"T_model": 3.27,
+"ah_first": [
+-0.75,
+1.82,
+2.05
+],
+"first": {
+"t": "2026-11-28T19:33",
+"line": 3.0,
+"over": 1.81,
+"under": 2.02
+},
+"trav": [
+{
+"side": "away",
+"team": "Crystal Palace",
+"eu_comp": "EuropaLeague",
+"eu_at": "Crystal Palace",
+"eu_t": "2026-11-26T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": -0.75,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "21/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Leeds United",
+"km": 390,
+"rest": 13.0
+},
+{
+"d": "27/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Nottingham Forest",
+"km": 174,
+"rest": 6.2
+}
+],
+"scen": "Π🏠 Π✈ → Π🏠",
+"n7": 1,
+"n14": 2,
+"away_streak_before": 1,
+"here": "εντ",
+"trip_now": 174,
+"km14": 739,
+"rest": 5.0,
+"min_rest": 5.0,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "21/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Coventry City",
+"km": 152,
+"rest": 13.0
+},
+{
+"d": "26/11",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "EuropaLeague",
+"opp": "Real Sociedad",
+"km": 152,
+"rest": 5.2
+},
+{
+"d": "29/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Hull City",
+"km": 0,
+"rest": 2.8
+}
+],
+"scen": "Π✈ Ε🏠 Π🏠 → Π✈",
+"n7": 2,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 12,
+"km14": 315,
+"rest": 3.2,
+"min_rest": 2.8,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-11-28T19:33",
+"line": 3.0,
+"over": 1.81,
+"under": 2.02
+},
+"ah_last": [
+-0.75,
+1.82,
+2.05
+]
+},
+"5795541": {
+"seen": "2026-11-28T19:33",
+"lg": "EPL",
+"ko": "2026-12-02T19:30",
+"home": "Liverpool",
+"away": "Sunderland",
+"T_model": 2.79,
+"ah_first": [
+-1.25,
+1.92,
+1.94
+],
+"first": {
+"t": "2026-11-28T19:33",
+"line": 3.0,
+"over": 1.93,
+"under": 1.91
+},
+"trav": [
+{
+"side": "away",
+"team": "Sunderland",
+"eu_comp": "EuropaLeague",
+"eu_at": "Sunderland",
+"eu_t": "2026-11-26T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": -1.25,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "22/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Manchester United",
+"km": 298,
+"rest": 14.1
+},
+{
+"d": "25/11",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Club Brugge",
+"km": 486,
+"rest": 3.1
+},
+{
+"d": "29/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Everton",
+"km": 488,
+"rest": 3.7
+}
+],
+"scen": "Π🏠 Ε✈ Π✈ → Π🏠",
+"n7": 2,
+"n14": 3,
+"away_streak_before": 2,
+"here": "εντ",
+"trip_now": 3,
+"km14": 1275,
+"rest": 3.3,
+"min_rest": 3.1,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "21/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Aston Villa",
+"km": 269,
+"rest": 13.0
+},
+{
+"d": "26/11",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "EuropaLeague",
+"opp": "Jagiellonia Białystok",
+"km": 269,
+"rest": 5.2
+},
+{
+"d": "29/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Tottenham Hotspur",
+"km": 0,
+"rest": 2.8
+}
+],
+"scen": "Π✈ Ε🏠 Π🏠 → Π✈",
+"n7": 2,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 194,
+"km14": 733,
+"rest": 3.2,
+"min_rest": 2.8,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-11-28T19:33",
+"line": 3.0,
+"over": 1.93,
+"under": 1.91
+},
+"ah_last": [
+-1.25,
+1.92,
+1.94
+]
 }
 }
