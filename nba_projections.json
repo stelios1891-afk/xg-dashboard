@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T20:55+00:00",
+ "generated": "2026-11-29T21:06+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -18322,11 +18322,11 @@
    "away": "Atlanta Hawks",
    "hcode": "NYK",
    "acode": "ATL",
-   "margin": 3.72,
+   "margin": 3.75,
    "total": 216.0,
    "total_src": "μοντελο",
    "pts_h": 109.9,
-   "pts_a": 106.2,
+   "pts_a": 106.1,
    "p_home": 0.609,
    "played": false,
    "version": "nba1",
@@ -18342,23 +18342,16 @@
    "rl_a": "2026-11-27",
    "margin_base": 4.0,
    "total_base": 215.8,
-   "abs_dm": -0.28,
-   "abs_dt": 0.22,
-   "abs_shadow": 0.42,
+   "abs_dm": -0.25,
+   "abs_dt": 0.15,
+   "abs_shadow": 1.0,
    "abs_h": [
-    [
-     "Anunoby,OG",
-     34.2,
-     0,
-     "Questionable",
-     0.42
-    ],
     [
      "Hart,Josh",
      30.3,
      1,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -18371,10 +18364,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.757,
-   "abs_ld": -0.022,
-   "abs_lop": 1.288,
-   "abs_ldp": 0.867,
+   "abs_lo": 1.123,
+   "abs_ld": 0.709,
+   "abs_lop": 1.123,
+   "abs_ldp": 0.709,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -18392,12 +18385,12 @@
    "away": "New Orleans Pelicans",
    "hcode": "POR",
    "acode": "NOP",
-   "margin": 14.21,
-   "total": 229.4,
+   "margin": 14.85,
+   "total": 229.1,
    "total_src": "μοντελο",
-   "pts_h": 121.8,
-   "pts_a": 107.6,
-   "p_home": 0.854,
+   "pts_h": 122.0,
+   "pts_a": 107.1,
+   "p_home": 0.864,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -18412,9 +18405,9 @@
    "rl_a": "2026-11-27",
    "margin_base": 15.19,
    "total_base": 230.9,
-   "abs_dm": -0.98,
-   "abs_dt": -1.47,
-   "abs_shadow": 0.0,
+   "abs_dm": -0.34,
+   "abs_dt": -1.79,
+   "abs_shadow": -0.0,
    "abs_h": [
     [
      "Lillard,Damian",
@@ -18438,13 +18431,20 @@
      0,
      "Out",
      1.0
+    ],
+    [
+     "Williamson,Zion",
+     32.6,
+     1,
+     "Questionable",
+     0.42
     ]
    ],
    "inj_src": "official",
    "abs_lo": 2.614,
    "abs_ld": -0.068,
-   "abs_lop": 2.945,
-   "abs_ldp": 0.006,
+   "abs_lop": 3.453,
+   "abs_ldp": -0.068,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
