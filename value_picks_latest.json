@@ -1,14 +1,37 @@
 {
- "scanned_at": "2026-11-29T21:53",
+ "scanned_at": "2026-11-29T22:10",
  "ratings_season": "2526",
- "gross": 0.32809620505913994,
- "scale": 0.6095773035959061,
+ "gross": 0.4582956080663248,
+ "scale": 0.4363995562686167,
  "cap": 0.2,
  "credits_remaining": null,
  "credits_cost": 0,
- "n_new": 0,
+ "n_new": 6,
  "n_changed": 0,
  "picks": [
+  {
+   "lg": "EPL",
+   "home": "AFC Bournemouth",
+   "away": "Hull City",
+   "home_id": 8678,
+   "away_id": 8667,
+   "when": "2026-12-05T15:00",
+   "md": 12,
+   "role": "dog",
+   "mxh": 1.876,
+   "mxa": 0.809,
+   "side": -1,
+   "hcap": 1.25,
+   "odds": 1.855,
+   "pw": 0.627073871884132,
+   "pp": 0.0,
+   "edge": 0.14713758753123685,
+   "proj_odds": 1.594708446383452,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.021511343206321178,
+   "stake_final": 0.009387540629980484
+  },
   {
    "lg": "EPL",
    "home": "Liverpool",
@@ -30,7 +53,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.025976507960510837,
-   "stake_final": 0.015834689679405788
+   "stake_final": 0.01133613654737512
   },
   {
    "lg": "LaLiga",
@@ -53,7 +76,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.03794848113808871,
-   "stake_final": 0.02313253280771622
+   "stake_final": 0.016560700329729887
   },
   {
    "lg": "LaLiga",
@@ -76,7 +99,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.02883299485876207,
-   "stake_final": 0.017575939260598805
+   "stake_final": 0.012582706162259073
   },
   {
    "lg": "LaLiga",
@@ -99,33 +122,56 @@
    "hnote": "",
    "anote": "",
    "stake": 0.01747839881077338,
-   "stake_final": 0.01065443521824513
+   "stake_final": 0.007627565485307422
+  },
+  {
+   "lg": "SerieA",
+   "home": "Como",
+   "away": "Bologna",
+   "home_id": 10171,
+   "away_id": 9857,
+   "when": "2026-12-12T19:45",
+   "md": 13,
+   "role": "dog",
+   "mxh": 1.434,
+   "mxa": 0.845,
+   "side": -1,
+   "hcap": 1.0,
+   "odds": 1.885,
+   "pw": 0.4947152988667089,
+   "pp": 0.25194817312634077,
+   "edge": 0.17135182030517598,
+   "proj_odds": 1.5120854935905403,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.024202234506380788,
+   "stake_final": 0.01056184439929358
   },
   {
    "lg": "SerieA",
    "home": "Juventus",
-   "away": "Udinese",
+   "away": "Monza",
    "home_id": 9885,
-   "away_id": 8600,
-   "when": "2026-12-06T17:00",
+   "away_id": 6504,
+   "when": "2026-12-14T19:45",
    "md": 13,
    "role": "dog",
    "coach_notes": [
-    "Udinese: νεος προπονητης Paolo Zanetti απο 2026-11-06 — 3ο ματς · πριν: ατυχη (αποτελεσματα χειροτερα απο τα data)"
+    "Monza: νεος προπονητης Matteo Paro απο 2026-11-23 — 2ο ματς · πριν: κακη και στα δυο (αποτελεσματα & data)"
    ],
-   "mxh": 1.943,
-   "mxa": 0.815,
+   "mxh": 1.922,
+   "mxa": 0.832,
    "side": -1,
-   "hcap": 1.25,
-   "odds": 1.877,
-   "pw": 0.6113852785136227,
+   "hcap": 1.5,
+   "odds": 1.917,
+   "pw": 0.6199627002876551,
    "pp": 0.0,
-   "edge": 0.13148462109237635,
-   "proj_odds": 1.6356298313743554,
+   "edge": 0.17141332256652142,
+   "proj_odds": 1.6130002652353315,
    "hnote": "",
    "anote": "",
-   "stake": 0.018740681455583857,
-   "stake_final": 0.011423894069244609
+   "stake": 0.023366047241892233,
+   "stake_final": 0.010196932648113305
   },
   {
    "lg": "SerieA",
@@ -151,7 +197,105 @@
    "hnote": "",
    "anote": "",
    "stake": 0.0500794159326477,
-   "stake_final": 0.030527275329881243
+   "stake_final": 0.02185463489119895
+  },
+  {
+   "lg": "SerieA",
+   "home": "Juventus",
+   "away": "Udinese",
+   "home_id": 9885,
+   "away_id": 8600,
+   "when": "2026-12-06T17:00",
+   "md": 13,
+   "role": "dog",
+   "coach_notes": [
+    "Udinese: νεος προπονητης Paolo Zanetti απο 2026-11-06 — 3ο ματς · πριν: ατυχη (αποτελεσματα χειροτερα απο τα data)"
+   ],
+   "mxh": 1.943,
+   "mxa": 0.815,
+   "side": -1,
+   "hcap": 1.25,
+   "odds": 1.877,
+   "pw": 0.6113852785136227,
+   "pp": 0.0,
+   "edge": 0.13148462109237635,
+   "proj_odds": 1.6356298313743554,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.018740681455583857,
+   "stake_final": 0.008178425071388289
+  },
+  {
+   "lg": "Bundesliga",
+   "home": "Hoffenheim",
+   "away": "Bayern München",
+   "home_id": 8226,
+   "away_id": 9823,
+   "when": "2026-12-13T16:30",
+   "md": 11,
+   "role": "dog",
+   "coach_notes": [
+    "Bayern München: νεος προπονητης Vincent Kompany απο 2026-11-20 — 3ο ματς · πριν: ατυχη (αποτελεσματα χειροτερα απο τα data)"
+   ],
+   "mxh": 1.234,
+   "mxa": 2.293,
+   "side": 1,
+   "hcap": 1.25,
+   "odds": 1.885,
+   "pw": 0.6085874306609405,
+   "pp": 0.0,
+   "edge": 0.13102931051182476,
+   "proj_odds": 1.6431492824522784,
+   "hnote": "",
+   "anote": "low-confidence",
+   "stake": 0.01850696476155717,
+   "stake_final": 0.008076431209822474
+  },
+  {
+   "lg": "Bundesliga",
+   "home": "Borussia Dortmund",
+   "away": "Augsburg",
+   "home_id": 9789,
+   "away_id": 8406,
+   "when": "2026-12-12T14:30",
+   "md": 11,
+   "role": "dog",
+   "mxh": 2.266,
+   "mxa": 1.072,
+   "side": -1,
+   "hcap": 1.25,
+   "odds": 1.943,
+   "pw": 0.5844265513818823,
+   "pp": 0.0,
+   "edge": 0.11900736219640373,
+   "proj_odds": 1.711079001519507,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.015775101033457545,
+   "stake_final": 0.00688424709109347
+  },
+  {
+   "lg": "Ligue1",
+   "home": "Paris Saint-Germain",
+   "away": "Paris FC",
+   "home_id": 9847,
+   "away_id": 6379,
+   "when": "2026-12-12T16:15",
+   "md": 13,
+   "role": "dog",
+   "mxh": 1.94,
+   "mxa": 0.935,
+   "side": -1,
+   "hcap": 1.25,
+   "odds": 1.909,
+   "pw": 0.6351409838484228,
+   "pp": 0.0,
+   "edge": 0.1951638435370926,
+   "proj_odds": 1.5744535865735463,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.026837712257575988,
+   "stake_final": 0.011711965720470976
   },
   {
    "lg": "Ligue1",
@@ -174,30 +318,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.021571078450116476,
-   "stake_final": 0.01314923983727776
-  },
-  {
-   "lg": "Ligue1",
-   "home": "Paris FC",
-   "away": "Le Mans",
-   "home_id": 6379,
-   "away_id": 8682,
-   "when": "2026-12-05T19:45",
-   "md": 13,
-   "role": "dog",
-   "mxh": 1.797,
-   "mxa": 0.911,
-   "side": -1,
-   "hcap": 1.25,
-   "odds": 1.909,
-   "pw": 0.6659485662072446,
-   "pp": 0.0,
-   "edge": 0.2531353954891584,
-   "proj_odds": 1.5016174682907837,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.03480959783954324,
-   "stake_final": 0.021219140790286646
+   "stake_final": 0.00941360906386635
   },
   {
    "lg": "Ligue1",
@@ -220,7 +341,30 @@
    "hnote": "",
    "anote": "",
    "stake": 0.02990714523158768,
-   "stake_final": 0.01823071694852238
+   "stake_final": 0.01305146490832594
+  },
+  {
+   "lg": "Ligue1",
+   "home": "Paris FC",
+   "away": "Le Mans",
+   "home_id": 6379,
+   "away_id": 8682,
+   "when": "2026-12-05T19:45",
+   "md": 13,
+   "role": "dog",
+   "mxh": 1.797,
+   "mxa": 0.911,
+   "side": -1,
+   "hcap": 1.25,
+   "odds": 1.909,
+   "pw": 0.6659485662072446,
+   "pp": 0.0,
+   "edge": 0.2531353954891584,
+   "proj_odds": 1.5016174682907837,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.03480959783954324,
+   "stake_final": 0.015190893051065668
   },
   {
    "lg": "PrimeiraLiga",
@@ -246,7 +390,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.03308889023316367,
-   "stake_final": 0.020170236487312823
+   "stake_final": 0.014439977015173591
   },
   {
    "lg": "PrimeiraLiga",
@@ -269,7 +413,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.029663013148362328,
-   "stake_final": 0.018081899571508617
+   "stake_final": 0.012944925775535463
   }
  ]
 }
