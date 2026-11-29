@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T17:41+00:00",
+ "generated": "2026-11-29T17:53+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -18477,12 +18477,12 @@
    "away": "Orlando Magic",
    "hcode": "DET",
    "acode": "ORL",
-   "margin": 8.89,
+   "margin": 8.83,
    "total": 211.7,
    "total_src": "μοντελο",
    "pts_h": 110.3,
    "pts_a": 101.4,
-   "p_home": 0.745,
+   "p_home": 0.744,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -18497,8 +18497,8 @@
    "rl_a": "2026-11-28",
    "margin_base": 11.03,
    "total_base": 212.4,
-   "abs_dm": -2.15,
-   "abs_dt": -0.65,
+   "abs_dm": -2.2,
+   "abs_dt": -0.66,
    "abs_shadow": 0.0,
    "abs_h": [
     [
@@ -18512,31 +18512,31 @@
      "Robinson,Duncan",
      31.1,
      0,
-     "Doubtful",
-     0.965
-    ]
-   ],
-   "abs_a": [
-    [
-     "Anthony Black",
-     34.8,
-     0,
-     "Questionable",
-     0.42
-    ],
-    [
-     "Paolo Banchero",
-     33.5,
-     0,
      "Out",
      1.0
     ]
    ],
+   "abs_a": [
+    [
+     "Banchero,Paolo",
+     33.5,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Black,Anthony",
+     34.8,
+     0,
+     "Questionable",
+     0.42
+    ]
+   ],
    "inj_src": "official",
-   "abs_lo": 3.427,
-   "abs_ld": 1.022,
-   "abs_lop": 4.363,
-   "abs_ldp": 1.534,
+   "abs_lo": 4.299,
+   "abs_ld": 1.238,
+   "abs_lop": 4.393,
+   "abs_ldp": 1.541,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
