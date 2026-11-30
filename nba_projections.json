@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T20:13+00:00",
+ "generated": "2026-11-30T20:25+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -19110,12 +19110,12 @@
    "away": "New Orleans Pelicans",
    "hcode": "SAC",
    "acode": "NOP",
-   "margin": 0.46,
-   "total": 229.9,
+   "margin": 2.55,
+   "total": 230.9,
    "total_src": "μοντελο",
-   "pts_h": 115.2,
-   "pts_a": 114.7,
-   "p_home": 0.514,
+   "pts_h": 116.7,
+   "pts_a": 114.2,
+   "p_home": 0.575,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -19130,9 +19130,9 @@
    "rl_a": "2026-11-29",
    "margin_base": -0.83,
    "total_base": 230.3,
-   "abs_dm": 1.37,
-   "abs_dt": -0.45,
-   "abs_shadow": 0.0,
+   "abs_dm": 3.46,
+   "abs_dt": 0.62,
+   "abs_shadow": 1.53,
    "abs_h": [
     [
      "Zach LaVine",
@@ -19144,14 +19144,28 @@
    ],
    "abs_a": [
     [
-     "Zion Williamson",
-     32.6,
-     0,
-     "Questionable",
-     0.42
+     "Jones,Herbert",
+     28.5,
+     1,
+     "Out",
+     1.0
     ],
     [
-     "Dejounte Murray",
+     "Missi,Yves",
+     22.4,
+     1,
+     "Out",
+     1.0
+    ],
+    [
+     "MurphyIII,Trey",
+     32.8,
+     1,
+     "Out",
+     1.0
+    ],
+    [
+     "Murray,Dejounte",
      31.4,
      0,
      "Out",
@@ -19159,10 +19173,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.525,
-   "abs_ld": 0.41,
-   "abs_lop": 1.129,
-   "abs_ldp": 0.116,
+   "abs_lo": 1.24,
+   "abs_ld": 1.508,
+   "abs_lop": 1.337,
+   "abs_ldp": 1.289,
    "trade_dm": -0.08,
    "trades": [
     [
