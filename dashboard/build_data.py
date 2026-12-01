@@ -13,7 +13,7 @@ build_data.py — παραγει LIVE τα δεδομενα προβλεψεων
   away_exp_shots, away_xg_shot, away_xg, away_adj_xg,
   + hw/d/aw (%) & hw_odds/d_odds/aw_odds (fair, απο το μοντελο).
 """
-import os, sys, json, gzip, urllib.request
+import os, sys, json, gzip, datetime, urllib.request
 from math import exp, factorial
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -146,8 +146,45 @@ def _fotmob(url):
         raw = gzip.decompress(raw)
     return json.loads(raw)
 
+# 1/12/2026 (Στελιος «δεν βλεπω τις επομενες αγωνιστικες στο projections»): το FotMob απανταει 401 σε καποιες διευθυνσεις
+# (laptop, Streamlit Cloud) ενω απο το GitHub Actions δουλευει. Καθε επιτυχημενη ληψη γραφεται εδω (ο scanner/data-refresh
+# το ανεβαζουν) και οταν το FotMob αρνειται, τα fixtures διαβαζονται απο το αρχειο (μονο οσα δεν εχουν αρχισει).
+FIX_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'core7_fixtures.json')
+
+
+def _fix_file_save(league, rows):
+    try:
+        try:
+            with open(FIX_FILE, encoding='utf-8') as fh:
+                D = json.load(fh)
+        except Exception:
+            D = {}
+        D[league] = dict(fetched_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), fx=rows)
+        tmp = f'{FIX_FILE}.{os.getpid()}.tmp'
+        with open(tmp, 'w', encoding='utf-8') as fh:
+            json.dump(D, fh, ensure_ascii=False, indent=0)
+        os.replace(tmp, FIX_FILE)
+    except Exception:
+        pass
+
+
 def fetch_upcoming(league):
-    """Επερχομενα (not-started) fixtures της λιγκας 26/27 απο FotMob."""
+    """Επερχομενα (not-started) fixtures της λιγκας 26/27 απο FotMob· αν το FotMob αρνηθει → core7_fixtures.json."""
+    try:
+        rows = _fetch_upcoming_live(league)
+    except Exception:
+        try:
+            with open(FIX_FILE, encoding='utf-8') as fh:
+                rows = json.load(fh)[league]['fx']
+        except Exception:
+            raise
+        now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M')
+        return [r for r in rows if str(r.get('utc') or '')[:16] > now]
+    _fix_file_save(league, rows)
+    return rows
+
+
+def _fetch_upcoming_live(league):
     lid = LEAGUE_FOTMOB[league]
     d = _fotmob(f'https://www.fotmob.com/api/data/leagues?id={lid}&season={CURRENT_FOTMOB_SEASON}')
     out = []

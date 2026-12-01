@@ -109,6 +109,7 @@ jobs:
           git config user.email "actions@github.com"
           git add teamgame_inputs.csv coach_flags.json managers_2627.json data_*_2627.json data_Brazil_2026.json player_matches_2627.json squads_2627.json lineup_lab.json projected_lineups.jsonl projected_fc.jsonl lineup_forward.jsonl
           git add -f season_projections.json || true
+          git add -f core7_fixtures.json || true
           git add -f core7_anchor_offsets.json || true
           git add -f match_projections_archive.json || true
           git add -f match_projections_archive_b80.json || true
