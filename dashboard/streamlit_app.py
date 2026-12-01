@@ -634,6 +634,20 @@ def render_value(league):
                    'μπαινει με την πρωτη εμφανιση μεσα στις 72 ωρες· αν εμφανιστει στις 2 τελευταιες ωρες φαινεται η σημειωση · stake ~¼ μοναδας · '
                    f'υπολογισμος {gr_time.stamp(in_scan) or "—"}')
 
+def _bk_warn(proj):
+    """1/12/2026: ο scanner μπασκετ πιανει γραμμες μονο 48ω πριν το τζαμπολ → χωρις ματς μεσα σε 48ω η «παλια» αγορα
+    ειναι φυσιολογικη (οχι ⚠). Με ματς μεσα σε 48ω: ⚠ απο τα 90′."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    for g in (proj or {}).get('games', []):
+        try:
+            t = datetime.datetime.fromisoformat(str(g.get('utc')).replace('Z', '+00:00'))
+        except Exception:
+            continue
+        if not g.get('played') and now - datetime.timedelta(hours=3) < t < now + datetime.timedelta(hours=48):
+            return 90
+    return 10 ** 9
+
+
 def _age_note(label, ts, warn_min, hint=''):
     """21/10/2026 (Στελιος, ομαδα Β): «🕒 label: Τετ 21/10 13:32 (πριν 12′)» σε καθε σελιδα· ⚠ κιτρινο αν ειναι παλιο."""
     if not ts:
@@ -1250,7 +1264,7 @@ def render_eurocup(league):
                f"αποδοσεις νικητη) + φιλικα · φετινα εγχωρια απο τον 1ο αγωνα. Picks ΜΟΝΟ χαντικαπ (τα συνολα δεν εχουν τεσταριστει). "
                f"Υπολογισμος: **{gr_time.stamp(proj.get('generated'))}**"
                + (f" · αγορα: **{gr_time.stamp(scan)}**" if scan else ' · αγορα: ο scanner πιανει γραμμες Pinnacle 48h πριν το τζαμπολ'))
-    _age_note('αγορα (scanner)', scan, 90, "ο scanner (GitHub Actions) μαλλον σταματησε")
+    _age_note('αγορα (scanner)', scan, _bk_warn(proj), "ο scanner (GitHub Actions) μαλλον σταματησε")
     vis = dict(proj, games=elv.visible_games(proj))
     keys = elv.rounds(vis)
     if not keys:
@@ -1284,7 +1298,7 @@ def render_bcl(league):
                "διορθωση τυχης 3P/FT, φιλικα ×1, περσινο 20%). Picks χαντικαπ ΚΑΙ συνολων: μοντελο ≥8%. "
                f"Υπολογισμος: **{gr_time.stamp(proj.get('generated'))}**"
                + (f" · αγορα: **{gr_time.stamp(scan)}**" if scan else ''))
-    _age_note('αγορα (scanner)', scan, 90, "ο scanner (GitHub Actions) μαλλον σταματησε")
+    _age_note('αγορα (scanner)', scan, _bk_warn(proj), "ο scanner (GitHub Actions) μαλλον σταματησε")
     vis = dict(proj, games=list(proj.get('games', [])))
     keys = elv.rounds(vis)
     if not keys:
@@ -1314,7 +1328,7 @@ def render_nba(league):
                "Picks (μονο χαντικαπ): edge ≥8%, μονο αν υπηρχαν στην πρωτη γραμμη, οχι απο τον 71ο αγωνα. "
                f"Υπολογισμος: **{gr_time.stamp(proj.get('generated'))}**"
                + (f" · αγορα: **{gr_time.stamp(scan)}**" if scan else ''))
-    _age_note('αγορα (scanner)', scan, 90, "ο scanner (GitHub Actions) μαλλον σταματησε")
+    _age_note('αγορα (scanner)', scan, _bk_warn(proj), "ο scanner (GitHub Actions) μαλλον σταματησε")
     # 22/10/2026 (Στελιος «βαλτο ανα ημερα ή οσα τελειωσαν να φευγουν»): ομαδοποιηση ανα ΒΡΑΔΙΑ αγωνων (ημερομηνια ΗΠΑ) αντι για εβδομαδα·
     # προεπιλογη μονο βραδιες με ματς που δεν εχουν παιχτει — οι παιγμενες με το κουτακι.
     from zoneinfo import ZoneInfo
@@ -1360,7 +1374,7 @@ def render_euroleague(league):
                + (f" · αγορα (scanner): **{gr_time.stamp(scan)}**" if scan
                   else ' · αγορα: ο scanner πιανει γραμμες 48h πριν το τζαμπολ')
                + ". Η 1η αγωνιστικη μενει ορατη με την προβλεψη που θα εβγαζε το τρεχον μοντελο.")
-    _age_note('αγορα (scanner)', scan, 90, "ο scanner (GitHub Actions) μαλλον σταματησε")
+    _age_note('αγορα (scanner)', scan, _bk_warn(proj), "ο scanner (GitHub Actions) μαλλον σταματησε")
     vis = dict(proj, games=elv.visible_games(proj))
     keys = elv.rounds(vis)
     if not keys:

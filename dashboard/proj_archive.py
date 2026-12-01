@@ -192,8 +192,18 @@ def default_gw(upcoming, all_gws):
     cnt = {}
     for m in upcoming:
         cnt[m['gw']] = cnt.get(m['gw'], 0) + 1
+    # 1/12/2026 (LaLiga ανοιγε στη GW 23: ματς της 23ης μεταφερθηκε νωριτερα): μετραμε μονο ματς της ιδιας αγωνιστικης
+    # μεσα σε 7 μερες απο το πρωτο — οχι ολη τη μελλοντικη αγωνιστικη.
+    import datetime as _d
+    def _t(x):
+        try:
+            return _d.datetime.fromisoformat(str(x.get('utc')).replace('Z', '+00:00')[:25])
+        except Exception:
+            return None
     for m in sorted(upcoming, key=lambda x: str(x.get('utc'))):
-        if cnt.get(m['gw'], 0) >= 3:
+        t0 = _t(m)
+        near = sum(1 for x in upcoming if x['gw'] == m['gw'] and t0 and _t(x) and abs((_t(x) - t0).days) <= 7)
+        if near >= 3:
             return m['gw']
     return min(cnt)
 
