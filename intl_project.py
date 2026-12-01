@@ -10,6 +10,7 @@ Rating: H3 απο intl_rating2.py (Elo+xElo ενιαιο, πραγματικες
 Τρεις εκδοχες (25/9): H = rating H3 + αξια ροστερ (στηλες χωρις καταληξη) · A = αγκυρα αγορας ΧΩΡΙΣ αξια (_A) · AV = αγκυρα + αξια (_AV, ιδιος logit/T με την A).
 """
 import sys, json, gzip, urllib.request, math
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 import numpy as np
 import pandas as pd
 sys.stdout.reconfigure(encoding='utf-8')

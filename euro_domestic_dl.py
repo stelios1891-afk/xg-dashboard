@@ -1,5 +1,6 @@
 """Turkish + Danish domestic shot-level (25/26) απο FotMob, ιδια μορφη με dl.py."""
 import urllib.request, json, gzip, time, sys, os
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 HDR={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36','Accept':'*/*','Referer':'https://www.fotmob.com/'}
 def get(url,tries=3):

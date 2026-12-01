@@ -5,6 +5,7 @@ player_career.py — Career ιστορικο (σεζον × διοργανωση
 Εξοδος: player_career_debuts.jsonl — {pid, s: [[seasonName, leagueId, leagueName, apps, rating, isFriendly], ...]}
 """
 import sys, os, json, time, random
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dashboard'))
 import build_data

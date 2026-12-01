@@ -9,6 +9,7 @@ player_fetch_2627.py — Φετινα (26/27) player ratings + λεπτα, incre
 Resumable: κατεβαζει μονο νεα mids. Τρεχει και στο data-refresh (καθημερινα).
 """
 import sys, os, json, time, gzip, urllib.request
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.stdout.reconfigure(encoding='utf-8')
 HDR = {'User-Agent': 'Mozilla/5.0', 'Accept': '*/*', 'Referer': 'https://www.fotmob.com/'}

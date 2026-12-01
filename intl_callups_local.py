@@ -10,6 +10,7 @@ intl_callups_local.py — ΚΛΗΣΕΙΣ ΕΘΝΙΚΩΝ ΑΠΟ ΤΟ LAPTOP (25/9
 Αφαιρεση εργασιας: schtasks /delete /tn BettingModel_IntlCallups /f
 """
 import os, sys, subprocess, datetime as dt, time
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 os.chdir(ROOT)

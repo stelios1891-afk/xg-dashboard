@@ -12,6 +12,7 @@ v2: καταγραφουμε ΚΑΘΕ αλλαγη του (lineupType, συνθ�
 Εξοδος: lineup_timing.jsonl (append).
 """
 import sys, json, gzip, time, datetime, urllib.request
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 
 HDR = {'User-Agent': 'Mozilla/5.0', 'Accept': '*/*', 'Referer': 'https://www.fotmob.com/'}

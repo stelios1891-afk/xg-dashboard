@@ -2,6 +2,7 @@
 2021 σε ημερολογιακες) — για το ημερολογιο ταξιδιων/κουρασης. Ξεχωριστα αρχεια fixtures_<λιγκα>_<σεζον>.json (ΔΕΝ αγγιζουμε τα data_*,
 γιατι οι μηχανες βλεπουν «χωρις σουτ» ως λιγκα μονο-γκολ). Μορφη: {mid: {date, home{name,id}, away{name,id}, hs, as}}."""
 import sys, json, os, time, urllib.parse
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, '.')
 from discover import get
 JOBS = {'CzechFirstLeague': 122, 'CroatiaHNL': 252, 'BulgariaFirstLeague': 270, 'CyprusFirstDivision': 136, 'SerbiaSuperLiga': 182,

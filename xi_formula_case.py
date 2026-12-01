@@ -6,6 +6,7 @@
 Πηγη: FotMob (ολα τα φετινα ματς της ομαδας, ολες οι διοργανωσεις) · αξια = marketValue του FotMob στην ενδεκαδα.
 ΣΗΜ.: οι συντελεστες βγηκαν απο τα εγχωρια CORE7· στην Ευρωπη ισχυουν προσεγγιστικα. Η φορμουλα αλλαζει ΜΟΝΟ τη διαφορα, οχι το συνολο γκολ."""
 import sys, json, math, time, datetime as dt
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, '.')
 import intl_fetch

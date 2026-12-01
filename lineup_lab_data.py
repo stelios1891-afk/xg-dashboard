@@ -14,6 +14,7 @@ lineup_lab_data.py — Βαση παικτων του Lineup Lab (v2: ικανο
 Εξοδος: lineup_lab.json — το διαβαζει η σελιδα του dashboard.
 """
 import sys, os, json, time, datetime
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 import numpy as np
 from collections import defaultdict
 sys.stdout.reconfigure(encoding='utf-8')

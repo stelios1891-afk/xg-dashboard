@@ -9,6 +9,7 @@
     στην τιμη Pinnacle εκεινης της στιγμης, για καθε πλευρα χαντικαπ και over/under → lineup_shadow.jsonl (για CLV/αποτελεσμα αργοτερα).
     Σημαια 'pick' (μονο για αναλυση): αουτσαιντερ ≥6% · φαβορι ≥10% · συνολα ≥10% στο ΜΕ διορθωση."""
 import os, sys, json, time, datetime as dt
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'lineup_window.jsonl'); SHADOW = os.path.join(ROOT, 'lineup_shadow.jsonl'); ST = os.path.join(ROOT, 'lineup_window_state.json')

@@ -23,6 +23,7 @@ euro_fresh_guard.py — ΦΡΕΝΟ ΦΡΕΣΚΑΔΑΣ ΕΥΡΩΠΑΪΚΩΝ ΑΝ�
 Κατασταση: euro_fresh_state.json (στο repo, για να μην ξαναστελνει τα ιδια).
 """
 import os, sys, json, glob, datetime as dt
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE_F = os.path.join(ROOT, 'euro_fresh_state.json')

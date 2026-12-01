@@ -5,6 +5,7 @@ intl_ratings_fetch.py — FotMob RATING ΠΑΙΚΤΩΝ + ΑΡΧΗΓΟΣ ανα �
 Resumable (οσα υπαρχουν δεν ξανακατεβαινουν). → intl_player_ratings.json {mid: {h: {...}, a: {...}}}
 """
 import sys, os, json, gzip, time, urllib.request
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor
 sys.stdout.reconfigure(encoding='utf-8')
 HDR = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36', 'Accept': '*/*', 'Referer': 'https://www.fotmob.com/'}

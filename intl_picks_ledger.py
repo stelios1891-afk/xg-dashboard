@@ -13,6 +13,7 @@ Telegram (25/9, εντολη Στελιου): ΜΟΝΟ η ΣΥΝΑΙΝΕΣΗ (τ
   και ΔΕΝ βαζει σημαια, ωστε να σταλει απο τον scanner.
 """
 import os, sys, json, gzip, time, datetime as dt, urllib.request
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import picks, intl_pricing, intl_consensus as ic
 

@@ -11,6 +11,7 @@ Pick με ομαδα μπαγιατικη (ή (β) ✗) ΔΕΝ καταγραφ�
 Κατασταση → intl_guard_state.json (την διαβαζει και το dashboard: «⏸ περιμενει ανανεωση»).
 """
 import os, json, gzip, time, urllib.request, datetime as dt
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.abspath(__file__))

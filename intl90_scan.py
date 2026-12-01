@@ -3,6 +3,7 @@
 (αρχεια χωρις σουτ: AFCON 2012-21, AFCONQ, AsianCup 2023, GoldCup 2023, WCQ CAF/AFC/CONCACAF, φιλικα + intl_results_scores.json).
 Μονο αναγνωση: γραφει intl90_scan.json (mid -> {src, ft90, final, reason}) και intl90_results_scores_fixed.json. Τα originals ΔΕΝ αλλαζουν."""
 import json, glob, re, os, sys, time
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, '.')
 import intl_fetch

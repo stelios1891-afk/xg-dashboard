@@ -11,6 +11,7 @@ intl_fetch.py — ΕΘΝΙΚΕΣ ΟΜΑΔΕΣ: κατεβασμα ματς (σο
 Resumable (υπαρχοντα mids δεν ξανακατεβαινουν). Χρηση: python intl_fetch.py [comp ...]
 """
 import sys, os, json, gzip, time, urllib.request
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor
 
 try:

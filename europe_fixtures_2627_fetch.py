@@ -6,6 +6,7 @@ europe_fixtures_2627_fetch.py -- TEMP script (agent-generated, δεν αγγιζ
 Εξοδος: europe_fixtures_2627.json
 """
 import sys, json, time
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, '.')
 from discover import get, season_url

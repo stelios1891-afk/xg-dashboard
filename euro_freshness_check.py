@@ -6,6 +6,7 @@
 FotMob (συμπληρωμα, euro_live_projections). Αν λειπει ΕΣΤΩ ενα ματς ομαδας της Ευρωπης → ειδοποιηση στο info bot (Telegram).
 Εξοδος: euro_freshness.json (για ελεγχο/ιστορικο)."""
 import os, sys, json, gzip, time, datetime as dt, urllib.request
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 HDR = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36',
        'Accept': '*/*', 'Referer': 'https://www.fotmob.com/'}

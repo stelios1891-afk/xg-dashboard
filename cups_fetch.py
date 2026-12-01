@@ -13,6 +13,7 @@ Cache/resume: keys already in cups_fixtures.json are not downloaded again.
 Outputs: cups_fixtures.json, cups_fetch.log
 """
 import sys, os, json, time, threading
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, '.')

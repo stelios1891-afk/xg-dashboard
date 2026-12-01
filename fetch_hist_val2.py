@@ -1,5 +1,6 @@
 """Ιστορικα FotMob shots για EPL/SerieA/Bundesliga/Ligue1 (2122/2223/2324) — full πριν/μετα."""
 import urllib.request, json, gzip, time, sys, os
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 os.chdir(r'C:\Users\User\Desktop\Betting Model')
 try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass

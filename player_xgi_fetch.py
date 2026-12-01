@@ -3,6 +3,7 @@
 Για καθε ματς CORE7 (core7_squads + squads_2627): ανα παικτη [λεπτα, xG, xA] απο το FotMob matchDetails (playerStats).
 Συνεχιζει απο εκει που σταματησε (player_xgi.jsonl, μια γραμμη ανα ματς). 6 παραλληλα αιτηματα."""
 import json, os, sys, time
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

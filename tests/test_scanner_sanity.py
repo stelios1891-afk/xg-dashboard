@@ -1427,3 +1427,16 @@ def test_a_euro_ledger_shadow_total_does_not_lock():
     have = L.Keys(); have.shadow_tot = set()                    # δυο σκιες: η 2η δεν γραφεται (μια σκια συνολων ανα ματς, οπως πριν)
     L.entries([un_sh], t, have); assert L.entries([dict(ov, no_play=True, rule='x_shadow')], t, have) == []
     assert L.entries([ov], t, {'998|under'}) == [], 'απλο set (παλια κληση): συμπεριφορα οπως πριν'
+
+
+def test_scanner_watchdog_chain():
+    """1/12/2026: ο φυλακας ζει με αλυσιδα (το ρολοι του GitHub δεν τον ξεκινουσε) — ο scanner τον ξαναξεκιναει αν δεν τρεχει."""
+    import scanner_watchdog as W
+    assert W.need_start([]) and W.need_start([dict(id=1, status='completed')])
+    assert not W.need_start([dict(id=1, status='in_progress')]) and not W.need_start([dict(id=2, status='queued')])
+    assert W.need_start([dict(id=1, status='in_progress')], me=1), 'το δικο του run δεν μετραει ως επομενος κρικος'
+    assert not W.need_start([dict(id=1, status='in_progress'), dict(id=2, status='queued')], me=1)
+    assert 'scanner_watchdog.py --ensure' in open(_p('scanner_tick.sh'), encoding='utf-8').read()
+    wf = open(_p('.github/workflows/scanner-watchdog.yml'), encoding='utf-8').read()
+    assert '--loop' in wf and 'workflow_dispatch' in wf and 'actions: write' in wf
+

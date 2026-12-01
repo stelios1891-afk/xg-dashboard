@@ -1,6 +1,7 @@
 """Κατεβαζει shot-level xG απο FotMob για τα 402 ευρωπαικα ματς 25/26 (CL/EL/Conference),
 matched στα Excel ματς με fuzzy (date+ονοματα). Αποθηκευει euro_shots.json."""
 import urllib.request, json, gzip, time, sys, pandas as pd, unicodedata, re, os
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 HDR={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36','Accept':'*/*','Referer':'https://www.fotmob.com/'}
 OUT=r'C:\Users\User\AppData\Local\Temp\claude\C--Users-User-Desktop-Betting-Model\b46da584-c209-452b-8ff3-da29760f9223\scratchpad\euro_shots.json'

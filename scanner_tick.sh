@@ -63,6 +63,7 @@ python lineup_window.py || echo "lineup window failed (μη κρισιμο)"   #
 python travel_under_scan.py --tick || echo "travel under failed (μη κρισιμο)"   # 25/10: μακρινο ευρωπαικο ταξιδι → επομενο ματς πρωταθληματος: ΚΑΤΑΓΡΑΦΗ under (πρωτη/κλεισιμο/αποτελεσμα) + λιστα στο info bot μια φορα την εβδομαδα — κανενα pick
 python core7_fixtures.py || echo "core7 fixtures failed (μη κρισιμο)"   # 1/12: προγραμμα CORE7 σε αρχειο (FotMob 401 στο Streamlit)
 python core7_totals_shadow.py || echo "totals shadow failed (μη κρισιμο)"   # 29/10: ΚΑΤΑΓΡΑΦΗ συνολων εγχωριων με αγκυρα, νωρις (≥5 μερες, τιμιος χρονος, αγων 8+) — κανενα pick· χρηματα κρινονται στην 15η
+python scanner_watchdog.py --ensure || echo "watchdog ensure failed (μη κρισιμο)"   # 1/12: ο φυλακας του scanner ζει με δικη του αλυσιδα· αν δεν τρεχει, τον ξεκιναμε απο εδω
 
 # ---- commit ΜΟΝΟ οταν αλλαξαν picks/market (ιδιο gate με πριν) ----
 git config user.name "scanner-bot"
