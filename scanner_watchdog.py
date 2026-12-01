@@ -9,6 +9,12 @@ scanner_watchdog.py — ΦΥΛΑΚΑΣ ΤΟΥ SCANNER (1/12/2026, Στελιος
     scanner (workflow_dispatch chain=yes), εκτος αν περιμενει ηδη run στην ουρα
   • υπενθυμιση καθε 2 ωρες οσο μενει κολλημενος · μηνυμα οταν ξαναδουλεψει
 Κατασταση: scanner_watchdog_state.json (actions cache, οχι στο repo).
+
+1/12/2026 (ιδια μερα): το ρολοι του GitHub σε αυτο το repo πυροδοτει τις προγραμματισμενες δουλειες ελαχιστα (ο scanner «καθε 15′» ξεκιναει
+απο το ρολοι ~3-4 φορες τη μερα· γι' αυτο ζει με αλυσιδα). Ο φυλακας με σκετο ρολοι δεν ετρεξε ουτε μια φορα σε 1 ωρα. ΑΡΑ:
+  • --loop: ο φυλακας ζει ~55′, ελεγχει καθε 5′ και στο τελος ζηταει τον επομενο κρικο του (δικη του αλυσιδα, οπως ο scanner)
+  • --ensure: το καλει ο scanner σε καθε περασμα — αν δεν τρεχει / δεν περιμενει κανενας φυλακας, τον ξεκιναει
+Ετσι ο ενας ξαναξεκιναει τον αλλον· χανονται και οι δυο μονο αν σπασουν ταυτοχρονα (ή πεσει ολο το GitHub).
 """
 import os, sys, json, datetime as dt, urllib.request
 
@@ -16,6 +22,9 @@ STALE_MIN = 30
 REMIND_MIN = 120
 STATE_F = 'scanner_watchdog_state.json'
 SCAN_WF = 'scanner.yml'
+SELF_WF = 'scanner-watchdog.yml'
+LOOP_MIN, TICK_SEC = 55, 300
+ALIVE = ('in_progress', 'queued', 'waiting', 'pending', 'requested')
 MARK = 'picks/market update'
 UTC = dt.timezone.utc
 
@@ -71,6 +80,47 @@ def _gr(t):
         return (t + dt.timedelta(hours=2)).strftime('%d/%m %H:%M')
 
 
+def need_start(runs, me=None):
+    """runs του φυλακα (GitHub API) → True αν δεν τρεχει / δεν περιμενει κανενας (εκτος απο το run `me`)."""
+    return not any(r.get('status') in ALIVE and r.get('id') != me for r in (runs or []))
+
+
+def ensure():
+    """το καλει ο scanner: αν δεν υπαρχει ζωντανος φυλακας → τον ξεκιναει (αλυσιδα)."""
+    R = _api(f'actions/workflows/{SELF_WF}/runs?per_page=10')
+    if R is None:
+        print('watchdog ensure: χωρις token/repo (τοπικα) — τιποτα'); return
+    if need_start(R.get('workflow_runs', [])):
+        _api(f'actions/workflows/{SELF_WF}/dispatches', method='POST', data={'ref': 'main', 'inputs': {'chain': 'yes'}})
+        print('watchdog ensure: δεν ετρεχε φυλακας → ΖΗΤΗΘΗΚΕ')
+    else:
+        print('watchdog ensure: ο φυλακας τρεχει ✓')
+
+
+def loop():
+    """~55′: ελεγχος καθε 5′· στο τελος ζηταει τον επομενο κρικο (αν δεν περιμενει ηδη αλλος)."""
+    import time
+    end = time.time() + LOOP_MIN * 60
+    while True:
+        try:
+            main()
+        except Exception as e:
+            print(f'watchdog: ελεγχος απετυχε {type(e).__name__}: {e}')
+        if time.time() + TICK_SEC > end:
+            break
+        time.sleep(TICK_SEC)
+    try:
+        me = int(os.environ.get('GITHUB_RUN_ID', '0')) or None
+        R = (_api(f'actions/workflows/{SELF_WF}/runs?per_page=10') or {}).get('workflow_runs', [])
+        if need_start(R, me):
+            _api(f'actions/workflows/{SELF_WF}/dispatches', method='POST', data={'ref': 'main', 'inputs': {'chain': 'yes'}})
+            print('watchdog: επομενος κρικος ζητηθηκε')
+        else:
+            print('watchdog: περιμενει ηδη επομενος κρικος')
+    except Exception as e:
+        print(f'watchdog: αιτημα επομενου κρικου απετυχε {type(e).__name__} (ο scanner θα τον ξαναξεκινησει)')
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding='utf-8')
@@ -119,4 +169,12 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if '--ensure' in sys.argv:
+        try:
+            ensure()
+        except Exception as _e:
+            print(f'watchdog ensure: {type(_e).__name__}: {_e}')
+    elif '--loop' in sys.argv:
+        loop()
+    else:
+        main()
