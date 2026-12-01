@@ -898,6 +898,13 @@ for key in sorted(fx):
                    src_h=lab['h'], src_a=lab['a'],
                    lg_h=sth['lg'], lg_a=sta['lg'],
                    n_h=int(sth['n']), n_a=int(sta['n']))
+        # 1/12/2026 (φρενο φρεσκαδας ανα ομαδα, euro_fresh_guard): τελευταιο ματς πρωταθληματος καθε ομαδας που ΥΠΑΡΧΕΙ στο αρχειο
+        # δεδομενων τη στιγμη του χτισιματος → ο scanner κραταει το pick αν η ομαδα εχει παιξει μετα απο αυτο.
+        try:
+            import euro_fresh_guard as _FG
+            rec.update(dl_h=_FG.last_in_file(sth['lg'], int(m['hid'])), dl_a=_FG.last_in_file(sta['lg'], int(m['aid'])))
+        except Exception as _e:
+            print(f'  dl_h/dl_a σφαλμα (μη κρισιμο): {type(_e).__name__}: {_e}')
         matches.append(rec)
 
 out = dict(generated=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),

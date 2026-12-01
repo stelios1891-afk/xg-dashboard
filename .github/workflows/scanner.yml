@@ -57,6 +57,7 @@ jobs:
             clv_report_last.txt
             red_flag_state.json
             dom_fix_cache.json
+            euro_fresh_cache.json
           key: scanner-state-${{ github.run_id }}
           restore-keys: |
             scanner-state-

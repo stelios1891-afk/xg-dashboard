@@ -1,0 +1,50 @@
+name: scanner-watchdog
+
+# 1/12/2026 (Στελιος «οκ»): ΦΥΛΑΚΑΣ του scanner — ξεχωριστο workflow με δικο του ρολοι. Αν ο scanner δεν εχει γραψει στο repo
+# για 30′ → μηνυμα στο picks bot + επανεκκινηση της αλυσιδας του (scanner_watchdog.py). Το ρολοι του GitHub μπορει να αργει·
+# γι' αυτο τρεχει συχνα (καθε 10′) και ειναι πολυ ελαφρυ (κατεβαζει μονο 2 αρχεια).
+on:
+  schedule:
+    - cron: '2,12,22,32,42,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write          # για την επανεκκινηση του scanner (workflow_dispatch)
+
+concurrency:
+  group: scanner-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GH_DISPATCH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            scanner_watchdog.py
+            notify.py
+          sparse-checkout-cone-mode: false
+
+      - name: Restore watchdog state
+        uses: actions/cache@v4
+        with:
+          path: scanner_watchdog_state.json
+          key: scanner-watchdog-${{ github.run_id }}
+          restore-keys: |
+            scanner-watchdog-
+
+      - name: Check scanner
+        run: |
+          python3 -m pip install -q requests || true
+          python3 scanner_watchdog.py
