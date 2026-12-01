@@ -184,19 +184,45 @@ def fetch_upcoming(league):
     return rows
 
 
+def fotmob_page(path):
+    """1/12/2026: το api/data του FotMob ζηταει πλεον κλειδι «x-mas» (401 «x-mas-rejected: missing»)· η ΙΔΙΑ πληροφορια
+    ερχεται μεσα στη σελιδα (script __NEXT_DATA__ → props.pageProps, ιδια δομη με το api). path π.χ. '/leagues/47/fixtures/x'."""
+    import re, requests
+    r = requests.get('https://www.fotmob.com' + path, timeout=40,
+                     headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'})
+    r.raise_for_status()
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
+    if not m:
+        raise RuntimeError('FotMob σελιδα χωρις __NEXT_DATA__')
+    return json.loads(m.group(1))['props']['pageProps']
+
+
+def fotmob_league(lid):
+    """Λιγκα 26/27 (fixtures.allMatches κτλ): πρωτα api, αλλιως σελιδα."""
+    try:
+        return _fotmob(f'https://www.fotmob.com/api/data/leagues?id={lid}&season={CURRENT_FOTMOB_SEASON}')
+    except Exception:
+        return fotmob_page(f'/leagues/{lid}/fixtures/x?season={CURRENT_FOTMOB_SEASON}')
+
+
+def _num(x):
+    return int(x) if str(x).isdigit() else x
+
+
 def _fetch_upcoming_live(league):
     lid = LEAGUE_FOTMOB[league]
-    d = _fotmob(f'https://www.fotmob.com/api/data/leagues?id={lid}&season={CURRENT_FOTMOB_SEASON}')
+    d = fotmob_league(lid)
     out = []
     for m in d.get('fixtures', {}).get('allMatches', []):
         st = m.get('status', {})
         if st.get('started') or st.get('cancelled') or st.get('finished'):
             continue
         h, a = m.get('home', {}), m.get('away', {})
-        out.append(dict(gw=int(m.get('round') or 0), utc=st.get('utcTime', ''),
-                        fid=m.get('id'),
-                        home_name=h.get('name'), home_id=h.get('id'),
-                        away_name=a.get('name'), away_id=a.get('id')))
+        _id = m.get('id')                                  # σελιδα: id/round ως κειμενο → αριθμος οπως στο api
+        out.append(dict(gw=int(m.get('round') or 0), utc=str(st.get('utcTime', '')).replace('.000Z', 'Z'),
+                        fid=int(_id) if str(_id).isdigit() else _id,
+                        home_name=h.get('name'), home_id=_num(h.get('id')),
+                        away_name=a.get('name'), away_id=_num(a.get('id'))))
     return out
 
 def predict_full(hh, ha, lg_shots, lg_xgps, hf):
