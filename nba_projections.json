@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T14:39+00:00",
+ "generated": "2026-12-01T14:57+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -19491,12 +19491,12 @@
    "away": "Toronto Raptors",
    "hcode": "HOU",
    "acode": "TOR",
-   "margin": 7.96,
-   "total": 221.3,
+   "margin": 6.17,
+   "total": 221.8,
    "total_src": "μοντελο",
-   "pts_h": 114.6,
-   "pts_a": 106.7,
-   "p_home": 0.722,
+   "pts_h": 114.0,
+   "pts_a": 107.8,
+   "p_home": 0.676,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -19511,10 +19511,18 @@
    "rl_a": "2026-11-29",
    "margin_base": 3.83,
    "total_base": 222.5,
-   "abs_dm": 4.13,
-   "abs_dt": -1.18,
-   "abs_shadow": 0.0,
-   "abs_h": [],
+   "abs_dm": 2.34,
+   "abs_dt": -0.7,
+   "abs_shadow": 1.37,
+   "abs_h": [
+    [
+     "Fred VanVleet",
+     30.0,
+     1,
+     "Doubtful",
+     0.965
+    ]
+   ],
    "abs_a": [
     [
      "Barrett,RJ",
@@ -19541,8 +19549,8 @@
    "inj_src": "official",
    "abs_lo": 3.573,
    "abs_ld": 0.609,
-   "abs_lop": 3.573,
-   "abs_ldp": 0.609,
+   "abs_lop": 4.506,
+   "abs_ldp": 1.549,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
