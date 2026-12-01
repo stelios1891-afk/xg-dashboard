@@ -1440,3 +1440,18 @@ def test_scanner_watchdog_chain():
     wf = open(_p('.github/workflows/scanner-watchdog.yml'), encoding='utf-8').read()
     assert '--loop' in wf and 'workflow_dispatch' in wf and 'actions: write' in wf
 
+
+def test_e_fresh_guard_string_team_ids(monkeypatch, tmp_path):
+    """1/12/2026: το FotMob δινει τα ids ομαδων ως ΚΕΙΜΕΝΟ ('8472'), οι προβολες ως αριθμο — πρεπει να ταιριαζουν (αλλιως το φρενο δεν εβλεπε
+    κανενα ματς πρωταθληματος). Ελεγχος και στο διαβασμα της απαντησης του FotMob (fixtures)."""
+    import copy, json
+    G, now, proj, pick, fx = _fg_setup()
+    f2 = copy.deepcopy(fx); f2['EPL'].append(['3', '2026-12-07T07:00Z', '1', '7', 'A', 'Z', True, True, False])     # ids ως κειμενο
+    b = G.evaluate([pick], proj, now, fx_of=lambda lg: (f2.get(lg), 0.0))[0]
+    assert '900' in b and b['900'][0]['mid'] == '3'
+    monkeypatch.setattr(G, 'CACHE_F', str(tmp_path / 'c.json'))
+    raw = dict(fixtures=dict(allMatches=[dict(id=3, home=dict(id='1', name='A'), away=dict(id='7', name='Z'),
+                                              status=dict(utcTime='2026-12-07T07:00:00.000Z', started=True, finished=True))]))
+    rows, age = G.fixtures('EPL', now, ids=({'EPL': 47}, set(), ('2627', '2026')), cache={}, fetch=lambda u: json.dumps(raw))
+    assert age == 0.0 and rows[0][2] == 1 and rows[0][3] == 7 and rows[0][6] is True and rows[0][7] is True
+
