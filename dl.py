@@ -15,6 +15,7 @@ dl.py  -  ΒΗΜΑ 2 του pipeline: κατεβασμα shot-level data απο 
     python dl.py EPL_2526 --now 2025-08-18                   # "σημερα" = δοσμενη μερα (test re-check)
 """
 import urllib.request, json, gzip, time, sys, os
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from datetime import datetime, timezone
 
 try:

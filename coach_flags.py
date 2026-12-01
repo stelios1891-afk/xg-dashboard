@@ -12,6 +12,7 @@ coach_flags.py — 5/10/2026 (Στελιος «ναι»): ΑΛΛΑΓΗ ΠΡΟΠ�
 Χρηση: python coach_flags.py          (fetch + build)   ·   python coach_flags.py --no-fetch
 """
 import os, sys, json, gzip, time, urllib.request, datetime as dt
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CUR, PREV = '2627', '2526'
 LG = ['EPL', 'LaLiga', 'SerieA', 'Bundesliga', 'Ligue1', 'PrimeiraLiga', 'Eredivisie']

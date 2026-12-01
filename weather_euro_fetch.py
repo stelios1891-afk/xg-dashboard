@@ -5,6 +5,7 @@ weather_euro_fetch.py — 6/10/2026: καιρος για τα ΕΥΡΩΠΑΙΚΑ
 Οι προγνωσεις (day0/day1/day3) κατεβαινουν με: python weather_fetch_day0.py euro
 """
 import os, sys, json, math, time
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 import pandas as pd, numpy as np
 sys.stdout.reconfigure(encoding='utf-8')
 import weather_fetch_common as C

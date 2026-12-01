@@ -6,6 +6,7 @@ Incremental: κατεβαζει ΜΟΝΟ τα νεα τελειωμενα ματ
 Τρεχει στο data-refresh workflow. '2026' hardcoded — yearly update.
 """
 import urllib.request, json, gzip, time, sys, os
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 

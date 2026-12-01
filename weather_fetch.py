@@ -7,6 +7,7 @@ weather_fetch.py — 5/10/2026 (Στελιος «τρεξε το πληρες τ
 Ορια Open-Meteo (δωρεαν): σε 429 περιμενει· αν συνεχιζει, σταματα ησυχα — ξανατρεξε αργοτερα, συνεχιζει απ' οπου εμεινε.
 """
 import os, sys, json, gzip, time, urllib.request, urllib.error
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 LG = ['EPL', 'LaLiga', 'SerieA', 'Bundesliga', 'Ligue1', 'PrimeiraLiga', 'Eredivisie']
 SEAS = ['2122', '2223', '2324', '2425', '2526', '2627']

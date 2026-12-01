@@ -5,6 +5,7 @@ players_dl.py  -  PILOT re-download player data (EPL 24/25 μονο).
 Γραφει players_EPL_2425.json (ΔΕΝ πειραζει τιποτα του κανονικου μοντελου). Resume.
 """
 import urllib.request, json, gzip, time, os, sys
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
 hdr={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64)','Accept':'*/*','Referer':'https://www.fotmob.com/'}

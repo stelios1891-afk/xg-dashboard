@@ -29,6 +29,7 @@ vfull (εκ.€ ή null), lv· top-level p1, c_value, base_method, note. Ολα 
 Χρηση: python season_sim_2627.py [METHOD]   (προεπιλογη: chosen απο season_sim_choice.json)
 """
 import os, sys, json, re, time, math
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from datetime import datetime, timezone
 import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__))

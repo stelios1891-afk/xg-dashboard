@@ -13,6 +13,7 @@ intl_lineups_check.py — ΑΠΟΣΤΟΛΕΣ/11ΑΔΕΣ ΕΘΝΙΚΩΝ ΠΡΙΝ 
 Τα picks και το Pick History ΔΕΝ αλλαζουν αυτοματα.
 """
 import os, sys, json, math, datetime as dt
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 try:
     sys.stdout.reconfigure(encoding='utf-8')
 except Exception:

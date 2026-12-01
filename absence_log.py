@@ -7,6 +7,7 @@
 ξερουμε ΠΟΤΕ εμφανιστηκε καθε απουσια/ενδεκαδα, για να το βαλουμε διπλα στην κινηση της αγορας (odds_history / euro_odds_hist).
 Ρυθμος (state: absence_log_state.json): ολα τα ματς ≤7 μερες καθε 3 ωρες · ματς ≤4 ωρες πριν τη σεντρα καθε 15′ (για την ωρα της επισημης)."""
 import json, os, sys, time, datetime as dt
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'absence_log.jsonl')

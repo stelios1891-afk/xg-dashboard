@@ -10,6 +10,7 @@
 ΠΡΟΣΟΧΗ: το «λεπτο > 90» ΔΕΝ αρκει — σε Copa/MLS/Gold Cup οι καθυστερησεις του 90′ γραφονται 91′+ και μετα πεναλτι χωρις παραταση.
 Χρηση: python euro_regulation.py  → ελεγχει ολα τα data_*.json, ξανακατεβαζει απο FotMob οσα ματς εχουν σουτ μετα το 90′ (ή ειναι reg90 χωρις p90)."""
 import json, os, glob, sys, time
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 
 REG_PERIODS = ('FirstHalf', 'SecondHalf')
 

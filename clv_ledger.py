@@ -17,6 +17,7 @@ CLV = αποδοση που πηραμε − αποδοση κλεισιματο
         python clv_ledger.py report 30  # συνοψη τελευταιων 30 ημερων (χωρις Telegram)
 """
 import os, sys, json, datetime
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BETS_F = os.path.join(ROOT, 'clv_bets.jsonl')       # entries (τα γραφει ο scanner)

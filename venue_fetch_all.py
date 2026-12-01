@@ -1,6 +1,7 @@
 """venue_fetch_all.py — 16/10/2026: συντεταγμενες γηπεδου για ΟΛΕΣ τις ομαδες του ημερολογιου ευρωπαικων ομαδων (ευρωπαικα + προκριματικα
 + ΟΛΑ τα εγχωρια data_<λιγκα>_<σεζον>.json) — το venues.json ειχε 301 (52% των ευρωπαικων ομαδων χωρις). Ιδια μεθοδος με venue_fetch.py."""
 import sys, os, json, glob, time
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.stdout.reconfigure(encoding='utf-8'); sys.path.insert(0, '.')
 from discover import get

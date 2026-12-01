@@ -4,6 +4,7 @@ Output: data_<League>_<year>.json (same format as data_Brazil_2023.json + 'round
 Resumable: skips mids already in file; saves every 50 matches. Never overwrites other files' mids.
 """
 import urllib.request, json, gzip, time, sys, os
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from collections import Counter
 HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 try: sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')

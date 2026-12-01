@@ -13,6 +13,7 @@ intl_unavailable.py — ΑΠΟΥΣΙΕΣ FotMob ΠΡΙΝ ΤΗΝ ΕΠΙΣΗΜΗ �
 {tid: {pid: {name, type, ret, doubtful, match}}, '_asof': ...}.
 """
 import os, sys, json, datetime as dt
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 try:
     sys.stdout.reconfigure(encoding='utf-8')
 except Exception:

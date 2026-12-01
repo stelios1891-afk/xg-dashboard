@@ -12,6 +12,7 @@ live_odds.py  -  ΒΗΜΑ 5β (μεταφραστης OddsPapi -> μοντελο
     python live_odds.py check-names all       # ολες οι top-5 λιγκες
 """
 import os, sys, json, re, time, unicodedata, urllib.request, gzip
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from collections import defaultdict, Counter
 import requests
 

@@ -8,6 +8,7 @@ player_backfill.py — Προσωπικο ιστορικο (FotMob playerData) �
 Resumable (done-set). ~0.6s/αιτημα.
 """
 import sys, os, json, time, random
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dashboard'))
 import build_data

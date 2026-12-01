@@ -1,6 +1,7 @@
 """Κατεβαζει FotMob shot-data για LaLiga+Primeira ιστορικες σεζον (2122/2223/2324)
 για OOS validation του value-over. Ιδια μορφη με data_<name>_<code>.json. Resume-safe."""
 import urllib.request, json, gzip, time, sys, os
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 os.chdir(r'C:\Users\User\Desktop\Betting Model')
 try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass

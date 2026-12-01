@@ -18,6 +18,7 @@ from math import exp, factorial
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import picks
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RATINGS_SEASON_DEFAULT = '2526'   # περσινη πληρης σεζον (prior για warm-start)

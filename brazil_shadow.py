@@ -13,6 +13,7 @@
 Αξιολογηση: με τα αποτελεσματα του brazil_refresh οταν κριθουν (δες shadow_report λογικη).
 """
 import red_modes
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 import sys, os, json, re, datetime, unicodedata
 import urllib.request, gzip
 sys.stdout.reconfigure(encoding='utf-8')

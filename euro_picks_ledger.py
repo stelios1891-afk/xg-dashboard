@@ -13,6 +13,7 @@ euro_picks_ledger.py — ΗΜΕΡΟΛΟΓΙΟ ευρωπαϊκων picks (UCL/UE
         python euro_picks_ledger.py --backfill   (μια φορα: αναδρομικα απο το git ιστορικο του euro_value_latest.json)
 """
 import os, sys, json, subprocess, datetime as dt
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 try:
     sys.stdout.reconfigure(encoding='utf-8')
 except Exception:

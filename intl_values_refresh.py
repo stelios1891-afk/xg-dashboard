@@ -8,6 +8,7 @@ Actions ΚΑΙ (απο 26/9) το laptop πανω απο το μεγαλο ισ�
 Τρεχει στο GitHub (intl-values.yml): καθε Δευτερα και Πεμπτη + χειροκινητα. Προστασια: αν αποτυχει >30% → τιποτα δεν γραφεται.
 """
 import os, sys, json, time, gzip, datetime as dt, urllib.request
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor
 try:
     sys.stdout.reconfigure(encoding='utf-8')

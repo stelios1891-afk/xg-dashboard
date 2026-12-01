@@ -1,0 +1,26 @@
+name: fotmob-ci-probe
+
+# 1/12/2026: το api του FotMob ζηταει κλειδι x-mas (401) → fotmob_compat διαβαζει τη σελιδα. Δουλευει και απο το GitHub;
+# Πυροδοτηση: push αυτου του αρχειου ή του fotmob_ci_probe.py / fotmob_compat.py, ή χειροκινητα.
+
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - '.github/workflows/fotmob-ci-probe.yml'
+      - 'fotmob_ci_probe.py'
+      - 'fotmob_compat.py'
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: FotMob probe
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python fotmob_ci_probe.py

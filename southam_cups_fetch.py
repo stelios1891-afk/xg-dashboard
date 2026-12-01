@@ -2,6 +2,7 @@
 → southam_cups.json [{comp, utc, hid, aid, home, away, round}] · Libertadores 45, Sudamericana 299, Copa do Brasil 9067,
   Leagues Cup 10043, CONCACAF Champions Cup 297, US Open Cup 9441, Club World Cup (78 αν υπαρχει)."""
 import urllib.request, gzip, json, time, sys
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
 H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36', 'Accept': '*/*', 'Referer': 'https://www.fotmob.com/'}
 def get(u):

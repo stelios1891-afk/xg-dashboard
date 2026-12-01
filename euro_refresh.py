@@ -19,6 +19,7 @@ euro_refresh.py — ΕΒΔΟΜΑΔΙΑΙΑ ανανεωση δεδομενων �
 Read-only σε ολα τα αλλα αρχεια. '2627'/'2026' αλλαζουν μια φορα/χρονο (νεα σεζον).
 """
 import csv
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 import gzip
 import json
 import os

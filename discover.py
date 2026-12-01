@@ -14,6 +14,7 @@ discover.py  -  ΒΗΜΑ 1 του pipeline: ανακαλυψη νεων finished
 Το match_index.json εχει τη μορφη: { "EPL_2526": ["4813374", ...], ... }
 """
 import urllib.request, json, gzip, time, sys, os
+import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 
 # Ωστε να τυπωνονται ελληνικα στο Windows console (default cp1252)
 try:
