@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T22:38+00:00",
+ "generated": "2026-12-01T22:51+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -19351,12 +19351,12 @@
    "away": "Atlanta Hawks",
    "hcode": "MIA",
    "acode": "ATL",
-   "margin": 1.68,
-   "total": 236.8,
+   "margin": 2.17,
+   "total": 236.7,
    "total_src": "μοντελο",
-   "pts_h": 119.2,
-   "pts_a": 117.5,
-   "p_home": 0.55,
+   "pts_h": 119.4,
+   "pts_a": 117.2,
+   "p_home": 0.564,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -19371,25 +19371,10 @@
    "rl_a": "2026-11-29",
    "margin_base": 0.59,
    "total_base": 237.1,
-   "abs_dm": 1.1,
-   "abs_dt": -0.38,
-   "abs_shadow": 0.42,
-   "abs_h": [
-    [
-     "Antetokounmpo,Giannis",
-     31.9,
-     1,
-     "Probable",
-     0.04
-    ],
-    [
-     "Larsson,Pelle",
-     28.0,
-     1,
-     "Questionable",
-     0.46
-    ]
-   ],
+   "abs_dm": 1.58,
+   "abs_dt": -0.48,
+   "abs_shadow": 0.16,
+   "abs_h": [],
    "abs_a": [
     [
      "Alexander-Walker,Nickeil",
@@ -19409,8 +19394,8 @@
    "inj_src": "official",
    "abs_lo": 0.757,
    "abs_ld": -0.022,
-   "abs_lop": 1.229,
-   "abs_ldp": 0.238,
+   "abs_lop": 1.085,
+   "abs_ldp": 0.059,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
