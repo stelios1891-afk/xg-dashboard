@@ -379,6 +379,7 @@ def main():
     # φαβορι/αουτσαιντερ Champions League που ΠΡΩΤΟΒΓΑΙΝΟΥΝ < 2ω πριν τη σεντρα → no_play, rule='late2h' (ημερολογιο ναι, Telegram οχι).
     # ucl_last2h_test / ucl_late_picks_table: χαντικαπ −13% (21, 2022-26) / −28% (14, νεα μορφη, 0/2)· φαβορι περνα κριτηρια (1ω & 3ω, 2 βιβλια).
     # «Πρωτη εμφανιση» = δεν υπαρχει ηδη στο euro_picks_ledger (ενα κλειδι ανα ματς/πλευρα)· αν γραφτηκε late2h, μενει late2h ως τη σεντρα.
+    # 1/12/2026: η σκια ζωνης 4-10% εχει κλειδι mid|side|band → αουτσαιντερ που περναει το 10% ΠΡΩΤΗ φορα <2ω ειναι κι αυτο late2h.
     try:
         _led = {}
         for _ln in open(os.path.join(ROOT, 'euro_picks_ledger.jsonl'), encoding='utf-8'):

@@ -220,6 +220,30 @@ def test_a_euro_ledger_once_within_72h():
             else:
                 assert r['no_play'], f'euro_picks_ledger: UEL χωρις no_play ({r["home"]}-{r["away"]})'
         assert r.get('rule') != 'uel_home_fav_wait', 'euro_picks_ledger: γραφτηκε uel_home_fav_wait (μονο ενδειξη)'
+    # 1/12/2026: σκια UCL dog 4-10% = δικο της κλειδι (|band) οταν τρεξει το ημερολογιο· κανονικο pick ποτε με |band
+    for r in rows:
+        if str(r['key']).endswith('|band'):
+            assert r.get('rule') == 'ucl_dog_band_shadow' and r.get('no_play') is True, f'euro_picks_ledger: κλειδι |band σε κανονικο pick ({r["home"]}-{r["away"]})'
+
+
+def test_a_euro_ledger_band_shadow_does_not_lock():
+    """1/12/2026 (Στελιος «ναι περνα το»): σκια UCL dog 4-10% δεν κλειδωνει το κανονικο pick — οταν το ιδιο αουτσαιντερ περασει το 10%
+    γραφεται κανονικα (no_play False, up_from_band)· αν μετα ξαναπεσει στο 4-10% δεν γραφεται δευτερη σκια."""
+    import datetime as dt
+    import euro_picks_ledger as L
+    t = dt.datetime(2026, 12, 1, 12, 0, tzinfo=dt.timezone.utc)
+    base = dict(mid='999', comp='ChampionsLeague', ko='2026-12-04T20:00:00Z', home='A', away='B', hid=1, aid=2, role='dog', side=-1, line=1.0, odds=1.95)
+    sh = dict(base, edge=0.06, band='4-10', rule='ucl_dog_band_shadow', no_play=True)
+    pk = dict(base, edge=0.12, band=None, rule=None, no_play=False)
+    have = set()
+    a = L.entries([sh], t, have)
+    assert len(a) == 1 and a[0]['key'] == '999|-1|band' and a[0]['no_play'] is True
+    b = L.entries([pk], t + dt.timedelta(hours=5), have)
+    assert len(b) == 1 and b[0]['key'] == '999|-1' and b[0]['no_play'] is False and b[0].get('up_from_band') is True and L.tg_ok(b[0])
+    assert L.entries([pk], t + dt.timedelta(hours=6), have) == [] and L.entries([sh], t + dt.timedelta(hours=7), have) == []
+    have2 = set()
+    c = L.entries([pk], t, have2)                      # κανονικο απο την αρχη: χωρις σημειωση, και μετα καμια σκια
+    assert len(c) == 1 and not c[0].get('up_from_band') and L.entries([sh], t + dt.timedelta(hours=1), have2) == []
 
 
 def test_a_clv_bets_fields():
