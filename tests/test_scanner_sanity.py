@@ -1406,3 +1406,24 @@ def test_scanner_watchdog_decide():
     C = [dict(commit=dict(message='κατι αλλο', committer=dict(date='2026-12-01T11:59:00Z'))),
          dict(commit=dict(message='picks/market update [skip ci]', committer=dict(date='2026-12-01T11:50:00Z')))]
     assert W.last_scanner_commit(C) == dt.datetime(2026, 12, 1, 11, 50, tzinfo=dt.timezone.utc)
+
+
+def test_a_euro_ledger_shadow_total_does_not_lock():
+    """1/12/2026 (Στελιος «οκ περνα το»): σκια συνολων (π.χ. ucl_under_shadow) δεν κλειδωνει το ΚΑΝΟΝΙΚΟ pick της αντιθετης πλευρας·
+    κανονικο pick συνεχιζει να κλειδωνει την αντιθετη πλευρα (ενα pick συνολων ανα ματς), και σκια δεν γραφεται πανω σε κανονικο."""
+    import datetime as dt
+    import euro_picks_ledger as L
+    t = dt.datetime(2026, 12, 6, 12, 0, tzinfo=dt.timezone.utc)
+    base = dict(mid='998', comp='ChampionsLeague', ko='2026-12-08T20:00:00Z', home='A', away='B', hid=1, aid=2, side=0, line=3.0, odds=1.95)
+    un_sh = dict(base, role='under', edge=0.12, rule='ucl_under_shadow', no_play=True)
+    ov = dict(base, role='over', edge=0.06, rule=None, no_play=False)
+    un = dict(base, role='under', edge=0.12, rule=None, no_play=False)
+    have = L.Keys(); have.shadow_tot = set()
+    a = L.entries([un_sh], t, have); assert len(a) == 1 and a[0]['no_play'] is True and '998|under' in have.shadow_tot
+    b = L.entries([ov], t + dt.timedelta(hours=3), have); assert len(b) == 1 and b[0]['no_play'] is False and L.tg_ok(b[0]), 'σκια under κλειδωσε το over'
+    have = L.Keys(); have.shadow_tot = set()
+    assert len(L.entries([ov], t, have)) == 1
+    assert L.entries([un], t, have) == [] and L.entries([un_sh], t, have) == [], 'κανονικο over πρεπει να κλειδωνει το under (και τη σκια του)'
+    have = L.Keys(); have.shadow_tot = set()                    # δυο σκιες: η 2η δεν γραφεται (μια σκια συνολων ανα ματς, οπως πριν)
+    L.entries([un_sh], t, have); assert L.entries([dict(ov, no_play=True, rule='x_shadow')], t, have) == []
+    assert L.entries([ov], t, {'998|under'}) == [], 'απλο set (παλια κληση): συμπεριφορα οπως πριν'
