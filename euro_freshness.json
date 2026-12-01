@@ -1,7 +1,112 @@
 {
- "checked": "2026-12-01T06:25+00:00",
- "upcoming_matches": 0,
- "leagues": {},
+ "checked": "2026-12-01T23:31+00:00",
+ "upcoming_matches": 9,
+ "leagues": {
+  "AzerbaijanPremierLeague": {
+   "status": "OK",
+   "finished": 76,
+   "in_file": 76,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "29/11 13:00"
+  },
+  "Belgium": {
+   "status": "OK",
+   "finished": 117,
+   "in_file": 117,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "29/11 18:15"
+  },
+  "Bundesliga": {
+   "status": "OK",
+   "finished": 99,
+   "in_file": 99,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "29/11 18:30"
+  },
+  "CzechFirstLeague": {
+   "status": "OK",
+   "finished": 127,
+   "in_file": 127,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "29/11 17:00"
+  },
+  "EPL": {
+   "status": "OK",
+   "finished": 121,
+   "in_file": 120,
+   "missing": 1,
+   "missing_euro_teams": [],
+   "last_finished": "01/12 20:00"
+  },
+  "Eliteserien": {
+   "status": "OK",
+   "finished": 224,
+   "in_file": 224,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "30/11 18:00"
+  },
+  "Eredivisie": {
+   "status": "OK",
+   "finished": 126,
+   "in_file": 126,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "29/11 19:00"
+  },
+  "GreeceSL": {
+   "status": "OK",
+   "finished": 83,
+   "in_file": 83,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "29/11 19:00"
+  },
+  "LaLiga": {
+   "status": "OK",
+   "finished": 139,
+   "in_file": 139,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "30/11 20:00"
+  },
+  "Ligue1": {
+   "status": "OK",
+   "finished": 108,
+   "in_file": 108,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "29/11 19:45"
+  },
+  "PrimeiraLiga": {
+   "status": "OK",
+   "finished": 107,
+   "in_file": 107,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "30/11 20:15"
+  },
+  "SerieA": {
+   "status": "OK",
+   "finished": 130,
+   "in_file": 130,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "30/11 19:45"
+  },
+  "TurkishSuperLig": {
+   "status": "OK",
+   "finished": 117,
+   "in_file": 117,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "30/11 18:00"
+  }
+ },
  "ben_fallback": {
   "mode": "elo",
   "fallback": {}
