@@ -3,7 +3,7 @@ euro_picks_ledger.py — ΗΜΕΡΟΛΟΓΙΟ ευρωπαϊκων picks (UCL/UE
 
 Ιδιος κανονας με τα εγχωρια και τις εθνικες:
   • ΕΙΣΟΔΟΣ = η πρωτη σαρωση μεσα σε 72ω πριν τη σεντρα οπου το pick ειναι ενεργο (τιμη/γραμμη εκεινης της στιγμης)·
-    ενα pick ανα ματς & πλευρα (AH γηπ./φιλοξ., over/under — ενα pick συνολων ανα ματς, 10/10). Ενα pick που ηρθε νωριτερα μπαινει οταν «περασει» στις 72ω.
+    ενα pick ανα ματς & πλευρα (AH γηπ./φιλοξ., over/under — ενα pick συνολων ανα ματς, 10/10· 1/12: η σκια UCL dog 4-10% εχει δικο της κλειδι |band). Ενα pick που ηρθε νωριτερα μπαινει οταν «περασει» στις 72ω.
   • ΚΛΕΙΣΙΜΟ = τελευταια καταγραφη του euro_odds_hist.jsonl πριν τη σεντρα (Odds API, ιδιο feed με τα picks).
   • ΑΠΟΤΕΛΕΣΜΑ + xG = FotMob matchDetails (σκορ, αθροισμα xG σουτ ανα ομαδα).
   • UEL = ΣΚΙΑ (no_play) — γραφεται, δεν παιζεται. ΕΞΑΙΡΕΣΗ 9/10/2026: UEL φαβορι εντος (rule='uel_home_fav', κλειδι mid|1|uel_hf) = ΚΑΝΟΝΙΚΟ.
@@ -29,6 +29,7 @@ ENTRY_H = 72
 # Παρασκευης → κλεισιμο: φαβ +17.6→+14.2%, over Α +13.3→+10.9%, over Β +19.4→+16.4%, dogs +15.9→+13.2%)· under νωρις ≈0 (+1.6%).
 ENTRY_H_UCL_EARLY = 168
 UCL_EARLY_ROLES = ('fav', 'dog', 'dnb', 'over')
+BAND_RULE = 'ucl_dog_band_shadow'
 
 
 def entry_h(p):
@@ -60,7 +61,29 @@ def _key(p):
         return f"{p['mid']}|1|uel_hf"
     if p.get('role') in ('over', 'under'):        # 10/10: over / under = χωριστα κλειδια, αλλα ΕΝΑ pick συνολων ανα ματς (βλ. entries)
         return f"{p['mid']}|{p['role']}"
+    # 1/12/2026 (Στελιος «ναι περνα το»): η ΣΚΙΑ αουτσαιντερ UCL ζωνης 4-10% εχει ΔΙΚΟ ΤΗΣ κλειδι → δεν κλειδωνει πια το κανονικο pick.
+    # Αν το ιδιο αουτσαιντερ περασει αργοτερα το 10% (≤168ω, οχι πρωτη φορα <2ω → late2h), γραφεται & στελνεται ΤΟΤΕ, στην τιμη εκεινης
+    # της στιγμης. Ετσι οριζουν το pick τα ucl_dog_loso / ucl_newformat_all («πρωτη φορα με edge ≥ κατωφλι»: νεα μορφη 59 picks +12.4μ
+    # vs 40 picks +7.3μ οταν μετρα μονο το edge της πρωτης εμφανισης). Φετος κλειδωθηκαν ετσι 3 ματς (Lille, Fenerbahce, AEK).
+    if p.get('rule') == BAND_RULE:
+        return f"{p['mid']}|{p['side']}|band"
     return f"{p['mid']}|{p['side']}"
+
+
+def _have():
+    """κλειδια που υπαρχουν ηδη στο ημερολογιο. Παλιες σκιες ζωνης 4-10% (κλειδι mid|side, πριν την 1/12) → μεταφερονται ΜΙΑ φορα στο
+    νεο κλειδι mid|side|band (ξαναγραφεται το αρχειο), ωστε να μην κλειδωνουν το κανονικο pick και να μη βγει διπλο κλειδι."""
+    rows = _jsonl(LED_F); moved = 0
+    for r in rows:
+        if r.get('rule') == BAND_RULE and not str(r.get('key', '')).endswith('|band'):
+            r['key'] = f"{r['mid']}|{r['side']}|band"; moved += 1
+    if moved:
+        with open(LED_F + '.tmp', 'w', encoding='utf-8') as fh:
+            for r in rows:
+                fh.write(json.dumps(r, ensure_ascii=False) + chr(10))
+        os.replace(LED_F + '.tmp', LED_F)
+        print(f'euro ledger: {moved} σκιες ζωνης 4-10% → κλειδι |band')
+    return {r['key'] for r in rows}
 
 
 def entries(picks, t, have):
@@ -78,13 +101,17 @@ def entries(picks, t, have):
         k = _key(p)
         if p.get('role') in ('over', 'under') and f"{p['mid']}|{'under' if p['role'] == 'over' else 'over'}" in have:
             continue                                   # 10/10: ηδη pick στην αντιθετη πλευρα του συνολου → δεν γραφεται/στελνεται
+        if p.get('rule') == BAND_RULE and f"{p['mid']}|{p['side']}" in have:
+            continue                                   # 1/12: ηδη κανονικο pick (≥10%) σε αυτη την πλευρα → το edge ξαναπεσε, δεν γραφεται σκια
         if 0 < hb <= entry_h(p) and k not in have:
             have.add(k)
+            up = bool(p.get('comp') == 'ChampionsLeague' and p.get('role') == 'dog' and not p.get('rule') and f"{k}|band" in have)
             out.append(dict(key=k, seen=t.isoformat(timespec='minutes'), hours_before=round(hb, 1), mid=str(p['mid']), comp=p['comp'],
                             rnd=p.get('rnd'), ko=ko.strftime('%Y-%m-%dT%H:%M'), home=p['home'], away=p['away'], hid=p.get('hid'),
                             aid=p.get('aid'), mkt={'over': 'OVER', 'under': 'UNDER'}.get(p.get('role'), 'AH'), role=p.get('role'), side=p['side'],
                             line=p['line'], odds=p['odds'], edge=p['edge'], band=p.get('band'), rule=p.get('rule'),
                             lim=p.get('lim'),   # 10/10: ορια Pinnacle τη στιγμη της εισοδου
+                            **({'up_from_band': True} if up else {}),   # 1/12: ξεκινησε σκια 4-10%, περασε το 10% τωρα
                             **({'fatigue': p['fatigue']} if p.get('fatigue') else {}),   # 16/10: σερι εκτος φιλοξ. (fatigue_flags — μονο ενδειξη)
                             # UEL κλειστο 11/9 (σκια) — ΕΞΑΙΡΕΣΗ 9/10/2026: UEL φαβορι εντος (rule uel_home_fav) = κανονικο
                             no_play=(bool(p.get('no_play')) if p.get('rule') == 'uel_home_fav'
@@ -171,6 +198,7 @@ def tg_msg(rows):
                     f"{r['home']} - {r['away']}, {team} {'+' if r['line'] >= 0 else ''}{r['line']:g} @{r['odds']:.2f}") + NL +
                    f"edge {r['edge'] * 100:.0f}% · {'DNB' if r.get('role') == 'dnb' else ('φαβορί' if r['role'] == 'fav' else 'αουτσάιντερ')}"
                    + (f" · όριο Pinnacle {r['lim']['spreads']:,.0f}".replace(',', '.') if (r.get('lim') or {}).get('spreads') else '') + tag
+                   + (NL + '⬆ ξεκίνησε στη ζώνη 4-10% · πέρασε το 10% τώρα' if r.get('up_from_band') else '')   # 1/12
                    + (NL + r['fatigue'] if r.get('fatigue') else '')   # 16/10: σερι εκτος (μονο ενδειξη)
                    + _early_note(r))
     return NL.join(out)
@@ -182,7 +210,7 @@ def record(now=None):
     except Exception:
         return 0
     now = now or dt.datetime.now(UTC)
-    have = {r['key'] for r in _jsonl(LED_F)}
+    have = _have()
     new = entries(d.get('picks', []), now, have)
     send = [r for r in new if tg_ok(r)]
     if send and os.environ.get('TELEGRAM_TOKEN') and os.environ.get('TELEGRAM_CHAT_ID'):
@@ -277,7 +305,7 @@ def settle(now=None):
 def backfill(since='2026-09-01'):
     log = subprocess.run(['git', 'log', '--reverse', f'--since={since}', '--format=%H %cI', '--', 'euro_value_latest.json'],
                          capture_output=True, text=True, cwd=ROOT).stdout.split('\n')
-    have = {r['key'] for r in _jsonl(LED_F)}
+    have = _have()
     out = []; n = 0
     for ln in log:
         if not ln.strip():
