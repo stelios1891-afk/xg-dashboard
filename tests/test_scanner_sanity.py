@@ -1302,3 +1302,107 @@ def test_el_late_picks_by_cause():
     assert "p.get('paper') in ('gradual', 'move15')" in src and "channel='info'" in src
     p = dict(mkt='hcap', late_cls='Β', d1=-1.4, d3=-1.5, d6=-1.2, h_open=5.0)
     assert 'ξαφνικη' in EP.late_note(p) and '+23%' in EP.late_note(p)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# 1/12/2026 (Στελιος «οκ», chat ελεγκτη): ΦΡΕΝΟ ΦΡΕΣΚΑΔΑΣ ΕΥΡΩΠΑΪΚΩΝ ΑΝΑ ΟΜΑΔΑ (euro_fresh_guard) + ΦΥΛΑΚΑΣ SCANNER (scanner_watchdog)
+def _fg_setup():
+    import datetime as dt
+    import euro_fresh_guard as G
+    now = dt.datetime(2026, 12, 7, 9, 0, tzinfo=dt.timezone.utc)
+    m = dict(mid='900', comp='EuropaLeague', utc='2026-12-10T20:00:00Z', home='A', away='B', hid=1, aid=2, lg_h='EPL', lg_a='LaLiga',
+             covered=True, finished=False, eu_in_h=1, eu_in_a=1, dl_h='2026-12-05T15:00Z', dl_a='2026-12-06T20:00Z')
+    prev = dict(mid='800', comp='EuropaLeague', utc='2026-11-26T20:00:00Z', home='A', away='C', hid=1, aid=3, covered=True, finished=True)
+    prevb = dict(mid='801', comp='EuropaLeague', utc='2026-11-26T20:00:00Z', home='B', away='D', hid=2, aid=4, covered=True, finished=True)
+    proj = dict(generated='2026-12-07T06:25:00Z', matches=[m, prev, prevb])
+    pick = dict(mid='900', comp='EuropaLeague', ko='2026-12-10T20:00:00Z', home='A', away='B', side=1, line=-0.5, odds=1.9, edge=0.06, role='fav')
+    # προγραμμα: [mid, σεντρα, hid, aid, home, away, started, finished, off]
+    fx = {'EPL': [['1', '2026-12-05T15:00Z', 1, 9, 'A', 'X', True, True, False]],
+          'LaLiga': [['2', '2026-12-06T20:00Z', 8, 2, 'Y', 'B', True, True, False]]}
+    return G, now, proj, pick, fx
+
+
+def test_e_fresh_guard_rules():
+    """φρενο φρεσκαδας: ολα μεσα → περναει· ματς πρωταθληματος μετα το τελευταιο του αρχειου / σε εξελιξη / προβολες χτισμενες πριν
+    τελειωσει → κρατιεται· αναβληθεν & ακυρωμενο δεν μετρανε· λειπει ευρωπαικο → κρατιεται (και σε UEL/UECL)· FotMob κατω → κρατιεται."""
+    import copy
+    G, now, proj, pick, fx = _fg_setup()
+    ev = lambda P, F: G.evaluate([pick], P, now, fx_of=lambda lg: (F.get(lg), 0.0))[0]
+    assert ev(proj, fx) == {}, 'φρεσκες δυναμεις: δεν πρεπει να κρατιεται'
+    f2 = copy.deepcopy(fx); f2['EPL'].append(['3', '2026-12-07T07:00Z', 1, 7, 'A', 'Z', True, True, False])       # επαιξε μετα το χτισιμο
+    b = ev(proj, f2); assert '900' in b and b['900'][0]['team'] == 'A' and b['900'][0]['mid'] == '3'
+    f3 = copy.deepcopy(fx); f3['LaLiga'].append(['4', '2026-12-07T08:30Z', 2, 6, 'B', 'W', True, False, False])   # παιζει τωρα
+    b = ev(proj, f3); assert '900' in b and b['900'][0]['live'] is True
+    f4 = copy.deepcopy(fx); f4['EPL'].append(['5', '2026-12-07T07:00Z', 1, 7, 'A', 'Z', False, False, False])     # αναβληθηκε (δεν ξεκινησε)
+    f4['EPL'].append(['6', '2026-12-07T07:30Z', 1, 7, 'A', 'Z', True, True, True])                                # ακυρωμενο / στα χαρτια
+    assert ev(proj, f4) == {}
+    p5 = copy.deepcopy(proj); p5['matches'][0]['dl_h'] = '2026-11-29T15:00Z'                                       # το αρχειο δεν ειχε το ματς της 5/12
+    assert '900' in ev(p5, fx)
+    p6 = copy.deepcopy(proj); p6['matches'][0]['eu_in_a'] = 0                                                      # λειπει ευρωπαικο του Β
+    b = ev(p6, fx); assert '900' in b and b['900'][0]['lg'] == 'Europe'
+    p7 = copy.deepcopy(proj)                                                                                       # παλιες προβολες χωρις dl_*: κανονας generated
+    for x in p7['matches']:
+        x.pop('dl_h', None); x.pop('dl_a', None)
+    assert ev(p7, fx) == {} and '900' in ev(p7, f2)
+    b = G.evaluate([pick], proj, now, fx_of=lambda lg: (None, None))[0]                                            # FotMob κατω, χωρις αντιγραφο
+    assert '900' in b and 'FotMob' in b['900'][0]['why']
+    # ηδη στο ημερολογιο ή εκτος παραθυρου εισοδου → δεν ελεγχεται καν
+    assert G.evaluate([pick], proj, now, in_ledger={'k'}, key_of=lambda p: 'k', fx_of=lambda lg: (None, None))[0] == {}
+    assert G.evaluate([pick], proj, now, entry_h=lambda p: 72, fx_of=lambda lg: (None, None))[0] == {}             # 83ω πριν > 72ω
+
+
+def test_e_fresh_guard_messages(tmp_path, monkeypatch):
+    """κρατημενο pick: ΕΝΑ μηνυμα (picks bot) + αιτημα ανανεωσης οταν το ματς εχει τελειωσει· υπενθυμιση στη 1 ωρα· μηνυμα οταν ξεμπλοκαρει·
+    ημερολογιο: pick με eu_ok=False δεν γραφεται σε ΚΑΜΙΑ διοργανωση."""
+    import copy, datetime as dt
+    import euro_picks_ledger as L
+    G, now, proj, pick, fx = _fg_setup()
+    monkeypatch.setattr(G, 'STATE_F', str(tmp_path / 'st.json'))
+    f2 = copy.deepcopy(fx); f2['EPL'].append(['3', '2026-12-07T05:00Z', 1, 7, 'A', 'Z', True, True, False])
+    P2 = copy.deepcopy(proj); P2['generated'] = '2026-12-07T04:00:00Z'
+    bad = G.evaluate([pick], P2, now, fx_of=lambda lg: (f2.get(lg), 0.0))[0]
+    sent, asked = [], []
+    snd = lambda t, c: sent.append((c, t)) or True
+    dsp = lambda wf, n, st: asked.append(wf) or 'ζητήθηκε'
+    r = G.process([pick], bad, now, L._key, send=snd, dispatch=dsp)
+    assert r['new'] == 1 and len(sent) == 1 and sent[0][0] == 'picks' and 'ΚΡΑΤΗΘΗΚΕ' in sent[0][1] and asked == ['data-refresh.yml']
+    r = G.process([pick], bad, now + dt.timedelta(minutes=20), L._key, send=snd, dispatch=dsp)
+    assert r['new'] == 0 and r['remind'] == 0 and len(sent) == 1, 'ιδιο μηνυμα δεν ξαναστελνεται'
+    r = G.process([pick], bad, now + dt.timedelta(minutes=65), L._key, send=snd, dispatch=dsp)
+    assert r['remind'] == 1 and 'ΑΚΟΜΑ ΚΡΑΤΗΜΕΝΟ' in sent[-1][1]
+    r = G.process([pick], {}, now + dt.timedelta(minutes=90), L._key, send=snd, dispatch=dsp)
+    assert r['released'] == 1 and 'ξεμπλόκαρε' in sent[-1][1]
+    n0 = len(sent); G.process([dict(pick, no_play=True)], bad, now, L._key, send=snd, dispatch=dsp)               # σκια: κρατιεται χωρις μηνυμα
+    assert len(sent) == n0
+    for comp in ('ChampionsLeague', 'EuropaLeague', 'ConferenceLeague'):
+        assert L.entries([dict(pick, comp=comp, eu_ok=False, rule=None, no_play=False)], now + dt.timedelta(hours=24), set()) == [], \
+            f'{comp}: γραφτηκε pick με eu_ok=False'
+    assert len(L.entries([dict(pick, comp='ConferenceLeague', eu_ok=True, rule=None, no_play=False)], now + dt.timedelta(hours=24), set())) == 1
+
+
+def test_e_fresh_state_file_committed():
+    """το euro_fresh_state.json πρεπει να υπαρχει στο repo ΚΑΙ στη λιστα αρχειων του scanner (αλλιως καθε περασμα ξαναστελνει τα ιδια)."""
+    assert os.path.exists(_p('euro_fresh_state.json')), 'λειπει το euro_fresh_state.json'
+    assert 'euro_fresh_state.json' in open(_p('scanner_tick.sh'), encoding='utf-8').read()
+    src = open(_p('euro_shadow_scan.py'), encoding='utf-8').read()
+    assert 'euro_fresh_guard' in src and "p['eu_ok'] = False" in src, 'euro_shadow_scan: λειπει το φρενο φρεσκαδας / η ασφαλης πλευρα'
+
+
+def test_scanner_watchdog_decide():
+    """φυλακας scanner: ≤30′ ησυχια· >30′ ενα μηνυμα, υπενθυμιση ανα 2 ωρες, μηνυμα οταν ξαναδουλεψει."""
+    import datetime as dt
+    import scanner_watchdog as W
+    now = dt.datetime(2026, 12, 1, 12, 0, tzinfo=dt.timezone.utc)
+    M = lambda m: now - dt.timedelta(minutes=m)
+    assert W.decide(now, M(10), {}) == (None, {})
+    a, st = W.decide(now, M(45), {})
+    assert a == 'alert' and st['down_since']
+    assert W.decide(now + dt.timedelta(minutes=20), M(45), st)[0] is None
+    a3, st3 = W.decide(now + dt.timedelta(minutes=125), M(45), st)
+    assert a3 == 'remind'
+    a4, st4 = W.decide(now + dt.timedelta(minutes=130), now + dt.timedelta(minutes=128), st3)
+    assert a4 == 'recovered' and st4 == {}
+    assert W.decide(now, None, {})[0] == 'alert'
+    C = [dict(commit=dict(message='κατι αλλο', committer=dict(date='2026-12-01T11:59:00Z'))),
+         dict(commit=dict(message='picks/market update [skip ci]', committer=dict(date='2026-12-01T11:50:00Z')))]
+    assert W.last_scanner_commit(C) == dt.datetime(2026, 12, 1, 11, 50, tzinfo=dt.timezone.utc)
