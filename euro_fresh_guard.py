@@ -48,6 +48,14 @@ def _T(x):
         return None
 
 
+def _int(x):
+    """ids ομαδων του FotMob ερχονται ως ΚΕΙΜΕΝΟ ('8472')· στις προβολες ειναι αριθμοι → παντα σε αριθμο (1/12: αλλιως δεν ταιριαζε καμια ομαδα)."""
+    try:
+        return int(x)
+    except (TypeError, ValueError):
+        return x
+
+
 def data_date(s):
     """ημερομηνια των data_*.json («Sun, Nov 29, 2026, 16:30 UTC») → datetime UTC ή None."""
     try:
@@ -131,7 +139,7 @@ def fixtures(lg, now, ids=None, cache=None, fetch=None):
                 t = _T(st.get('utcTime'))
                 if t is None:
                     continue
-                rows.append([str(x.get('id')), t.strftime('%Y-%m-%dT%H:%MZ'), (x.get('home') or {}).get('id'), (x.get('away') or {}).get('id'),
+                rows.append([str(x.get('id')), t.strftime('%Y-%m-%dT%H:%MZ'), _int((x.get('home') or {}).get('id')), _int((x.get('away') or {}).get('id')),
                              (x.get('home') or {}).get('name'), (x.get('away') or {}).get('name'),
                              bool(st.get('started')), bool(st.get('finished')),
                              bool(st.get('cancelled') or st.get('awarded') or st.get('postponed'))])
@@ -151,14 +159,14 @@ def fixtures(lg, now, ids=None, cache=None, fetch=None):
 
 def team_domestic(m, side, now, generated, fx):
     """λογος που η ομαδα (side 'h'/'a') ειναι «μπαγιατικη» στο πρωταθλημα, ή None. fx = (rows, age) της λιγκας της."""
-    tid = m.get('hid' if side == 'h' else 'aid'); nm = m.get('home' if side == 'h' else 'away')
+    tid = _int(m.get('hid' if side == 'h' else 'aid')); nm = m.get('home' if side == 'h' else 'away')
     rows, age = fx
     if rows is None:
         return dict(team=nm, why='FotMob δεν απαντά — δεν μπορώ να ελέγξω το πρωτάθλημα', ko=None, mid=None, lg=m.get(f'lg_{side}'))
     dl = _T(m.get(f'dl_{side}'))
     bad = None
     for mid, t, hid, aid, hn, an, started, finished, off in rows:
-        if tid not in (hid, aid) or off:
+        if tid not in (_int(hid), _int(aid)) or off:
             continue
         ko = _T(t)
         if ko is None or ko > now:
