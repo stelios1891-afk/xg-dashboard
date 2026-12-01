@@ -70,6 +70,11 @@ def _key(p):
     return f"{p['mid']}|{p['side']}"
 
 
+class Keys(set):
+    """κλειδια του ημερολογιου + shadow_tot: ποια κλειδια συνολων (mid|over, mid|under) ειναι ΣΚΙΕΣ (no_play)."""
+    shadow_tot = frozenset()
+
+
 def _have():
     """κλειδια που υπαρχουν ηδη στο ημερολογιο. Παλιες σκιες ζωνης 4-10% (κλειδι mid|side, πριν την 1/12) → μεταφερονται ΜΙΑ φορα στο
     νεο κλειδι mid|side|band (ξαναγραφεται το αρχειο), ωστε να μην κλειδωνουν το κανονικο pick και να μη βγει διπλο κλειδι."""
@@ -83,7 +88,9 @@ def _have():
                 fh.write(json.dumps(r, ensure_ascii=False) + chr(10))
         os.replace(LED_F + '.tmp', LED_F)
         print(f'euro ledger: {moved} σκιες ζωνης 4-10% → κλειδι |band')
-    return {r['key'] for r in rows}
+    have = Keys(r['key'] for r in rows)
+    have.shadow_tot = {r['key'] for r in rows if r.get('mkt') in ('OVER', 'UNDER') and r.get('no_play')}
+    return have
 
 
 def entries(picks, t, have):
@@ -99,12 +106,19 @@ def entries(picks, t, have):
         if p.get('rule') == 'uel_home_fav_wait':   # 9/10: UEL φαβορι εντος εκτος παραθυρου 12-36ω = μονο ενδειξη, δεν γραφεται
             continue
         k = _key(p)
-        if p.get('role') in ('over', 'under') and f"{p['mid']}|{'under' if p['role'] == 'over' else 'over'}" in have:
-            continue                                   # 10/10: ηδη pick στην αντιθετη πλευρα του συνολου → δεν γραφεται/στελνεται
+        _np = bool(p.get('no_play')) or (p.get('comp') == 'EuropaLeague' and p.get('rule') != 'uel_home_fav')
+        if p.get('role') in ('over', 'under'):
+            _opp = f"{p['mid']}|{'under' if p['role'] == 'over' else 'over'}"
+            # 10/10: ηδη pick στην αντιθετη πλευρα του συνολου → δεν γραφεται/στελνεται. 1/12/2026 (Στελιος «οκ περνα το»): μια ΣΚΙΑ
+            # (no_play, π.χ. ucl_under_shadow απο 19/10) στην αντιθετη πλευρα ΔΕΝ κλειδωνει πια το ΚΑΝΟΝΙΚΟ pick (0 περιπτωσεις σε 33 σκιες ως 1/12).
+            if _opp in have and not (not _np and _opp in getattr(have, 'shadow_tot', ())):
+                continue
         if p.get('rule') == BAND_RULE and f"{p['mid']}|{p['side']}" in have:
             continue                                   # 1/12: ηδη κανονικο pick (≥10%) σε αυτη την πλευρα → το edge ξαναπεσε, δεν γραφεται σκια
         if 0 < hb <= entry_h(p) and k not in have:
             have.add(k)
+            if _np and p.get('role') in ('over', 'under') and hasattr(have, 'shadow_tot'):
+                have.shadow_tot.add(k)
             up = bool(p.get('comp') == 'ChampionsLeague' and p.get('role') == 'dog' and not p.get('rule') and f"{k}|band" in have)
             out.append(dict(key=k, seen=t.isoformat(timespec='minutes'), hours_before=round(hb, 1), mid=str(p['mid']), comp=p['comp'],
                             rnd=p.get('rnd'), ko=ko.strftime('%Y-%m-%dT%H:%M'), home=p['home'], away=p['away'], hid=p.get('hid'),
