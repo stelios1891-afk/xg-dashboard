@@ -1,7 +1,15 @@
 {
- "checked": "2026-12-02T06:25+00:00",
- "upcoming_matches": 9,
+ "checked": "2026-12-02T23:29+00:00",
+ "upcoming_matches": 18,
  "leagues": {
+  "AustrianBundesliga": {
+   "status": "OK",
+   "finished": 84,
+   "in_file": 84,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "29/11 16:00"
+  },
   "AzerbaijanPremierLeague": {
    "status": "OK",
    "finished": 76,
@@ -28,19 +36,25 @@
   },
   "CzechFirstLeague": {
    "status": "OK",
-   "finished": 127,
-   "in_file": 127,
+   "finished": 128,
+   "in_file": 128,
    "missing": 0,
    "missing_euro_teams": [],
-   "last_finished": "29/11 17:00"
+   "last_finished": "02/12 17:00"
   },
   "EPL": {
-   "status": "OK",
-   "finished": 121,
+   "status": "ΛΕΙΠΟΥΝ",
+   "finished": 129,
    "in_file": 120,
-   "missing": 1,
-   "missing_euro_teams": [],
-   "last_finished": "01/12 20:00"
+   "missing": 9,
+   "missing_euro_teams": [
+    "02/12 Liverpool-Sunderland",
+    "02/12 Manchester City-Leeds United",
+    "02/12 Aston Villa-Everton",
+    "02/12 Brentford-Arsenal",
+    "02/12 Newcastle United-Manchester United"
+   ],
+   "last_finished": "02/12 20:15"
   },
   "Eliteserien": {
    "status": "OK",
@@ -67,12 +81,14 @@
    "last_finished": "29/11 19:00"
   },
   "LaLiga": {
-   "status": "OK",
-   "finished": 139,
+   "status": "ΛΕΙΠΟΥΝ",
+   "finished": 140,
    "in_file": 139,
-   "missing": 0,
-   "missing_euro_teams": [],
-   "last_finished": "30/11 20:00"
+   "missing": 1,
+   "missing_euro_teams": [
+    "02/12 Real Sociedad-Real Madrid"
+   ],
+   "last_finished": "02/12 18:00"
   },
   "Ligue1": {
    "status": "OK",
@@ -98,6 +114,14 @@
    "missing_euro_teams": [],
    "last_finished": "30/11 19:45"
   },
+  "SlovakiaNikeLiga": {
+   "status": "OK",
+   "finished": 96,
+   "in_file": 96,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "29/11 17:00"
+  },
   "TurkishSuperLig": {
    "status": "OK",
    "finished": 117,
@@ -105,6 +129,14 @@
    "missing": 0,
    "missing_euro_teams": [],
    "last_finished": "30/11 18:00"
+  },
+  "UkrainePremierLeague": {
+   "status": "OK",
+   "finished": 105,
+   "in_file": 105,
+   "missing": 0,
+   "missing_euro_teams": [],
+   "last_finished": "30/11 16:00"
   }
  },
  "ben_fallback": {
@@ -112,5 +144,12 @@
   "fallback": {}
  },
  "no_elo": [],
- "missing": []
+ "missing": [
+  "EPL: 02/12 Liverpool - Sunderland",
+  "EPL: 02/12 Manchester City - Leeds United",
+  "EPL: 02/12 Aston Villa - Everton",
+  "EPL: 02/12 Brentford - Arsenal",
+  "EPL: 02/12 Newcastle United - Manchester United",
+  "LaLiga: 02/12 Real Sociedad - Real Madrid"
+ ]
 }
