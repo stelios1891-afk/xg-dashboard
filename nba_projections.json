@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T17:59+00:00",
+ "generated": "2026-12-02T18:10+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -19748,12 +19748,12 @@
    "away": "Memphis Grizzlies",
    "hcode": "DET",
    "acode": "MEM",
-   "margin": 6.8,
-   "total": 220.0,
+   "margin": 5.37,
+   "total": 219.8,
    "total_src": "μοντελο",
-   "pts_h": 113.4,
-   "pts_a": 106.6,
-   "p_home": 0.693,
+   "pts_h": 112.6,
+   "pts_a": 107.2,
+   "p_home": 0.655,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -19768,16 +19768,16 @@
    "rl_a": "2026-12-01",
    "margin_base": 7.7,
    "total_base": 219.9,
-   "abs_dm": -0.42,
-   "abs_dt": 0.14,
+   "abs_dm": -1.86,
+   "abs_dt": -0.11,
    "abs_shadow": 0.0,
    "abs_h": [
     [
      "Cunningham,Cade",
      35.1,
      0,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ],
     [
      "Huerter,Kevin",
@@ -19811,10 +19811,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.225,
-   "abs_ld": 0.06,
-   "abs_lop": 1.569,
-   "abs_ldp": 0.922,
+   "abs_lo": 2.779,
+   "abs_ld": 0.919,
+   "abs_lop": 3.05,
+   "abs_ldp": 1.42,
    "trade_dm": -0.48,
    "trades": [
     [
@@ -19843,12 +19843,12 @@
    "away": "Denver Nuggets",
    "hcode": "PHI",
    "acode": "DEN",
-   "margin": -1.08,
-   "total": 227.5,
+   "margin": -5.31,
+   "total": 226.5,
    "total_src": "μοντελο",
-   "pts_h": 113.2,
-   "pts_a": 114.3,
-   "p_home": 0.468,
+   "pts_h": 110.6,
+   "pts_a": 115.9,
+   "p_home": 0.347,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -19863,23 +19863,37 @@
    "rl_a": "2026-11-30",
    "margin_base": -0.69,
    "total_base": 227.6,
-   "abs_dm": -0.39,
-   "abs_dt": -0.1,
-   "abs_shadow": 0.0,
+   "abs_dm": -4.62,
+   "abs_dt": -1.06,
+   "abs_shadow": 1.29,
    "abs_h": [
     [
-     "Jaylen Brown",
+     "Brown,Jaylen",
      31.2,
      0,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ],
     [
-     "Dean Wade",
+     "Embiid,Joel",
+     31.1,
+     1,
+     "Out",
+     1.0
+    ],
+    [
+     "James,LeBron",
+     32.3,
+     1,
+     "Doubtful",
+     0.965
+    ],
+    [
+     "Wade,Dean",
      26.2,
      0,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -19892,10 +19906,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0,
-   "abs_ld": 0,
-   "abs_lop": 0.944,
-   "abs_ldp": 0.377,
+   "abs_lo": 3.205,
+   "abs_ld": 0.759,
+   "abs_lop": 4.644,
+   "abs_ldp": 1.267,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -20202,7 +20216,7 @@
    "abs_shadow": 0.52,
    "abs_h": [
     [
-     "CJ McCollum",
+     "McCollum,CJ",
      26.2,
      0,
      "Out",
