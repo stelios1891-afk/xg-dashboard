@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T18:10+00:00",
+ "generated": "2026-12-02T18:31+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -19796,14 +19796,14 @@
    ],
    "abs_a": [
     [
-     "Cameron Boozer",
+     "Boozer,Cameron",
      30.6,
      0,
      "Out",
      1.0
     ],
     [
-     "Jerami Grant",
+     "Grant,Jerami",
      20.9,
      0,
      "Out",
@@ -20191,12 +20191,12 @@
    "away": "Indiana Pacers",
    "hcode": "ATL",
    "acode": "IND",
-   "margin": 8.24,
+   "margin": 8.32,
    "total": 225.0,
    "total_src": "μοντελο",
-   "pts_h": 116.6,
-   "pts_a": 108.4,
-   "p_home": 0.729,
+   "pts_h": 116.7,
+   "pts_a": 108.3,
+   "p_home": 0.731,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -20211,9 +20211,9 @@
    "rl_a": "2026-12-01",
    "margin_base": 7.09,
    "total_base": 226.4,
-   "abs_dm": 1.14,
-   "abs_dt": -1.42,
-   "abs_shadow": 0.52,
+   "abs_dm": 1.22,
+   "abs_dt": -1.46,
+   "abs_shadow": 0.54,
    "abs_h": [
     [
      "McCollum,CJ",
@@ -20225,18 +20225,18 @@
    ],
    "abs_a": [
     [
-     "Tyrese Haliburton",
+     "Haliburton,Tyrese",
      29.6,
      1,
-     "Doubtful",
-     0.963
+     "Out",
+     1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.757,
-   "abs_ld": -0.022,
-   "abs_lop": 2.983,
-   "abs_ldp": 0.068,
+   "abs_lo": 3.069,
+   "abs_ld": 0.072,
+   "abs_lop": 3.069,
+   "abs_ldp": 0.072,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -20349,12 +20349,12 @@
    "away": "Toronto Raptors",
    "hcode": "SAS",
    "acode": "TOR",
-   "margin": 12.65,
-   "total": 219.6,
+   "margin": 16.41,
+   "total": 220.3,
    "total_src": "μοντελο",
-   "pts_h": 116.1,
-   "pts_a": 103.5,
-   "p_home": 0.826,
+   "pts_h": 118.4,
+   "pts_a": 102.0,
+   "p_home": 0.888,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -20369,9 +20369,9 @@
    "rl_a": "2026-12-01",
    "margin_base": 11.03,
    "total_base": 220.4,
-   "abs_dm": 1.62,
-   "abs_dt": -0.78,
-   "abs_shadow": 1.55,
+   "abs_dm": 5.37,
+   "abs_dt": -0.07,
+   "abs_shadow": 3.99,
    "abs_h": [
     [
      "Castle,Stephon",
@@ -20390,25 +20390,46 @@
    ],
    "abs_a": [
     [
-     "RJ Barrett",
+     "Barnes,Scottie",
+     36.3,
+     1,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Barrett,RJ",
      35.3,
      0,
      "Out",
      1.0
     ],
     [
-     "Kawhi Leonard",
+     "Leonard,Kawhi",
      26.0,
      0,
+     "Out",
+     1.0
+    ],
+    [
+     "Murray-Boyles,Collin",
+     26.5,
+     1,
+     "Out",
+     1.0
+    ],
+    [
+     "Quickley,Immanuel",
+     33.1,
+     1,
      "Out",
      1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 4.556,
-   "abs_ld": 1.258,
-   "abs_lop": 4.843,
-   "abs_ldp": 1.643,
+   "abs_lo": 5.938,
+   "abs_ld": 2.286,
+   "abs_lop": 6.712,
+   "abs_ldp": 3.286,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
