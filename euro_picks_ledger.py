@@ -188,6 +188,54 @@ def _early_note(r):
     return (chr(10) + f'🕐 νωρίς pick ({hb / 24:.1f} μέρες πριν) · όρια ακόμα χαμηλά') if hb > ENTRY_H else ''
 
 
+# 4/12/2026 (Στελιος «ναι προσθεσε μια σημειωση σε τετοια πικς και το λογο»): ΣΗΜΕΙΩΣΗ μονο, το pick μενει κανονικο και δεν κοβεται τιποτα.
+# Το επιπεδο λιγκας (league_offsets) βγαινει απο γεφυρες παικτων· τα αποτελεσματα 2022-26 δειχνουν οτι υποτιμα Δανια/Νορβηγια/Πολωνια
+# (υπολοιπο γκολ t +3.4 / +3.5 / +2.0) και ισως υπερτιμα την Ελλαδα (t −1.6). review/euro_audit/league_cells_out.txt (7 κανονες χαντικαπ):
+# picks ΚΟΝΤΡΑ σε ομαδα Δανιας/Νορβηγιας/Πολωνιας 63 picks +2.4% (φετος 17 picks −0.6%) εναντι +19.0% (366 picks) στα ματς χωρις τετοια ομαδα·
+# picks ΥΠΕΡ ελληνικης ομαδας 18.5 picks −2.3 μοναδες. Διορθωση επιπεδου / φιλτρο ΔΕΝ περασαν το κριτηριο → μονο ενδειξη στο μηνυμα.
+LG_UNDER = {'DanishSuperLiga': 'Δανίας', 'Eliteserien': 'Νορβηγίας', 'Ekstraklasa': 'Πολωνίας'}
+LG_OVER = {'GreeceSL': 'ελληνική'}
+_PROJ_LG = None
+
+
+def _lg_of(mid):
+    """(λιγκα γηπεδουχου, λιγκα φιλοξενουμενου) του ματς απο το euro_projections.json· (None, None) αν δεν βρεθει."""
+    global _PROJ_LG
+    if _PROJ_LG is None:
+        try:
+            d = json.load(open(os.path.join(ROOT, 'euro_projections.json'), encoding='utf-8'))
+            _PROJ_LG = {str(m.get('mid')): (m.get('lg_h'), m.get('lg_a')) for m in d.get('matches', [])}
+        except Exception:
+            _PROJ_LG = {}
+    return _PROJ_LG.get(str(mid), (None, None))
+
+
+def lg_flag(r):
+    """σημανση επιπεδου λιγκας για pick ΧΑΝΤΙΚΑΠ: λιστα απο ('vs_under', λιγκα αντιπαλου) / ('on_over', λιγκα δικης μας ομαδας)."""
+    if r.get('mkt') != 'AH':
+        return []
+    lh, la = _lg_of(r.get('mid'))
+    own, opp = (lh, la) if r.get('side') == 1 else (la, lh)
+    out = []
+    if opp in LG_UNDER:
+        out.append(['vs_under', opp])
+    if own in LG_OVER:
+        out.append(['on_over', own])
+    return out
+
+
+def _lg_note(r):
+    NL = chr(10); s = ''
+    for kind, lg in (r.get('lg_flag') or []):
+        if kind == 'vs_under' and lg in LG_UNDER:
+            s += NL + (f'⚠ επίπεδο λίγκας: το μοντέλο υποτιμά τις ομάδες {LG_UNDER[lg]} · picks κόντρα σε ομάδες '
+                       'Δανίας/Νορβηγίας/Πολωνίας 2022-26: +2% (63 picks) έναντι +19% στα υπόλοιπα')
+        elif kind == 'on_over' and lg in LG_OVER:
+            s += NL + (f'⚠ επίπεδο λίγκας: το μοντέλο ίσως υπερτιμά την {LG_OVER[lg]} λίγκα · picks υπέρ ελληνικών ομάδων '
+                       '2022-26: −2.3 μονάδες (18.5 picks) · μικρό δείγμα')
+    return s
+
+
 def tg_msg(rows):
     NL = chr(10)
     out = [f"🌍 {len(rows)} ΝΕΑ ευρωπαϊκά picks"]
@@ -215,6 +263,7 @@ def tg_msg(rows):
                    + (f" · όριο Pinnacle {r['lim']['spreads']:,.0f}".replace(',', '.') if (r.get('lim') or {}).get('spreads') else '') + tag
                    + (NL + '⬆ ξεκίνησε στη ζώνη 4-10% · πέρασε το 10% τώρα' if r.get('up_from_band') else '')   # 1/12
                    + (NL + r['fatigue'] if r.get('fatigue') else '')   # 16/10: σερι εκτος (μονο ενδειξη)
+                   + _lg_note(r)   # 4/12: επιπεδο λιγκας (μονο ενδειξη)
                    + _early_note(r))
     return NL.join(out)
 
@@ -227,6 +276,13 @@ def record(now=None):
     now = now or dt.datetime.now(UTC)
     have = _have()
     new = entries(d.get('picks', []), now, have)
+    for r in new:                                   # 4/12: σημανση επιπεδου λιγκας (μενει και στο ημερολογιο)
+        try:
+            f = lg_flag(r)
+            if f:
+                r['lg_flag'] = f
+        except Exception:
+            pass
     send = [r for r in new if tg_ok(r)]
     if send and os.environ.get('TELEGRAM_TOKEN') and os.environ.get('TELEGRAM_CHAT_ID'):
         try:
