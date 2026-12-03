@@ -109,7 +109,9 @@ jobs:
           git config user.email "actions@github.com"
           git add teamgame_inputs.csv coach_flags.json managers_2627.json data_*_2627.json data_Brazil_2026.json player_matches_2627.json squads_2627.json lineup_lab.json projected_lineups.jsonl projected_fc.jsonl lineup_forward.jsonl
           git add -f season_projections.json || true
-          git add -f core7_fixtures.json || true
+          # 3/12/2026: το core7_fixtures.json ΔΕΝ ανεβαινει απο εδω. Απο 1/12 το γραφει ο scanner σε καθε περασμα → συγκρουση στο rebase,
+          # 3 αποτυχημενες προσπαθειες και ΚΑΝΕΝΑ data refresh δεν ανεβηκε 1-3/12 (το run εγραφε «success»). Το εχει ο scanner.
+          git checkout -- core7_fixtures.json 2>/dev/null || true
           git add -f core7_anchor_offsets.json || true
           git add -f match_projections_archive.json || true
           git add -f match_projections_archive_b80.json || true
@@ -120,7 +122,13 @@ jobs:
             echo "no raw-data changes — skip commit"
           else
             git commit -m "data refresh 2627 [skip ci]"
-            for i in 1 2 3; do
-              git pull --rebase --autostash origin main && git push && break || sleep 5
+            # 3/12/2026: -X theirs = σε συγκρουση κερδιζει η δικη μας (μολις παραγμενη) εκδοχη · μισο rebase ακυρωνεται πριν την επομενη προσπαθεια ·
+            # αν δεν ανεβει μετα απο 4 προσπαθειες το run ΑΠΟΤΥΓΧΑΝΕΙ φανερα (οχι σιωπηλο «success») → ο scanner το ξαναζηταει σε 60′.
+            PUSHED=0
+            for i in 1 2 3 4; do
+              if git pull --rebase --autostash -X theirs origin main && git push; then PUSHED=1; break; fi
+              git rebase --abort 2>/dev/null || true
+              sleep 8
             done
+            if [ "$PUSHED" != "1" ]; then echo "::error::data refresh: το commit ΔΕΝ ανεβηκε (rebase/push απετυχε 4 φορες)"; exit 1; fi
           fi
