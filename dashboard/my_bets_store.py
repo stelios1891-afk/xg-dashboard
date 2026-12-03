@@ -66,6 +66,11 @@ def load():
     global LAST_ERR
     r = requests.get(API, headers=_h(), params={'ref': 'main'}, timeout=30)
     if r.status_code == 404:
+        # 404 και οταν το κλειδι ΔΕΝ βλεπει το ιδιωτικο repo → ξεχωρισε «δεν υπαρχει αρχειο» απο «δεν εχω προσβαση»
+        rr = requests.get(f'https://api.github.com/repos/{REPO}', headers=_h(), timeout=15)
+        if rr.status_code != 200:
+            LAST_ERR = f'το κλειδί δεν βλέπει το ιδιωτικό repo {REPO} (HTTP {rr.status_code})'
+            raise PermissionError(LAST_ERR)
         return pd.DataFrame(columns=COLS), None
     if r.status_code != 200:
         LAST_ERR = f'GitHub HTTP {r.status_code}: {r.text[:160]}'
