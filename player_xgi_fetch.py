@@ -38,7 +38,8 @@ def one(mid):
 
 
 if __name__ == '__main__':
-    mids = list(json.load(open('core7_squads.json', encoding='utf-8')))
+    try: mids = list(json.load(open('core7_squads.json', encoding='utf-8')))      # 3/12: το ιστορικο αρχειο υπαρχει μονο στο laptop → στο cloud εσκαγε εδω
+    except Exception: mids = []                                                    #       και τα xG/ασιστ παικτων εμεναν κολλημενα στις 19/10 (498/829 ματς)
     try: mids += list(json.load(open('squads_2627.json', encoding='utf-8')))
     except Exception: pass
     have = set()
