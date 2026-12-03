@@ -74,7 +74,8 @@ PAGES = [('guide', 'Model Guide', '📖'),           # 22/9/2026: πως δου�
          ('team', 'Team Rating', '🛡️'), ('scatter', 'Scatter Plots', '✳️'),
          ('ave', 'Actual vs Expected', '🎯'), ('value', 'Value Picks', '💰'),
          ('results', 'Results', '🏁'),
-         ('ledger', 'Pick History', '📒'), ('moves', 'Market Watch', '📡'),
+         ('ledger', 'Pick History', '📒'), ('mybets', 'Τα στοιχήματά μου', '💼'),   # 3/12/2026: πραγματικα παιγμενα (ιδιωτικο repo xg-bets)
+         ('moves', 'Market Watch', '📡'),
          ('lineup', 'Lineup Lab', '🧪'), ('europe', 'Europe', '🌍'),
          ('euroleague', 'Euroleague', '🏀'),   # 25/9/2026: Ευρωλιγκα — μοντελο (χαντικαπ v1 + συνολο v2) vs αγορα (TOA)
         # 21/10/2026: EuroCup ΣΤΑΜΑΤΗΣΕ (Στελιος «βγαλε το EuroCup απο dashboard, live, telegram τα παντα») — ('eurocup', 'EuroCup', '🏀'),         # 1/10/2026: EuroCup — μοντελο ec1 vs Pinnacle (ιδια σελιδα με την Ευρωλιγκα)
@@ -86,7 +87,7 @@ PAGES = [('guide', 'Model Guide', '📖'),           # 22/9/2026: πως δου�
          ('goals', 'Goal Stats', '⚽'), ('xgstats', 'XG Stats', '📶'),
          ('season', 'Season Projections', '🏆'), ('perf', 'Model Performance', '📐')]
 PAGE_LABEL = {p[0]: p[1] for p in PAGES}
-ACTIVE_PAGES = {'projections', 'goals', 'trend', 'scatter', 'xgstats', 'value', 'ledger', 'moves', 'lineup', 'results', 'europe', 'guide', 'season', 'intl', 'euroleague', 'bcl', 'nba', 'nba_players'}
+ACTIVE_PAGES = {'projections', 'goals', 'trend', 'scatter', 'xgstats', 'value', 'ledger', 'moves', 'lineup', 'results', 'europe', 'guide', 'season', 'intl', 'euroleague', 'bcl', 'nba', 'nba_players', 'mybets'}
 
 def _mt(*names):
     """21/10: κλειδι cache = ωρα αλλαγης αρχειων (glob) → νεα δεδομενα φαινονται αμεσως, οχι μετα απο 6 ωρες."""
@@ -1536,7 +1537,8 @@ RENDER = {'projections': render_projections, 'goals': render_goals, 'trend': ren
           'ledger': render_ledger, 'moves': render_moves, 'lineup': render_lineup, 'results': render_results,
           'europe': render_europe, 'guide': render_guide, 'season': render_season, 'intl': render_intl,
           'euroleague': render_euroleague, 'bcl': render_bcl, 'nba': render_nba,
-          'nba_players': lambda lg: __import__('nba_players_view').render(lg)}
+          'nba_players': lambda lg: __import__('nba_players_view').render(lg),
+          'mybets': lambda lg: __import__('my_bets_view').render(lg)}
 # 21/10/2026 (Στελιος, ομαδα Β-3): Value Picks + μπασκετ ξαναδιαβαζουν τα δεδομενα μονα τους καθε 5′ (fragment: τρεχει ΜΟΝΟ η σελιδα,
 # οχι ολο το app). Αν δεν αλλαξε τιποτα, το HTML ειναι ιδιο → τιποτα δεν ξαναζωγραφιζεται (φιλτρα / ανοιχτο 🧮 μενουν).
 AUTO_REFRESH = {'value', 'euroleague', 'bcl', 'nba', 'moves'}   # 5/11: + Market Watch
