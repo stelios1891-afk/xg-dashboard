@@ -703,6 +703,13 @@ def _ledger_data(stamp_key=None):
     import ledger_view
     return ledger_view.prepare(build_data.CURRENT_SEASON)
 
+def _ledger_all():
+    """Pick History (settled, pending) — κοινο για Pick History και My Bets (3/12)."""
+    return _ledger_data(_stamp('clv_ledger.jsonl', 'clv_bets.jsonl', 'intl_picks_ledger.jsonl', 'intl_closing.jsonl',
+                                               'euro_picks_ledger.jsonl', 'el_clv_bets.jsonl', 'el_projections.json', 'el_odds_hist.jsonl', 'ec_clv_bets.jsonl', 'ec_projections.json', 'ec_odds_hist.jsonl', 'bcl_clv_bets.jsonl', 'bcl_projections.json', 'bcl_odds_hist.jsonl', 'nba_clv_bets.jsonl', 'nba_projections.json', 'nba_odds_hist.jsonl',
+                                               'dashboard/ledger_view.py'))
+
+
 def render_ledger(league):
     import ledger_view
     st.markdown('<div class="lg-title"><div><div class="nm" style="color:#f3c74b">📒 PICK HISTORY</div>'
@@ -718,9 +725,7 @@ def render_ledger(league):
                "Σε ολα: ενα pick ανα ματς & πλευρα, η πρωτη φορα που ηταν ενεργο ≤72ω πριν τη σεντρα.")
     _age_note('τελευταιο νεο pick', _newest(('clv_bets.jsonl', 'seen'), ('euro_picks_ledger.jsonl', 'seen'), ('intl_picks_ledger.jsonl', 'seen')), 10 ** 9)
     try:
-        settled, pending = _ledger_data(_stamp('clv_ledger.jsonl', 'clv_bets.jsonl', 'intl_picks_ledger.jsonl', 'intl_closing.jsonl',
-                                               'euro_picks_ledger.jsonl', 'el_clv_bets.jsonl', 'el_projections.json', 'el_odds_hist.jsonl', 'ec_clv_bets.jsonl', 'ec_projections.json', 'ec_odds_hist.jsonl', 'bcl_clv_bets.jsonl', 'bcl_projections.json', 'bcl_odds_hist.jsonl', 'nba_clv_bets.jsonl', 'nba_projections.json', 'nba_odds_hist.jsonl',
-                                               'dashboard/ledger_view.py'))
+        settled, pending = _ledger_all()
     except Exception as e:
         st.error(f"Σφαλμα φορτωσης: {e}")
         return
@@ -1538,7 +1543,7 @@ RENDER = {'projections': render_projections, 'goals': render_goals, 'trend': ren
           'europe': render_europe, 'guide': render_guide, 'season': render_season, 'intl': render_intl,
           'euroleague': render_euroleague, 'bcl': render_bcl, 'nba': render_nba,
           'nba_players': lambda lg: __import__('nba_players_view').render(lg),
-          'mybets': lambda lg: __import__('my_bets_view').render(lg)}
+          'mybets': lambda lg: __import__('my_bets_view').render(lg, picks_loader=_ledger_all)}
 # 21/10/2026 (Στελιος, ομαδα Β-3): Value Picks + μπασκετ ξαναδιαβαζουν τα δεδομενα μονα τους καθε 5′ (fragment: τρεχει ΜΟΝΟ η σελιδα,
 # οχι ολο το app). Αν δεν αλλαξε τιποτα, το HTML ειναι ιδιο → τιποτα δεν ξαναζωγραφιζεται (φιλτρα / ανοιχτο 🧮 μενουν).
 AUTO_REFRESH = {'value', 'euroleague', 'bcl', 'nba', 'moves'}   # 5/11: + Market Watch

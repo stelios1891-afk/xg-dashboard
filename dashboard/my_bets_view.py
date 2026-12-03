@@ -7,6 +7,7 @@ import time
 import pandas as pd
 import streamlit as st
 import my_bets_store as S
+import my_bets_compare as C
 
 SPORT = {'fb': 'Ποδόσφαιρο', 'fb_ht': 'Ποδόσφαιρο (ημίχρονο)', 'basket': 'Μπάσκετ', 'af': 'Αμερ. ποδόσφαιρο',
          'tennis': 'Τένις', 'ih': 'Χόκεϊ', 'baseball': 'Μπέιζμπολ'}
@@ -84,10 +85,12 @@ def _bets_table(o):
         'Κομμάτια': o['n'],
         'Εταιρείες': o['books'],
     })
+    if o.get('group') is not None and o['group'].notna().any():
+        t.insert(5, 'Μοντέλο', [g if g != 'Pick μοντέλου' else f'Pick: {pl}' for g, pl in zip(o['group'], o['p_label'])])
     return t
 
 
-def render(league=None):
+def render(league=None, picks_loader=None):
     st.markdown('### 💼 My Bets')
     st.caption('Τα **πραγματικά** στοιχήματα που έπαιξες (εξαγωγή «orders» του broker) — όχι τα picks του μοντέλου (αυτά είναι στο 📒 Pick History). '
                '1 στοίχημα = 1 εντολή, με όλα τα κομμάτια της ενωμένα. Ποσό και μέση απόδοση χωρίς τα κομμάτια που ακυρώθηκαν. '
@@ -108,6 +111,17 @@ def render(league=None):
     o['market_gr'] = o['market'].map(MARKET).fillna(o['market'])
     o['cat'] = o['live'].map({True: 'Live', False: 'Pregame'})
     o['month'] = o['placed_gr'].dt.strftime('%Y-%m')
+    picks, cmp_err = _picks(picks_loader)
+    if picks is not None:
+        try:
+            o = C.match(C.order_bets(fills, o), picks)
+        except Exception as e:
+            picks, cmp_err = None, f'{type(e).__name__}: {e}'
+    if picks is None:
+        o['group'] = None
+    else:
+        global _all_ids
+        _all_ids = set(o.loc[o['group'] == 'Pick μοντέλου', 'p_id'].dropna())
 
     # ---- φιλτρα
     c1, c2, c3 = st.columns(3)
@@ -174,6 +188,8 @@ def render(league=None):
                            'Κέρδος (€)': b['pl'].round(0).values, 'ROI %': b['roi'].round(1).values})
         st.dataframe(_style(bt), hide_index=True, width='stretch')
 
+    _compare_section(f, picks, cmp_err, cat, sp, rng)
+
     op = f[f['state'] == 'open'].sort_values('placed', ascending=False)
     if not op.empty:
         st.markdown(f'#### Ανοιχτά στοιχήματα ({len(op)})')
@@ -185,3 +201,125 @@ def render(league=None):
     st.dataframe(t.style.map(lambda v: 'color:#34d17a' if v > 0 else ('color:#ff6b6b' if v < 0 else ''), subset=['Κέρδος (€)'])
                  .format({'Ποσό (€)': '{:,.2f}', 'Μέση απόδοση': '{:.3f}', 'Κέρδος (€)': '{:+,.2f}'}),
                  hide_index=True, width='stretch', height=480)
+
+
+# ======================= ΣΥΓΚΡΙΣΗ ΜΕ ΤΟ ΜΟΝΤΕΛΟ (3/12/2026, Στελιος) =======================
+GROUPS = ['Pick μοντέλου', 'Δική μου επιλογή', 'Κόντρα στο pick']
+
+
+def _picks(loader):
+    if loader is None:
+        return None, 'χωρίς πρόσβαση στο Pick History'
+    try:
+        import copy, ledger_view as lv
+        settled, pending = loader()
+        P = copy.deepcopy(list(settled) + list(pending))
+        lv.enrich(P, {})
+        return P, ''
+    except Exception as e:
+        return None, f'{type(e).__name__}: {e}'
+
+
+def _pct(v, d=1, sign=True):
+    return '—' if v is None or pd.isna(v) else (f'{v:+.{d}f}%' if sign else f'{v:.{d}f}%')
+
+
+def _compare_section(f, picks, err, cat, sp, rng):
+    st.markdown('---')
+    st.markdown('### 🤖 Σύγκριση με το μοντέλο')
+    if picks is None:
+        st.warning(f'Δεν φορτώθηκαν τα picks του μοντέλου ({err}).')
+        return
+    st.caption('Κάθε στοίχημά σου παίρνει μία ετικέτα: **Pick μοντέλου** = ίδιο ματς, ίδια αγορά (χάντικαπ/σύνολα), ίδια πλευρά με pick του '
+               '📒 Pick History — **σε οποιαδήποτε γραμμή** (π.χ. pick +5.5, εσύ +5 → μετράει κοινό, και φαίνεται η διαφορά γραμμής) · '
+               '**Κόντρα στο pick** = ίδιο ματς & αγορά, αντίθετη πλευρά · **Δική μου επιλογή** = δεν υπήρχε pick. '
+               'Τα live είναι πάντα «δική μου» (τα picks είναι pregame).')
+    s = f[f['state'] == 'settled']
+    # ---- 1. ανα ομαδα
+    rows = []
+    for g in GROUPS:
+        x = s[s['group'] == g]
+        if len(x):
+            rows.append({'Ομάδα': g, 'Στοιχήματα': len(x), 'Ποσό (€)': x['stake'].sum(), 'Κέρδος (€)': x['pl'].sum(),
+                         'ROI %': 100 * x['pl'].sum() / x['stake'].sum() if x['stake'].sum() else None,
+                         'Κερδισμένα %': 100 * (x['result'] == 'win').mean(), 'Μέση απόδοση': x['price'].mean()})
+    if rows:
+        st.markdown('#### 1. Κοινά vs δικά σου')
+        st.dataframe(_style(pd.DataFrame(rows)), hide_index=True, width='stretch')
+
+    # ---- 2. κοινα: τιμη, γραμμη, χρονος, CLV, αποδοση
+    c = s[s['group'] == 'Pick μοντέλου']
+    if len(c):
+        st.markdown('#### 2. Στα κοινά: πώς τα πιάνεις')
+        ld = c['line_diff']
+        same = ld.abs().lt(1e-6)
+        m = st.columns(4)
+        m[0].metric('Γραμμή ίδια / καλύτερη / χειρότερη', f'{same.sum()} / {(ld > 1e-6).sum()} / {(ld < -1e-6).sum()}',
+                    help='Σε σχέση με τη γραμμή του pick. Καλύτερη = π.χ. pick +5, εσύ +5.5 · over: μικρότερη γραμμή · under: μεγαλύτερη.')
+        m[1].metric('Η τιμή σου vs τιμή alert (ίδια γραμμή)', _pct(c['price_diff_pct'].mean(), 2),
+                    help='Μέση διαφορά της δικής σου μέσης απόδοσης (broker) από την τιμή του pick τη στιγμή του alert, μόνο όπου η γραμμή είναι ίδια. + = έπαιξες καλύτερη τιμή.')
+        m[2].metric('CLV σου (ίδια γραμμή)', _pct(c['my_clv_pct'].mean(), 2),
+                    help=f"Η τιμή σου vs το κλείσιμο (ίδιο κλείσιμο με το Pick History) · {c['my_clv_pct'].notna().sum()} στοιχήματα με γνωστό κλείσιμο. "
+                         f"Το CLV του ίδιου του pick στα ίδια: {_pct(100 * c.loc[c['my_clv_pct'].notna(), 'p_clv'].mean(), 2)}.")
+        mins = c['mins_after'].dropna()
+        m[3].metric('Πότε μπήκες μετά το alert (διάμεσος)', f'{mins.median():.0f}′' if len(mins) else '—',
+                    help='Λεπτά από τη στιγμή που βγήκε το pick μέχρι την εντολή σου (μισά στοιχήματα πιο γρήγορα, μισά πιο αργά).')
+        k = c[c['p_pnl'].notna()].copy()
+        k['p_pnl'] = k['p_pnl'].astype(float)
+        if len(k):
+            my_roi = 100 * k['pl'].sum() / k['stake'].sum()
+            mod_u = 100 * k['p_pnl'].mean()
+            mod_w = 100 * (k['p_pnl'] * k['stake']).sum() / k['stake'].sum()
+            m = st.columns(3)
+            m[0].metric('ROI σου στα κοινά (€)', _pct(my_roi, 2), help='Με τις δικές σου τιμές, γραμμές και ποσά.')
+            m[1].metric('ROI μοντέλου στα ίδια (1 μονάδα το καθένα)', _pct(mod_u, 2),
+                        help='Τα ίδια picks όπως τα κατέγραψε το Pick History: τιμή & γραμμή του alert, 1 μονάδα το καθένα.')
+            m[2].metric('ROI μοντέλου με τα δικά σου ποσά', _pct(mod_w, 2),
+                        help='Τιμή & γραμμή του alert, αλλά με το ποσό που έβαλες εσύ σε κάθε ένα → η διαφορά από το «ROI σου» = τι κέρδισες/έχασες από τιμή, γραμμή και χρόνο.')
+            st.caption(f'Σύγκριση σε {len(k)} κοινά στοιχήματα που κρίθηκαν και στα δύο. '
+                       f'Διαφορά € (σου − μοντέλο με τα ποσά σου): {k["pl"].sum() - (k["p_pnl"] * k["stake"]).sum():+,.0f} €.')
+        g = c.assign(lg=c['p_lg']).groupby('lg')
+        t = pd.DataFrame({'Διοργάνωση': list(g.groups)})
+        t['Στοιχήματα'] = g.size().values
+        t['Κέρδος (€)'] = g['pl'].sum().round(0).values
+        t['ROI %'] = (100 * g['pl'].sum() / g['stake'].sum()).round(1).values
+        t['Τιμή vs alert %'] = g['price_diff_pct'].mean().round(2).values
+        t['Γραμμή χειρότερη'] = g['line_diff'].apply(lambda x: int((x < -1e-6).sum())).values
+        t['CLV σου %'] = g['my_clv_pct'].mean().round(2).values
+        with st.expander('Ανά διοργάνωση (κοινά)'):
+            st.dataframe(_style(t.sort_values('Στοιχήματα', ascending=False)), hide_index=True, width='stretch')
+
+    # ---- 3. picks που δεν επαιξα
+    st.markdown('#### 3. Picks του μοντέλου που ΔΕΝ έπαιξες')
+    if cat == 'Live':
+        st.caption('Τα picks είναι pregame — διάλεξε «Όλα» ή «Pregame» για να τα δεις.')
+    else:
+        d0, d1 = (rng[0], rng[1]) if isinstance(rng, (tuple, list)) and len(rng) == 2 else (f['placed_gr'].min().date(), f['placed_gr'].max().date())
+        played_ids = set(f.loc[f['group'] == 'Pick μοντέλου', 'p_id'].dropna())
+        # ολα τα δικα μου (οχι μονο τα φιλτραρισμενα) μετρανε ως «παιγμενα»
+        mi = C.missed(picks, played_ids | _all_ids, d0, d1)
+        if sp == 'Μπάσκετ':
+            mi = mi[mi['bk']] if len(mi) else mi
+        elif sp.startswith('Ποδόσφαιρο'):
+            mi = mi[~mi['bk']] if len(mi) else mi
+        if mi.empty:
+            st.caption('Κανένα — έπαιξες όλα τα κανονικά picks της περιόδου.')
+        else:
+            med = c['stake'].median() if len(c) else None
+            m = st.columns(3)
+            m[0].metric('Picks που δεν έπαιξες (κανονικά, κριμένα)', f'{len(mi)}')
+            m[1].metric('Αποτέλεσμά τους (μονάδες)', f'{mi["pnl"].sum():+.2f} μ',
+                        help='Με την τιμή του alert, 1 μονάδα το καθένα — όπως στο Pick History.')
+            m[2].metric('≈ σε € με το τυπικό σου ποσό', f'{mi["pnl"].sum() * med:+,.0f} €' if med else '—',
+                        help=f'Μονάδες × το διάμεσο ποσό σου στα κοινά ({med:,.0f} €). + = θα κέρδιζες, − = γλίτωσες.' if med else None)
+            g = mi.groupby('lg').agg(n=('pnl', 'size'), u=('pnl', 'sum')).reset_index().sort_values('n', ascending=False)
+            st.dataframe(pd.DataFrame({'Διοργάνωση': g['lg'], 'Picks': g['n'], 'Μονάδες': g['u'].round(2),
+                                       'ROI %': (100 * g['u'] / g['n']).round(1)}),
+                         hide_index=True, width='stretch')
+            with st.expander('Λίστα'):
+                st.dataframe(pd.DataFrame({'Σέντρα (ώρα Ελλάδας)': mi['ko'], 'Διοργάνωση': mi['lg'], 'Ματς': mi['match'],
+                                           'Pick': mi['pick'], 'Τιμή alert': mi['odds'], 'Αποτέλεσμα (μ)': mi['pnl'].round(2)}),
+                             hide_index=True, width='stretch')
+
+
+_all_ids = set()
