@@ -1,9 +1,37 @@
 {
- "scanned_at": "2026-12-03T04:51+00:00",
+ "scanned_at": "2026-12-03T04:57+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
  "n_new": 0,
  "n_changed": 0,
- "picks": []
+ "picks": [
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "Miami Heat",
+   "away": "Washington Wizards",
+   "hcode": "MIA",
+   "acode": "WAS",
+   "code": "pin1641196358",
+   "round": 7,
+   "group": null,
+   "when": "2026-12-04T00:40",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "total",
+   "side": 0,
+   "hcap": 230.5,
+   "bet": "Over 230.5",
+   "odds": 1.971,
+   "edge": 0.0857,
+   "proj_odds": 1.82,
+   "model_total": 232.8,
+   "mix_total": 232.8,
+   "mkt_total": 230.1,
+   "mkt_line": 230.5,
+   "gno": 21,
+   "hrs_birth": 21.8
+  }
+ ]
 }
