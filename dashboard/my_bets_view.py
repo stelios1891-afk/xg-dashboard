@@ -58,7 +58,7 @@ def _cum_fig(o):
     import plotly.graph_objects as go
     s = o[o['state'] == 'settled'].sort_values('placed')
     fig = go.Figure()
-    for name, part, color in (('Όλα', s, '#e8eefc'), ('Προ-αγώνα', s[~s['live']], '#7ea2ff'), ('Live', s[s['live']], '#f5a524')):
+    for name, part, color in (('Όλα', s, '#e8eefc'), ('Pregame', s[~s['live']], '#7ea2ff'), ('Live', s[s['live']], '#f5a524')):
         if part.empty:
             continue
         fig.add_trace(go.Scatter(x=part['placed_gr'], y=part['pl'].cumsum().round(0), mode='lines', name=name,
@@ -74,7 +74,7 @@ def _cum_fig(o):
 def _bets_table(o):
     t = pd.DataFrame({
         'Παίχτηκε (ώρα Ελλάδας)': o['placed_gr'].dt.strftime('%d/%m %H:%M'),
-        'Κατηγορία': o['live'].map({True: 'Live', False: 'Προ-αγώνα'}),
+        'Κατηγορία': o['live'].map({True: 'Live', False: 'Pregame'}),
         'Διοργάνωση': o['comp'],
         'Ματς': o['home'] + ' – ' + o['away'],
         'Στοίχημα': o['bet'],
@@ -102,14 +102,16 @@ def render(league=None):
         st.info('Δεν έχουν περαστεί ακόμα στοιχήματα.')
         return
     o = S.orders(fills)
+    o = o[o['sport'] != 'af']          # 3/12 Στελιος: χωρις αμερικανικο ποδοσφαιρο
+    fills = fills[fills['Sport'] != 'af']
     o['sport_gr'] = o['sport'].map(SPORT).fillna(o['sport'])
     o['market_gr'] = o['market'].map(MARKET).fillna(o['market'])
-    o['cat'] = o['live'].map({True: 'Live', False: 'Προ-αγώνα'})
+    o['cat'] = o['live'].map({True: 'Live', False: 'Pregame'})
     o['month'] = o['placed_gr'].dt.strftime('%Y-%m')
 
     # ---- φιλτρα
     c1, c2, c3 = st.columns(3)
-    cat = c1.radio('Κατηγορία', ['Όλα', 'Προ-αγώνα', 'Live'], horizontal=True, key='mb_cat')
+    cat = c1.radio('Κατηγορία', ['Όλα', 'Pregame', 'Live'], horizontal=True, key='mb_cat')
     sports = ['Όλα'] + [s for s in o['sport_gr'].value_counts().index]
     sp = c2.selectbox('Άθλημα', sports, key='mb_sport')
     d0, d1 = o['placed_gr'].min().date(), o['placed_gr'].max().date()
@@ -137,7 +139,7 @@ def render(league=None):
         st.markdown('#### Πορεία κέρδους')
         st.plotly_chart(_cum_fig(f), width='stretch')
 
-    st.markdown('#### Live vs προ-αγώνα ανά άθλημα')
+    st.markdown('#### Live vs pregame ανά άθλημα')
     g = _summary(f, ['sport_gr', 'cat'])
     if not g.empty:
         g['Άθλημα · κατηγορία'] = g['sport_gr'] + ' · ' + g['cat']
