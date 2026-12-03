@@ -51,7 +51,11 @@ def window_matches(now):
 
 def fotmob(mid):
     import intl_fetch
-    d = json.loads(intl_fetch.get(f'https://www.fotmob.com/api/data/matchDetails?matchId={mid}'))
+    try:        # 3/12: ΦΡΕΣΚΙΑ σελιδα (το απλο αιτημα εδινε αντιγραφο ως 60′ παλιο → η επισημη ενδεκαδα φαινοταν 10-36′ αργοτερα)
+        d = fotmob_compat.match_fresh(mid)
+    except Exception as e:
+        print(f'lineup_window: φρεσκια σελιδα {mid} σφαλμα {str(e)[:60]} → παλιος τροπος')
+        d = json.loads(intl_fetch.get(f'https://www.fotmob.com/api/data/matchDetails?matchId={mid}'))
     lu = (d.get('content') or {}).get('lineup') or {}; rec = dict(type=lu.get('lineupType'))
     for side, k in (('homeTeam', 'h'), ('awayTeam', 'a')):
         t = lu.get(side) or {}

@@ -34,9 +34,18 @@ def page_path(url):
     return f"/players/{one('id')}/x"
 
 
-def page_json(url, tries=3):
-    """Το JSON που θα εδινε το api, απο τη σελιδα."""
+def match_fresh(mid, tries=2):
+    """3/12/2026 (Στελιος: «ναι, μονο στις ενδεκαδες»): ΦΡΕΣΚΙΑ σελιδα ματς. Η σελιδα /match/X σερβιρεται απο αποθηκευμενο αντιγραφο
+    (CloudFront, max-age=3600) → το απλο αιτημα μπορει να ειναι ως 60′ παλιο (2/12: επισημη ενδεκαδα Barcelona-Atletico 36′ αργοτερα).
+    Με μια παραμετρο που αλλαζει καθε φορα το αντιγραφο παρακαμπτεται. ΜΟΝΟ για το παραθυρο ενδεκαδων (lineup_window)."""
+    return page_json(f'https://www.fotmob.com/api/data/matchDetails?matchId={mid}', tries=tries, fresh=True)
+
+
+def page_json(url, tries=3, fresh=False):
+    """Το JSON που θα εδινε το api, απο τη σελιδα. fresh=True → παρακαμψη του αποθηκευμενου αντιγραφου (βλ. match_fresh)."""
     path = page_path(url)
+    if fresh:
+        path += ('&' if '?' in path else '?') + f'_={int(time.time() * 1000)}'
     kind = _API.match(url).group(1)
     last = None
     for i in range(tries):
