@@ -40,6 +40,7 @@ jobs:
       PYTHONIOENCODING: utf-8
       GH_DISPATCH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # 26/9: intl_refresh_due.py → dispatch intl-refresh μολις τελειωσει ματς εθνικων
       GH_REPO: ${{ github.repository }}
+      LINEUP_WATCH_SEPARATE: '1'   # 3/12: οι ενδεκαδες εχουν δικη τους σκοπια (lineup-watch.yml)· ο scanner μονο τη ζηταει (lineup_window.py --tick)
     steps:
       - uses: actions/checkout@v4
 
@@ -82,10 +83,8 @@ jobs:
         run: |
           for i in $(seq 1 10); do
             # 21/10: αντι για σκετο sleep 300 → σκοπια ενδεκαδων ανα 1′ (lineup_window --watch, ματς −80′..+5′)· το τικ μενει ανα 5′
-            END=$(( $(date +%s) + 300 ))
-            timeout 330 python lineup_window.py --watch "$END" || echo "lineup watch failed (μη κρισιμο)"
-            R=$(( END - $(date +%s) ))
-            if [ "$R" -gt 0 ]; then sleep "$R"; fi
+            # 3/12: η σκοπια εφυγε σε δικο της workflow (lineup-watch.yml, καθε 30″, χωρις τυφλα διαστηματα) → εδω παλι σκετη αναμονη 5′
+            sleep 300
             echo "=== loop tick $i/10 ($(date -u +%H:%M)) ==="
             git rebase --abort 2>/dev/null || true          # 1/10: αν εμεινε μισο rebase απο το προηγουμενο τικ
             git pull --rebase --autostash -X theirs || { git rebase --abort 2>/dev/null || true; }

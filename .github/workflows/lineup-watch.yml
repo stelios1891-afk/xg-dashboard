@@ -1,0 +1,76 @@
+name: lineup-watch
+
+# 3/12/2026 (Στελιος «συμφωνω με ολα» / «ναι»): ΞΕΧΩΡΙΣΤΗ ΣΚΟΠΙΑ ΕΝΔΕΚΑΔΩΝ.
+# Πριν: η σκοπια ετρεχε μεσα στον scanner, στα κενα αναμεσα στα περασματα του. Σε καθε αλλαγη run του scanner (καθε ~67′) εμενε
+# «τυφλη» ~8′ (στησιμο + πρωτο περασμα 6.5′) και ~1′ σε καθε περασμα. 2/12: οι ενδεκαδες της Premier (20:15 Ελλαδας) επεσαν
+# πανω σε τετοια αλλαγη → τις ειδαμε στις 20:25.
+# Τωρα: δικος της runner, ΜΟΝΟ οταν υπαρχει ματς σε ≤130′ (εγχωρια CORE7 + Champions/Europa/Conference):
+#   • FotMob καθε 30″ (φρεσκια σελιδα) για ματς χωρις επισημη ενδεκαδα · Pinnacle καθε ~1′ · παραθυρο −100′..+5′
+#   • γραφει ΜΟΝΗ ΤΗΣ τα lineup_window.jsonl / lineup_shadow.jsonl / lineup_window_state.json (ο scanner δεν τα αγγιζει πια)
+#   • commit+push καθε ~4′ · ζει ~55′ και ζηταει τον επομενο κρικο οσο υπαρχουν ματς
+# Ξεκινημα: ο scanner σε καθε περασμα (lineup_window.py --tick) τη ζηταει αν υπαρχει ματς σε ≤130′ και δεν τρεχει.
+# Εφεδρεια: αν το τελευταιο run της απετυχε ή δεν μπορει να ζητηθει, ο scanner κανει ο ιδιος το περασμα οπως παλια.
+# Σταματημα: Actions -> lineup-watch -> Disable workflow (ο scanner τοτε γυριζει μονος του στην εφεδρεια).
+on:
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: 'internal: chain link'
+        required: false
+        default: 'yes'
+
+permissions:
+  contents: write          # commit των 3 αρχειων καταγραφης
+  actions: write           # επομενος κρικος (workflow_dispatch)
+
+concurrency:
+  group: lineup-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_INFO_TOKEN: ${{ secrets.TELEGRAM_INFO_TOKEN }}
+      TELEGRAM_INFO_CHAT_ID: ${{ secrets.TELEGRAM_INFO_CHAT_ID }}
+      GH_DISPATCH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Watch lineups
+        run: |
+          git config user.name "scanner-bot"
+          git config user.email "actions@github.com"
+          RUN_END=$(( $(date +%s) + 55*60 ))
+          while [ "$(date +%s)" -lt "$RUN_END" ]; do
+            python lineup_window.py --upcoming || { echo "κανενα ματς σε ≤130′ — τελος"; break; }
+            END=$(( $(date +%s) + 240 ))
+            timeout 300 python lineup_window.py --watch "$END" 30 || echo "lineup watch failed (συνεχιζει)"
+            # ---- commit ΜΟΝΟ των 3 αρχειων της σκοπιας ----
+            for f in lineup_window.jsonl lineup_shadow.jsonl lineup_window_state.json; do [ -e "$f" ] && git add -f "$f"; done
+            if ! git diff --cached --quiet; then git commit -q -m "lineup watch [skip ci]" || true; fi
+            git checkout -- . 2>/dev/null || true            # οτιδηποτε αλλο εγραψε καποιο import (π.χ. αρχεια κατασταση τιμων) ΔΕΝ ανεβαινει απο εδω
+            git rebase --abort 2>/dev/null || true
+            for k in 1 2 3; do
+              git pull --rebase -X theirs || { echo "::warning::rebase απετυχε — abort"; git rebase --abort 2>/dev/null || true; }
+              if [ -z "$(git log origin/main..HEAD --oneline 2>/dev/null)" ]; then break; fi
+              git push && break || { echo "push απετυχε (προσπαθεια $k)"; sleep 3; }
+            done
+          done
+
+      # επομενος κρικος: μονο αν υπαρχει ακομα ματς σε ≤130′ και δεν περιμενει ηδη αλλος
+      - name: Chain next run
+        if: always()
+        run: python lineup_window.py --ensure || echo "ensure failed (ο scanner θα την ξαναξεκινησει)"
