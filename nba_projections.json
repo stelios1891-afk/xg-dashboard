@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T23:49+00:00",
+ "generated": "2026-12-03T00:07+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -19829,12 +19829,12 @@
    "away": "Denver Nuggets",
    "hcode": "PHI",
    "acode": "DEN",
-   "margin": -5.28,
+   "margin": -5.85,
    "total": 226.5,
    "total_src": "μοντελο",
-   "pts_h": 110.6,
-   "pts_a": 115.9,
-   "p_home": 0.348,
+   "pts_h": 110.3,
+   "pts_a": 116.2,
+   "p_home": 0.332,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -19849,8 +19849,8 @@
    "rl_a": "2026-11-30",
    "margin_base": -0.6,
    "total_base": 227.6,
-   "abs_dm": -4.68,
-   "abs_dt": -1.07,
+   "abs_dm": -5.25,
+   "abs_dt": -1.14,
    "abs_shadow": 1.31,
    "abs_h": [
     [
@@ -19882,20 +19882,12 @@
      1.0
     ]
    ],
-   "abs_a": [
-    [
-     "Braun,Christian",
-     32.6,
-     0,
-     "Questionable",
-     0.42
-    ]
-   ],
+   "abs_a": [],
    "inj_src": "official",
    "abs_lo": 4.529,
    "abs_ld": 1.129,
-   "abs_lop": 4.69,
-   "abs_ldp": 1.28,
+   "abs_lop": 4.529,
+   "abs_ldp": 1.129,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -19968,7 +19960,7 @@
    "away": "Orlando Magic",
    "hcode": "DAL",
    "acode": "ORL",
-   "margin": 2.32,
+   "margin": 2.3,
    "total": 219.7,
    "total_src": "μοντελο",
    "pts_h": 111.0,
@@ -19988,16 +19980,16 @@
    "rl_a": "2026-11-29",
    "margin_base": 1.65,
    "total_base": 219.3,
-   "abs_dm": 0.67,
-   "abs_dt": 0.42,
+   "abs_dm": 0.64,
+   "abs_dt": 0.44,
    "abs_shadow": 0.0,
    "abs_h": [
     [
      "Martin,Caleb",
      23.9,
      0,
-     "Doubtful",
-     0.963
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -20010,10 +20002,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.872,
-   "abs_ld": 0.164,
-   "abs_lop": 0.403,
-   "abs_ldp": 0.617,
+   "abs_lo": 0.385,
+   "abs_ld": 0.634,
+   "abs_lop": 0.385,
+   "abs_ldp": 0.634,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -20107,12 +20099,12 @@
    "away": "New York Knicks",
    "hcode": "MIL",
    "acode": "NYK",
-   "margin": -5.57,
-   "total": 217.0,
+   "margin": -3.32,
+   "total": 217.1,
    "total_src": "μοντελο",
-   "pts_h": 105.7,
-   "pts_a": 111.3,
-   "p_home": 0.34,
+   "pts_h": 106.9,
+   "pts_a": 110.2,
+   "p_home": 0.403,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -20127,9 +20119,9 @@
    "rl_a": "2026-12-01",
    "margin_base": -4.58,
    "total_base": 216.3,
-   "abs_dm": -1.0,
-   "abs_dt": 0.72,
-   "abs_shadow": 0.0,
+   "abs_dm": 1.25,
+   "abs_dt": 0.84,
+   "abs_shadow": 1.54,
    "abs_h": [
     [
      "JaquezJr.,Jaime",
@@ -20153,13 +20145,20 @@
      0,
      "Probable",
      0.04
+    ],
+    [
+     "Towns,Karl-Anthony",
+     34.1,
+     1,
+     "Out",
+     1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": -0.152,
-   "abs_ld": 0.682,
-   "abs_lop": -0.061,
-   "abs_ldp": 0.685,
+   "abs_lo": 1.525,
+   "abs_ld": 1.649,
+   "abs_lop": 1.615,
+   "abs_ldp": 1.652,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -20240,12 +20239,12 @@
    "away": "Los Angeles Lakers",
    "hcode": "NOP",
    "acode": "LAL",
-   "margin": -9.82,
+   "margin": -9.72,
    "total": 230.3,
    "total_src": "μοντελο",
-   "pts_h": 110.2,
-   "pts_a": 120.1,
-   "p_home": 0.233,
+   "pts_h": 110.3,
+   "pts_a": 120.0,
+   "p_home": 0.236,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -20260,8 +20259,8 @@
    "rl_a": "2026-11-30",
    "margin_base": -8.47,
    "total_base": 229.3,
-   "abs_dm": -1.83,
-   "abs_dt": 1.01,
+   "abs_dm": -1.73,
+   "abs_dt": 0.99,
    "abs_shadow": 0.0,
    "abs_h": [
     [
@@ -20270,20 +20269,6 @@
      0,
      "Out",
      1.0
-    ],
-    [
-     "Missi,Yves",
-     22.4,
-     0,
-     "Probable",
-     0.07
-    ],
-    [
-     "MurphyIII,Trey",
-     32.8,
-     0,
-     "Probable",
-     0.04
     ],
     [
      "Murray,Dejounte",
@@ -20297,8 +20282,8 @@
    "inj_src": "official",
    "abs_lo": 0.442,
    "abs_ld": 1.216,
-   "abs_lop": 0.467,
-   "abs_ldp": 1.241,
+   "abs_lop": 0.442,
+   "abs_ldp": 1.216,
    "trade_dm": 0.48,
    "trades": [
     [
@@ -20327,12 +20312,12 @@
    "away": "Toronto Raptors",
    "hcode": "SAS",
    "acode": "TOR",
-   "margin": 16.46,
-   "total": 220.3,
+   "margin": 18.24,
+   "total": 220.6,
    "total_src": "μοντελο",
-   "pts_h": 118.4,
-   "pts_a": 101.9,
-   "p_home": 0.889,
+   "pts_h": 119.4,
+   "pts_a": 101.2,
+   "p_home": 0.912,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -20347,9 +20332,9 @@
    "rl_a": "2026-12-01",
    "margin_base": 11.08,
    "total_base": 220.4,
-   "abs_dm": 5.37,
-   "abs_dt": -0.07,
-   "abs_shadow": 3.99,
+   "abs_dm": 7.16,
+   "abs_dt": 0.2,
+   "abs_shadow": 4.66,
    "abs_h": [
     [
      "Castle,Stephon",
@@ -20357,13 +20342,6 @@
      1,
      "Out",
      1.0
-    ],
-    [
-     "Champagnie,Julian",
-     29.4,
-     1,
-     "Questionable",
-     0.46
     ]
    ],
    "abs_a": [
@@ -20371,8 +20349,8 @@
      "Barnes,Scottie",
      36.3,
      1,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ],
     [
      "Barrett,RJ",
@@ -20404,10 +20382,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 5.938,
-   "abs_ld": 2.286,
-   "abs_lop": 6.712,
-   "abs_ldp": 3.286,
+   "abs_lo": 7.097,
+   "abs_ld": 3.752,
+   "abs_lop": 7.097,
+   "abs_ldp": 3.752,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
