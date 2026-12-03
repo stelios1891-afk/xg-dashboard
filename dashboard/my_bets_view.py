@@ -214,6 +214,11 @@ def _picks(loader):
         import copy, ledger_view as lv
         settled, pending = loader()
         P = copy.deepcopy(list(settled) + list(pending))
+        try:   # 3/12: EuroCup (μοντελο ec1, LIVE 1-21/10) βγηκε απο το Pick History, αλλα τα picks του μετρανε στη συγκριση
+            es, ep = lv._el_rows('EC')
+            P += copy.deepcopy(list(es) + list(ep))
+        except Exception:
+            pass
         lv.enrich(P, {})
         return P, ''
     except Exception as e:
