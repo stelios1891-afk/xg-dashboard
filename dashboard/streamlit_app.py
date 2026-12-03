@@ -74,7 +74,7 @@ PAGES = [('guide', 'Model Guide', '📖'),           # 22/9/2026: πως δου�
          ('team', 'Team Rating', '🛡️'), ('scatter', 'Scatter Plots', '✳️'),
          ('ave', 'Actual vs Expected', '🎯'), ('value', 'Value Picks', '💰'),
          ('results', 'Results', '🏁'),
-         ('ledger', 'Pick History', '📒'), ('mybets', 'Τα στοιχήματά μου', '💼'),   # 3/12/2026: πραγματικα παιγμενα (ιδιωτικο repo xg-bets)
+         ('ledger', 'Pick History', '📒'), ('mybets', 'My Bets', '💼'),   # 3/12/2026: πραγματικα παιγμενα (ιδιωτικο repo xg-bets)
          ('moves', 'Market Watch', '📡'),
          ('lineup', 'Lineup Lab', '🧪'), ('europe', 'Europe', '🌍'),
          ('euroleague', 'Euroleague', '🏀'),   # 25/9/2026: Ευρωλιγκα — μοντελο (χαντικαπ v1 + συνολο v2) vs αγορα (TOA)
