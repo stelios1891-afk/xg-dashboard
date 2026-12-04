@@ -40,6 +40,7 @@ jobs:
       PYTHONIOENCODING: utf-8
       GH_DISPATCH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # 26/9: intl_refresh_due.py → dispatch intl-refresh μολις τελειωσει ματς εθνικων
       GH_REPO: ${{ github.repository }}
+      DASH_TOKEN: ${{ secrets.DASH_TOKEN }}   # 4/12: dash_slim.py → push στο ξεχωριστο repo xg-dashboard-live (κενο = κλαδι στο ιδιο repo, οπως πριν)
       LINEUP_WATCH_SEPARATE: '1'   # 3/12: οι ενδεκαδες εχουν δικη τους σκοπια (lineup-watch.yml)· ο scanner μονο τη ζηταει (lineup_window.py --tick)
     steps:
       - uses: actions/checkout@v4
