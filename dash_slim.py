@@ -9,6 +9,17 @@ import os, re, sys, subprocess, fnmatch
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BRANCH = 'dashboard-live'
+# 4/12/2026: το Streamlit κατεβαζει ΟΛΟ το repo (ολα τα κλαδια) → το xg-dashboard εφτασε 716 MB και το «Cloning repository…»
+# δεν προλαβαινε ποτε. Λυση: το αντιγραφο ζει σε ΞΕΧΩΡΙΣΤΟ μικρο repo (μονο αυτο το κλαδι). Token: DASH_TOKEN (Actions secret).
+LIVE_REPO = os.environ.get('DASH_LIVE_REPO', 'stelios1891-afk/xg-dashboard-live')
+_TOK = os.environ.get('DASH_TOKEN', '').strip()
+if _TOK:
+    import base64 as _b64
+    _AUTH = ['-c', 'http.https://github.com/.extraheader=AUTHORIZATION: basic '
+             + _b64.b64encode(f'x-access-token:{_TOK}'.encode()).decode()]
+    REMOTE = f'https://github.com/{LIVE_REPO}.git'
+else:                                  # χωρις token (laptop/παλια ρυθμιση): οπως πριν, κλαδι στο ιδιο repo
+    _AUTH, REMOTE = [], 'origin'
 SMALL = 300_000                      # bytes: μικρα αρχεια μπαινουν παντα
 KEEP_EXT = ('.py', '.toml', '.html', '.js', '.css', '.txt', '.md', '.sh', '.yml', '.cfg', '.ini')
 EXTRA_DIRS = ('nba_pbp_full/',)    # διαβαζονται με os.path.join(φακελος, σεζον, '*.jsonl') — δεν πιανονται απο τα ονοματα (nba_boxB)
@@ -106,8 +117,8 @@ def build(keep):
 def remote_tip():
     """(commit, tree, ημερα αρχης) του dashboard-live στο GitHub· None αν δεν υπαρχει. Μονο η κορυφη (--depth=1)."""
     try:
-        git('fetch', '-q', '--depth=1', 'origin', f'+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}')
-        c = git('rev-parse', f'refs/remotes/origin/{BRANCH}').decode().strip()
+        git(*_AUTH, 'fetch', '-q', '--depth=1', REMOTE, f'+refs/heads/{BRANCH}:refs/remotes/live/{BRANCH}')
+        c = git('rev-parse', f'refs/remotes/live/{BRANCH}').decode().strip()
         t = git('rev-parse', f'{c}^{{tree}}').decode().strip()
         m = re.search(r'αρχη:(\d{4}-\d{2}-\d{2})', git('log', '-1', '--format=%B', c).decode('utf-8'))
         return c, t, (m.group(1) if m else '2026-11-01')      # το πρωτο αντιγραφο (1/11) δεν ειχε ημερα
@@ -139,7 +150,7 @@ if __name__ == '__main__':
         head = git('rev-parse', '--short', 'HEAD').decode().strip()
         par = [] if fresh else ['-p', tip[0]]
         c = git('commit-tree', t, *par, '-m', f'dashboard-live: main {head} (μονο αρχεια dashboard) αρχη:{start} [skip ci]').decode().strip()
-        git('push', '-q', '-f', 'origin', f'{c}:refs/heads/{BRANCH}')
-        print('push →', BRANCH, c[:9], 'απο', head, '(ΝΕΑ ΑΡΧΗ)' if fresh else '')
+        git(*_AUTH, 'push', '-q', '-f', REMOTE, f'{c}:refs/heads/{BRANCH}')
+        print('push →', LIVE_REPO if _TOK else 'origin', BRANCH, c[:9], 'απο', head, '(ΝΕΑ ΑΡΧΗ)' if fresh else '')
     else:
         print('tree', t, '(χωρις push)')

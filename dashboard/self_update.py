@@ -15,7 +15,10 @@ import requests
 
 REPO = os.environ.get('GH_REPO_PLAYED', 'stelios1891-afk/xg-dashboard')
 BRANCH = 'dashboard-live'
-API = f'https://api.github.com/repos/{REPO}/git'
+# 4/12/2026: τα αρχεια του dashboard ερχονται απο το ξεχωριστο μικρο repo (το xg-dashboard ειναι 716 MB και το Streamlit δεν προλαβαινε να το κατεβασει)·
+# το δελτιο υγειας μενει στο xg-dashboard (REPO). Το GH_TOKEN πρεπει να βλεπει ΚΑΙ τα δυο repos.
+LIVE_REPO = os.environ.get('DASH_LIVE_REPO', 'stelios1891-afk/xg-dashboard-live')
+API = f'https://api.github.com/repos/{LIVE_REPO}/git'
 MARKER = '.dashboard_live'
 EVERY_S = 240
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
