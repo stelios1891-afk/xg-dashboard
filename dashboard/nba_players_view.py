@@ -28,7 +28,7 @@ def _mtime():
         return 0
 
 
-@st.cache_data(ttl=600)
+@st.cache_data(max_entries=2, ttl=600)
 def _players(_mt):
     import nba_board
     return nba_board.players()

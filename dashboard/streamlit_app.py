@@ -95,7 +95,7 @@ def _mt(*names):
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     return tuple(round(os.path.getmtime(f)) for n in names for f in sorted(glob.glob(os.path.join(root, n))))
 
-@st.cache_data(ttl=6 * 3600, show_spinner="Υπολογισμος προβλεψεων...")
+@st.cache_data(max_entries=2, ttl=6 * 3600, show_spinner="Υπολογισμος προβλεψεων...")
 def load_matches(data_key=None):
     # v2 (10/10): αλλαγη κωδικα = νεα cache (το παλιο αποθηκευμενο δεν ειχε mkt_key → οι τιμες αγορας εμεναν παλιες)
     return build_data.build_matches()
@@ -144,7 +144,7 @@ matches, stats = load_matches(_mt('data_*_2627.json', 'teamgame_inputs.csv'))
 
 # 10/10/2026 (Στελιος «οι τιμες στα projections δεν ανανεωνονται»): οι τιμες αγορας ερχονταν ΜΕΣΑ στο load_matches (cache 6 ωρες) →
 # η σελιδα εδειχνε τιμες εως 6 ωρες πισω. Τωρα ξαναδιαβαζονται χωριστα καθε φορα που αλλαζει το market_1x2_latest.json (scanner).
-@st.cache_data(ttl=600)
+@st.cache_data(max_entries=3, ttl=600)
 def _fresh_market(mtime):
     return build_data._market_1x2()
 try:
@@ -240,7 +240,7 @@ SEASON_LABEL = {'2627': '2026/27', '2526': '2025/26'}
 def _season_pick(key):
     return st.selectbox("Σεζον", SEASON_OPTS, format_func=lambda s_: SEASON_LABEL[s_], key=key)
 
-@st.cache_data(ttl=6 * 3600)
+@st.cache_data(max_entries=40, ttl=6 * 3600)
 def _data_until(league, season, key=None):
     """21/10: ημερομηνια (Ελλαδας) του τελευταιου παιγμενου ματς στο data_{lg}_{season}.json."""
     try:
@@ -257,11 +257,11 @@ def _until_note(league, season):
     if u:
         st.caption(f"📅 Δεδομενα εως: **{u}** (τελευταιο παιγμενο ματς)")
 
-@st.cache_data(ttl=6 * 3600)
+@st.cache_data(max_entries=80, ttl=6 * 3600)
 def _goal_rows(league, filt, season, key=None):
     return goal_stats.team_stats(league, season, filt=filt)
 
-@st.cache_data(ttl=6 * 3600)
+@st.cache_data(max_entries=80, ttl=6 * 3600)
 def _goal_timing(league, filt, season, key=None):
     return goal_stats.team_timing(league, season, filt=filt)
 
@@ -287,7 +287,7 @@ def render_goals(league):
             with stab:
                 st.components.v1.html(goal_view.timing_html(_goal_timing(league, filt, seas, _mt(f'data_{league}_{seas}.json'))), height=h, scrolling=True)
 
-@st.cache_data(ttl=6 * 3600)
+@st.cache_data(max_entries=40, ttl=6 * 3600)
 def _trend_teams(league, season, key=None):
     return trendline.team_matches(league, season)
 
@@ -339,7 +339,7 @@ def render_scatter(league):
     st.plotly_chart(scatter_view.scatter_fig(data, lo, hi),
                     use_container_width=True, config={'displayModeBar': False})
 
-@st.cache_data(ttl=6 * 3600)
+@st.cache_data(max_entries=40, ttl=6 * 3600)
 def _xgstats(league, season, key=None):
     return xgstats.compute(league, season)
 
@@ -698,7 +698,7 @@ def _stamp(*files):
     return tuple(out)
 
 
-@st.cache_data(ttl=15 * 60)
+@st.cache_data(max_entries=2, ttl=15 * 60)
 def _ledger_data(stamp_key=None):
     import ledger_view
     return ledger_view.prepare(build_data.CURRENT_SEASON)
@@ -823,7 +823,7 @@ def render_ledger(league):
     st.components.v1.html(lv.table_html(settled, pending),
                           height=min((len(settled) + len(pending)) * 52 + 60, 5000), scrolling=True)
 
-@st.cache_data(ttl=15 * 60)
+@st.cache_data(max_entries=2, ttl=15 * 60)
 def _moves_hist(stamp_key=None):
     import moves_view
     return moves_view.load_history()
@@ -1248,7 +1248,7 @@ def render_europe(league):
                                   height=min(len(sel) * 165 + 40, 6000), scrolling=True)
 
 
-@st.cache_data(ttl=15 * 60)
+@st.cache_data(max_entries=8, ttl=15 * 60)
 def _el_data(mtimes, comp='EL'):
     """🏀 Ευρωλιγκα / EuroCup: ολα τα αρχεια της σελιδας (κλειδι cache = mtimes -> νεο commit = νεα δεδομενα)."""
     import euroleague_view as elv

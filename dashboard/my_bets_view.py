@@ -16,7 +16,7 @@ MARKET = {'ah': 'Χάντικαπ', 'ahou': 'Σύνολα (ασιατικά)', '
           'moscore': 'Νίκη & Γκολ-Γκολ', 'dc': 'Διπλή ευκαιρία'}
 
 
-@st.cache_data(ttl=300, show_spinner='Φόρτωση στοιχημάτων...')
+@st.cache_data(max_entries=2, ttl=300, show_spinner='Φόρτωση στοιχημάτων...')
 def _load(_bucket):
     fills, _ = S.load()
     return fills
