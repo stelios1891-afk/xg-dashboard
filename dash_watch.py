@@ -31,6 +31,20 @@ def _last_cloud():
     return None
 
 
+def _live_age_min():
+    """Ποσα λεπτα εχει να ενημερωθει το αντιγραφο του dashboard (xg-dashboard-live). None αν δεν διαβαστηκε."""
+    try:
+        subprocess.run(['git', '-c', 'http.https://github.com/.extraheader=', 'fetch', '-q', '--depth=1',
+                        'https://github.com/stelios1891-afk/xg-dashboard-live.git', '+refs/heads/dashboard-live:refs/remotes/live/dashboard-live'],
+                       cwd=ROOT, check=True, capture_output=True, timeout=90)
+        ts = subprocess.run(['git', 'log', '-1', '--format=%ct', 'refs/remotes/live/dashboard-live'], cwd=ROOT,
+                            check=True, capture_output=True, timeout=30).stdout.decode().strip()
+        return (dt.datetime.now(dt.timezone.utc).timestamp() - int(ts)) / 60
+    except Exception as e:
+        print('dash_watch: δεν διαβαστηκε το xg-dashboard-live:', e)
+        return None
+
+
 def _gr(t):
     try:
         from zoneinfo import ZoneInfo
@@ -67,8 +81,25 @@ def main():
         except Exception as e:
             print('dash_watch: αποτυχια αποστολης', e)
         print(msg)
-    new = {'down': down, 'err': err and not down, 'last': r['t'], 'checked': now.isoformat(timespec='seconds')}
-    if {k: new[k] for k in ('down', 'err')} != {k: st.get(k) for k in ('down', 'err')}:
+    la = _live_age_min()
+    stale = la is not None and la > 90
+    if stale and not st.get('stale'):
+        m2 = (f'⚠️ Dashboard: τα δεδομενα δεν ανανεωνονται — το αντιγραφο (xg-dashboard-live) εχει {la / 60:.1f} ωρες να ενημερωθει.\n'
+              'Πιθανο: κλειδι DASH_TOKEN (GitHub → Settings → Secrets → Actions). Τα picks/Telegram δεν επηρεαζονται.')
+        try:
+            import notify
+            notify.send(m2, channel='info')
+        except Exception as e:
+            print('dash_watch: αποτυχια αποστολης', e)
+        print(m2)
+    elif not stale and st.get('stale') and la is not None:
+        try:
+            import notify
+            notify.send('✅ Dashboard: τα δεδομενα ανανεωνονται ξανα.', channel='info')
+        except Exception:
+            pass
+    new = {'stale': stale if la is not None else st.get('stale', False), 'down': down, 'err': err and not down, 'last': r['t'], 'checked': now.isoformat(timespec='seconds')}
+    if {k: new[k] for k in ('down', 'err', 'stale')} != {k: st.get(k) for k in ('down', 'err', 'stale')}:
         json.dump(new, open(STATE, 'w', encoding='utf-8'))
 
 
