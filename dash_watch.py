@@ -10,6 +10,9 @@ import json, os, subprocess, datetime as dt
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE = os.path.join(ROOT, 'dash_watch_state.json')
 STALE_MIN = 60
+# 6/12: ΚΛΕΙΣΤΟ — το Streamlit «κοιμιζει» την εφαρμογη μετα απο ~12ω χωρις επισκεψη (σβηνει και το δελτιο υγειας)·
+# δεν ειναι βλαβη, ξυπναει με την επισκεψη (με το μικρο repo σε 1-2′). Θα χτυπουσε αδικα καθε βραδυ. Μενει η ειδοποιηση «δεδομενα παλια».
+DOWN_ALERT = False
 
 
 def _last_cloud():
@@ -74,6 +77,9 @@ def main():
         msg = f'✅ Το online dashboard ξαναλειτουργει (σημαδι ζωης {_gr(t)}).'
     elif not down and err and not st.get('err'):
         msg = f'⚠️ Dashboard: η αυτοματη ενημερωση δεδομενων βγαζει σφαλμα: {str(r.get("err"))[:200]}'
+    if msg and not DOWN_ALERT:
+        print('(ειδοποιηση dashboard κλειστη):', msg)
+        msg = None
     if msg:
         try:
             import notify
