@@ -13,6 +13,11 @@ BRANCH = 'dashboard-live'
 # δεν προλαβαινε ποτε. Λυση: το αντιγραφο ζει σε ΞΕΧΩΡΙΣΤΟ μικρο repo (μονο αυτο το κλαδι). Token: DASH_TOKEN (Actions secret).
 LIVE_REPO = os.environ.get('DASH_LIVE_REPO', 'stelios1891-afk/xg-dashboard-live')
 _TOK = os.environ.get('DASH_TOKEN', '').strip()
+if '=' in _TOK and _TOK.split('=', 1)[0].strip().upper() in ('GH_TOKEN', 'DASH_TOKEN'):   # επικολληθηκε ολη η γραμμη απο τα Secrets
+    _TOK = _TOK.split('=', 1)[1].strip()
+_TOK = _TOK.strip().strip('"\'').strip()
+# διαγνωστικο ΧΩΡΙΣ το κλειδι: μορφη μονο (για τα logs του Actions)
+TOK_SHAPE = (f'μηκος {len(_TOK)}, αρχη {_TOK[:11]!r}' if _TOK.startswith(('github_pat_', 'ghp_', 'gho_')) else f'μηκος {len(_TOK)}, ΑΓΝΩΣΤΗ μορφη') if _TOK else 'κενο'
 if _TOK:
     import base64 as _b64
     # το actions/checkout βαζει δικο του extraheader (GITHUB_TOKEN, μονο για το xg-dashboard) → κενη τιμη = μηδενισμος, μετα το δικο μας
@@ -31,6 +36,8 @@ def git(*a, inp=None, env=None):
     r = subprocess.run(['git', *a], cwd=ROOT, input=inp, capture_output=True, env={**os.environ, **(env or {})})
     if r.returncode:
         safe = [x if 'AUTHORIZATION' not in x else '<auth>' for x in a]
+        if _TOK and any(k in str(a) for k in ('push', 'fetch')):
+            print('DASH_TOKEN:', TOK_SHAPE, file=sys.stderr)
         print('git σφαλμα:', ' '.join(map(str, safe))[:200], '→', r.stderr.decode('utf-8', 'replace').strip()[:400], file=sys.stderr)
         raise subprocess.CalledProcessError(r.returncode, ['git', *safe], r.stdout, r.stderr)
     return r.stdout
