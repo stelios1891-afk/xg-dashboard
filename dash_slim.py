@@ -15,7 +15,8 @@ LIVE_REPO = os.environ.get('DASH_LIVE_REPO', 'stelios1891-afk/xg-dashboard-live'
 _TOK = os.environ.get('DASH_TOKEN', '').strip()
 if _TOK:
     import base64 as _b64
-    _AUTH = ['-c', 'http.https://github.com/.extraheader=AUTHORIZATION: basic '
+    # το actions/checkout βαζει δικο του extraheader (GITHUB_TOKEN, μονο για το xg-dashboard) → κενη τιμη = μηδενισμος, μετα το δικο μας
+    _AUTH = ['-c', 'http.https://github.com/.extraheader=', '-c', 'http.https://github.com/.extraheader=AUTHORIZATION: basic '
              + _b64.b64encode(f'x-access-token:{_TOK}'.encode()).decode()]
     REMOTE = f'https://github.com/{LIVE_REPO}.git'
 else:                                  # χωρις token (laptop/παλια ρυθμιση): οπως πριν, κλαδι στο ιδιο repo
@@ -27,8 +28,12 @@ DROP_DIRS = ('.github/',)            # οχι workflows στο αντιγραφ�
 
 
 def git(*a, inp=None, env=None):
-    return subprocess.run(['git', *a], cwd=ROOT, input=inp, capture_output=True, check=True,
-                          env={**os.environ, **(env or {})}).stdout
+    r = subprocess.run(['git', *a], cwd=ROOT, input=inp, capture_output=True, env={**os.environ, **(env or {})})
+    if r.returncode:
+        safe = [x if 'AUTHORIZATION' not in x else '<auth>' for x in a]
+        print('git σφαλμα:', ' '.join(map(str, safe))[:200], '→', r.stderr.decode('utf-8', 'replace').strip()[:400], file=sys.stderr)
+        raise subprocess.CalledProcessError(r.returncode, ['git', *safe], r.stdout, r.stderr)
+    return r.stdout
 
 
 def tree():
