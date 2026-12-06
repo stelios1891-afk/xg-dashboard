@@ -1,37 +1,14 @@
 {
- "scanned_at": "2026-12-06T17:36",
+ "scanned_at": "2026-12-06T17:50",
  "ratings_season": "2526",
- "gross": 0.3368586739695112,
- "scale": 0.5937207958554804,
+ "gross": 0.32054586302237503,
+ "scale": 0.6239356768302433,
  "cap": 0.2,
  "credits_remaining": null,
  "credits_cost": 0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
-  {
-   "lg": "EPL",
-   "home": "Hull City",
-   "away": "Tottenham Hotspur",
-   "home_id": 8667,
-   "away_id": 8586,
-   "when": "2026-12-14T20:00",
-   "md": 14,
-   "role": "dog",
-   "mxh": 1.019,
-   "mxa": 1.169,
-   "side": 1,
-   "hcap": 0.75,
-   "odds": 1.862,
-   "pw": 0.611796132090979,
-   "pp": 0.0,
-   "edge": 0.12334334997753038,
-   "proj_odds": 1.6345314191219698,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.01788621664407343,
-   "stake_final": 0.010619418780762818
-  },
   {
    "lg": "EPL",
    "home": "Manchester City",
@@ -53,7 +30,76 @@
    "hnote": "",
    "anote": "",
    "stake": 0.029711185831716613,
-   "stake_final": 0.01764014889781686
+   "stake_final": 0.018537868841341242
+  },
+  {
+   "lg": "EPL",
+   "home": "Hull City",
+   "away": "Tottenham Hotspur",
+   "home_id": 8667,
+   "away_id": 8586,
+   "when": "2026-12-14T20:00",
+   "md": 14,
+   "role": "dog",
+   "mxh": 1.019,
+   "mxa": 1.169,
+   "side": 1,
+   "hcap": 0.75,
+   "odds": 1.862,
+   "pw": 0.611796132090979,
+   "pp": 0.0,
+   "edge": 0.12334334997753038,
+   "proj_odds": 1.6345314191219698,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.01788621664407343,
+   "stake_final": 0.011159848687752319
+  },
+  {
+   "lg": "LaLiga",
+   "home": "Málaga",
+   "away": "Barcelona",
+   "home_id": 9864,
+   "away_id": 8634,
+   "when": "2026-12-12T17:30",
+   "md": 15,
+   "role": "dog",
+   "mxh": 0.848,
+   "mxa": 2.86,
+   "side": 1,
+   "hcap": 2.25,
+   "odds": 1.917,
+   "pw": 0.6217355509905841,
+   "pp": 0.0,
+   "edge": 0.17476310624119873,
+   "proj_odds": 1.6084008681934685,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.023822669880207023,
+   "stake_final": 0.01486381365561042
+  },
+  {
+   "lg": "LaLiga",
+   "home": "Atlético Madrid",
+   "away": "Real Betis",
+   "home_id": 9906,
+   "away_id": 8603,
+   "when": "2026-12-06T20:00",
+   "md": 15,
+   "role": "dog",
+   "mxh": 1.878,
+   "mxa": 1.039,
+   "side": -1,
+   "hcap": 1.0,
+   "odds": 2.04,
+   "pw": 0.4333452166376548,
+   "pp": 0.23556057081094198,
+   "edge": 0.1060644419926629,
+   "proj_odds": 1.7640426150780624,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.01274813004719506,
+   "stake_final": 0.007954013149316612
   },
   {
    "lg": "LaLiga",
@@ -79,53 +125,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.04472134722240679,
-   "stake_final": 0.026551993864616638
-  },
-  {
-   "lg": "LaLiga",
-   "home": "Málaga",
-   "away": "Barcelona",
-   "home_id": 9864,
-   "away_id": 8634,
-   "when": "2026-12-12T17:30",
-   "md": 15,
-   "role": "dog",
-   "mxh": 0.848,
-   "mxa": 2.86,
-   "side": 1,
-   "hcap": 2.25,
-   "odds": 1.917,
-   "pw": 0.6217355509905841,
-   "pp": 0.0,
-   "edge": 0.17476310624119873,
-   "proj_odds": 1.6084008681934685,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.023822669880207023,
-   "stake_final": 0.014144014520678896
-  },
-  {
-   "lg": "LaLiga",
-   "home": "Atlético Madrid",
-   "away": "Real Betis",
-   "home_id": 9906,
-   "away_id": 8603,
-   "when": "2026-12-06T20:00",
-   "md": 15,
-   "role": "dog",
-   "mxh": 1.878,
-   "mxa": 1.039,
-   "side": -1,
-   "hcap": 1.25,
-   "odds": 1.787,
-   "pw": 0.6689057874485967,
-   "pp": 0.0,
-   "edge": 0.17954177652898096,
-   "proj_odds": 1.4949788427071231,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.02851680059227779,
-   "stake_final": 0.016931017542899204
+   "stake_final": 0.027903244047972703
   },
   {
    "lg": "LaLiga",
@@ -148,7 +148,30 @@
    "hnote": "",
    "anote": "",
    "stake": 0.024338082880485085,
-   "stake_final": 0.014450025937398248
+   "stake_final": 0.01518539821478602
+  },
+  {
+   "lg": "SerieA",
+   "home": "Milan",
+   "away": "Parma",
+   "home_id": 8564,
+   "away_id": 10167,
+   "when": "2026-12-06T19:45",
+   "md": 14,
+   "role": "dog",
+   "mxh": 2.053,
+   "mxa": 0.7,
+   "side": -1,
+   "hcap": 1.5,
+   "odds": 2.0,
+   "pw": 0.5603345551408174,
+   "pp": 0.0,
+   "edge": 0.10385907362741031,
+   "proj_odds": 1.7846481014341342,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.01298238420342629,
+   "stake_final": 0.008100172674835041
   },
   {
    "lg": "SerieA",
@@ -171,7 +194,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.030323160914610695,
-   "stake_final": 0.01800349123107646
+   "stake_final": 0.018919701928890004
   },
   {
    "lg": "SerieA",
@@ -194,30 +217,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.030520454803796282,
-   "stake_final": 0.01812062871598115
-  },
-  {
-   "lg": "SerieA",
-   "home": "Milan",
-   "away": "Parma",
-   "home_id": 8564,
-   "away_id": 10167,
-   "when": "2026-12-06T19:45",
-   "md": 14,
-   "role": "dog",
-   "mxh": 2.053,
-   "mxa": 0.7,
-   "side": -1,
-   "hcap": 1.5,
-   "odds": 2.01,
-   "pw": 0.5603345551408174,
-   "pp": 0.0,
-   "edge": 0.10929431881227614,
-   "proj_odds": 1.7846481014341342,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.013526524605479723,
-   "stake_final": 0.00803097895392416
+   "stake_final": 0.019042800625173485
   },
   {
    "lg": "Bundesliga",
@@ -240,7 +240,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.02910401519875214,
-   "stake_final": 0.01727965906639312
+   "stake_final": 0.018159033421511105
   },
   {
    "lg": "Ligue1",
@@ -263,7 +263,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.03288012412280965,
-   "stake_final": 0.019521613462021525
+   "stake_final": 0.020515082498827646
   },
   {
    "lg": "Ligue1",
@@ -286,7 +286,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.015806007642136206,
-   "stake_final": 0.009384355436586915
+   "stake_final": 0.009861932076180252
   },
   {
    "lg": "PrimeiraLiga",
@@ -312,7 +312,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.01570208363075974,
-   "stake_final": 0.009322653589843986
+   "stake_final": 0.009797090177803164
   }
  ]
 }
