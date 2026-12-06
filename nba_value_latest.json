@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-06T02:50+00:00",
+ "scanned_at": "2026-12-06T02:56+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
   {
@@ -121,6 +121,33 @@
    "mkt_line": 229.5,
    "gno": 23,
    "hrs_birth": 19.4
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "Denver Nuggets",
+   "away": "Sacramento Kings",
+   "hcode": "DEN",
+   "acode": "SAC",
+   "code": "pin1641408530",
+   "round": 8,
+   "group": null,
+   "when": "2026-12-07T02:10",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "total",
+   "side": 0,
+   "hcap": 229.5,
+   "bet": "Under 229.5",
+   "odds": 1.943,
+   "edge": 0.1841,
+   "proj_odds": 1.64,
+   "model_total": 224.5,
+   "mix_total": 224.5,
+   "mkt_total": 229.6,
+   "mkt_line": 229.5,
+   "gno": 21,
+   "hrs_birth": 23.2
   }
  ]
 }
