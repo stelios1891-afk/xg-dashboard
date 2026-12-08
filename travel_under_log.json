@@ -14766,5 +14766,371 @@
 2.0,
 1.91
 ]
+},
+"5749782": {
+"seen": "2026-12-08T20:35",
+"lg": "SerieA",
+"ko": "2026-12-12T19:45",
+"home": "Como",
+"away": "Bologna",
+"T_model": 2.14,
+"ah_first": [
+-1.0,
+2.03,
+1.89
+],
+"first": {
+"t": "2026-12-08T20:35",
+"line": 2.75,
+"over": 2.04,
+"under": 1.85
+},
+"trav": [
+{
+"side": "home",
+"team": "Como",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Real Betis",
+"eu_t": "2026-12-09T17:45",
+"eu_away": true,
+"km": 1559,
+"inzone": true,
+"patt": 1,
+"sup": 1.0,
+"cat": "δυνατη",
+"focus": true
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Juventus",
+"km": 0,
+"rest": 5.0
+},
+{
+"d": "02/12",
+"ha": "εντ",
+"kind": "Κ",
+"comp": "Italy_CoppaItalia",
+"opp": "Cremonese",
+"km": 0,
+"rest": 3.0
+},
+{
+"d": "05/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Monza",
+"km": 32,
+"rest": 2.8
+},
+{
+"d": "09/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Real Betis",
+"km": 1561,
+"rest": 4.2
+}
+],
+"scen": "Π🏠 Κ🏠 Π✈ Ε✈ → Π🏠",
+"n7": 1,
+"n14": 4,
+"away_streak_before": 2,
+"here": "εντ",
+"trip_now": 1559,
+"km14": 3151,
+"rest": 3.1,
+"min_rest": 2.8,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 1
+},
+"away": {
+"seq": [
+{
+"d": "04/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Roma",
+"km": 133,
+"rest": 7.0
+}
+],
+"scen": "Π🏠 → Π✈",
+"n7": 0,
+"n14": 1,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 229,
+"km14": 362,
+"rest": 8.0,
+"min_rest": 7.0,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-08T20:35",
+"line": 2.75,
+"over": 2.04,
+"under": 1.85
+},
+"ah_last": [
+-1.0,
+2.03,
+1.89
+]
+},
+"5803023": {
+"seen": "2026-12-08T20:35",
+"lg": "Ligue1",
+"ko": "2026-12-12T19:45",
+"home": "Nice",
+"away": "Lens",
+"T_model": 3.04,
+"ah_first": [
+-0.25,
+2.1,
+1.81
+],
+"first": {
+"t": "2026-12-08T20:35",
+"line": 3.0,
+"over": 2.03,
+"under": 1.87
+},
+"trav": [
+{
+"side": "away",
+"team": "Lens",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Lens",
+"eu_t": "2026-12-09T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": -0.25,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "28/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Ligue1",
+"opp": "Troyes",
+"km": 0,
+"rest": 7.1
+},
+{
+"d": "06/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Ligue1",
+"opp": "Marseille",
+"km": 153,
+"rest": 8.0
+}
+],
+"scen": "Π🏠 Π✈ → Π🏠",
+"n7": 1,
+"n14": 2,
+"away_streak_before": 1,
+"here": "εντ",
+"trip_now": 153,
+"km14": 306,
+"rest": 6.0,
+"min_rest": 6.0,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Ligue1",
+"opp": "Le Havre",
+"km": 411,
+"rest": 7.1
+},
+{
+"d": "09/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Bodø/Glimt",
+"km": 0,
+"rest": 4.0
+}
+],
+"scen": "Π🏠 Ε🏠 → Π✈",
+"n7": 1,
+"n14": 2,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 818,
+"km14": 1229,
+"rest": 3.0,
+"min_rest": 3.0,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-08T20:35",
+"line": 3.0,
+"over": 2.03,
+"under": 1.87
+},
+"ah_last": [
+-0.25,
+2.1,
+1.81
+]
+},
+"5887702": {
+"seen": "2026-12-08T20:35",
+"lg": "PrimeiraLiga",
+"ko": "2026-12-12T20:30",
+"home": "Gil Vicente",
+"away": "Sporting CP",
+"T_model": 2.35,
+"ah_first": [
+0.75,
+1.97,
+1.89
+],
+"first": {
+"t": "2026-12-08T20:35",
+"line": 2.75,
+"over": 2.0,
+"under": 1.85
+},
+"trav": [
+{
+"side": "away",
+"team": "Sporting CP",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Roma",
+"eu_t": "2026-12-08T20:00",
+"eu_away": true,
+"km": 1860,
+"inzone": true,
+"patt": 1,
+"sup": 0.75,
+"cat": "δυνατη",
+"focus": true
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "PrimeiraLiga",
+"opp": "Estoril",
+"km": 1512,
+"rest": 21.1
+},
+{
+"d": "06/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "PrimeiraLiga",
+"opp": "Estrela da Amadora",
+"km": 315,
+"rest": 6.9
+}
+],
+"scen": "Π🏠 Π✈ → Π🏠",
+"n7": 1,
+"n14": 2,
+"away_streak_before": 1,
+"here": "εντ",
+"trip_now": 315,
+"km14": 2143,
+"rest": 6.2,
+"min_rest": 6.2,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "PrimeiraLiga",
+"opp": "FC Porto",
+"km": 271,
+"rest": 4.0
+},
+{
+"d": "04/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "PrimeiraLiga",
+"opp": "Marítimo",
+"km": 271,
+"rest": 5.0
+},
+{
+"d": "08/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Roma",
+"km": 1860,
+"rest": 4.0
+}
+],
+"scen": "Π✈ Π🏠 Ε✈ → Π✈",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 1,
+"here": "εκτ",
+"trip_now": 1745,
+"km14": 4148,
+"rest": 4.0,
+"min_rest": 4.0,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-08T20:35",
+"line": 2.75,
+"over": 2.0,
+"under": 1.85
+},
+"ah_last": [
+0.75,
+1.97,
+1.89
+]
 }
 }
