@@ -14659,5 +14659,112 @@
 1.91,
 2.0
 ]
+},
+"5868162": {
+"seen": "2026-12-08T20:10",
+"lg": "LaLiga",
+"ko": "2026-12-12T20:00",
+"home": "Real Betis",
+"away": "Racing Santander",
+"T_model": 3.8,
+"ah_first": [
+-1.5,
+2.0,
+1.91
+],
+"first": {
+"t": "2026-12-08T20:10",
+"line": 3.75,
+"over": 1.86,
+"under": 2.03
+},
+"trav": [
+{
+"side": "home",
+"team": "Real Betis",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Real Betis",
+"eu_t": "2026-12-09T17:45",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 1.5,
+"cat": "μεγαλη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "06/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "LaLiga",
+"opp": "Atlético Madrid",
+"km": 395,
+"rest": 8.3
+},
+{
+"d": "09/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Como",
+"km": 395,
+"rest": 2.9
+}
+],
+"scen": "Π✈ Ε🏠 → Π🏠",
+"n7": 2,
+"n14": 2,
+"away_streak_before": 0,
+"here": "εντ",
+"trip_now": 0,
+"km14": 790,
+"rest": 3.1,
+"min_rest": 2.9,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "LaLiga",
+"opp": "Deportivo A Coruña",
+"km": 527,
+"rest": 7.7
+}
+],
+"scen": "Π🏠 → Π✈",
+"n7": 0,
+"n14": 1,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 699,
+"km14": 1226,
+"rest": 7.3,
+"min_rest": 7.3,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-08T20:10",
+"line": 3.75,
+"over": 1.86,
+"under": 2.03
+},
+"ah_last": [
+-1.5,
+2.0,
+1.91
+]
 }
 }
