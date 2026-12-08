@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-08T08:44+00:00",
+ "scanned_at": "2026-12-08T08:49+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
   {
@@ -101,6 +101,31 @@
    "model_line": 6.2,
    "mkt_line": 4.0,
    "hrs_birth": 32.5
+  },
+  {
+   "lg": "BCL",
+   "paper": "late1st",
+   "home": "Rasta Vechta",
+   "away": "Cholet Basket",
+   "hcode": "vy2cTqpo",
+   "acode": "6TSpW3Cb",
+   "code": "pin1641491567",
+   "round": 8,
+   "group": null,
+   "when": "2026-12-08T18:00",
+   "bcl": true,
+   "model": "BCL: (1−0.75)·μονο BCL (περσι 1.4, λ 8, HL 9999, τυχη 0.5) +",
+   "mkt": "hcap",
+   "side": -1,
+   "hcap": 1.5,
+   "odds": 1.893,
+   "edge": 0.1492,
+   "proj_odds": 1.65,
+   "model_line": 1.8,
+   "mkt_line": -1.5,
+   "late_kind": "αργο χαντικαπ",
+   "mkt_note": "⚠ αργό χάντικαπ: στην πρώτη γραμμή (-1.5 @1.90) edge -3% — καταγραφή (ιστορικά αργά χάντικαπ BCL ≈0%)",
+   "hrs_birth": 9.2
   }
  ]
 }
