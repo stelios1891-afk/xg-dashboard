@@ -13641,5 +13641,148 @@
 "tg": 3,
 "pnl_first": 0.0,
 "pnl_close": 0.0
+},
+"5795562": {
+"seen": "2026-12-08T15:05",
+"lg": "EPL",
+"ko": "2026-12-12T15:00",
+"home": "Liverpool",
+"away": "Leeds United",
+"T_model": 2.59,
+"ah_first": [
+-0.75,
+2.05,
+1.86
+],
+"first": {
+"t": "2026-12-08T15:05",
+"line": 2.75,
+"over": 1.94,
+"under": 1.95
+},
+"trav": [
+{
+"side": "home",
+"team": "Liverpool",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Liverpool",
+"eu_t": "2026-12-09T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 0.75,
+"cat": "δυνατη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Everton",
+"km": 488,
+"rest": 3.7
+},
+{
+"d": "02/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Sunderland",
+"km": 3,
+"rest": 3.3
+},
+{
+"d": "05/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Chelsea",
+"km": 287,
+"rest": 2.7
+},
+{
+"d": "09/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "FC Porto",
+"km": 287,
+"rest": 4.3
+}
+],
+"scen": "Π✈ Π🏠 Π✈ Ε🏠 → Π🏠",
+"n7": 1,
+"n14": 4,
+"away_streak_before": 0,
+"here": "εντ",
+"trip_now": 0,
+"km14": 1064,
+"rest": 2.8,
+"min_rest": 2.7,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "28/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Coventry City",
+"km": 272,
+"rest": 7.0
+},
+{
+"d": "02/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Manchester City",
+"km": 53,
+"rest": 4.2
+},
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Ipswich Town",
+"km": 53,
+"rest": 2.8
+}
+],
+"scen": "Π🏠 Π✈ Π🏠 → Π✈",
+"n7": 0,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 99,
+"km14": 477,
+"rest": 7.0,
+"min_rest": 2.8,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-08T15:05",
+"line": 2.75,
+"over": 1.94,
+"under": 1.95
+},
+"ah_last": [
+-0.75,
+2.05,
+1.86
+]
 }
 }
