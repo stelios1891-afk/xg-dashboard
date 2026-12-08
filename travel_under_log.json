@@ -14525,5 +14525,139 @@
 1.85,
 2.01
 ]
+},
+"5795563": {
+"seen": "2026-12-08T18:15",
+"lg": "EPL",
+"ko": "2026-12-12T17:30",
+"home": "Manchester City",
+"away": "Chelsea",
+"T_model": 3.05,
+"ah_first": [
+-1.0,
+1.91,
+2.0
+],
+"first": {
+"t": "2026-12-08T18:15",
+"line": 3.25,
+"over": 1.9,
+"under": 1.99
+},
+"trav": [
+{
+"side": "home",
+"team": "Manchester City",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Barcelona",
+"eu_t": "2026-12-08T20:00",
+"eu_away": true,
+"km": 1384,
+"inzone": true,
+"patt": 1,
+"sup": 1.0,
+"cat": "δυνατη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Arsenal",
+"km": 257,
+"rest": 4.9
+},
+{
+"d": "02/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Leeds United",
+"km": 257,
+"rest": 3.1
+},
+{
+"d": "05/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Brentford",
+"km": 257,
+"rest": 3.0
+},
+{
+"d": "08/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Barcelona",
+"km": 1139,
+"rest": 3.0
+}
+],
+"scen": "Π✈ Π🏠 Π✈ Ε✈ → Π🏠",
+"n7": 2,
+"n14": 4,
+"away_streak_before": 2,
+"here": "εντ",
+"trip_now": 1384,
+"km14": 3293,
+"rest": 3.9,
+"min_rest": 3.0,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "02/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Crystal Palace",
+"km": 174,
+"rest": 5.0
+},
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Liverpool",
+"km": 0,
+"rest": 2.7
+}
+],
+"scen": "Π🏠 Π🏠 → Π✈",
+"n7": 0,
+"n14": 2,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 261,
+"km14": 435,
+"rest": 7.2,
+"min_rest": 2.7,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-08T18:15",
+"line": 3.25,
+"over": 1.9,
+"under": 1.99
+},
+"ah_last": [
+-1.0,
+1.91,
+2.0
+]
 }
 }
