@@ -14400,5 +14400,130 @@
 1.93,
 1.98
 ]
+},
+"5868167": {
+"seen": "2026-12-08T17:33",
+"lg": "LaLiga",
+"ko": "2026-12-12T17:30",
+"home": "Málaga",
+"away": "Barcelona",
+"T_model": 3.86,
+"ah_first": [
+2.5,
+1.85,
+2.01
+],
+"first": {
+"t": "2026-12-08T17:33",
+"line": 4.0,
+"over": 1.95,
+"under": 1.92
+},
+"trav": [
+{
+"side": "away",
+"team": "Barcelona",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Barcelona",
+"eu_t": "2026-12-08T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 2.5,
+"cat": "μεγαλη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "07/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "LaLiga",
+"opp": "Sevilla",
+"km": 155,
+"rest": 9.2
+}
+],
+"scen": "Π✈ → Π🏠",
+"n7": 1,
+"n14": 1,
+"away_streak_before": 1,
+"here": "εντ",
+"trip_now": 155,
+"km14": 310,
+"rest": 4.9,
+"min_rest": 4.9,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "LaLiga",
+"opp": "Deportivo A Coruña",
+"km": 4725,
+"rest": 3.9
+},
+{
+"d": "02/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "LaLiga",
+"opp": "Atlético Madrid",
+"km": 893,
+"rest": 3.2
+},
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "LaLiga",
+"opp": "Celta Vigo",
+"km": 0,
+"rest": 3.0
+},
+{
+"d": "08/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Manchester City",
+"km": 0,
+"rest": 3.0
+}
+],
+"scen": "Π✈ Π🏠 Π🏠 Ε🏠 → Π✈",
+"n7": 2,
+"n14": 4,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 766,
+"km14": 6384,
+"rest": 3.9,
+"min_rest": 3.0,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-08T17:33",
+"line": 4.0,
+"over": 1.95,
+"under": 1.92
+},
+"ah_last": [
+2.5,
+1.85,
+2.01
+]
 }
 }
