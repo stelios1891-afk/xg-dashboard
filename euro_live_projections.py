@@ -34,6 +34,25 @@ if os.environ.get('EURO_BLEND'):
     _b = float(os.environ['EURO_BLEND'])
     picks.BLEND = _b; picks._BLEND_D = (picks.BLEND_EARLY - _b) * (picks.BLEND_SPLIT + picks.BLEND_KG) / picks.BLEND_SPLIT
 PROJ_OUT = os.environ.get('EURO_PROJ_OUT', 'euro_projections.json')
+# 9/12/2026 — ΠΑΡΑΛΛΗΛΟ ΤΡΕΞΙΜΟ (εγκριση Στελιου, μονο καταγραφη): διακοπτης EURO_PAR_ENGINE = new / new_sl / new_ins
+# (προδιαγραφη: euro_parallel_spec.json). ΚΕΝΟΣ (προεπιλογη) = η live μηχανη ΑΚΡΙΒΩΣ οπως ηταν (PAR = None, κανενα σημειο δεν αλλαζει).
+# ΦΡΟΥΡΟΣ: το live τρεξιμο (εξοδος εκτος euro_parallel_proj_*) σταματα με σφαλμα αν ο διακοπτης δεν ειναι στην προεπιλογη — και αντιστροφα.
+PAR_ENGINE = os.environ.get('EURO_PAR_ENGINE', '').strip()
+_par_out = os.path.basename(PROJ_OUT).startswith('euro_parallel_proj_')
+if PAR_ENGINE and not _par_out:
+    raise SystemExit(f'ΣΦΑΛΜΑ: EURO_PAR_ENGINE={PAR_ENGINE} ενω η εξοδος ειναι {PROJ_OUT} — το live τρεξιμο θελει τον διακοπτη στην προεπιλογη (κενο).')
+if _par_out and not PAR_ENGINE:
+    raise SystemExit(f'ΣΦΑΛΜΑ: εξοδος παραλληλου τρεξιματος ({PROJ_OUT}) χωρις EURO_PAR_ENGINE.')
+PAR = None
+if PAR_ENGINE:
+    _ps = json.load(open('euro_parallel_spec.json', encoding='utf-8'))
+    if PAR_ENGINE == 'live' or PAR_ENGINE not in _ps['engines']:
+        raise SystemExit(f'ΣΦΑΛΜΑ: αγνωστη παραλληλη μηχανη {PAR_ENGINE}')
+    _pe = _ps['engines'][PAR_ENGINE]
+    _pl = json.load(open(_pe['list'], encoding='utf-8'))
+    PAR = dict(engine=PAR_ENGINE, spec_id=_ps['spec_id'], list_build=_pl['build_id'], list={k: float(v) for k, v in _pl['list'].items()},
+               kappa=float(_pe['kappa']), sl=({k: float(v) for k, v in _ps['sl'].items()} if _pe.get('sl') else None))
+    print(f"ΠΑΡΑΛΛΗΛΗ ΜΗΧΑΝΗ {PAR_ENGINE}: προδιαγραφη {PAR['spec_id']} · λιστα {PAR['list_build']} · κ {PAR['kappa']} · s_L {'ναι' if PAR['sl'] else 'οχι'}")
 import euro_engine as EE
 from euro_engine import (Engine, team_xg_raw, kodt, EU_SEASONS, EU_EVAL,
                          GAMMA_PLAYER, NS_CONST, EPS, w, player_offsets)
@@ -77,6 +96,8 @@ LG_COUNTRY = {
 }
 
 POFF = player_offsets()
+if PAR:
+    POFF.update({k: v for k, v in PAR['list'].items() if k in POFF})   # παραλληλο: νεα λιστα στις ιδιες λιγκες
 
 def s_player(lg):
     return -GAMMA_PLAYER * POFF[lg] if lg in POFF else None
@@ -441,6 +462,8 @@ bridge2 = {}
 for lg, lid in LID.items():
     if lg not in POFF and lid in id2off:
         bridge2[lg] = id2off[lid]
+if PAR:
+    bridge2 = {}   # παραλληλο: λιγκες εκτος λιστας → γραμμη Elo χωρας (ξαναταιριασμενη πανω στη νεα λιστα), οχι οι παλιοι κομβοι
 
 cel = pd.read_csv('clubelo_current.csv')
 ELO_C = cel[cel.level == 1].groupby('country')['elo'].agg(['mean', 'size'])
@@ -562,6 +585,8 @@ UCL_FAV_SCALE = 1.16        # euro_ucl_goals/kappa2/cover_calib 11/9 (αποφα
 # (απεναντι στη μη-FotMob) × 1.22 ΜΟΝΟ στο ζευγος συνολων (ucl_nonfm_fix2_test: LOSO δ 0.16-0.30, ολα 0.22· λαθος συνολου
 # +0.51 → −0.01, over 35 → 76 picks +31 → +26.6%, 4/4). Χαντικαπ ανεγγιχτο (η μετατοπιση διαφορας ✗), under μενουν κλειστα.
 UCL_NONFM_OU_SCALE = 1.22
+if PAR:
+    UCL_FAV_SCALE = PAR['kappa']   # παραλληλο: κ κανονα
 P_EU_SEA = '2526'
 b_blend = picks.blend_at(None)
 lhf_eu = math.log(HF_LIVE)
@@ -820,6 +845,11 @@ for key in sorted(fx):
             if st_['sea'] not in CUR_SEAS:
                 stale[(st_['lg'], st_['sea'])] += 1
                 notes.append(f'{"εδρα" if tag == "h" else "φιλοξ"} {nm}: δεδομενα σεζον {st_["sea"]} (μπαγιατικα)')
+        _sl_h = _sl_a = 1.0
+        if PAR and PAR['sl']:   # παραλληλο (new_sl): ÷ s_L στην υπεροχη (επιθεση & αμυνα, log) της πλευρας με σουτ FotMob
+            _sl_h = PAR['sl'].get(sth['lg'], 1.0) if sr_h == 'shots' else 1.0
+            _sl_a = PAR['sl'].get(sta['lg'], 1.0) if sr_a == 'shots' else 1.0
+            att_h /= _sl_h; leak_h /= _sl_h; att_a /= _sl_a; leak_a /= _sl_a
         D = s_v4(sth['lg']) - s_v4(sta['lg'])
         xgh0 = math.exp(lXs + att_h + leak_a + RHO * D)
         xga0 = math.exp(lXs + att_a + leak_h - RHO * D)
@@ -850,6 +880,8 @@ for key in sorted(fx):
             INS['on'] = True
             if lab['h'] == 'γκολ+Elo': ah0, lh0 = att_h, leak_h
             if lab['a'] == 'γκολ+Elo': aa0, la0 = att_a, leak_a
+            if PAR and PAR['sl']:
+                ah0 /= _sl_h; lh0 /= _sl_h; aa0 /= _sl_a; la0 /= _sl_a
             xgh_ni = max(math.exp(lXs + ah0 + la0 + RHO * D) * HF_LIVE - c_lg / 2.0, 0.05)
             xga_ni = max(math.exp(lXs + aa0 + lh0 - RHO * D) / HF_LIVE + c_lg / 2.0, 0.05)
             if comp == 'ChampionsLeague':
@@ -867,6 +899,8 @@ for key in sorted(fx):
                 att_a2, leak_a2, SLa2, XLa2, _ = side_terms(ENG_OU, sa2, d, GKEYS)
                 if lab.get('h') == 'γκολ+Elo': att_h2, leak_h2 = att_h, leak_h      # ιδια Elo αντικατασταση με το κυριο ζευγος
                 if lab.get('a') == 'γκολ+Elo': att_a2, leak_a2 = att_a, leak_a
+                if PAR and PAR['sl']:
+                    att_h2 /= _sl_h; leak_h2 /= _sl_h; att_a2 /= _sl_a; leak_a2 /= _sl_a
                 lXs2 = math.log(((SLh2 * SLa2) ** 0.5) * ((XLh2 * XLa2) ** 0.5))
                 D2 = s_v4(sh2['lg']) - s_v4(sa2['lg'])
                 rec['xgh_ou'] = round(math.exp(lXs2 + att_h2 + leak_a2 + RHO * D2) * HF_LIVE, 3)
@@ -916,6 +950,8 @@ out = dict(generated=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            engine='euro V4 — bridges ρ=1.0 + ClubElo offsets, warm-start K=8',
            hfa=round(HF_LIVE, 4),
            matches=matches)
+if PAR:
+    out['parallel'] = dict(engine=PAR['engine'], spec_id=PAR['spec_id'], list_build=PAR['list_build'], kappa=PAR['kappa'], sl=bool(PAR['sl']))
 with open(PROJ_OUT, 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 

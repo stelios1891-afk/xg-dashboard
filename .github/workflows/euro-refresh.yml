@@ -286,3 +286,55 @@ jobs:
           SANITY: ${{ steps.sanity.outcome }}
         run: |
           python -c "import os, notify; L = open('/tmp/push.log', encoding='utf-8', errors='ignore').read().strip().splitlines()[-8:] if os.path.exists('/tmp/push.log') else []; notify.send('⚠️ euro-refresh: τα νεα αποτελεσματα/προβλεψεις ΔΕΝ αποθηκευτηκαν (' + ('αποτυχια tests' if os.environ.get('SANITY') != 'success' else 'αποτυχια push') + ') — τα picks τρεχουν με τα προηγουμενα δεδομενα. Θα ξαναδοκιμασει στο επομενο refresh.' + (chr(10) + 'git: ' + chr(10).join(x[:160] for x in L) if L else ''), channel='info')"
+
+  # 9/12/2026 — ΠΑΡΑΛΛΗΛΟ ΤΡΕΞΙΜΟ ευρωπαικων 2026-27 (εγκριση Στελιου· ΜΟΝΟ ΚΑΤΑΓΡΑΦΗ, προδιαγραφη euro_parallel_spec.json).
+  # ΧΩΡΙΣΤΗ δουλεια, ΜΕΤΑ τη live (needs: refresh) και αφου η live εχει ηδη αποθηκευτει: αποτυχια ή καθυστερηση εδω ΔΕΝ αγγιζει τη live.
+  # Τρεχει την ΙΔΙΑ μηχανη (euro_live_projections.py) με τον διακοπτη EURO_PAR_ENGINE για 3 μηχανες (νεα λιστα · + ÷ s_L · + λιστα εβδομαδας)
+  # → euro_parallel_proj_*.json. Τα διαβαζει ΜΟΝΟ το euro_parallel_log.py (scanner). Τιποτα απο αυτα δεν φτανει σε picks / Telegram / dashboard.
+  parallel:
+    needs: refresh
+    if: needs.refresh.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main             # φρεσκο main: τα δεδομενα που μολις αποθηκευσε η live
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Λιστα εβδομαδας (ξαναχτισιμο καθε Δευτερα, στοιχεια ως Κυριακη)
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python euro_parallel_list_build.py weekly
+      - name: Προβλεψεις 3 παραλληλων μηχανων (60% & 80% xG)
+        timeout-minutes: 15
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          for e in new new_sl new_ins; do
+            EURO_PAR_ENGINE=$e EURO_PROJ_OUT=euro_parallel_proj_$e.json python euro_live_projections.py > /tmp/par_$e.log 2>&1 \
+              && tail -n 1 /tmp/par_$e.log || { echo "παραλληλη $e (60%) ΑΠΕΤΥΧΕ"; tail -n 5 /tmp/par_$e.log; }
+            EURO_BLEND=0.8 EURO_PAR_ENGINE=$e EURO_PROJ_OUT=euro_parallel_proj_${e}_uel80.json python euro_live_projections.py > /tmp/par80_$e.log 2>&1 \
+              || { echo "παραλληλη $e (80%) ΑΠΕΤΥΧΕ"; tail -n 5 /tmp/par80_$e.log; }
+          done
+      - name: Αποθηκευση (μονο τα αρχεια του παραλληλου τρεξιματος)
+        run: |
+          git config user.name "euro-parallel-bot"
+          git config user.email "actions@github.com"
+          FILES=""
+          for f in euro_parallel_proj_new.json euro_parallel_proj_new_uel80.json euro_parallel_proj_new_sl.json euro_parallel_proj_new_sl_uel80.json euro_parallel_proj_new_ins.json euro_parallel_proj_new_ins_uel80.json euro_parallel_list_weekly.json euro_parallel_list_hist.jsonl euro_parallel_ratings_cur.json; do
+            if [ -e "$f" ]; then mkdir -p /tmp/par_out && cp "$f" /tmp/par_out/ && FILES="$FILES $f"; fi
+          done
+          [ -n "$FILES" ] || { echo "κανενα αρχειο"; exit 0; }
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git checkout -q -f -B parupload origin/main && cp /tmp/par_out/* . && git add -f $FILES \
+              && { git diff --cached --quiet || git commit -q -m "euro parallel run [skip ci]"; } && git push origin HEAD:main && { echo "push ok"; exit 0; }
+            sleep $((i * 10))
+          done
+          echo "push ΑΠΕΤΥΧΕ (η live δεν επηρεαζεται)"
