@@ -17596,5 +17596,121 @@
 1.94,
 1.96
 ]
+},
+"5868168": {
+"seen": "2026-12-09T20:01",
+"lg": "LaLiga",
+"ko": "2026-12-13T20:00",
+"home": "Real Madrid",
+"away": "Osasuna",
+"T_model": 3.02,
+"ah_first": [
+-2.25,
+1.94,
+1.94
+],
+"first": {
+"t": "2026-12-09T20:01",
+"line": 3.5,
+"over": 1.83,
+"under": 2.02
+},
+"trav": [
+{
+"side": "home",
+"team": "Real Madrid",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Arsenal",
+"eu_t": "2026-12-09T20:00",
+"eu_away": true,
+"km": 1265,
+"inzone": true,
+"patt": 1,
+"sup": 2.25,
+"cat": "μεγαλη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "02/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "LaLiga",
+"opp": "Real Sociedad",
+"km": 347,
+"rest": 3.9
+},
+{
+"d": "06/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "LaLiga",
+"opp": "Athletic Club",
+"km": 79,
+"rest": 3.9
+},
+{
+"d": "09/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Arsenal",
+"km": 946,
+"rest": 3.2
+}
+],
+"scen": "Π✈ Π✈ Ε✈ → Π🏠",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 3,
+"here": "εντ",
+"trip_now": 1265,
+"km14": 2637,
+"rest": 4.0,
+"min_rest": 3.2,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "06/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "LaLiga",
+"opp": "Elche",
+"km": 385,
+"rest": 7.0
+}
+],
+"scen": "Π🏠 → Π✈",
+"n7": 0,
+"n14": 1,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 311,
+"km14": 696,
+"rest": 7.3,
+"min_rest": 7.0,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-09T20:01",
+"line": 3.5,
+"over": 1.83,
+"under": 2.02
+},
+"ah_last": [
+-2.25,
+1.94,
+1.94
+]
 }
 }
