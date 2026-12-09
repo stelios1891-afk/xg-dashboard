@@ -13899,15 +13899,15 @@
 }
 },
 "last": {
-"t": "2026-12-08T15:22",
+"t": "2026-12-09T20:39",
 "line": 3.5,
-"over": 2.01,
-"under": 1.89
+"over": 2.02,
+"under": 1.87
 },
 "ah_last": [
 -1.25,
-2.07,
-1.85
+2.09,
+1.83
 ]
 },
 "5881253": {
@@ -17711,6 +17711,122 @@
 -2.25,
 1.94,
 1.94
+]
+},
+"5887705": {
+"seen": "2026-12-09T20:39",
+"lg": "PrimeiraLiga",
+"ko": "2026-12-13T20:30",
+"home": "FC Porto",
+"away": "Estrela da Amadora",
+"T_model": 3.03,
+"ah_first": [
+-2.0,
+1.95,
+1.89
+],
+"first": {
+"t": "2026-12-09T20:39",
+"line": 3.0,
+"over": 1.83,
+"under": 1.99
+},
+"trav": [
+{
+"side": "home",
+"team": "FC Porto",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Liverpool",
+"eu_t": "2026-12-09T20:00",
+"eu_away": true,
+"km": 1428,
+"inzone": true,
+"patt": 1,
+"sup": 2.0,
+"cat": "μεγαλη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "PrimeiraLiga",
+"opp": "Sporting CP",
+"km": 1554,
+"rest": 5.0
+},
+{
+"d": "05/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "PrimeiraLiga",
+"opp": "Santa Clara",
+"km": 1508,
+"rest": 5.9
+},
+{
+"d": "09/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Liverpool",
+"km": 2458,
+"rest": 4.1
+}
+],
+"scen": "Π🏠 Π✈ Ε✈ → Π🏠",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 2,
+"here": "εντ",
+"trip_now": 1428,
+"km14": 6948,
+"rest": 4.0,
+"min_rest": 4.0,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "06/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "PrimeiraLiga",
+"opp": "Gil Vicente",
+"km": 310,
+"rest": 7.8
+}
+],
+"scen": "Π🏠 → Π✈",
+"n7": 0,
+"n14": 1,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 274,
+"km14": 583,
+"rest": 7.2,
+"min_rest": 7.2,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-09T20:39",
+"line": 3.0,
+"over": 1.83,
+"under": 1.99
+},
+"ah_last": [
+-2.0,
+1.95,
+1.89
 ]
 }
 }
