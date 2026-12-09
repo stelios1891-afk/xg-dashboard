@@ -79,6 +79,13 @@ def main():
     names = sorted(dates)
     print(f"μαχητές: {len(names)}", flush=True)
     fr, fs, miss = [], [], []
+    if "--new-only" in sys.argv:  # 9/12: μόνο όσοι δεν υπάρχουν ήδη (ούτε στους γνωστούς χαμένους) -> δεν χρειάζεται cache, δεν χάνεται κανείς
+        A0, S0 = pd.read_csv(DATA / "sherdog_fighters.csv"), pd.read_csv(DATA / "sherdog_fights.csv")
+        M0 = pd.read_csv(DATA / "sherdog_missing.csv").fighter.tolist() if (DATA / "sherdog_missing.csv").exists() else []
+        names = [n for n in names if n not in set(A0.fighter) and n not in set(M0)]
+        print(f"νέοι μαχητές: {len(names)}", flush=True)
+        fr, fs = A0.to_dict("records"), S0.to_dict("records")
+        n_old = len(fr)
     for i, n in enumerate(names, 1):
         html = get(f"/stats/fightfinder?SearchTxt={quote_plus(n)}")
         ok = None
@@ -120,6 +127,10 @@ def main():
             pd.DataFrame(fs).to_csv(DATA / "sherdog_fights.csv", index=False)
     pd.DataFrame(fr).to_csv(DATA / "sherdog_fighters.csv", index=False)
     pd.DataFrame(fs).to_csv(DATA / "sherdog_fights.csv", index=False)
+    if "--new-only" in sys.argv:
+        pd.Series(M0 + miss, name="fighter").to_csv(DATA / "sherdog_missing.csv", index=False)
+        pd.Series(miss, name="fighter").to_csv(DATA / "sherdog_missing_new.csv", index=False)
+        return print(f"τέλος: νέοι βρέθηκαν {len(fr) - n_old}/{len(names)} · δεν βρέθηκαν {len(miss)}")
     pd.Series(miss, name="fighter").to_csv(DATA / "sherdog_missing.csv", index=False)
     print(f"τέλος: βρέθηκαν {len(fr)}/{len(names)} · αγώνες {len(fs)}")
 

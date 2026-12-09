@@ -1,0 +1,88 @@
+name: ufc-live
+
+# 9/12/2026 (Στελιος: «η διαδικασια ετοιμη και smooth» · ροη στο GitHub, picks στο Telegram picks bot).
+# ΩΡΙΑΙΑ: ufc/ufc_live.py --notify -> νεα picks UFC στο picks bot (ετικετα UFC_MODE: ΠΡΟΒΑ μεχρι την επισημη εναρξη).
+# ΚΑΘΕ ΠΡΩΙ 07:45 ωρα Ελλαδας: + --refresh (μονο αν ο Greco εχει νεα βραδια, με ελεγχους/επαναφορα) + απολογισμος βραδιας στο info bot.
+# Δεδομενα: κλαδι ufc-data (ufc_data.tar.gz, ενα commit που ξαναγραφεται). Ημερολογιο/πινακας: ufc/live/ στο main.
+# Σταματημα: Actions -> ufc-live -> Disable workflow.
+
+on:
+  workflow_run:                  # μετα απο καθε κυκλο της καταγραφης Pinnacle (~ωριαια, αξιοπιστο)
+    workflows: [ufc-pin-log]
+    types: [completed]
+  schedule:
+    - cron: '41 * * * *'         # εφεδρικο ωριαιο
+    - cron: '45 5 * * *'         # πρωινη ανανεωση + απολογισμος
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: 'και ανανεωση δεδομενων + απολογισμος (yes/no)'
+        required: false
+        default: 'no'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ufc-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONIOENCODING: utf-8
+      UFC_DATA: ${{ github.workspace }}/../ufc_data
+      UFC_MODE: ΠΡΟΒΑ (χωρίς χρήματα)
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_INFO_TOKEN: ${{ secrets.TELEGRAM_INFO_TOKEN }}
+      TELEGRAM_INFO_CHAT_ID: ${{ secrets.TELEGRAM_INFO_CHAT_ID }}
+      DO_REFRESH: ${{ (github.event_name == 'schedule' && github.event.schedule == '45 5 * * *') || github.event.inputs.refresh == 'yes' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas numpy requests beautifulsoup4
+      - name: Data bundle
+        run: |
+          git fetch -q --depth 1 origin ufc-data
+          git show FETCH_HEAD:ufc_data.tar.gz > "$RUNNER_TEMP/ufc_data.tar.gz"
+          python ufc/ufc_data_bundle.py unpack "$RUNNER_TEMP/ufc_data.tar.gz" "$UFC_DATA"
+      - name: Picks (+ ανανεωση)
+        run: |
+          if [ "$DO_REFRESH" = "true" ]; then python ufc/ufc_live.py --notify --refresh; else python ufc/ufc_live.py --notify; fi
+      - name: Νεο πακετο δεδομενων (μονο μετα απο επιτυχη ανανεωση)
+        if: env.DO_REFRESH == 'true'
+        run: |
+          if [ -e "$UFC_DATA/REFRESHED" ]; then
+            P="$RUNNER_TEMP/pub"; mkdir -p "$P"
+            python ufc/ufc_data_bundle.py pack "$UFC_DATA" "$P/ufc_data.tar.gz"
+            cd "$P" && git init -q && git checkout -q -b ufc-data
+            git config user.name "ufc-live-bot" && git config user.email "actions@github.com"
+            git add ufc_data.tar.gz && git commit -q -m "ufc data ως $(cat "$UFC_DATA/REFRESHED")"
+            git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ufc-data
+          fi
+      - name: Απολογισμος βραδιας
+        if: env.DO_REFRESH == 'true'
+        run: cd ufc && python ufc_settle.py --recap
+      - name: Αποθηκευση ημερολογιου
+        if: always()
+        run: |
+          git config user.name "ufc-live-bot"
+          git config user.email "actions@github.com"
+          for f in ufc/live/ufc_live_ledger.csv ufc/live/ufc_live_board.csv ufc/live/ufc_settle_state.json ufc/live_events.csv; do [ -e "$f" ] && git add -f "$f"; done   # ενα-ενα (αρχειο που λειπει ακυρωνε ολο το add)
+          git diff --cached --quiet && exit 0
+          git commit -q -m "ufc live [skip ci]"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git rebase -X theirs origin/main && git push -q origin HEAD:main && break
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          git fetch -q origin main
+          if [ "$(git rev-list --count origin/main..HEAD)" != "0" ]; then echo "ΔΕΝ ανεβηκε το ημερολογιο"; exit 1; fi
+      - name: Ειδοποιηση αποτυχιας
+        if: failure()
+        run: python -c "import notify; notify.send('⚠ UFC — η ροη picks (ufc-live) ΑΠΕΤΥΧΕ · δες GitHub Actions', channel='info')" || true

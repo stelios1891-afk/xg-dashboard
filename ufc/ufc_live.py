@@ -1,18 +1,23 @@
-"""UFC πρόβα χωρίς χρήματα: τι θα έπαιζε η φόρμουλα στις βραδιές που δεν έχουν κριθεί ακόμα. Κανένα Telegram, κανένα στοίχημα.
+"""UFC ροή picks: τι παίζει η φόρμουλα στις βραδιές που δεν έχουν κριθεί ακόμα (από 9/12 τρέχει ωριαία στο GitHub, ufc-live.yml).
 
 Φόρμουλα (Στέλιος 6/11, προσωρινή ως τα τεστ Pinnacle): 6 μηχανισμοί, όλη η καριέρα, κατώφλι 5 πόντοι, όχι αγώνες με πρωτοεμφανιζόμενο.
 Βάρη μίξης από τις ασφαλείς τιμές: «νωρίς» ως 6 ώρες πριν τον αγώνα, «κλείσιμο» μετά (το όριο των 6 ωρών είναι υπόθεση, όχι τεστ).
 Τιμές: ufc_pin_log.jsonl (καταγραφή Pinnacle στο GitHub). Στοιχεία μαχητών: ο ίδιος κώδικας με τα τεστ, με τους αγώνες που έρχονται
-προστιθέμενους σε αντίγραφο του ufc_fights, άρα μετρούν μόνο όσα έγιναν πριν. Τοποθεσίες: ufc/live_events.csv (χειροκίνητα).
-Έξοδος UFC_DATA: ufc_live_board.csv (όλοι οι αγώνες που δεν έχουν κριθεί, τελευταία τιμή) · ufc_live_ledger.csv (1η φορά που βγήκε pick, ποτέ δεν ξαναγράφεται).
+προστιθέμενους σε αντίγραφο του ufc_fights, άρα μετρούν μόνο όσα έγιναν πριν. Τοποθεσίες: ufc/live_events.csv· όποια βραδιά λείπει
+συμπληρώνεται αυτόματα από το ESPN (9/12).
+Έξοδος ufc/live/: ufc_live_board.csv (όλοι οι αγώνες που δεν έχουν κριθεί, τελευταία τιμή) · ufc_live_ledger.csv (1η φορά που βγήκε pick, ποτέ δεν ξαναγράφεται).
 
-Χρήση: python ufc/ufc_live.py [--refresh] [--check]
-  --refresh  ΠΡΩΤΑ γράφει τα picks, μετά κατεβάζει τα νέα αποτελέσματα ufcstats και τους νέους μαχητές Sherdog
+Χρήση: python ufc/ufc_live.py [--notify] [--refresh] [--check] [--verify]
+  --notify   στέλνει τα νέα picks στο Telegram picks bot (ετικέτα UFC_MODE, default «ΠΡΟΒΑ»)
+  --refresh  ΠΡΩΤΑ γράφει τα picks, μετά ΑΝ ο Greco έχει νέα βραδιά: νέα αποτελέσματα + νέοι μαχητές Sherdog, με ελέγχους
+             (βάρη ±.03, κανένας μαχητής Sherdog/αγώνας λιγότερος, --check 0)· αν αποτύχει ένας, επαναφέρει τα παλιά αρχεία (exit 2)
   --check    συγκρίνει τα στοιχεία αυτής της ροής με των τεστ σε παλιά βραδιά και σταματά
+  --verify   τυπώνει JSON {βάρη, μαχητές Sherdog, αγώνες, διαφορά --check} (για τους ελέγχους του --refresh)
 """
 import difflib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -26,6 +31,7 @@ import requests
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(HERE.parent))  # notify.py
 from t16_setup import SIX, load  # noqa: E402  (ορίζει ασφαλείς τιμές)
 import t3_mechanisms as t3  # noqa: E402
 from t2_age_repl import DATA  # noqa: E402
@@ -38,7 +44,12 @@ pd.set_option("display.width", 250); pd.set_option("display.max_columns", 40); p
 lg, sig = t3.lg, t3.sig
 LOG_URL = "https://raw.githubusercontent.com/stelios1891-afk/xg-dashboard/main/ufc_pin_log.jsonl"
 THR, CLOSE_H = .05, 6
-BOARD, LEDGER = DATA / "ufc_live_board.csv", DATA / "ufc_live_ledger.csv"
+LIVE = Path(os.environ.get("UFC_LIVE_DIR", HERE / "live"))
+BOARD, LEDGER = LIVE / "ufc_live_board.csv", LIVE / "ufc_live_ledger.csv"
+EVENTS = HERE / "live_events.csv"
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard"
+GRECO_EVENTS = "https://raw.githubusercontent.com/Greco1899/scrape_ufc_stats/main/ufc_event_details.csv"
+MODE = os.environ.get("UFC_MODE", "ΠΡΟΒΑ (χωρίς χρήματα)")
 dec = lambda a: 1 + a / 100 if a > 0 else 1 + 100 / abs(a)
 
 
@@ -52,7 +63,74 @@ def pin_rows():
     R["t"], R["st"] = pd.to_datetime(R.ts, utc=True), pd.to_datetime(R.start, utc=True)
     R["d1"], R["d2"] = R.home.map(dec), R.away.map(dec)
     R["p"] = (1 / R.d1) / (1 / R.d1 + 1 / R.d2)
-    return R.sort_values("t")
+    return clean_rows(R.sort_values("t"))
+
+
+def same_fight(p, q):
+    """Δύο ζεύγη ονομάτων = ίδιος αγώνας αν έχουν κοινό τον ένα μαχητή και ο άλλος έχει ίδιο επώνυμο ή πολύ κοντινό όνομα
+    (το Pinnacle αλλάζει καμιά φορά τη γραφή: Christopher / Chris Ewert, 12/12)."""
+    c = set(p) & set(q)
+    if len(c) != 1:
+        return False
+    a, b = (set(p) - c).pop(), (set(q) - c).pop()
+    return a.split()[-1:] == b.split()[-1:] or difflib.SequenceMatcher(None, a, b).ratio() >= .8
+
+
+def clean_rows(R):
+    """Μόνο τιμές πριν από την έναρξη, και ένας αγώνας = ένα mid (το Pinnacle ανοίγει καμιά φορά τον ίδιο αγώνα με δεύτερο mid ή αλλάζει γραφή ονόματος)."""
+    R = R[R.t < R.st].copy()
+    ids, alias = {}, {}
+    for i, r in zip(R.index, R.itertuples()):
+        pair = tuple(sorted((key(r.f_home), key(r.f_away))))
+        pair = alias.get(pair, pair)
+        if pair not in ids:
+            for p0, (_, _, _, s0) in ids.items():
+                if abs(r.st - s0) <= pd.Timedelta(hours=12) and same_fight(pair, p0):
+                    alias[pair] = pair = p0
+                    break
+        mid, home, away, st = ids.get(pair, (None,) * 4)
+        if mid is None or abs(r.st - st) > pd.Timedelta(days=10):
+            mid, home, away = r.mid, r.f_home, r.f_away
+        ids[pair] = (mid, home, away, r.st)
+        if r.mid != mid:
+            if key(r.f_home) == key(away) or key(r.f_away) == key(home):
+                R.loc[i, ["d1", "d2", "p"]] = [r.d2, r.d1, 1 - r.p]
+            R.loc[i, ["mid", "f_home", "f_away"]] = [mid, home, away]
+    return R
+
+
+def espn_location(d):
+    """Πόλη και χώρα της βραδιάς από το ESPN (ίδια μέρα, αλλιώς ±1)· None αν δεν βρεθεί."""
+    uk = {"England": "UK", "Scotland": "UK", "Wales": "UK", "Northern Ireland": "UK", "United Kingdom": "UK", "United States": "USA"}
+    for dd in (0, 1, -1):
+        ds = (pd.Timestamp(d) + timedelta(days=dd)).strftime("%Y%m%d")
+        try:
+            ev = requests.get(ESPN, params={"dates": ds}, timeout=20).json().get("events", [])
+        except Exception:
+            continue
+        for e in ev:
+            a = ((e.get("competitions") or [{}])[0].get("venue") or {}).get("address") or {}
+            if a.get("city") and a.get("country"):
+                return ", ".join([a["city"]] + ([a["state"]] if a.get("state") else []) + [uk.get(a["country"], a["country"])])
+    return None
+
+
+def event_locations(dates):
+    """Τοποθεσίες από το live_events.csv· όσες λείπουν συμπληρώνονται από το ESPN και γράφονται στο αρχείο."""
+    ev = pd.read_csv(EVENTS)
+    locs = {d: l for d, l in zip(ev.date, ev.location)}
+    near = lambda d: next((locs[k] for k in (d, str((pd.Timestamp(d) + timedelta(days=1)).date()), str((pd.Timestamp(d) - timedelta(days=1)).date())) if k in locs), None)
+    add = []
+    for d in sorted(set(dates)):
+        if near(d) is None:
+            loc = espn_location(d)
+            if loc:
+                locs[d] = loc
+                add.append(dict(date=d, location=loc))
+                print(f"τοποθεσία {d}: {loc} (ESPN)")
+    if add:
+        pd.concat([ev, pd.DataFrame(add)]).sort_values("date").to_csv(EVENTS, index=False)
+    return near
 
 
 def match_names(names, fi, F):
@@ -117,7 +195,7 @@ def diff_table(x):
 
 
 def check(o, D):
-    """Στην τελευταία κριμένη βραδιά με τιμές, τα στοιχεία αυτής της ροής πρέπει να είναι ίδια με των τεστ."""
+    """Στην τελευταία κριμένη βραδιά με τιμές, τα στοιχεία αυτής της ροής πρέπει να είναι ίδια με των τεστ. Επιστρέφει τη μεγαλύτερη διαφορά."""
     last = o[o.date == o.date.max()]
     x = last[["fight_url", "date", "f1", "f2", "location"]].merge(pd.read_csv(DATA / "ufc_features_causal.csv").drop(columns=["date", "event", "f1", "f2"]), on="fight_url").reset_index(drop=True)
     E, _ = diff_table(x)
@@ -126,6 +204,7 @@ def check(o, D):
     print(f"έλεγχος σε {len(last)} αγώνες της {o.date.max()}: μεγαλύτερη διαφορά ανά στοιχείο {np.nanmax(gap):.2e}" + (" ✓" if np.nanmax(gap) < 1e-6 else " ✗"))
     if np.nanmax(gap) >= 1e-6:
         print(pd.Series(gap, index=SIX)[gap >= 1e-6])
+    return float(np.nanmax(gap))
 
 
 def weights(o, D, w, y):
@@ -141,6 +220,11 @@ def main():
     if "--check" in sys.argv:
         return check(o, D)
     B = weights(o, D, w, y)
+    if "--verify" in sys.argv:
+        gap = check(o, D)
+        return print("VERIFY " + json.dumps(dict(w={k: [round(float(b[0]), 4), round(float(b[1]), 4)] for k, b in B.items()}, gap=gap,
+                                                   sherdog=int(pd.read_csv(DATA / "sherdog_fighters.csv").fighter.nunique()),
+                                                   fights=len(pd.read_csv(DATA / "ufc_fights.csv")))))
     print("βάρη (αγορά, μηχανή): " + " · ".join(f"{k} {b[0]:.3f}, {b[1]:.3f}" for k, b in B.items()))
     sd = D[SIX].std().replace(0, 1)
     X = (D[SIX] / sd).fillna(0.0).values
@@ -151,12 +235,11 @@ def main():
     R["evd"] = (R.st - pd.Timedelta(hours=10)).dt.strftime("%Y-%m-%d")
     R = R[R.evd > F.date.max()]
     if R.empty:
-        return print("καμία βραδιά που να μην έχει κριθεί στην καταγραφή")
+        print("καμία βραδιά που να μην έχει κριθεί στην καταγραφή")
+        return refresh(B) if "--refresh" in sys.argv else None
     fi = pd.read_csv(DATA / "ufc_fighters.csv")
     M = match_names(pd.unique(R[["f_home", "f_away"]].values.ravel()), fi, F)
-    ev = pd.read_csv(HERE / "live_events.csv")
-    locs = {d: l for d, l in zip(ev.date, ev.location)}
-    near = lambda d: next((locs[k] for k in (d, str((pd.Timestamp(d) + timedelta(days=1)).date()), str((pd.Timestamp(d) - timedelta(days=1)).date())) if k in locs), None)
+    near = event_locations(R.evd)
     lastrow = R.groupby("mid").tail(1).reset_index(drop=True)
     up = pd.DataFrame({"fight_url": "live:" + lastrow.mid.astype(str), "event": "live", "date": lastrow.evd, "location": lastrow.evd.map(near),
                        "f1": lastrow.f_home.map(lambda n: M[n][0]), "f2": lastrow.f_away.map(lambda n: M[n][0])})
@@ -200,16 +283,121 @@ def main():
         board.append(dict(βραδιά=u.date, έναρξη=L.start[:16], f1=u.f1, f2=u.f2, απ1=round(L.d1, 3), απ2=round(L.d2, 3), όριο=L.limit, αγορά_f1=round(L.p, 3), μηχανή_f1=round(q[i], 3), μίξη_f1=round(m, 3), διαφορά=round(m - L.p, 3),
                           pick=("" if out or abs(m - L.p) < THR else u.f1 if m > L.p else u.f2), σημειώσεις=" · ".join(flags), n1=int(u.f1_n_prev), n2=int(u.f2_n_prev), τιμές=len(h)))
     T = pd.DataFrame(board).sort_values(["βραδιά", "έναρξη"])
+    LIVE.mkdir(parents=True, exist_ok=True)
     T.to_csv(BOARD, index=False)
     print(T.drop(columns=["απ1", "απ2", "έναρξη"]).to_string(index=False))
     if new:
         pd.concat([old, pd.DataFrame(new)], ignore_index=True).to_csv(LEDGER, index=False)
     print(f"\nαγώνες {len(T)} · pick τώρα {(T.pick != '').sum()} · νέες εγγραφές στο ημερολόγιο {len(new)} · πρωτοεμφανιζόμενοι/κομμένοι {T['σημειώσεις'].str.contains('πρωτοεμφ|όνομα').sum()}")
 
+    if new and "--notify" in sys.argv:
+        notify_picks(pd.DataFrame(new), T, x, now)
     if "--refresh" in sys.argv:
-        env = {**os.environ, "PYTHONIOENCODING": "utf8"}
-        for a in (["ufc_build.py", "--download"], ["ufc_features.py", "--causal"], ["sherdog_fetch.py"]):
+        refresh(B)
+
+
+def athens(ts):
+    try:
+        from zoneinfo import ZoneInfo
+        return pd.Timestamp(ts).tz_convert(ZoneInfo("Europe/Athens"))
+    except Exception:
+        return pd.Timestamp(ts) + pd.Timedelta(hours=2)
+
+
+def notify_picks(N, T, x, now):
+    """Ένα μήνυμα στο picks bot με όλα τα νέα picks αυτού του τρεξίματος (ώρες Ελλάδας)."""
+    import notify
+    lines = [f"🥊 UFC — {MODE}", f"νέα picks: {len(N)}", ""]
+    for r in N.itertuples():
+        st, pt = athens(r.έναρξη), athens(r.ώρα_τιμής)
+        cur = T[((T.f1 == r.pick) & (T.f2 == r.αντίπαλος)) | ((T.f2 == r.pick) & (T.f1 == r.αντίπαλος))]
+        late = (now - pd.Timestamp(r.ώρα_τιμής).to_pydatetime()).total_seconds() / 3600
+        lines += [f"✅ {r.pick}  vs {r.αντίπαλος}",
+                  f"   βραδιά {pd.Timestamp(r.έναρξη) - pd.Timedelta(hours=10):%d/%m} · έναρξη ~{st:%d/%m %H:%M} ώρα Ελλάδας (Pinnacle)",
+                  f"   απόδοση Pinnacle {r.απόδοση:.3f} · όριο " + (f"{r.όριο:,.0f}$" if pd.notna(r.όριο) else "—") + f" · τιμή της {pt:%d/%m %H:%M}",
+                  f"   πιθανότητα: αγορά {100 * r.αγορά:.1f}% · μηχανή {100 * r.μηχανή:.1f}% · μίξη {100 * r.μίξη:.1f}% (διαφορά {100 * (r.μίξη - r.αγορά):+.1f} πόντοι)"]
+        if len(cur):
+            c = cur.iloc[0]
+            od = c.απ1 if c.f1 == r.pick else c.απ2
+            lines.append(f"   τώρα: {od:.3f} · " + ("pick ακόμα ✔" if c.pick == r.pick else "ΔΕΝ είναι πια pick στην τωρινή τιμή"))
+        if late > 3:
+            lines.append(f"   ⚠️ γράφτηκε εκ των υστέρων (η τιμή είναι {late:.0f} ώρες πριν)")
+        lines.append("")
+    lines.append("1 μονάδα ανά pick · ισοπαλία = επιστροφή")
+    notify.send("\n".join(lines), channel="picks")
+
+
+def greco_latest():
+    import io
+    E = pd.read_csv(io.StringIO(requests.get(GRECO_EVENTS, timeout=60).text))
+    return pd.to_datetime(E.DATE.str.strip(), errors="coerce").max()
+
+
+def verify():
+    out = subprocess.run([sys.executable, "-W", "ignore", str(HERE / "ufc_live.py"), "--verify"], capture_output=True, text=True, encoding="utf8",
+                         env={**os.environ, "PYTHONIOENCODING": "utf8"})
+    line = [l for l in out.stdout.splitlines() if l.startswith("VERIFY ")]
+    if not line:
+        raise RuntimeError("έλεγχος δεν έτρεξε: " + out.stderr[-800:])
+    return json.loads(line[-1][7:])
+
+
+KEEP = ["raw", "ufc_fighters.csv", "ufc_fights.csv", "ufc_fights_odds.csv", "ufc_features_causal.csv", "ufc_unmatched_bfo.csv",
+        "sherdog_fighters.csv", "sherdog_fights.csv", "sherdog_missing.csv", "sherdog_missing_new.csv"]
+
+
+def refresh(B):
+    """Νέα αποτελέσματα (Greco) + νέοι μαχητές Sherdog, μόνο αν υπάρχει νέα βραδιά. Αν αποτύχει ένας έλεγχος, επαναφέρει τα παλιά αρχεία."""
+    import notify
+    last = pd.read_csv(DATA / "ufc_fights.csv").date.max()
+    g = greco_latest()
+    if not (g > pd.Timestamp(last)):
+        return print(f"ανανέωση: ο Greco δεν έχει νέα βραδιά (τελευταία {g.date()}, εμείς ως {last})")
+    before = verify()
+    bak = Path(tempfile.mkdtemp(prefix="ufc_bak_"))
+    for f in KEEP:
+        p = DATA / f
+        if p.is_dir():
+            shutil.copytree(p, bak / f)
+        elif p.exists():
+            shutil.copy(p, bak / f)
+    env = {**os.environ, "PYTHONIOENCODING": "utf8"}
+    why = []
+    try:
+        for a in (["ufc_build.py", "--download"], ["ufc_features.py", "--causal"], ["sherdog_fetch.py", "--new-only"], ["sherdog_retry.py", "--new"]):
             subprocess.run([sys.executable, "-W", "ignore", str(HERE / a[0]), *a[1:]], check=True, env=env)
+        after = verify()
+        for k in before["w"]:
+            d = max(abs(a - b) for a, b in zip(before["w"][k], after["w"][k]))
+            if d > .03:
+                why.append(f"βάρη {k}: {before['w'][k]} → {after['w'][k]}")
+        if after["sherdog"] < before["sherdog"]:
+            why.append(f"μαχητές Sherdog {before['sherdog']} → {after['sherdog']}")
+        if after["fights"] <= before["fights"]:
+            why.append(f"αγώνες {before['fights']} → {after['fights']} (καμία νέα βραδιά)")
+        if not after["gap"] < 1e-6:
+            why.append(f"--check διαφορά {after['gap']:.2e}")
+    except Exception as e:
+        why.append(f"σφάλμα: {e}")
+    if why:
+        for f in KEEP:
+            p = DATA / f
+            if (bak / f).is_dir():
+                shutil.rmtree(p, ignore_errors=True)
+                shutil.copytree(bak / f, p)
+            elif (bak / f).exists():
+                shutil.copy(bak / f, p)
+        msg = "⚠️ UFC ανανέωση δεδομένων ΑΠΕΤΥΧΕ, κρατήθηκαν τα παλιά:\n" + "\n".join(why)
+        print(msg)
+        notify.send(msg, channel="info")
+        sys.exit(2)
+    newlast = pd.read_csv(DATA / "ufc_fights.csv").date.max()
+    msg = (f"UFC δεδομένα ως {newlast} ✔ · αγώνες +{after['fights'] - before['fights']} · μαχητές Sherdog {after['sherdog']} (+{after['sherdog'] - before['sherdog']})"
+           f" · βάρη νωρίς {after['w']['νωρίς'][0]:.3f}/{after['w']['νωρίς'][1]:.3f}, κλείσιμο {after['w']['κλείσιμο'][0]:.3f}/{after['w']['κλείσιμο'][1]:.3f}")
+    print(msg)
+    (DATA / "REFRESHED").write_text(newlast)
+    if "--notify" in sys.argv:
+        notify.send(msg, channel="info")
 
 
 if __name__ == "__main__":
