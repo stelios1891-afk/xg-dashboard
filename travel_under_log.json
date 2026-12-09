@@ -15480,5 +15480,121 @@
 1.99,
 1.92
 ]
+},
+"5781839": {
+"seen": "2026-12-09T13:31",
+"lg": "Eredivisie",
+"ko": "2026-12-13T13:30",
+"home": "FC Groningen",
+"away": "Feyenoord",
+"T_model": 3.57,
+"ah_first": [
+0.5,
+1.86,
+2.0
+],
+"first": {
+"t": "2026-12-09T13:31",
+"line": 3.25,
+"over": 1.84,
+"under": 2.0
+},
+"trav": [
+{
+"side": "away",
+"team": "Feyenoord",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Viking",
+"eu_t": "2026-12-08T17:45",
+"eu_away": true,
+"km": 784,
+"inzone": true,
+"patt": 1,
+"sup": 0.5,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "04/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "Telstar",
+"km": 156,
+"rest": 7.0
+}
+],
+"scen": "Π✈ → Π🏠",
+"n7": 0,
+"n14": 1,
+"away_streak_before": 1,
+"here": "εντ",
+"trip_now": 156,
+"km14": 311,
+"rest": 8.8,
+"min_rest": 7.0,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "Ajax",
+"km": 0,
+"rest": 4.7
+},
+{
+"d": "05/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "Willem II",
+"km": 54,
+"rest": 6.1
+},
+{
+"d": "08/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Viking",
+"km": 821,
+"rest": 3.1
+}
+],
+"scen": "Π🏠 Π✈ Ε✈ → Π✈",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 2,
+"here": "εκτ",
+"trip_now": 637,
+"km14": 1512,
+"rest": 4.8,
+"min_rest": 3.1,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-09T13:31",
+"line": 3.25,
+"over": 1.84,
+"under": 2.0
+},
+"ah_last": [
+0.5,
+1.86,
+2.0
+]
 }
 }
