@@ -2,23 +2,25 @@ name: ufc-live
 
 # 9/12/2026 (Στελιος: «η διαδικασια ετοιμη και smooth» · ροη στο GitHub, picks στο Telegram picks bot).
 # ΩΡΙΑΙΑ: ufc/ufc_live.py --notify -> νεα picks UFC στο picks bot (ετικετα UFC_MODE: ΠΡΟΒΑ μεχρι την επισημη εναρξη).
-# ΚΑΘΕ ΠΡΩΙ 07:45 ωρα Ελλαδας: + --refresh (μονο αν ο Greco εχει νεα βραδια, με ελεγχους/επαναφορα) + απολογισμος βραδιας στο info bot.
+# ΚΑΘΕ ΠΡΩΙ 07-11 ωρα Ελλαδας (καθε τρεξιμο): + --refresh (μονο αν ο Greco εχει νεα βραδια, με ελεγχους/επαναφορα) + απολογισμος βραδιας στο info bot.
 # Δεδομενα: κλαδι ufc-data (ufc_data.tar.gz, ενα commit που ξαναγραφεται). Ημερολογιο/πινακας: ufc/live/ στο main.
 # Σταματημα: Actions -> ufc-live -> Disable workflow.
 
 on:
-  workflow_run:                  # μετα απο καθε κυκλο της καταγραφης Pinnacle (~ωριαια, αξιοπιστο)
-    workflows: [ufc-pin-log]
-    types: [completed]
-  schedule:
-    - cron: '41 * * * *'         # εφεδρικο ωριαιο
-    - cron: '45 5 * * *'         # πρωινη ανανεωση + απολογισμος
+  # 9/12: το workflow_run ΔΕΝ πυροδοτειται (η καταγραφη ξεκιναει με GITHUB_TOKEN) και το ρολοι του GitHub κοιμαται εδω
+  # → η ufc-pin-log το ζηταει (dispatch) στο τελος καθε κυκλου της (~ωριαια). Το cron μενει ως εφεδρικο.
   workflow_dispatch:
     inputs:
       refresh:
-        description: 'και ανανεωση δεδομενων + απολογισμος (yes/no)'
+        description: 'και ανανεωση δεδομενων + απολογισμος (yes/no/auto)'
         required: false
-        default: 'no'
+        default: 'auto'
+  push:                          # 1ο τρεξιμο αμεσως μετα απο αλλαγη της ροης
+    paths:
+      - '.github/workflows/ufc-live.yml'
+      - 'ufc/ufc_live.py'
+  schedule:
+    - cron: '41 * * * *'         # εφεδρικο ωριαιο
 
 permissions:
   contents: write
@@ -39,13 +41,16 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_INFO_TOKEN: ${{ secrets.TELEGRAM_INFO_TOKEN }}
       TELEGRAM_INFO_CHAT_ID: ${{ secrets.TELEGRAM_INFO_CHAT_ID }}
-      DO_REFRESH: ${{ (github.event_name == 'schedule' && github.event.schedule == '45 5 * * *') || github.event.inputs.refresh == 'yes' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -q pandas numpy requests beautifulsoup4
+      - name: Ανανεωση; (05-09 UTC = 07-11 ωρα Ελλαδας, ή refresh=yes)
+        run: |
+          R="${{ github.event.inputs.refresh }}"; H=$(date -u +%H)
+          if [ "$R" = "yes" ] || { [ "$R" != "no" ] && [ "$H" -ge 5 ] && [ "$H" -lt 9 ]; }; then echo "DO_REFRESH=true" >> "$GITHUB_ENV"; else echo "DO_REFRESH=false" >> "$GITHUB_ENV"; fi
       - name: Data bundle
         run: |
           git fetch -q --depth 1 origin ufc-data

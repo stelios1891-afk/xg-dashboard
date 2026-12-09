@@ -65,3 +65,5 @@ jobs:
         if: always() && (github.event_name != 'workflow_dispatch' || github.event.inputs.chain == 'yes')
         run: |
           curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ufc-pin-log.yml/dispatches" -d '{"ref":"main","inputs":{"chain":"yes"}}' && echo "επομενος κρικος ζητηθηκε" || echo "chain dispatch failed (το cron θα το πιασει)"
+          # 9/12: η ροη picks UFC (ufc-live) μετα απο καθε κυκλο — το workflow_run δεν πυροδοτειται απο runs του GITHUB_TOKEN
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/ufc-live.yml/dispatches" -d '{"ref":"main","inputs":{"refresh":"auto"}}' && echo "ufc-live ζητηθηκε" || echo "ufc-live dispatch failed"
