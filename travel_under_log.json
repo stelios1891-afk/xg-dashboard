@@ -17086,5 +17086,121 @@
 1.96,
 1.94
 ]
+},
+"5881259": {
+"seen": "2026-12-09T18:30",
+"lg": "Bundesliga",
+"ko": "2026-12-13T18:30",
+"home": "Werder Bremen",
+"away": "Bayer Leverkusen",
+"T_model": 3.57,
+"ah_first": [
+0.5,
+2.03,
+1.89
+],
+"first": {
+"t": "2026-12-09T18:30",
+"line": 3.5,
+"over": 1.95,
+"under": 1.94
+},
+"trav": [
+{
+"side": "away",
+"team": "Bayer Leverkusen",
+"eu_comp": "EuropaLeague",
+"eu_at": "Bayer Leverkusen",
+"eu_t": "2026-12-10T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 0.5,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "05/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Bundesliga",
+"opp": "Eintracht Frankfurt",
+"km": 334,
+"rest": 7.9
+}
+],
+"scen": "Π✈ → Π🏠",
+"n7": 0,
+"n14": 1,
+"away_streak_before": 1,
+"here": "εντ",
+"trip_now": 334,
+"km14": 667,
+"rest": 8.0,
+"min_rest": 7.9,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Bundesliga",
+"opp": "Borussia Dortmund",
+"km": 890,
+"rest": 3.0
+},
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Bundesliga",
+"opp": "Borussia Mönchengladbach",
+"km": 59,
+"rest": 5.8
+},
+{
+"d": "10/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "EuropaLeague",
+"opp": "Beşiktaş",
+"km": 0,
+"rest": 5.2
+}
+],
+"scen": "Π✈ Π🏠 Ε🏠 → Π✈",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 258,
+"km14": 1207,
+"rest": 2.9,
+"min_rest": 2.9,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-09T18:30",
+"line": 3.5,
+"over": 1.95,
+"under": 1.94
+},
+"ah_last": [
+0.5,
+2.03,
+1.89
+]
 }
 }
