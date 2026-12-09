@@ -16369,5 +16369,153 @@
 2.11,
 1.8
 ]
+},
+"5781831": {
+"seen": "2026-12-09T15:48",
+"lg": "Eredivisie",
+"ko": "2026-12-13T15:45",
+"home": "AZ Alkmaar",
+"away": "NEC Nijmegen",
+"T_model": 3.17,
+"ah_first": [
+-1.0,
+2.04,
+1.83
+],
+"first": {
+"t": "2026-12-09T15:48",
+"line": 3.5,
+"over": 1.95,
+"under": 1.88
+},
+"trav": [
+{
+"side": "home",
+"team": "AZ Alkmaar",
+"eu_comp": "EuropaLeague",
+"eu_at": "AZ Alkmaar",
+"eu_t": "2026-12-10T17:45",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 1.0,
+"cat": "δυνατη",
+"focus": false
+},
+{
+"side": "away",
+"team": "NEC Nijmegen",
+"eu_comp": "EuropaLeague",
+"eu_at": "Ararat Armenia",
+"eu_t": "2026-12-10T17:45",
+"eu_away": true,
+"km": 3211,
+"inzone": true,
+"patt": 1,
+"sup": -1.0,
+"cat": "γηινη",
+"focus": true
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "PEC Zwolle",
+"km": 636,
+"rest": 2.8
+},
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "PSV Eindhoven",
+"km": 94,
+"rest": 6.1
+},
+{
+"d": "10/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "EuropaLeague",
+"opp": "Sturm Graz",
+"km": 0,
+"rest": 4.9
+}
+],
+"scen": "Π✈ Π🏠 Ε🏠 → Π🏠",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εντ",
+"trip_now": 0,
+"km14": 729,
+"rest": 2.9,
+"min_rest": 2.8,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "FC Twente",
+"km": 0,
+"rest": 3.0
+},
+{
+"d": "05/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "Sparta Rotterdam",
+"km": 97,
+"rest": 5.9
+},
+{
+"d": "10/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "EuropaLeague",
+"opp": "Ararat Armenia",
+"km": 3308,
+"rest": 5.0
+}
+],
+"scen": "Π🏠 Π✈ Ε✈ → Π✈",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 2,
+"here": "εκτ",
+"trip_now": 3297,
+"km14": 6702,
+"rest": 2.9,
+"min_rest": 2.9,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-09T15:48",
+"line": 3.5,
+"over": 1.95,
+"under": 1.88
+},
+"ah_last": [
+-1.0,
+2.04,
+1.83
+]
 }
 }
