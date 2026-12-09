@@ -2,12 +2,15 @@
 
 1 μονάδα ανά bet. Ισοπαλία / no contest = επιστροφή (0). CLV = απόδοση που πήραμε / απόδοση κλεισίματος − 1 (με γκανιότα).
 Ακύρωση (9/12): αν ο Greco έχει αποτελέσματα της βραδιάς αλλά όχι αυτόν τον αγώνα -> «ακυρώθηκε», επιστροφή (Pinto-Spivac 5/12).
+Τεστ 21 μέρος 2 (9/12): «Χ κερδίζει με κριτές» από ufc/live/ufc_dec_log.csv — είσοδος 1η τιμή μετά το pick, κλείσιμο τελευταία πριν την έναρξη,
+διάμεση βιβλίων· μετράνε picks γραμμένα από 9/12/2026, κρίση στα 150 (ROI > 0 ΚΑΙ CLV > 0).
 Χρήση: python ufc_settle.py [--recap]   (θέλει UFC_DATA)
   --recap  στέλνει στο info bot τον απολογισμό κάθε βραδιάς που κρίθηκε και δεν έχει σταλεί ακόμα (ufc/live/ufc_settle_state.json)
 """
 import io
 import json
 import sys
+from datetime import datetime, timezone
 
 import pandas as pd
 import requests
@@ -15,9 +18,12 @@ import requests
 sys.stdout.reconfigure(encoding="utf-8")
 from t2_age_repl import DATA  # noqa: E402
 from ufc_build import key  # noqa: E402
-from ufc_live import LEDGER, LIVE, pin_rows  # noqa: E402
+from ufc_live import LEDGER, LIVE, MODE, pin_rows  # noqa: E402
 import notify  # noqa: E402
 
+STATE = LIVE / "ufc_settle_state.json"
+DECLOG = LIVE / "ufc_dec_log.csv"
+DEC_FROM, DEC_N = "2026-12-09", 150
 GRECO = "https://raw.githubusercontent.com/Greco1899/scrape_ufc_stats/main/"
 
 
@@ -40,6 +46,7 @@ def results():
 
 def main():
     L = pd.read_csv(LEDGER)
+    DL = pd.read_csv(DECLOG) if DECLOG.exists() else pd.DataFrame(columns=["ts", "mid", "διάμεση", "καλύτερη"])
     P = pin_rows()
     res, days = results()
     rows = []
@@ -67,9 +74,18 @@ def main():
         else:
             won = key(found[0]) == key(r.pick)
             x, out = (r.απόδοση - 1 if won else -1.0), ("W" if won else "L") + f" {found[2]} γ{found[3]}"
+        # «με κριτές» (τεστ 21 μέρος 2)
+        dl = DL[(DL.mid == r.mid) & (pd.to_datetime(DL.ts, utc=True) < st)].sort_values("ts")
+        d_in = d_cl = d_x = None
+        if len(dl) and str(r.γράφτηκε) >= DEC_FROM:
+            d_in, d_cl = float(dl.διάμεση.iloc[0]), float(dl.διάμεση.iloc[-1])
+            if x is not None:
+                d_x = 0.0 if x == 0 else (d_in - 1 if (x > 0 and str(found[2]).startswith("Decision")) else -1.0)
         rows.append(dict(βραδιά=str((st - pd.Timedelta(hours=8)).date()), pick=r.pick, αντίπαλος=r.αντίπαλος, πήραμε=r.απόδοση,
                          κλείσιμο=(round(cl, 3) if cl else None), τιμή="τρέχουσα" if live else "κλείσιμο", CLV=round(100 * (r.απόδοση / cl - 1), 1) if cl else None,
-                         αποτέλεσμα=out, μονάδες=None if x is None else round(x, 2)))
+                         αποτέλεσμα=out, μονάδες=None if x is None else round(x, 2),
+                         κριτές_πήραμε=d_in, κριτές_κλείσιμο=d_cl, κριτές_CLV=round(100 * (d_in / d_cl - 1), 1) if d_in else None,
+                         κριτές_μονάδες=None if d_x is None else round(d_x, 2)))
     T = pd.DataFrame(rows)
     pd.set_option("display.width", 250)
     print(T.to_string(index=False))
@@ -77,6 +93,38 @@ def main():
     print("\nανά βραδιά (κριμένα):")
     print(done.groupby("βραδιά").agg(bets=("μονάδες", "size"), μονάδες=("μονάδες", "sum"), CLV=("CLV", "mean")).round(2).to_string())
     print(f"\nσύνολο: {len(done)} bets · {done.μονάδες.sum():+.2f} μονάδες ({100 * done.μονάδες.mean():+.1f}%) · CLV μέσο {done.CLV.mean():+.1f}%")
+    dd = T[T.κριτές_μονάδες.notna()]
+    print(f"\n«με κριτές» (τεστ 21 μέρος 2, από {DEC_FROM}): {len(dd)}/{DEC_N} κριμένα · {dd.κριτές_μονάδες.sum():+.2f} μονάδες"
+          + (f" ({100 * dd.κριτές_μονάδες.mean():+.1f}%) · CLV μέσο {dd.κριτές_CLV.mean():+.1f}%" if len(dd) else ""))
+    if "--recap" in sys.argv:
+        recap(T)
+
+
+def recap(T):
+    """Info bot: απολογισμός κάθε βραδιάς που κρίθηκε ΟΛΗ και δεν έχει σταλεί (κατάσταση: ufc/live/ufc_settle_state.json)."""
+    st = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"sent": []}
+    done_all = T[T.μονάδες.notna()]
+    for ev, g in T.groupby("βραδιά"):
+        if ev in st["sent"] or g.μονάδες.isna().any():
+            continue
+        lines = [f"🥊 UFC — απολογισμός βραδιάς {pd.Timestamp(ev):%d/%m} · {MODE}"]
+        for r in g.itertuples():
+            lines.append(f"{'✅' if r.μονάδες > 0 else '❌' if r.μονάδες < 0 else '↩️'} {r.pick} vs {r.αντίπαλος} @{r.πήραμε:.3f} · {r.αποτέλεσμα} · "
+                         f"{r.μονάδες:+.2f}μ" + (f" · CLV {r.CLV:+.1f}%" if pd.notna(r.CLV) else ""))
+            if pd.notna(r.κριτές_μονάδες):
+                lines.append(f"     «με κριτές» @{r.κριτές_πήραμε:.2f} → {r.κριτές_μονάδες:+.2f}μ" + (f" · CLV {r.κριτές_CLV:+.1f}%" if pd.notna(r.κριτές_CLV) else ""))
+        lines.append(f"βραδιά: {len(g)} bets · {g.μονάδες.sum():+.2f} μονάδες · CLV μέσο {g.CLV.mean():+.1f}%")
+        upto = done_all[done_all.βραδιά <= ev]
+        lines.append(f"σύνολο πρόβας ως εδώ: {len(upto)} bets · {upto.μονάδες.sum():+.2f}μ ({100 * upto.μονάδες.mean():+.1f}%) · CLV {upto.CLV.mean():+.1f}%")
+        dd = T[(T.βραδιά <= ev) & T.κριτές_μονάδες.notna()]
+        if len(dd):
+            lines.append(f"«με κριτές» (τεστ, όχι bet): {len(dd)}/{DEC_N} · {dd.κριτές_μονάδες.sum():+.2f}μ · CLV {dd.κριτές_CLV.mean():+.1f}%")
+        msg = "\n".join(lines)
+        if notify.send(msg, channel="info"):
+            st["sent"].append(ev)
+            STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+        else:
+            print(msg)
 
 
 if __name__ == "__main__":
