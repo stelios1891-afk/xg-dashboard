@@ -6,7 +6,7 @@
   · ωρα καταγραφης t (δεν αλλαζει ποτε — το αρχειο ΜΟΝΟ μεγαλωνει, καμια συμπληρωση εκ των υστερων)
   · ταυτοτητα προδιαγραφης (spec_id) και, ανα μηχανη, ταυτοτητα χτισιματος λιστας (list_build) + ωρα χτισιματος προβλεψεων (gen)
   · τιμες αγορας εκεινης της στιγμης
-  · προβλεψη καθε μηχανης: live · new · new_sl · new_ins — ή ok=false + ΑΙΤΙΑ οταν μια μηχανη δεν εχει προβλεψη
+  · προβλεψη καθε μηχανης: live · new · new_sl · new_ins · new_k116 (παραλλαγη απο 9/12/2026) — ή ok=false + ΑΙΤΙΑ οταν μια μηχανη δεν εχει προβλεψη
   · τα picks καθε μηχανης με τους ΙΔΙΟΥΣ κανονες & κατωφλια: τρεχει ΑΥΤΟΥΣΙΟΣ ο κωδικας του euro_shadow_scan.main() πανω στις προβλεψεις της
     (σε προσωρινο φακελο), και η εισοδος στο «ημερολογιο» της μηχανης με τον ΙΔΙΟ κανονα του euro_picks_ledger.entries() (πρωτη εμφανιση ≤72ω / ≤168ω UCL)
 Τιμη κλεισιματος & αποτελεσμα ΔΕΝ γραφονται εδω: τα διαβαζει το euro_parallel_eval.py απο τα αρχεια του scanner (euro_odds_hist.jsonl, europe_fixtures_2627.json).
@@ -19,7 +19,7 @@ except Exception: pass
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT)
 P = lambda f: os.path.join(ROOT, f)
 OUT_F, ST_F = P('euro_parallel.jsonl'), P('euro_parallel_state.json')
-ENGINES = ['live', 'new', 'new_sl', 'new_ins']
+ENGINES = ['live', 'new', 'new_sl', 'new_ins', 'new_k116']      # new_k116: νεα παραλλαγη 9/12/2026 (βραδυ) — ιδια με new αλλα κ 1.16
 PROJ = {'live': ('euro_projections.json', 'euro_projections_uel80.json')}
 PROJ.update({e: (f'euro_parallel_proj_{e}.json', f'euro_parallel_proj_{e}_uel80.json') for e in ENGINES[1:]})
 STALE_H = 6.0          # προβλεψεις παραλληλης μηχανης παλιοτερες απο της live κατα >6ω = η αλυσιδα της δεν ετρεξε → «χωρις προβλεψη» (αιτια: μπαγιατικη)

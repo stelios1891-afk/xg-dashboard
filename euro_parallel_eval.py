@@ -22,8 +22,8 @@ try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, 'dashboard'))
 P = lambda f: os.path.join(ROOT, f)
-ENGINES = ['live', 'new', 'new_sl', 'new_ins']
-LAB = {'live': 'live (σημερινη)', 'new': 'νεα λιστα + κ κανονα', 'new_sl': 'νεα + ÷ s_L', 'new_ins': 'νεα + ενημερωση καθε Δευτερα'}
+ENGINES = ['live', 'new', 'new_sl', 'new_ins', 'new_k116']
+LAB = {'live': 'live (σημερινη)', 'new': 'νεα λιστα + κ κανονα', 'new_sl': 'νεα + ÷ s_L', 'new_ins': 'νεα + ενημερωση καθε Δευτερα', 'new_k116': 'νεα λιστα + κ 1.16 (απο 9/12)'}
 COMP = {'ChampionsLeague': 'UCL', 'EuropaLeague': 'UEL', 'ConferenceLeague': 'UECL'}
 UTC = dt.timezone.utc
 SAME_RUN_H, FRESH_H = 3.0, 36.0
@@ -160,11 +160,13 @@ def main():
             cells.append(f'{len(v):3d} · {ms(c)}'.ljust(24))
         print(f'   {lb:44s} │ ' + ' │ '.join(cells))
     # ---- picks που ΔΙΑΦΕΡΟΥΝ απο τη live (εκει κρινεται η αλλαγη)
-    print('\nPICKS ΠΟΥ ΔΙΑΦΕΡΟΥΝ ΑΠΟ ΤΗ LIVE (κανονικα): μονο στη μηχανη / μονο στη live — n · CLV %')
+    # (προσθηκη 9/12/2026 βραδυ, πριν το πρωτο ματς: χωριστη μετρηση κοινα / μονο live / μονο παραλλαγη, για ΚΑΘΕ παραλλαγη εναντι της live)
+    print('\nΚΑΘΕ ΠΑΡΑΛΛΑΓΗ ΕΝΑΝΤΙ ΤΗΣ LIVE (κανονικα picks, ματς που μετρανε): n · CLV % · μοναδες 90′ (ποσα με αποτελεσμα)')
+    def _grp(v):
+        c = [t['clv'] for t in v if t['clv'] is not None]; pp = [t['pnl'] for t in v if t['pnl'] is not None]; return f'{len(v):3d} · {ms(c)} · {sum(pp):+6.2f} ({len(pp)})'
     for e in ENGINES[1:]:
         A = {t['key']: t for t in T.get(e, []) if not t['shadow']}; L = {t['key']: t for t in T.get('live', []) if not t['shadow']}
-        a = [A[k]['clv'] for k in A if k not in L and A[k]['clv'] is not None]; b = [L[k]['clv'] for k in L if k not in A and L[k]['clv'] is not None]
-        print(f'   {LAB[e]:30s} │ μονο στη μηχανη {len([k for k in A if k not in L]):3d} · {ms(a)} │ μονο στη live {len([k for k in L if k not in A]):3d} · {ms(b)}')
+        print(f'   {LAB[e]:30s} │ ΚΟΙΝΑ (τιμη παραλλαγης) {_grp([A[k] for k in A if k in L])} │ ΚΟΙΝΑ (τιμη live) {_grp([L[k] for k in L if k in A])} │ ΜΟΝΟ ΠΑΡΑΛΛΑΓΗ {_grp([A[k] for k in A if k not in L])} │ ΜΟΝΟ LIVE {_grp([L[k] for k in L if k not in A])}')
     print('\nΧΩΡΙΣΤΑ (δεν μπαινουν στα παραπανω / υποσυνολο): κανονικα picks n · CLV %')
     for e in ENGINES:
         a = [t for t in TS.get(e, []) if not t['shadow']]; u = [t for t in T.get(e, []) if not t['shadow'] and t['unt']]
