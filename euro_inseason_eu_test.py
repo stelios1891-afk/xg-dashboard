@@ -225,7 +225,9 @@ class GEngine(Engine):
                 else:
                     d = json.load(open(path, encoding='utf-8'))
                     rows = []
-                    any_shots = any(m['shots'] for m in d.values())
+                    _pl = [m for m in d.values() if m['hs'] is not None and m['as'] is not None]
+                    _ns = sum(1 for m in _pl if m['shots'])
+                    any_shots = _ns > 0 and _ns >= 0.5 * len(_pl)   # 9/12/2026: σεζον με σουτ σε <50% των ματς διαβαζεται απο γκολ (GreeceSL 2425 ειχε 6/236)
                     goal_only = not any_shots
                     if goal_only:
                         self.GOAL_ONLY.add(key)
