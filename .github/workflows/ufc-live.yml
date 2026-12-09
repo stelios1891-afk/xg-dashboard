@@ -61,6 +61,8 @@ jobs:
           if [ "$DO_REFRESH" = "true" ]; then python ufc/ufc_live.py --notify --refresh; else python ufc/ufc_live.py --notify; fi
       - name: Τιμες «με κριτες» για τα picks (τεστ 21 μερος 2 · BestFightOdds)
         run: cd ufc && python ufc_dec_log.py || echo "καταγραφη «με κριτες» απετυχε, συνεχιζω"
+      - name: Πινακας ανοιγματος & οριων Pinnacle (9/12)
+        run: cd ufc && python ufc_limits_timeline.py > /dev/null || echo "πινακας οριων απετυχε, συνεχιζω"
       - name: Νεο πακετο δεδομενων (μονο μετα απο επιτυχη ανανεωση)
         if: env.DO_REFRESH == 'true'
         run: |
@@ -80,7 +82,7 @@ jobs:
         run: |
           git config user.name "ufc-live-bot"
           git config user.email "actions@github.com"
-          for f in ufc/live/ufc_live_ledger.csv ufc/live/ufc_live_board.csv ufc/live/ufc_settle_state.json ufc/live/ufc_dec_log.csv ufc/live/bfo_event_dates.json ufc/live_events.csv; do [ -e "$f" ] && git add -f "$f"; done   # ενα-ενα (αρχειο που λειπει ακυρωνε ολο το add)
+          for f in ufc/live/ufc_live_ledger.csv ufc/live/ufc_live_board.csv ufc/live/ufc_settle_state.json ufc/live/ufc_dec_log.csv ufc/live/bfo_event_dates.json ufc/live/ufc_limits_timeline.txt ufc/live_events.csv; do [ -e "$f" ] && git add -f "$f"; done   # ενα-ενα (αρχειο που λειπει ακυρωνε ολο το add)
           git diff --cached --quiet && exit 0
           git commit -q -m "ufc live [skip ci]"
           for i in 1 2 3 4 5; do
