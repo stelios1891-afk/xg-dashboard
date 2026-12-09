@@ -51,7 +51,7 @@ if PAR_ENGINE:
     _pe = _ps['engines'][PAR_ENGINE]
     _pl = json.load(open(_pe['list'], encoding='utf-8'))
     PAR = dict(engine=PAR_ENGINE, spec_id=_ps['spec_id'], list_build=_pl['build_id'], list={k: float(v) for k, v in _pl['list'].items()},
-               kappa=float(_pe['kappa']), sl=({k: float(v) for k, v in _ps['sl'].items()} if _pe.get('sl') else None))
+               kappa=float(_pe['kappa']), m8=_ps['m8_coef'], sl=({k: float(v) for k, v in _ps['sl'].items()} if _pe.get('sl') else None))
     print(f"ΠΑΡΑΛΛΗΛΗ ΜΗΧΑΝΗ {PAR_ENGINE}: προδιαγραφη {PAR['spec_id']} · λιστα {PAR['list_build']} · κ {PAR['kappa']} · s_L {'ναι' if PAR['sl'] else 'οχι'}")
 import euro_engine as EE
 from euro_engine import (Engine, team_xg_raw, kodt, EU_SEASONS, EU_EVAL,
@@ -705,6 +705,8 @@ try:
     M8C = [float(x) for x in _m8.get('coef_by_blend', {}).get(_bk, _m8['coef'])]; W_IN = float(_m8.get('w_in', 0.5))
 except Exception:
     M8C = None; W_IN = 0.5
+if PAR and M8C is not None:
+    M8C = [float(x) for x in PAR['m8'][f'{picks.blend_at(None):.1f}']]   # παραλληλο: συντελεστες Μ8 ταιριασμενοι πανω στη ΝΕΑ λιστα (οπως το ακριβες ξανατρεξιμο), οχι του live αρχειου
 INS_ENABLED = os.environ.get('EURO_INSEASON', '1') != '0' and M8C is not None and os.path.exists('data_Europe_2627.json')
 _orig_side_state = eng.side_state
 _orig_rating_of = eng.rating_of

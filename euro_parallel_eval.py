@@ -7,6 +7,10 @@
   · κλεισιμο = τελευταια καταγραφη του euro_odds_hist.jsonl πριν τη σεντρα (ιδιο με το Pick History)
   · CLV % = απλη μεθοδος του Pick History (dashboard/ledger_view._intl_close): τιμη μας / τιμη κλεισιματος της ιδιας πλευρας − 1, με το περιθωριο·
     αν η γραμμη εκλεισε αλλου, το κλεισιμο μεταφραζεται στη δικη μας γραμμη (≈)
+  · ΦΡΕΣΚΑΔΑ (9/12/2026, πριν το πρωτο ματς): ενα ματς μετραει ΜΟΝΟ αν στην τελευταια καταγραφη πριν τη σεντρα ΟΛΕΣ οι μηχανες εχουν προβλεψη ΚΑΙ
+    ειτε ολες ειναι απο το ιδιο τρεξιμο (ωρες υπολογισμου σε αποσταση ≤3ω μεταξυ τους) ειτε καθεμια υπολογιστηκε μεσα στις 36ω πριν τη σεντρα.
+    Αλλιως το ματς ΒΓΑΙΝΕΙ ΓΙΑ ΟΛΕΣ τις μηχανες και μετριεται χωριστα ως «μπαγιατικο».
+  · ματς με ομαδα απο τις 5 λιγκες με ατεσταριστη τιμη λιστας (untested_lg) φαινονται και χωριστα
   · δευτερευοντα (ΔΕΝ αποφασιζουν): μοναδες κερδους στο 90′ (σκορ απο europe_fixtures_2627.json), ποσα picks κοινα με τη live
 Τιποτα δεν γραφεται πισω στο αρχειο καταγραφης.
 
@@ -22,6 +26,7 @@ ENGINES = ['live', 'new', 'new_sl', 'new_ins']
 LAB = {'live': 'live (σημερινη)', 'new': 'νεα λιστα + κ κανονα', 'new_sl': 'νεα + ÷ s_L', 'new_ins': 'νεα + ενημερωση καθε Δευτερα'}
 COMP = {'ChampionsLeague': 'UCL', 'EuropaLeague': 'UEL', 'ConferenceLeague': 'UECL'}
 UTC = dt.timezone.utc
+SAME_RUN_H, FRESH_H = 3.0, 36.0
 
 
 def _dt(s):
@@ -79,8 +84,24 @@ def main():
                 ent[e].setdefault(x['key'], dict(x, t=r['t']))          # πρωτη εισοδος ανα κλειδι
     now = dt.datetime.now(UTC)
     played = {m for m, r in mids.items() if _dt(r['ko']) < now}
+    # ---- φρεσκαδα: κρινεται στην ΤΕΛΕΥΤΑΙΑ καταγραφη πριν τη σεντρα (mids[m] = τελευταια γραμμη του ματς)
+    stale = {}
+    for m, r in mids.items():
+        ko = _dt(r['ko']); g = [(r.get('eng') or {}).get(e) or {} for e in ENGINES]
+        if not all(x.get('ok') for x in g):
+            stale[m] = 'μηχανη χωρις προβλεψη: ' + ', '.join(e for e, x in zip(ENGINES, g) if not x.get('ok')); continue
+        ts = [_dt(x.get('gen')) for x in g]
+        if any(t is None for t in ts): stale[m] = 'χωρις ωρα υπολογισμου'; continue
+        same = (max(ts) - min(ts)).total_seconds() <= SAME_RUN_H * 3600; fresh = all((ko - t).total_seconds() <= FRESH_H * 3600 for t in ts)
+        if not (same or fresh): stale[m] = 'προβλεψεις απο διαφορετικο τρεξιμο και παλιοτερες απο 36ω'
+    unt = {m for m, r in mids.items() if r.get('untested_lg')}
     print('=' * 150); print(f'ΠΑΡΑΛΛΗΛΟ ΤΡΕΞΙΜΟ ΕΥΡΩΠΑΪΚΩΝ — αξιολογηση (προδιαγραφη {", ".join(sorted(str(s) for s in specs))})' + (f' · ματς απο {sys.argv[1]}' if since else '')); print('=' * 150)
     print(f'ματς που καταγραφηκαν πριν τη σεντρα: {len(mids)} ({len(played)} εχουν παιχτει) · γραμμες καταγραφης: {len(rows)}')
+    _why = {}
+    for m in stale:
+        if m in played: _why[stale[m]] = _why.get(stale[m], 0) + 1
+    print(f'ΦΡΕΣΚΑΔΑ: απο τα {len(played)} παιγμενα ματς ΜΕΤΡΑΝΕ {len([m for m in played if m not in stale])} · «ΜΠΑΓΙΑΤΙΚΑ» (εκτος για ολες τις μηχανες) {len([m for m in played if m in stale])}' + (' → ' + ' · '.join(f'{k}: {v}' for k, v in sorted(_why.items(), key=lambda kv: -kv[1])) if _why else '')
+          + f' · ματς με ομαδα απο ατεσταριστη λιγκα: {len(unt & played)}')
     for e in ENGINES:
         only_bad = [m for m in noeng[e] if m not in okeng[e]]
         why = {}
@@ -103,8 +124,8 @@ def main():
                         a, b = str(m['score']).replace(' ', '').split('-'); score[str(m['mid'])] = (int(a), int(b))
                     except Exception: pass
     except Exception: pass
-    # ---- ανα μηχανη & κανονα
-    T = {}
+    # ---- ανα μηχανη & κανονα (T = ματς που μετρανε · TS = μπαγιατικα, χωριστα)
+    T = {}; TS = {}
     for e in ENGINES:
         for k, x in ent[e].items():
             mid = str(x['mid'])
@@ -120,7 +141,7 @@ def main():
                 hs, as_ = score[mid]
                 pnl = (intl_pricing.settle_over(hs + as_, r['hcap'], r['odds']) if x.get('mkt') == 'OVER' else intl_pricing.settle_under(hs + as_, r['hcap'], r['odds']) if x.get('mkt') == 'UNDER'
                        else picks.settle(hs - as_, r['side'], r['hcap'], r['odds']))
-            T.setdefault(e, []).append(dict(key=k, lab=rule_label(x), shadow=bool(x.get('no_play')), clv=clv, pnl=pnl, edge=x.get('edge'), hb=x.get('hours_before')))
+            (TS if mid in stale else T).setdefault(e, []).append(dict(key=k, mid=mid, lab=rule_label(x), shadow=bool(x.get('no_play')), clv=clv, pnl=pnl, edge=x.get('edge'), hb=x.get('hours_before'), unt=mid in unt))
     print('\nΤΙΜΗ ΕΝΑΝΤΙ ΚΛΕΙΣΙΜΑΤΟΣ (CLV % απλη μεθοδος, μεσος ±τυπικο σφαλμα · + = πηραμε καλυτερη τιμη απο το κλεισιμο) — μονο ματς που εχουν παιχτει')
     print(f'   {"μηχανη":30s} │ ΚΑΝΟΝΙΚΑ picks: n · CLV %        · νικες vs κλεισιμο · μοναδες 90′ │ ΣΚΙΕΣ: n · CLV %        │ κοινα με live (κανονικα)')
     liveK = {t['key'] for t in T.get('live', []) if not t['shadow']}
@@ -144,6 +165,10 @@ def main():
         A = {t['key']: t for t in T.get(e, []) if not t['shadow']}; L = {t['key']: t for t in T.get('live', []) if not t['shadow']}
         a = [A[k]['clv'] for k in A if k not in L and A[k]['clv'] is not None]; b = [L[k]['clv'] for k in L if k not in A and L[k]['clv'] is not None]
         print(f'   {LAB[e]:30s} │ μονο στη μηχανη {len([k for k in A if k not in L]):3d} · {ms(a)} │ μονο στη live {len([k for k in L if k not in A]):3d} · {ms(b)}')
+    print('\nΧΩΡΙΣΤΑ (δεν μπαινουν στα παραπανω / υποσυνολο): κανονικα picks n · CLV %')
+    for e in ENGINES:
+        a = [t for t in TS.get(e, []) if not t['shadow']]; u = [t for t in T.get(e, []) if not t['shadow'] and t['unt']]
+        print(f'   {LAB[e]:30s} │ ΜΠΑΓΙΑΤΙΚΑ ματς (εκτος): {len(a):3d} · {ms([t["clv"] for t in a if t["clv"] is not None])} │ ματς με ατεσταριστη λιγκα (μεσα στα παραπανω): {len(u):3d} · {ms([t["clv"] for t in u if t["clv"] is not None])}')
     print('ΤΕΛΟΣ')
 
 

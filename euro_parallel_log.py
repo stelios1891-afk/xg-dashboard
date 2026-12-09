@@ -117,12 +117,17 @@ def load_state():
 
 
 def main():
+    try:
+        if not json.load(open(P('euro_parallel_switch.json'), encoding='utf-8')).get('enabled', False):
+            print('euro parallel: ΚΛΕΙΣΤΟ (euro_parallel_switch.json) — τιποτα'); return
+    except Exception as ex:
+        print(f'euro parallel: δεν διαβαζεται ο διακοπτης ({type(ex).__name__}) — τιποτα'); return
     import euro_picks_ledger as EPL
     now = dt.datetime.now(UTC)
     try:
-        spec_id = json.load(open(P('euro_parallel_spec.json'), encoding='utf-8'))['spec_id']
+        _sp = json.load(open(P('euro_parallel_spec.json'), encoding='utf-8')); spec_id = _sp['spec_id']; UNT = set(_sp.get('untested_leagues') or [])
     except Exception:
-        spec_id = None
+        spec_id = None; UNT = set()
     odds_f = P('euro_odds_latest.json')
     try:
         O = json.load(open(odds_f, encoding='utf-8')).get('odds', {})
@@ -163,6 +168,9 @@ def main():
                        home=m0.get('home'), away=m0.get('away'), hid=m0.get('hid'), aid=m0.get('aid'), hb=round((ko - now).total_seconds() / 3600, 1),
                        mkt={k: mk.get(k) for k in ('line', 'oh', 'oa', 'tl', 'to', 'tu', 'when')}, eng={}, picks={}, entries={})
             sig = [mk.get(k) for k in ('line', 'oh', 'oa', 'tl', 'to', 'tu')]
+            _lgs = {(ENG[e].get('main') or {}).get(mid, {}).get(k) for e in ENGINES for k in ('lg_h', 'lg_a')} & UNT
+            if _lgs:
+                rec['untested_lg'] = sorted(_lgs)      # ομαδα απο λιγκα με τιμη λιστας που ΔΕΝ εχει ελεγχθει σε backtest
             for e in ENGINES:
                 E = ENG[e]
                 if not E.get('ok'):
