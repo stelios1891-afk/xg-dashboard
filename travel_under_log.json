@@ -15239,5 +15239,121 @@
 1.98,
 1.83
 ]
+},
+"5749785": {
+"seen": "2026-12-09T11:35",
+"lg": "SerieA",
+"ko": "2026-12-13T11:30",
+"home": "Lazio",
+"away": "Roma",
+"T_model": 2.58,
+"ah_first": [
+0.5,
+1.85,
+2.07
+],
+"first": {
+"t": "2026-12-09T11:35",
+"line": 3.0,
+"over": 1.97,
+"under": 1.92
+},
+"trav": [
+{
+"side": "away",
+"team": "Roma",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Roma",
+"eu_t": "2026-12-08T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 0.5,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "06/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Atalanta",
+"km": 519,
+"rest": 7.9
+}
+],
+"scen": "Π🏠 → Π🏠",
+"n7": 1,
+"n14": 1,
+"away_streak_before": 0,
+"here": "εντ",
+"trip_now": 0,
+"km14": 519,
+"rest": 6.9,
+"min_rest": 6.9,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Monza",
+"km": 1105,
+"rest": 3.9
+},
+{
+"d": "04/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Bologna",
+"km": 299,
+"rest": 5.1
+},
+{
+"d": "08/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Sporting CP",
+"km": 299,
+"rest": 4.0
+}
+],
+"scen": "Π🏠 Π✈ Ε🏠 → Π✈",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 0,
+"km14": 1703,
+"rest": 4.6,
+"min_rest": 3.9,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-09T11:35",
+"line": 3.0,
+"over": 1.97,
+"under": 1.92
+},
+"ah_last": [
+0.5,
+1.85,
+2.07
+]
 }
 }
