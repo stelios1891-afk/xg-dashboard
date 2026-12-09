@@ -16665,5 +16665,269 @@
 1.86,
 2.05
 ]
+},
+"5795557": {
+"seen": "2026-12-09T16:35",
+"lg": "EPL",
+"ko": "2026-12-13T16:30",
+"home": "Coventry City",
+"away": "Aston Villa",
+"T_model": 2.97,
+"ah_first": [
+0.5,
+1.87,
+2.04
+],
+"first": {
+"t": "2026-12-09T16:35",
+"line": 3.0,
+"over": 2.05,
+"under": 1.83
+},
+"trav": [
+{
+"side": "away",
+"team": "Aston Villa",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Aston Villa",
+"eu_t": "2026-12-08T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 0.5,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "01/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Ipswich Town",
+"km": 148,
+"rest": 3.2
+},
+{
+"d": "05/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Manchester United",
+"km": 125,
+"rest": 3.8
+}
+],
+"scen": "Π🏠 Π✈ → Π🏠",
+"n7": 0,
+"n14": 2,
+"away_streak_before": 1,
+"here": "εντ",
+"trip_now": 125,
+"km14": 398,
+"rest": 8.1,
+"min_rest": 3.2,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "02/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Everton",
+"km": 212,
+"rest": 4.1
+},
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "EPL",
+"opp": "Crystal Palace",
+"km": 0,
+"rest": 2.8
+},
+{
+"d": "08/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Paris Saint-Germain",
+"km": 0,
+"rest": 3.2
+}
+],
+"scen": "Π🏠 Π🏠 Ε🏠 → Π✈",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 27,
+"km14": 239,
+"rest": 4.9,
+"min_rest": 2.8,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-09T16:35",
+"line": 3.0,
+"over": 2.05,
+"under": 1.83
+},
+"ah_last": [
+0.5,
+1.87,
+2.04
+]
+},
+"5881255": {
+"seen": "2026-12-09T16:35",
+"lg": "Bundesliga",
+"ko": "2026-12-13T16:30",
+"home": "Hoffenheim",
+"away": "Bayern München",
+"T_model": 3.52,
+"ah_first": [
+1.0,
+1.87,
+2.04
+],
+"first": {
+"t": "2026-12-09T16:35",
+"line": 3.75,
+"over": 1.88,
+"under": 2.02
+},
+"trav": [
+{
+"side": "home",
+"team": "Hoffenheim",
+"eu_comp": "EuropaLeague",
+"eu_at": "Anderlecht",
+"eu_t": "2026-12-10T17:45",
+"eu_away": true,
+"km": 373,
+"inzone": true,
+"patt": 1,
+"sup": -1.0,
+"cat": "γηινη",
+"focus": false
+},
+{
+"side": "away",
+"team": "Bayern München",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Bayern München",
+"eu_t": "2026-12-08T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 1.0,
+"cat": "δυνατη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "29/11",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Bundesliga",
+"opp": "Augsburg",
+"km": 0,
+"rest": 2.9
+},
+{
+"d": "05/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Bundesliga",
+"opp": "Freiburg",
+"km": 156,
+"rest": 5.9
+},
+{
+"d": "10/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "EuropaLeague",
+"opp": "Anderlecht",
+"km": 404,
+"rest": 5.1
+}
+],
+"scen": "Π🏠 Π✈ Ε✈ → Π🏠",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 2,
+"here": "εντ",
+"trip_now": 373,
+"km14": 932,
+"rest": 2.9,
+"min_rest": 2.9,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "04/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Bundesliga",
+"opp": "Paderborn",
+"km": 609,
+"rest": 6.2
+},
+{
+"d": "08/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Slavia Prague",
+"km": 0,
+"rest": 4.0
+}
+],
+"scen": "Π🏠 Ε🏠 → Π✈",
+"n7": 1,
+"n14": 2,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 231,
+"km14": 840,
+"rest": 4.9,
+"min_rest": 4.0,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-09T16:35",
+"line": 3.75,
+"over": 1.88,
+"under": 2.02
+},
+"ah_last": [
+1.0,
+1.87,
+2.04
+]
 }
 }
