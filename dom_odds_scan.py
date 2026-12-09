@@ -61,7 +61,9 @@ def _hist_append(fh_list, now, kid, rec, old_rec):
         pass
     fh_list.append(row)
 
-HOURS_AHEAD = 96      # παραθυρο ΚΟ για bulk (96h, οπως τα ευρωπαικα — αιτημα Στελιου 9/9)
+HOURS_AHEAD = 8 * 24  # 9/12 Στελιος: τιμες ολης της επομενης αγωνιστικης απο Δευτερα πρωι (ηταν 96h απο 9/9)· Pinnacle = 0 credits
+HOURS_AHEAD_TOA = 96  # αν πεσει στην Odds API (credits): οπως πριν
+CONSUMER_H = 96       # dom_fav_shadow / travel_under βλεπουν ΜΟΝΟ ΚΟ ≤96h (ιδια μεθοδος καταγραφης με πριν)
 HOURS_BACK = 3        # κρατα και ματς που μολις αρχισαν (τελευταιο snapshot)
 PRUNE_H = 24          # εγγραφες >24h μετα το ΚΟ πετιουνται
 BULK_REFRESH_MIN = 45  # bulk ανα λιγκα το πολυ ανα 45' (ΚΟ εντος 48h)
@@ -180,6 +182,9 @@ def main(dry=False):
     # στην Pinnacle. Αποτυχια → Odds API για τη λιγκα (οπως πριν) + ειδοποιηση. Επιστροφη: odds_source.json → "football": "toa".
     import pin_api
     use_pin = pin_api.source('football') == 'pinnacle'
+    global HOURS_AHEAD
+    if not use_pin:
+        HOURS_AHEAD = HOURS_AHEAD_TOA
     if not use_pin and now < datetime.datetime(2026, 10, 6, tzinfo=datetime.timezone.utc) and not os.environ.get('EURO_FORCE'):
         print('ΠΑΥΣΗ TOA ως 6/10 (διακοπη εθνικων, Στελιος 24/9) — 0 credits'); return
     FX = upcoming(now)

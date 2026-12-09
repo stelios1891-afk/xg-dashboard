@@ -141,7 +141,7 @@ def collect(now=None, horizon_days=9):
                                  eu_away=away, km=round(km), inzone=inzone, patt=2 if gap <= 5 else (1 if gap > 7 else 0)))
         if not trav:
             continue
-        od = ODDS.get(f"{hid}_{aid}") or {}
+        od = (ODDS.get(f"{hid}_{aid}") or {}) if ko <= now + dt.timedelta(hours=96) else {}   # 9/12: τιμες ως 8 μερες στο αρχειο· «πρωτη τιμη» ≤96h οπως πριν
         ah, ou = _main_line(od.get('ah')), _main_line(od.get('ou'))
         sup_h = None if not ah else -ah[0]
         for t in trav:

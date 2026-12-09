@@ -370,6 +370,7 @@ def main():
                 continue
             if ko <= now:
                 continue                      # ΜΟΝΟ pre-KO
+            far = (ko - now).total_seconds() > 96 * 3600   # 9/12: το αρχειο τιμων φτανει 8 μερες· η καταγραφη μενει ≤96h οπως πριν
             n_preko += 1
             # πλευρα φαβορι: side=1 (εντος) αν line<=-0.5, side=-1 (εκτος) αν -line<=-0.5
             if line <= -0.5:
@@ -407,6 +408,8 @@ def main():
                      n_h=ENG[lg]['base'].n_of(hid), n_a=ENG[lg]['base'].n_of(aid))
             # πληρης ακριβεια για το παραδειγμα (ΔΕΝ γραφεται στο jsonl)
             c['_lam'] = dict(xh_b=xh_b, xa_b=xa_b, xh_s2=xh_s2, xa_s2=xa_s2)
+            if far:
+                continue                      # (το ζευγος γκολ του dashboard γραφτηκε ηδη πιο πανω)
             cands.append(c)
             if not (e_s2 >= EDGE_MIN and OMIN <= o <= OMAX):
                 continue
