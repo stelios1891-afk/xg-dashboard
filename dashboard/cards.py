@@ -118,7 +118,7 @@ def card_html(m, mk=None, ou_pair=None):
   <button class="tbtn" onclick="tg('{_ckey(m)}','od',this)">Match odds</button>
   <button class="tbtn" onclick="tg('{_ckey(m)}','su',this)">Match summary</button>
 </div>
-<div id="od_{_ckey(m)}" class="pane" hidden>{lc.odds_pane(m['home_adj_xg'], m['away_adj_xg'], mk, ou_pair=ou_pair)}</div>
+<div id="od_{_ckey(m)}" class="pane" hidden>{lc.odds_pane(m['home_adj_xg'], m['away_adj_xg'], mk, ou_pair=ou_pair, eng=_eng(m))}</div>
 <div id="su_{_ckey(m)}" class="pane" hidden><div class="detail">
   <div class="inp"><div class="h">{esc(m['home'])} (home)</div>
     <div class="row"><span>Exp Shots</span><b class="acc">{m['home_exp_shots']:.2f}</b></div>
@@ -151,6 +151,17 @@ def _past_note(m):
 
 def _ckey(m):
     return f"{m.get('home_id') or ''}_{m.get('away_id') or ''}"
+
+def _eng(m):
+    """9/12/2026: στοιχεια για το edge «οπως η μηχανη των picks» (lines_common.engine_edges) — ΜΟΝΟ επερχομενα ματς με γνωστη αγωνιστικη.
+    Παλιες αγωνιστικες (αρχειο, m['src']): None → edge σκετου μοντελου οπως πριν."""
+    if m.get('src') or m.get('md') is None:
+        return None
+    try:
+        H, A = (m.get('mkt_key') or f"{m.get('home_id')}_{m.get('away_id')}").split('_')
+        return dict(lg=m.get('league'), hid=int(H), aid=int(A), md=int(m['md']))
+    except Exception:
+        return None
 
 def _uncomp_pairs():
     """Συνθεση αποσυμπιεσης-φαβορι για τις τιμες ΓΚΟΛ (dom_uncomp_pairs.json απο τον

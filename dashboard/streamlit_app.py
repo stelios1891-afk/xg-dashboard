@@ -98,6 +98,7 @@ def _mt(*names):
 @st.cache_data(max_entries=2, ttl=6 * 3600, show_spinner="Υπολογισμος προβλεψεων...")
 def load_matches(data_key=None):
     # v2 (10/10): αλλαγη κωδικα = νεα cache (το παλιο αποθηκευμενο δεν ειχε mkt_key → οι τιμες αγορας εμεναν παλιες)
+    # v3 (9/12): νεο πεδιο md (αγωνιστικη) για το edge της μηχανης των picks στις καρτες
     return build_data.build_matches()
 
 st.markdown("""

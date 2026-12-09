@@ -184,13 +184,60 @@ def pick_rows(ladder, center, extra, span=1.01, cap=7):
     return [(ln, have.get(ln)) for ln in sorted(keep)]
 
 
-def edge_cell(e):
-    """19/10/2026 (Στελιος «βαλε τα edges διπλα στις τιμες, οπως στο μπασκετ»): ≥10% πρασινο εντονο, >0 ανοιχτο, ≤0 γκρι."""
+def edge_cell(e, mark=False):
+    """19/10/2026 (Στελιος «βαλε τα edges διπλα στις τιμες, οπως στο μπασκετ»): ≥10% πρασινο εντονο, >0 ανοιχτο, ≤0 γκρι.
+    mark=True (9/12): μικρο «α» = στο νουμερο εχει μπει η αγκυρα αγορας."""
     if e is None:
         return '<span style="color:#5a6b8c">—</span>'
     c = '#35d07f' if e >= 0.10 else ('#b8c4dc' if e > 0 else '#5a6b8c')
     w = '700' if e >= 0.10 else '400'
-    return f'<span style="color:{c};font-weight:{w}">{e * 100:+.0f}%</span>'
+    a = '<sup style="color:#f5b731;font-size:7px;font-weight:700">α</sup>' if mark else ''
+    return f'<span style="color:{c};font-weight:{w}">{e * 100:+.0f}%</span>{a}'
+
+
+_ANC = {'mt': -1}
+
+
+def _anchor_mod():
+    """core7_anchor με φρεσκες διορθωσεις: το module τις κρατα στη μνημη· εδω ξαναδιαβαζονται οταν αλλαξει το αρχειο (1×/μερα)."""
+    import os
+    import core7_anchor
+    try:
+        mt = os.path.getmtime(core7_anchor.OUT_F)
+    except OSError:
+        mt = None
+    if mt != _ANC['mt']:
+        core7_anchor._OFF = None
+        _ANC['mt'] = mt
+    return core7_anchor
+
+
+def engine_edges(eng, xgh, xga, ln, mo):
+    """9/12/2026 (Στελιος «ναι αλλαξε το»): edge χαντικαπ ΟΠΩΣ Η ΜΗΧΑΝΗ ΤΩΝ PICKS (toa_live), οχι του σκετου μοντελου.
+    eng = dict(lg, hid, aid, md) · ln = γραμμη γηπεδουχου · mo = (τιμη γηπ, τιμη φιλοξ) → (edge γηπ, edge φιλοξ, αγκυρα γηπ, αγκυρα φιλοξ) ή None.
+      αουτσαιντερ (παιρνει ≥ +0.5): picks.evaluate_bet — p_cover (τεταρτα οπως τα picks) + core7_anchor.apply (απο 15η, μονο +0.5/+0.75)
+      φαβορι (δινει ≥ 0.5):         picks.evaluate_fav — σωστα τεταρτα + core7_anchor.apply_fav (απο 15η, ολες οι γραμμες, βαρος 0.7)
+      γραμμες 0 / ±0.25:            δεν υπαρχει κανονας picks → σκετο μοντελο, σωστα τεταρτα (οπως πριν)."""
+    if not eng or not mo or eng.get('md') is None:
+        return None
+    try:
+        ca = _anchor_mod()
+        lg, H, A, md = eng['lg'], eng['hid'], eng['aid'], int(eng['md'])
+        out, marks = [], []
+        for side, ud, o in ((1, ln, mo[0]), (-1, -ln, mo[1])):
+            xh, xa, info = xgh, xga, None
+            if ud >= picks.MIN_LINE:
+                xh, xa, info = ca.apply(lg, H, A, xgh, xga, ln, md)
+                pw, pp = picks.p_cover(picks.gd_dist_dom(max(xh, 0.05), max(xa, 0.05)), side, ud)
+            else:
+                if ud <= -picks.MIN_LINE:
+                    xh, xa, info = ca.apply_fav(lg, H, A, xgh, xga, md)
+                pw, pp = cover_q(picks.gd_dist_dom(max(xh, 0.05), max(xa, 0.05)), side, ud)
+            out.append(pw * (o - 1.0) * (1.0 - picks.MARGIN) - (1.0 - pw - pp))
+            marks.append(bool(info and abs(info.get('shift') or 0.0) >= 0.005))
+        return out[0], out[1], marks[0], marks[1]
+    except Exception:
+        return None
 
 
 def side_edges(probs, mo):
@@ -204,7 +251,8 @@ def side_edges(probs, mo):
         return None, None
 
 
-def ladder_html(title, rows, fair_fn, main_ln, model_ln, signed, s_fallback=None, probs_fn=None):
+def ladder_html(title, rows, fair_fn, main_ln, model_ln, signed, s_fallback=None, probs_fn=None, edge_fn=None):
+    """edge_fn(ln, mo) → (e1, e2, αγκυρα1, αγκυρα2) ή None (9/12: edge της μηχανης των picks)· None → edge σκετου μοντελου (probs_fn)."""
     body = ''
     for ln, mo in rows:
         fp = vig(fair_fn(ln), overround(mo) or s_fallback or 1.025)
@@ -216,27 +264,32 @@ def ladder_html(title, rows, fair_fn, main_ln, model_ln, signed, s_fallback=None
         fp_s = f'{fp[0]:.2f}/{fp[1]:.2f}' if fp else '—'
         mo_s = f'{mo[0]:.2f}/{mo[1]:.2f}' if mo else '—'
         e1, e2 = side_edges(probs_fn(ln), mo) if probs_fn else (None, None)
+        a1 = a2 = False
+        ee = edge_fn(ln, mo) if edge_fn else None
+        if ee:
+            e1, e2, a1, a2 = ee
         body += (f'<div style="display:flex;gap:7px;align-items:baseline">'
                  f'<span style="{_LT_CELL}width:10px;color:{tagc};font-size:8px">{tag}</span>'
                  f'<span style="{_LT_CELL}width:42px;color:{lnc};font-weight:700">{ln_s}</span>'
                  f'<span style="{_LT_CELL}width:76px;color:#7ea2ff">{fp_s}</span>'
                  f'<span style="{_LT_CELL}width:76px;color:#8fa3c8">{mo_s}</span>'
-                 + (f'<span style="{_LT_CELL}width:70px">{edge_cell(e1)} / {edge_cell(e2)}</span>' if probs_fn else '') + '</div>')
+                 + (f'<span style="{_LT_CELL}width:84px">{edge_cell(e1, a1)} / {edge_cell(e2, a2)}</span>' if probs_fn else '') + '</div>')
     head = (f'<div style="display:flex;gap:7px">'
             f'<span style="{_LT_CELL}width:10px"></span>'
             f'<span style="{_LT_CELL}width:42px;font-size:8px;color:#5a6b8c">ΓΡΑΜΜΗ</span>'
             f'<span style="{_LT_CELL}width:76px;font-size:8px;color:#5a6b8c">ΜΟΝΤ</span>'
             f'<span style="{_LT_CELL}width:76px;font-size:8px;color:#5a6b8c">ΑΓΟΡ</span>'
-            + (f'<span style="{_LT_CELL}width:70px;font-size:8px;color:#5a6b8c">EDGE</span>' if probs_fn else '') + '</div>')
+            + (f'<span style="{_LT_CELL}width:84px;font-size:8px;color:#5a6b8c">EDGE</span>' if probs_fn else '') + '</div>')
     return (f'<div style="display:flex;flex-direction:column;gap:4px">'
             f'<div style="font-size:9px;color:#6b7fa3;letter-spacing:1.5px;text-align:center">{title}</div>'
             f'{head}{body}</div>')
 
 
-def odds_pane(xgh, xga, mk, draw_scale=1.0, ou_pair=None):
+def odds_pane(xgh, xga, mk, draw_scale=1.0, ou_pair=None, eng=None):
     """Το κουτι Match Odds: σκαλες AH & O/U, μοντελο (με γκανιοτα αγορας) vs αγορα.
     ou_pair: προαιρετικο (xgh, xga) ΜΟΝΟ για τα γκολ — π.χ. συνθεση αποσυμπιεσης
-    φαβορι εγχωρια (10/9: το μονο 4/4 στο Brier) η W2 ευρωπαικα. Το 1Χ2/ΑΗ ανεγγιχτο."""
+    φαβορι εγχωρια (10/9: το μονο 4/4 στο Brier) η W2 ευρωπαικα. Το 1Χ2/ΑΗ ανεγγιχτο.
+    eng (9/12): dict(lg, hid, aid, md) επερχομενου εγχωριου ματς → η στηλη EDGE του ασιατικου = μηχανη των picks (engine_edges)."""
     mk = mk or {}
     dist = match_dist(xgh, xga, draw_scale)
     tot = tot_dist(*ou_pair) if ou_pair else tot_dist(xgh, xga)
@@ -249,8 +302,10 @@ def odds_pane(xgh, xga, mk, draw_scale=1.0, ou_pair=None):
     rows_ou = pick_rows(ou_lad, main_ou if main_ou is not None else ml_ou, ml_ou)
     s_ah = overround((mk.get('oh'), mk.get('oa'))) if mk.get('oh') else None
     s_ou = overround((mk.get('to'), mk.get('tu'))) if mk.get('to') else None
+    use_eng = bool(eng and eng.get('md') is not None and draw_scale == 1.0)
     t1 = ladder_html('ΑΣΙΑΤΙΚΟ (γηπ/φιλοξ)', rows_ah, lambda ln: fair_pair(dist, ln),
-                     main_ah, ml_ah, True, s_ah, probs_fn=lambda ln: ah_probs(dist, ln))
+                     main_ah, ml_ah, True, s_ah, probs_fn=lambda ln: ah_probs(dist, ln),
+                     edge_fn=(lambda ln, mo: engine_edges(eng, xgh, xga, ln, mo)) if use_eng else None)
     t2 = ladder_html('ΓΚΟΛ (over/under)', rows_ou, lambda ln: fair_ou(tot, ln),
                      main_ou, ml_ou, False, s_ou, probs_fn=lambda ln: ou_probs(tot, ln))
     # BTTS (17/9): ιδιο ζευγος xg με τα γκολ (αποσυμπιεση οπου ισχυει), αγορα by/bn
@@ -260,6 +315,10 @@ def odds_pane(xgh, xga, mk, draw_scale=1.0, ou_pair=None):
            '<span style="color:#f5b731">●</span> κυρια γραμμη αγορας &nbsp; '
            '<span style="color:#7ea2ff">◆</span> γραμμη μοντελου (ισορροπια) &nbsp;·&nbsp; '
            f'μοντ = τιμη μοντελου ΜΕ τη γκανιοτα της αγορας (αμεσα συγκρισιμη) · edge = μοντελο vs τιμη αγορας (γηπ/φιλ · over/under){ou_note}</div>')
+    if use_eng:
+        leg += ('<div style="font-size:8px;color:#5a6b8c;text-align:center;padding-top:3px">'
+                'edge ασιατικου = οπως το μετρα η μηχανη των picks (pick: edge απο +10% ΚΑΙ τιμη 1.70–2.10, γραμμη απο ±0.5) — μπορει να διαφερει απο τη στηλη ΜΟΝΤ, που ειναι το σκετο μοντελο &nbsp;·&nbsp; '
+                '<span style="color:#f5b731;font-weight:700">α</span> = με αγκυρα αγορας (απο τη 15η αγωνιστικη: αουτσαιντερ +0.5/+0.75, φαβορι ολες οι γραμμες)</div>')
     return (f'<div style="display:flex;gap:34px;justify-content:center;flex-wrap:wrap;'
             f'padding:9px 0 4px">{t1}{t2}{t3}</div>{leg}')
 
