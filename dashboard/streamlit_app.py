@@ -492,7 +492,7 @@ def render_preview(league):
     mk = _mp_market(k, f['t'], f['dom'], f['hid'], f['aid'], _mt('dom_odds_hist.jsonl', 'euro_odds_hist.jsonl'))
     hh = mp.h2h(f['hid'], f['aid'], f['t'], _mp_h2h(_mt(*[f'data_{l}_{s_}.json' for l in mp.H2H_LEAGUES for s_ in mp.H2H_SEASONS])), G)
     pk = mp.picks_for(f)
-    st.components.v1.html(mp.match_html(f, mk, pk, hh), height=430 + 24 * max(len(hh), len(pk) + 6), scrolling=True)
+    st.components.v1.html(mp.match_html(f, mk, pk, hh), height=mp.match_height(mk, pk, hh), scrolling=True)
     VEN = {'all': 'Ολα', 'home': 'Εντος', 'away': 'Εκτος'}
     KIND = {'all': 'Ολες', 'Π': 'Πρωταθλημα', 'Ε': 'Ευρωπη'}
     RNG = {0: 'Ολη η σεζον', 5: 'Τελευταια 5', 8: 'Τελευταια 8', 10: 'Τελευταια 10'}

@@ -425,12 +425,24 @@ def schedule(tid, ko, venue_id, games, U):
         L, km = {}, (lambda p, q: 0.0)
     prev = [g for g in games if g['t'] < ko - datetime.timedelta(hours=2)]
     out = {}
-    if prev:
-        p = prev[-1]
+    last_t = prev[-1]['t'] if prev else None
+    # 10/12: ματς ΠΡΟΓΡΑΜΜΑΤΙΣΜΕΝΑ αναμεσα στο τελευταιο παιγμενο και αυτο (εγχωρια CORE7 + Ευρωπη)
+    mid = [u for u in U if tid in (u['hid'], u['aid']) and u['t'] < ko - datetime.timedelta(hours=2)
+           and (last_t is None or u['t'] > last_t + datetime.timedelta(hours=2))]
+    if mid:
+        u = mid[-1]
+        p = dict(t=u['t'], comp_lbl=u['lbl'], home=u['hid'] == tid, opp=u['away'] if u['hid'] == tid else u['home'],
+                 opp_id=u['aid'] if u['hid'] == tid else u['hid'], gf=None, ga=None, sched=True)
+    else:
+        p = prev[-1] if prev else None
+    out['n_sched_between'] = len(mid)
+    if p:
         out['prev'] = p
         out['rest'] = (ko - p['t']).total_seconds() / 86400
         pv = tid if p['home'] else p['opp_id']
         out['km_last'] = km(L.get(pv), L.get(venue_id)) if L.get(pv) and L.get(venue_id) else None
+    out['dom_known'] = any(g['kind'] == 'Π' and g['comp'] in LG_LBL for g in games)   # εγχωριο προγραμμα γνωστο (CORE7)
+    out['gap_days'] = (ko - datetime.datetime.now(UTC)).total_seconds() / 86400
     w = [g for g in prev if g['t'] >= ko - datetime.timedelta(days=14)]
     out['n14'] = len(w)
     out['away14'] = sum(1 for g in w if not g['home'])
@@ -616,14 +628,25 @@ def match_html(f, mk, pk, hh):
     return ''.join(o)
 
 
+def match_height(mk, pk, hh):
+    left = 60 + (40 + 26 * 10 if mk else 28) + 34 + 26 * max(1, len(pk))
+    right = 50 + (60 + 26 * len(hh) if hh else 30)
+    return max(left, right) + 16
+
+
 def sched_html(s):
     o = ['<div class="hd" style="margin-top:10px">Προγραμμα και ταξιδι</div>']
     if s.get('prev'):
         p = s['prev']
         km = f' · {s["km_last"]:,.0f} χλμ ως το γηπεδο του ματς'.replace(',', '.') if s.get('km_last') else ''
+        sc = (f'{p["gf"]}-{p["ga"]}' if p.get('gf') is not None else
+              ('(δεν εχει παιχτει ακομα)' if p['t'] > datetime.datetime.now(UTC) else '(το σκορ δεν εχει περασει ακομα στα δεδομενα)'))
         o.append(f'<div class="st"><span>Ξεκουραση</span><b>{s["rest"]:.1f} μερες</b></div>'
                  f'<div class="sub" style="margin:2px 0 4px">Προηγουμενο: {_gr(p["t"]):%d/%m} {esc(p["comp_lbl"])} '
-                 f'{"εντος" if p["home"] else "εκτος"} με {esc(p["opp"])} {p["gf"]}-{p["ga"]}{km}</div>')
+                 f'{"εντος" if p["home"] else "εκτος"} με {esc(p["opp"])} {sc}{km}</div>')
+    if not s.get('dom_known') and s.get('gap_days', 0) > 1.5:
+        o.append('<div class="sub" style="color:#f5a623">⚠ Δεν εχουμε το εγχωριο προγραμμα αυτης της ομαδας — μπορει να παιξει '
+                 'και ενδιαμεσα, οποτε η ξεκουραση μπορει να ειναι μικροτερη.</div>')
     o.append(f'<div class="st"><span>Ματς τις τελευταιες 14 μερες</span><b>{s.get("n14", 0)} ({s.get("away14", 0)} εκτος)</b></div>')
     if s.get('km14') is not None:
         o.append(f'<div class="st"><span>Χιλιομετρα 14 ημερων (μαζι με αυτο)</span><b>{s["km14"]:,.0f}</b></div>'.replace(',', '.'))
