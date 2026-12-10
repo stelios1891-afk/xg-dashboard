@@ -166,7 +166,9 @@ def main():
                 continue
             key = '%s_%s_%s' % (c, cup, code)
             old = store.get(key)
-            if old is not None and not (refresh and any(not r['finished'] for r in old)):
+            # 10/12/2026: σε --refresh ξανακατεβαινει ΠΑΝΤΑ η τρεχουσα σεζον (lab == sel) — πριν, ενα κυπελλο με ολα τα ματς
+            # τελειωμενα δεν ξανακατεβαινε, οποτε οι νεοι γυροι μετα την κληρωση δεν ερχονταν ποτε (Copa del Rey 76 αντι 120).
+            if old is not None and not (refresh and (lab == sel or any(not r['finished'] for r in old))):
                 continue
             try:
                 if lab == sel:

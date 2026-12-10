@@ -127,9 +127,64 @@ def load_games(season=SEASON):
                                    opp=names[opp], opp_id=opp, gf=int(gf), ga=int(ga),
                                    xgf=round(xg[tid], 2) if xsrc else None, xga=round(xg[opp], 2) if xsrc else None, xsrc=xsrc,
                                    gmf=gm[tid] if has_xg else None, gma=gm[opp] if has_xg else None))
+    # 10/12: εγχωρια κυπελλα / λιγκ καπ / σουπερ καπ (cups_fixtures.json, FotMob) — ΜΟΝΟ σκορ (τελικο, μπορει με παραταση), χωρις xG
+    for m in cup_rows(season):
+        if not m['finished']:
+            continue
+        sc = _cup_score(m.get('score'))
+        if sc is None:
+            continue
+        h, a = m['hid'], m['aid']
+        names.setdefault(h, m['hname']); names.setdefault(a, m['aname'])
+        for tid, opp, oname, gf, ga, home in ((h, a, m['aname'], sc[0], sc[1], True), (a, h, m['hname'], sc[1], sc[0], False)):
+            G[tid].append(dict(t=m['t'], comp=m['cup'], comp_lbl=m['lbl'], kind='Κ', home=home, opp=oname, opp_id=opp,
+                               gf=gf, ga=ga, xgf=None, xga=None, xsrc=None, gmf=None, gma=None))
     for tid in G:
         G[tid].sort(key=lambda g: g['t'])
     return dict(G), names
+
+
+CUP_SEASONS = {'2627': ('2627', '2026')}
+CUP_LBL = {'FACup': 'FA Cup', 'EFLCup': 'EFL Cup', 'CopaDelRey': 'Copa', 'CoppaItalia': 'Coppa', 'DFBPokal': 'Pokal',
+           'KNVBBeker': 'Beker'}
+SUPER = ('Super', 'Shield', 'Trophee')
+
+
+def _cup_lbl(cup):
+    if cup in CUP_LBL:
+        return CUP_LBL[cup]
+    if any(s in cup for s in SUPER):
+        return 'Σουπερ Καπ'
+    if 'LeagueCup' in cup or cup == 'TacaDaLiga':
+        return 'Λιγκ Καπ'
+    return 'Κυπελλο'
+
+
+def _cup_score(s):
+    try:
+        a, b = str(s).split('-')[:2]
+        return int(a.strip()), int(b.strip())
+    except (ValueError, AttributeError):
+        return None
+
+
+def cup_rows(season=SEASON):
+    """Ματς κυπελλων της φετινης σεζον (κλειδια Χωρα_Κυπελλο_2627 ή _2026) απο το cups_fixtures.json."""
+    seas = CUP_SEASONS.get(season, (season,))
+    out = []
+    for k, L in _jload('cups_fixtures.json', {}).items():
+        country, _, rest = k.partition('_')
+        cup, _, sea = rest.rpartition('_')
+        if sea not in seas:
+            continue
+        lbl = _cup_lbl(cup)
+        for m in L:
+            t = _dt(m.get('utc'))
+            if t is None or not m.get('hid') or not m.get('aid'):
+                continue
+            out.append(dict(t=t, cup=f'{country}_{cup}', lbl=lbl, hid=int(m['hid']), aid=int(m['aid']),
+                            hname=m.get('hname'), aname=m.get('aname'), score=m.get('score'), finished=bool(m.get('finished'))))
+    return out
 
 
 def filt(games, before, venue='all', kind='all', last=None):
@@ -138,7 +193,9 @@ def filt(games, before, venue='all', kind='all', last=None):
         g = [x for x in g if x['home']]
     elif venue == 'away':
         g = [x for x in g if not x['home']]
-    if kind in ('Π', 'Ε'):
+    if kind == 'all':                       # προεπιλογη: πρωταθλημα + Ευρωπη (κυπελλα μονο με δικη τους επιλογη)
+        g = [x for x in g if x['kind'] != 'Κ']
+    elif kind in ('Π', 'Ε', 'Κ'):
         g = [x for x in g if x['kind'] == kind]
     if last:
         g = g[-last:]
@@ -363,7 +420,10 @@ def team_html(name, tid, g, S, ab_entry, ab_list, label, sched=None):
         o.append(f'<tr><td class="mut">{t:%d/%m}</td><td class="mut">{esc(x["comp_lbl"])}</td><td class="mut">{"εντ" if x["home"] else "εκτ"}</td>'
                  f'<td>{esc(x["opp"])}</td><td class="n"><span class="pill {_res(x)}" style="width:auto;padding:1px 5px">{x["gf"]}-{x["ga"]}</span></td>'
                  f'<td class="n mut">{xg}</td></tr>')
-    o.append('</table></div>')
+    o.append('</table>')
+    if any(x['kind'] == 'Κ' for x in g):
+        o.append('<div class="sub" style="margin-top:4px">Κυπελλο: τελικο σκορ οπως το δινει η FotMob (αν πηγε παραταση, μετραει κι αυτη) · χωρις xG.</div>')
+    o.append('</div>')
     return ''.join(o)
 
 
@@ -398,7 +458,7 @@ def _jload(name, d):
 
 
 def upcoming_all():
-    """Επερχομενα (και προσφατα) ματς για «επομενο ματς»: εγχωρια CORE7 (archive) + Ευρωπη (europe_fixtures_2627)."""
+    """Επερχομενα (και προσφατα) ματς για «επομενο ματς»: εγχωρια CORE7 (archive) + Ευρωπη (europe_fixtures_2627) + κυπελλα."""
     U = []
     for m in _jload('match_projections_archive.json', {}).values():
         t = _dt(m.get('utc'))
@@ -412,6 +472,8 @@ def upcoming_all():
             if t and m.get('hid') and m.get('aid'):
                 U.append(dict(t=t, hid=int(m['hid']), aid=int(m['aid']), home=m.get('hname'), away=m.get('aname'),
                               lbl=EURO_LBL.get(comp, comp)))
+    for m in cup_rows():                    # 10/12: + εγχωρια κυπελλα (προγραμμα, και των ομαδων εκτος CORE7)
+        U.append(dict(t=m['t'], hid=m['hid'], aid=m['aid'], home=m['hname'], away=m['aname'], lbl=m['lbl']))
     U.sort(key=lambda x: x['t'])
     return U
 
@@ -426,7 +488,7 @@ def schedule(tid, ko, venue_id, games, U):
     prev = [g for g in games if g['t'] < ko - datetime.timedelta(hours=2)]
     out = {}
     last_t = prev[-1]['t'] if prev else None
-    # 10/12: ματς ΠΡΟΓΡΑΜΜΑΤΙΣΜΕΝΑ αναμεσα στο τελευταιο παιγμενο και αυτο (εγχωρια CORE7 + Ευρωπη)
+    # 10/12: ματς ΠΡΟΓΡΑΜΜΑΤΙΣΜΕΝΑ αναμεσα στο τελευταιο παιγμενο και αυτο (εγχωρια CORE7 + Ευρωπη + κυπελλα)
     mid = [u for u in U if tid in (u['hid'], u['aid']) and u['t'] < ko - datetime.timedelta(hours=2)
            and (last_t is None or u['t'] > last_t + datetime.timedelta(hours=2))]
     if mid:
@@ -657,5 +719,5 @@ def sched_html(s):
         o.append(f'<div class="st"><span>Επομενο ματς</span><b>σε {n["days"]:.1f} μερες</b></div>'
                  f'<div class="sub" style="margin-top:2px">{_gr(n["t"]):%d/%m} {esc(n["lbl"])} {"εντος" if n["home"] else "εκτος"} με {esc(n["opp"])}</div>')
     else:
-        o.append('<div class="sub" style="margin-top:2px">Επομενο ματς: αγνωστο (εχουμε προγραμμα μονο για 7 λιγκες + Ευρωπη).</div>')
+        o.append('<div class="sub" style="margin-top:2px">Επομενο ματς: αγνωστο (εχουμε προγραμμα για 7 λιγκες + Ευρωπη + κυπελλα).</div>')
     return ''.join(o)

@@ -457,7 +457,7 @@ def render_preview(league):
     if not F:
         st.info('Δεν βρεθηκαν ματς (−3 ως +9 μερες).')
         return
-    G, _names = _mp_games(_mt('data_*_2627.json', 'data_*_2026.json', 'griffis_matches.csv'))
+    G, _names = _mp_games(_mt('data_*_2627.json', 'data_*_2026.json', 'griffis_matches.csv', 'cups_fixtures.json'))
     keys = [f['key'] for f in F]
     up = [f for f in F if f['t'] >= now - datetime.timedelta(hours=2)]
     dflt = next((f for f in up if f['comp'] == league), up[0] if up else F[-1])
@@ -486,15 +486,15 @@ def render_preview(league):
     if f.get('score'):
         parts.append(f"**Τελικο:** {f['score']} — τα στατιστικα κατω μετρανε ΜΟΝΟ τα ματς πριν απο αυτο.")
     st.markdown('  \n'.join(parts))
-    st.caption("Ολα τα ματς της σεζον 2026/27 (πρωταθλημα + Ευρωπη, μονο 90′) ΠΡΙΝ τη σεντρα· για πρωταθληματα ημερολογιακης σεζον (Νορβηγια, Σουηδια, Φινλανδια κ.α.) η σεζον 2026. Καθε ομαδα εχει τα δικα της φιλτρα. "
+    st.caption("Ολα τα ματς της σεζον 2026/27 (πρωταθλημα + Ευρωπη, μονο 90′) ΠΡΙΝ τη σεντρα· τα κυπελλα (μονο σκορ, χωρις xG) μετρανε στο προγραμμα/ξεκουραση και μπαινουν στα στατιστικα μονο με «Κυπελλο» ή «Ολες»· για πρωταθληματα ημερολογιακης σεζον (Νορβηγια, Σουηδια, Φινλανδια κ.α.) η σεζον 2026. Καθε ομαδα εχει τα δικα της φιλτρα. "
                "xG χωρις πεναλτι. Γκολ ανα 15λεπτο: γκολ στις καθυστερησεις μετρανε στο 31-45 / 76-90.")
-    U = _mp_upcoming(_mt('match_projections_archive.json', 'europe_fixtures_2627.json'), now.strftime('%Y%m%d%H'))
+    U = _mp_upcoming(_mt('match_projections_archive.json', 'europe_fixtures_2627.json', 'cups_fixtures.json'), now.strftime('%Y%m%d%H'))
     mk = _mp_market(k, f['t'], f['dom'], f['hid'], f['aid'], _mt('dom_odds_hist.jsonl', 'euro_odds_hist.jsonl'))
     hh = mp.h2h(f['hid'], f['aid'], f['t'], _mp_h2h(_mt(*[f'data_{l}_{s_}.json' for l in mp.H2H_LEAGUES for s_ in mp.H2H_SEASONS])), G)
     pk = mp.picks_for(f)
     st.components.v1.html(mp.match_html(f, mk, pk, hh), height=mp.match_height(mk, pk, hh), scrolling=True)
     VEN = {'all': 'Ολα', 'home': 'Εντος', 'away': 'Εκτος'}
-    KIND = {'all': 'Ολες', 'Π': 'Πρωταθλημα', 'Ε': 'Ευρωπη'}
+    KIND = {'all': 'Πρωταθλ. + Ευρωπη', 'Π': 'Πρωταθλημα', 'Ε': 'Ευρωπη', 'Κ': 'Κυπελλο', 'any': 'Ολες (και κυπελλο)'}
     RNG = {0: 'Ολη η σεζον', 5: 'Τελευταια 5', 8: 'Τελευταια 8', 10: 'Τελευταια 10'}
     cols = st.columns(2)
     out = []
