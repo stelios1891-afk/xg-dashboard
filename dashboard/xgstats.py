@@ -45,6 +45,45 @@ def compute(league, season=SEASON_DEFAULT):
         out[v] = rows
     return out
 
+EURO_COMPS = {'ChampionsLeague': ('Champions League', 42), 'EuropaLeague': ('Europa League', 73),
+              'ConferenceLeague': ('Conference League', 10216)}   # (ονομα, FotMob league id για λογοτυπο)
+
+
+def compute_euro(comp, season=SEASON_DEFAULT):
+    """10/12 (Στελιος): ιδιοι πινακες ΜΟΝΟ με τα ευρωπαικα ματς μιας διοργανωσης (data_Europe_{season}.json).
+    xG = καθαρο npxG (χωρις πεναλτι, οπως το np_raw των λιγκων) · γκολ = τελικο σκορ (hs/as)."""
+    import json
+    try:
+        with open(os.path.join(ROOT, f'data_Europe_{season}.json'), encoding='utf-8') as fh:
+            D = json.load(fh)
+    except Exception:
+        return {v: [] for v in VENUES}
+    acc = {v: defaultdict(lambda: dict(xgf=[], xga=[], gf=[], ga=[])) for v in VENUES}
+    names = {}
+    for m in (D.values() if isinstance(D, dict) else D):
+        if m.get('comp') != comp or m.get('hs') is None or m.get('as') is None:
+            continue
+        h, a = m['home']['id'], m['away']['id']
+        names[h], names[a] = m['home']['name'], m['away']['name']
+        xg = {h: 0.0, a: 0.0}
+        for sh in m.get('shots') or []:
+            if sh.get('sit') != 'Penalty' and sh.get('tid') in xg:
+                xg[sh['tid']] += float(sh.get('xg') or 0)
+        for tid, opp, gf, ga, ven in ((h, a, m['hs'], m['as'], 'home'), (a, h, m['as'], m['hs'], 'away')):
+            for v in ('total', ven):
+                r = acc[v][tid]
+                r['xgf'].append(xg[tid]); r['xga'].append(xg[opp]); r['gf'].append(float(gf)); r['ga'].append(float(ga))
+    out = {}
+    for v in VENUES:
+        rows = []
+        for tid, r in acc[v].items():
+            xgf, xga, gf, ga = (float(np.mean(r[k])) for k in ('xgf', 'xga', 'gf', 'ga'))
+            rows.append(dict(team=names.get(tid, str(tid)), tid=tid, gp=len(r['xgf']),
+                             xgf=xgf, xga=xga, xgd=xgf - xga, gf=gf, ga=ga, gd=gf - ga))
+        out[v] = rows
+    return out
+
+
 if __name__ == '__main__':
     import sys
     lg = sys.argv[1] if len(sys.argv) > 1 else 'EPL'

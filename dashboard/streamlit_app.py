@@ -344,14 +344,39 @@ def render_scatter(league):
 def _xgstats(league, season, key=None):
     return xgstats.compute(league, season)
 
+@st.cache_data(max_entries=12, ttl=6 * 3600)
+def _xgstats_euro(comp, season, key=None):
+    return xgstats.compute_euro(comp, season)
+
 def render_xgstats(league):
-    c1x, c2x = st.columns([4, 1])
+    # 10/12/2026 (Στελιος): + οι 3 ευρωπαικες διοργανωσεις — ιδιοι πινακες ΜΟΝΟ με τα ευρωπαικα ματς τους
+    comp_opts = [league] + list(xgstats.EURO_COMPS)
+    c0x, c1x, c2x = st.columns([2, 3, 1])
+    with c0x:
+        comp = st.selectbox("Διοργανωση", comp_opts, key=f"xg_comp_{league}",
+                            format_func=lambda c: xgstats.EURO_COMPS[c][0] + ' (μονο ευρωπαικα ματς)' if c in xgstats.EURO_COMPS
+                            else LEAGUE_LABELS.get(c, c) + ' (πρωταθλημα)')
     with c2x:
         seas = _season_pick(f"xg_sea_{league}")
+    euro = comp in xgstats.EURO_COMPS
     with c1x:
-        _lg_header(league, "XG STATS · σεζον " + SEASON_LABEL[seas] + " · all averages per game")
-    _until_note(league, seas)
-    data = _xgstats(league, seas, _mt('teamgame_inputs.csv'))
+        if euro:
+            nm, fid = xgstats.EURO_COMPS[comp]
+            st.markdown(f'<div class="lg-title"><img src="{LEAGUE_LOGO.format(fid)}"><div><div class="nm">{nm}</div>'
+                        f'<div class="co">XG STATS · σεζον {SEASON_LABEL[seas]} · μονο ευρωπαικα ματς (league phase + νοκ-αουτ) · all averages per game</div></div></div>',
+                        unsafe_allow_html=True)
+        else:
+            _lg_header(league, "XG STATS · σεζον " + SEASON_LABEL[seas] + " · all averages per game")
+    if euro:
+        _until_note('Europe', seas)
+        data = _xgstats_euro(comp, seas, _mt(f'data_Europe_{seas}.json'))
+        st.caption("xG = χωρις πεναλτι (οπως στα πρωταθληματα) · γκολ = τελικο σκορ.")
+        if not data['total']:
+            st.info('Δεν υπαρχουν ακομα παιγμενα ματς γι αυτη τη διοργανωση/σεζον.')
+            return
+    else:
+        _until_note(league, seas)
+        data = _xgstats(league, seas, _mt('teamgame_inputs.csv'))
     VLABEL = [('total', 'Overall'), ('home', 'Home'), ('away', 'Away')]
     view = st.tabs(["xG Rankings", "xGD Table"])
     with view[0]:
