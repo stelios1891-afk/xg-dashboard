@@ -488,7 +488,7 @@ def render_preview(league):
     st.markdown('  \n'.join(parts))
     st.caption("Ολα τα ματς της σεζον 2026/27 (πρωταθλημα + Ευρωπη, μονο 90′) ΠΡΙΝ τη σεντρα· τα κυπελλα (μονο σκορ, χωρις xG) μετρανε στο προγραμμα/ξεκουραση και μπαινουν στα στατιστικα μονο με «Κυπελλο» ή «Ολες»· για πρωταθληματα ημερολογιακης σεζον (Νορβηγια, Σουηδια, Φινλανδια κ.α.) η σεζον 2026. Καθε ομαδα εχει τα δικα της φιλτρα. "
                "xG χωρις πεναλτι. Γκολ ανα 15λεπτο: γκολ στις καθυστερησεις μετρανε στο 31-45 / 76-90.")
-    U = _mp_upcoming(_mt('match_projections_archive.json', 'europe_fixtures_2627.json', 'cups_fixtures.json'), now.strftime('%Y%m%d%H'))
+    U = _mp_upcoming(_mt('match_projections_archive.json', 'europe_fixtures_2627.json', 'cups_fixtures.json', 'league_fixtures.json'), now.strftime('%Y%m%d%H'))
     mk = _mp_market(k, f['t'], f['dom'], f['hid'], f['aid'], _mt('dom_odds_hist.jsonl', 'euro_odds_hist.jsonl'))
     hh = mp.h2h(f['hid'], f['aid'], f['t'], _mp_h2h(_mt(*[f'data_{l}_{s_}.json' for l in mp.H2H_LEAGUES for s_ in mp.H2H_SEASONS])), G)
     pk = mp.picks_for(f)

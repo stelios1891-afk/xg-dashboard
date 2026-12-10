@@ -18,6 +18,20 @@ SKIP = ('Europe', 'NationsLeague', 'AFCONQ', 'EURO', 'WC', 'Copa', 'Gold', 'Asia
 EURO_LBL = {'ChampionsLeague': 'UCL', 'EuropaLeague': 'UEL', 'ConferenceLeague': 'UECL'}
 LG_LBL = {'EPL': 'PL', 'LaLiga': 'LL', 'SerieA': 'SA', 'Bundesliga': 'BL', 'Ligue1': 'L1',
           'Eredivisie': 'ERE', 'PrimeiraLiga': 'POR'}
+LG_LBL2 = {   # 10/12: συντομοι κωδικοι για τα υπολοιπα πρωταθληματα (χωρα)
+    'AlbaniaKategoriaSuperiore': 'ALB', 'ArmeniaPremierLeague': 'ARM', 'AustrianBundesliga': 'AUT',
+    'AzerbaijanPremierLeague': 'AZE', 'Belgium': 'BEL', 'BosniaPremierLeague': 'BIH', 'BulgariaFirstLeague': 'BUL',
+    'CroatiaHNL': 'CRO', 'CyprusFirstDivision': 'CYP', 'CzechFirstLeague': 'CZE', 'DanishSuperLiga': 'DEN',
+    'Ekstraklasa': 'POL', 'GreeceSL': 'GRE', 'HungaryNBI': 'HUN', 'IsraelLigatHaAl': 'ISR', 'PrimeiraLiga2': 'POR2',
+    'RomaniaLigaI': 'ROU', 'ScottishPrem': 'SCO', 'SerbiaSuperLiga': 'SRB', 'SlovakiaNikeLiga': 'SVK',
+    'SloveniaPrvaLiga': 'SVN', 'SwissSuperleague': 'SUI', 'TurkishSuperLig': 'TUR', 'UkrainePremierLeague': 'UKR',
+    'Allsvenskan': 'SWE', 'Eliteserien': 'NOR', 'FinlandVeikkausliiga': 'FIN', 'GeorgiaErovnuliLiga': 'GEO',
+    'KazakhstanPremierLeague': 'KAZ', 'LatviaVirsliga': 'LVA', 'LithuaniaALyga': 'LTU', 'NorwayOBOS': 'NOR2',
+    'Bundesliga2': 'BL2'}
+
+
+def lg_lbl(lg):
+    return LG_LBL.get(lg) or LG_LBL2.get(lg) or (lg or '')[:10]
 TLOGO = 'https://images.fotmob.com/image_resources/logo/teamlogo/{}.png'
 BUCKETS = ['1-15', '16-30', '31-45', '46-60', '61-75', '76-90']
 
@@ -121,7 +135,7 @@ def load_games(season=SEASON):
                         xg = {h: xh_, a: xa_}; xsrc = 'Opta'
                         break
             comp = m.get('comp') if euro else lg
-            lbl = EURO_LBL.get(comp, comp) if euro else LG_LBL.get(lg, lg[:10])
+            lbl = EURO_LBL.get(comp, comp) if euro else lg_lbl(lg)
             for tid, opp, gf, ga, home in ((h, a, m['hs'], m['as'], True), (a, h, m['as'], m['hs'], False)):
                 G[tid].append(dict(t=t, comp=comp, comp_lbl=lbl, kind='Ε' if euro else 'Π', home=home,
                                    opp=names[opp], opp_id=opp, gf=int(gf), ga=int(ga),
@@ -458,7 +472,7 @@ def _jload(name, d):
 
 
 def upcoming_all():
-    """Επερχομενα (και προσφατα) ματς για «επομενο ματς»: εγχωρια CORE7 (archive) + Ευρωπη (europe_fixtures_2627) + κυπελλα."""
+    """Επερχομενα (και προσφατα) ματς για «επομενο ματς»: εγχωρια CORE7 (archive) + Ευρωπη + κυπελλα + ολα τα πρωταθληματα."""
     U = []
     for m in _jload('match_projections_archive.json', {}).values():
         t = _dt(m.get('utc'))
@@ -473,7 +487,22 @@ def upcoming_all():
                 U.append(dict(t=t, hid=int(m['hid']), aid=int(m['aid']), home=m.get('hname'), away=m.get('aname'),
                               lbl=EURO_LBL.get(comp, comp)))
     for m in cup_rows():                    # 10/12: + εγχωρια κυπελλα (προγραμμα, και των ομαδων εκτος CORE7)
-        U.append(dict(t=m['t'], hid=m['hid'], aid=m['aid'], home=m['hname'], away=m['aname'], lbl=m['lbl']))
+        U.append(dict(t=m['t'], hid=m['hid'], aid=m['aid'], home=m['hname'], away=m['aname'], lbl=m['lbl'],
+                      score=m.get('score') or None))
+    # 10/12: + προγραμμα ΟΛΩΝ των πρωταθληματων (league_fixtures.json, FotMob: CORE7 + 32 ευρω-λιγκες) — dom=True
+    seen = {(u['hid'], u['aid'], u['t'].date()) for u in U}
+    for lg, L in _jload('league_fixtures.json', {}).items():
+        if lg.startswith('_') or not isinstance(L, list):
+            continue
+        for m in L:
+            t = _dt(m.get('utc'))
+            if t is None or (m['hid'], m['aid'], t.date()) in seen:
+                continue
+            U.append(dict(t=t, hid=int(m['hid']), aid=int(m['aid']), home=m.get('hname'), away=m.get('aname'),
+                          lbl=lg_lbl(lg), score=m.get('score') or None, dom=True))
+    for u in U:
+        if u['lbl'] in LG_LBL.values():
+            u['dom'] = True
     U.sort(key=lambda x: x['t'])
     return U
 
@@ -493,8 +522,11 @@ def schedule(tid, ko, venue_id, games, U):
            and (last_t is None or u['t'] > last_t + datetime.timedelta(hours=2))]
     if mid:
         u = mid[-1]
+        sc = _cup_score(u.get('score'))     # τελειωσε αλλα δεν εχει περασει ακομα στα data_* → σκορ απο το προγραμμα
+        if sc and u['hid'] != tid:
+            sc = (sc[1], sc[0])
         p = dict(t=u['t'], comp_lbl=u['lbl'], home=u['hid'] == tid, opp=u['away'] if u['hid'] == tid else u['home'],
-                 opp_id=u['aid'] if u['hid'] == tid else u['hid'], gf=None, ga=None, sched=True)
+                 opp_id=u['aid'] if u['hid'] == tid else u['hid'], gf=sc[0] if sc else None, ga=sc[1] if sc else None, sched=True)
     else:
         p = prev[-1] if prev else None
     out['n_sched_between'] = len(mid)
@@ -503,7 +535,8 @@ def schedule(tid, ko, venue_id, games, U):
         out['rest'] = (ko - p['t']).total_seconds() / 86400
         pv = tid if p['home'] else p['opp_id']
         out['km_last'] = km(L.get(pv), L.get(venue_id)) if L.get(pv) and L.get(venue_id) else None
-    out['dom_known'] = any(g['kind'] == 'Π' and g['comp'] in LG_LBL for g in games)   # εγχωριο προγραμμα γνωστο (CORE7)
+    out['dom_known'] = (any(g['kind'] == 'Π' and g['comp'] in LG_LBL for g in games)   # εγχωριο προγραμμα γνωστο
+                        or any(u.get('dom') and tid in (u['hid'], u['aid']) for u in U))
     out['gap_days'] = (ko - datetime.datetime.now(UTC)).total_seconds() / 86400
     w = [g for g in prev if g['t'] >= ko - datetime.timedelta(days=14)]
     out['n14'] = len(w)
@@ -719,5 +752,5 @@ def sched_html(s):
         o.append(f'<div class="st"><span>Επομενο ματς</span><b>σε {n["days"]:.1f} μερες</b></div>'
                  f'<div class="sub" style="margin-top:2px">{_gr(n["t"]):%d/%m} {esc(n["lbl"])} {"εντος" if n["home"] else "εκτος"} με {esc(n["opp"])}</div>')
     else:
-        o.append('<div class="sub" style="margin-top:2px">Επομενο ματς: αγνωστο (εχουμε προγραμμα για 7 λιγκες + Ευρωπη + κυπελλα).</div>')
+        o.append('<div class="sub" style="margin-top:2px">Επομενο ματς: αγνωστο (δεν υπαρχει ακομα στο προγραμμα της FotMob).</div>')
     return ''.join(o)
