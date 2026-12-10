@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T23:35+00:00",
+ "generated": "2026-12-10T23:47+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -22272,12 +22272,12 @@
    "away": "Cleveland Cavaliers",
    "hcode": "MIA",
    "acode": "CLE",
-   "margin": 3.47,
+   "margin": 3.43,
    "total": 235.5,
    "total_src": "μοντελο",
    "pts_h": 119.5,
    "pts_a": 116.0,
-   "p_home": 0.601,
+   "p_home": 0.6,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -22292,8 +22292,8 @@
    "rl_a": "2026-12-06",
    "margin_base": 2.82,
    "total_base": 235.5,
-   "abs_dm": 0.65,
-   "abs_dt": -0.01,
+   "abs_dm": 0.61,
+   "abs_dt": -0.03,
    "abs_shadow": 0.0,
    "abs_h": [
     [
@@ -22306,25 +22306,18 @@
    ],
    "abs_a": [
     [
-     "Mobley,Evan",
-     31.6,
-     0,
-     "Probable",
-     0.04
-    ],
-    [
      "Thomas,Meleek",
      22.7,
      0,
-     "Doubtful",
-     0.963
+     "Out",
+     1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0,
-   "abs_ld": 0,
-   "abs_lop": 0.138,
-   "abs_ldp": 0.06,
+   "abs_lo": 0.0,
+   "abs_ld": 0.0,
+   "abs_lop": 0.097,
+   "abs_ldp": 0.022,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -22342,12 +22335,12 @@
    "away": "Toronto Raptors",
    "hcode": "MIL",
    "acode": "TOR",
-   "margin": -6.99,
-   "total": 225.4,
+   "margin": -7.55,
+   "total": 225.6,
    "total_src": "μοντελο",
-   "pts_h": 109.2,
-   "pts_a": 116.2,
-   "p_home": 0.302,
+   "pts_h": 109.0,
+   "pts_a": 116.6,
+   "p_home": 0.288,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -22362,8 +22355,8 @@
    "rl_a": "2026-12-07",
    "margin_base": -6.78,
    "total_base": 224.8,
-   "abs_dm": -0.21,
-   "abs_dt": 0.61,
+   "abs_dm": -0.77,
+   "abs_dt": 0.76,
    "abs_shadow": 0.0,
    "abs_h": [
     [
@@ -22374,20 +22367,12 @@
      1.0
     ]
    ],
-   "abs_a": [
-    [
-     "Barrett,RJ",
-     35.3,
-     0,
-     "Questionable",
-     0.42
-    ]
-   ],
+   "abs_a": [],
    "inj_src": "official",
    "abs_lo": -0.152,
    "abs_ld": 0.682,
-   "abs_lop": 0.297,
-   "abs_ldp": 0.759,
+   "abs_lop": -0.152,
+   "abs_ldp": 0.682,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
