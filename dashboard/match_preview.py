@@ -256,8 +256,9 @@ def _heat(v, mx, col):
     return f'background:rgba({col},{0.12 + 0.6 * a:.2f})'
 
 
-def team_html(name, tid, g, S, ab_entry, ab_list, label):
-    o = [f'<div class="card"><div class="hd"><img src="{TLOGO.format(tid)}">{esc(name)}</div><div class="sub">{esc(label)}</div>']
+def team_html(name, tid, g, S, ab_entry, ab_list, label, sched=None):
+    o = [f'<div class="card"><div class="hd"><img src="{TLOGO.format(tid)}">{esc(name)}</div>'
+         + (sched_html(sched) + '<div style="height:10px"></div>' if sched else '') + f'<div class="sub">{esc(label)}</div>']
     if not S:
         o.append('<div class="sub">Κανενα ματς με αυτα τα φιλτρα.</div></div>')
         return ''.join(o)
@@ -331,3 +332,258 @@ def page_html(left, right):
 
 def height(gl, gr):
     return 900 + 27 * max(len(gl), len(gr))
+
+
+# ================= 10/12 β' φαση: προγραμμα/ταξιδι · μεταξυ τους · αγορα + picks =================
+H2H_SEASONS = ('2122', '2223', '2324', '2425', '2526')
+H2H_LEAGUES = ('EPL', 'LaLiga', 'SerieA', 'Bundesliga', 'Ligue1', 'Eredivisie', 'PrimeiraLiga', 'Europe')
+SEA_LBL = {'2122': '21/22', '2223': '22/23', '2324': '23/24', '2425': '24/25', '2526': '25/26', '2627': '26/27'}
+
+
+def _jload(name, d):
+    try:
+        with open(os.path.join(ROOT, name), encoding='utf-8') as fh:
+            return json.load(fh)
+    except Exception:
+        return d
+
+
+def upcoming_all():
+    """Επερχομενα (και προσφατα) ματς για «επομενο ματς»: εγχωρια CORE7 (archive) + Ευρωπη (europe_fixtures_2627)."""
+    U = []
+    for m in _jload('match_projections_archive.json', {}).values():
+        t = _dt(m.get('utc'))
+        if t and m.get('home_id') and m.get('away_id'):
+            U.append(dict(t=t, hid=int(m['home_id']), aid=int(m['away_id']), home=m['home'], away=m['away'],
+                          lbl=LG_LBL.get(m.get('league'), m.get('league'))))
+    for k, L in _jload('europe_fixtures_2627.json', {}).items():
+        comp = k.rsplit('_', 1)[0]
+        for m in L:
+            t = _dt(m.get('utc'))
+            if t and m.get('hid') and m.get('aid'):
+                U.append(dict(t=t, hid=int(m['hid']), aid=int(m['aid']), home=m.get('hname'), away=m.get('aname'),
+                              lbl=EURO_LBL.get(comp, comp)))
+    U.sort(key=lambda x: x['t'])
+    return U
+
+
+def schedule(tid, ko, venue_id, games, U):
+    """Ξεκουραση / ταξιδι / φορτος 14 ημερων / επομενο ματς. Χλμ = αποσταση γηπεδων (venues.json)."""
+    try:
+        import fatigue_flags as FF
+        L, km = FF._locs(), FF._km
+    except Exception:
+        L, km = {}, (lambda p, q: 0.0)
+    prev = [g for g in games if g['t'] < ko - datetime.timedelta(hours=2)]
+    out = {}
+    if prev:
+        p = prev[-1]
+        out['prev'] = p
+        out['rest'] = (ko - p['t']).total_seconds() / 86400
+        pv = tid if p['home'] else p['opp_id']
+        out['km_last'] = km(L.get(pv), L.get(venue_id)) if L.get(pv) and L.get(venue_id) else None
+    w = [g for g in prev if g['t'] >= ko - datetime.timedelta(days=14)]
+    out['n14'] = len(w)
+    out['away14'] = sum(1 for g in w if not g['home'])
+    chain = [tid] + [(tid if g['home'] else g['opp_id']) for g in w] + [venue_id]
+    if all(L.get(c) for c in chain):
+        out['km14'] = sum(km(L[a], L[b]) for a, b in zip(chain, chain[1:]))
+    streak = 0
+    for g in reversed(prev):
+        if g['home']:
+            break
+        streak += 1
+    out['away_streak'] = streak + (1 if venue_id != tid else 0) if venue_id != tid else 0
+    nxt = [u for u in U if u['t'] > ko + datetime.timedelta(hours=2) and tid in (u['hid'], u['aid'])]
+    if nxt:
+        n = nxt[0]
+        out['next'] = dict(t=n['t'], lbl=n['lbl'], home=n['hid'] == tid, opp=n['away'] if n['hid'] == tid else n['home'],
+                           days=(n['t'] - ko).total_seconds() / 86400)
+    return out
+
+
+def h2h_index():
+    """{(min_id, max_id): [ματς]} απο τις 5 προηγουμενες σεζον (CORE7 + Ευρωπη). Η φετινη μπαινει απο το load_games."""
+    I = defaultdict(list)
+    for sea in H2H_SEASONS:
+        for lg in H2H_LEAGUES:
+            D = _jload(f'data_{lg}_{sea}.json', {})
+            for m in _vals(D):
+                if m.get('hs') is None or m.get('as') is None:
+                    continue
+                t = _dt(m.get('date'))
+                if t is None:
+                    continue
+                h, a = m['home']['id'], m['away']['id']
+                xg = {h: 0.0, a: 0.0}
+                for s in m.get('shots') or []:
+                    if s.get('tid') in xg and s.get('sit') != 'Penalty':
+                        xg[s['tid']] += float(s.get('xg') or 0)
+                comp = m.get('comp') if lg == 'Europe' else lg
+                I[(min(h, a), max(h, a))].append(dict(t=t, sea=sea, lbl=EURO_LBL.get(comp, LG_LBL.get(comp, comp)), hid=h,
+                                                      home=m['home']['name'], away=m['away']['name'], hs=m['hs'], as_=m['as'],
+                                                      xh=round(xg[h], 2) if m.get('shots') else None,
+                                                      xa=round(xg[a], 2) if m.get('shots') else None))
+    return dict(I)
+
+
+def h2h(hid, aid, ko, idx, games):
+    L = list(idx.get((min(hid, aid), max(hid, aid)), []))
+    for g in games.get(hid, []):
+        if g['opp_id'] == aid:
+            h_, a_ = (hid, aid) if g['home'] else (aid, hid)
+            L.append(dict(t=g['t'], sea='2627', lbl=g['comp_lbl'], hid=h_,
+                          home=None, away=None, hs=g['gf'] if g['home'] else g['ga'], as_=g['ga'] if g['home'] else g['gf'],
+                          xh=(g['xgf'] if g['home'] else g['xga']), xa=(g['xga'] if g['home'] else g['xgf'])))
+    L = [x for x in L if x['t'] < ko - datetime.timedelta(hours=2)]
+    L.sort(key=lambda x: x['t'], reverse=True)
+    return L
+
+
+def market(f):
+    """Πρωτη και τελευταια τιμη Pinnacle (dom_odds_hist / euro_odds_hist) για το ματς."""
+    if f['dom']:
+        fn, tag = 'dom_odds_hist.jsonl', f'"k": "{f["hid"]}_{f["aid"]}"'
+    else:
+        fn, tag = 'euro_odds_hist.jsonl', f'"mid": "{f["key"][1:]}"'
+    day = f['t'].date()
+    S = []
+    try:
+        with open(os.path.join(ROOT, fn), encoding='utf-8') as fh:
+            for ln in fh:
+                if tag not in ln:
+                    continue
+                try:
+                    r = json.loads(ln)
+                except ValueError:
+                    continue
+                k = _dt(r.get('ko'))
+                if k is None or abs((k.date() - day).days) > 1:
+                    continue
+                S.append(r)
+    except Exception:
+        return []
+    S.sort(key=lambda r: r.get('t', ''))
+    return S
+
+
+def picks_for(f):
+    """Picks / καταγραφες του scanner για το ματς (εγχωρια: clv_bets + value_picks_latest · Ευρωπη: euro_picks_ledger)."""
+    out = []
+    day = f['t'].strftime('%Y-%m-%d')
+    if f['dom']:
+        seen = set()
+        try:
+            for ln in open(os.path.join(ROOT, 'clv_bets.jsonl'), encoding='utf-8'):
+                if f'"hid": {f["hid"]}' not in ln:
+                    continue
+                b = json.loads(ln)
+                if b.get('hid') == f['hid'] and b.get('aid') == f['aid'] and str(b.get('ko', ''))[:10] == day:
+                    k = (b.get('side'), b.get('hcap'), b.get('role'))
+                    seen.add(k)
+                    out.append(dict(seen=b.get('seen'), what=_pick_txt(f, b.get('side'), b.get('hcap'), b.get('role')),
+                                    odds=b.get('odds'), edge=b.get('edge'),
+                                    note='καταγραφη (δεν παιζεται)' if b.get('paper') else 'κανονικο pick'))
+        except Exception:
+            pass
+        for p in _jload('value_picks_latest.json', {}).get('picks', []):
+            if p.get('home_id') == f['hid'] and p.get('away_id') == f['aid'] and str(p.get('when', ''))[:10] == day:
+                if (p.get('side'), p.get('hcap'), p.get('role')) in seen:
+                    continue
+                out.append(dict(seen=None, what=_pick_txt(f, p.get('side'), p.get('hcap'), p.get('role')),
+                                odds=p.get('odds'), edge=p.get('edge'), note='ενεργο τωρα (ακομα εκτος 72ω)'))
+    else:
+        try:
+            for ln in open(os.path.join(ROOT, 'euro_picks_ledger.jsonl'), encoding='utf-8'):
+                if f'"mid": "{f["key"][1:]}"' not in ln:
+                    continue
+                b = json.loads(ln)
+                mk = b.get('mkt', '')
+                if mk in ('OVER', 'UNDER'):
+                    what = f"{'Over' if mk == 'OVER' else 'Under'} {b.get('line')}"
+                else:
+                    what = _pick_txt(f, b.get('side'), b.get('line'), b.get('role'))
+                out.append(dict(seen=b.get('seen'), what=what, odds=b.get('odds'), edge=b.get('edge'),
+                                note='καταγραφη (δεν παιζεται)' if b.get('no_play') else 'κανονικο pick'))
+        except Exception:
+            pass
+    return out
+
+
+def _pick_txt(f, side, hcap, role):
+    team = f['home'] if side == 1 else f['away']
+    try:
+        return f"{team} {float(hcap):+.2f}" + (' (φαβορι)' if role == 'fav' else '')
+    except (TypeError, ValueError):
+        return f"{team} {hcap}"
+
+
+def match_html(f, mk, pk, hh):
+    o = [CSS, '<div class="grid">']
+    # αγορα
+    o.append('<div class="card"><div class="hd">Κινηση αγορας (Pinnacle)</div>')
+    if not mk:
+        o.append('<div class="sub">Δεν υπαρχουν ακομα καταγεγραμμενες τιμες.</div>')
+    else:
+        a, b = mk[0], mk[-1]
+        def row(lbl, k1, fmt):
+            v1, v2 = a.get(k1), b.get(k1)
+            if v1 is None and v2 is None:
+                return ''
+            return f'<tr><td>{lbl}</td><td class="n mut">{fmt(v1)}</td><td class="n">{fmt(v2)}</td></tr>'
+        ln = lambda v: '—' if v is None else f'{float(v):+.2f}'
+        od = lambda v: '—' if v is None else f'{float(v):.2f}'
+        tl = lambda v: '—' if v is None else f'{float(v):.2f}'
+        o.append(f'<div class="sub">{len(mk)} καταγραφες τιμης · πρωτη {esc(gr_stamp(a.get("t")))} · τελευταια {esc(gr_stamp(b.get("t")))}</div>'
+                 '<table><tr><td></td><td class="n mut">πρωτη</td><td class="n">τελευταια</td></tr>'
+                 + row('Χαντικαπ γηπεδουχου', 'line', ln) + row(f'· αποδοση {esc(f["home"])}', 'oh', od)
+                 + row(f'· αποδοση {esc(f["away"])}', 'oa', od) + row('Συνολο γκολ', 'tl', tl) + row('· over', 'to', od)
+                 + row('· under', 'tu', od) + row('1 (νικη γηπεδουχου)', 'h', od) + row('Χ', 'd', od) + row('2 (νικη φιλοξενουμενου)', 'a', od)
+                 + '</table>')
+    o.append('<div class="hd" style="margin-top:10px">Picks / καταγραφες του scanner</div>')
+    if not pk:
+        o.append('<div class="sub">Κανενα pick γι αυτο το ματς.</div>')
+    for p in pk:
+        e = f' · edge {float(p["edge"]) * 100:+.1f}%' if p.get('edge') is not None else ''
+        s = f' · {esc(gr_stamp(p["seen"]))}' if p.get('seen') else ''
+        o.append(f'<div class="ab">{esc(p["what"])} @ {esc(p.get("odds"))}{e} <span class="mut">· {esc(p["note"])}{s}</span></div>')
+    o.append('</div>')
+    # μεταξυ τους
+    o.append('<div class="card"><div class="hd">Μεταξυ τους (απο 2021/22)</div>')
+    if not hh:
+        o.append('<div class="sub">Δεν εχουν παιξει μεταξυ τους στα αρχεια μας (7 λιγκες + Ευρωπη απο 2021/22).</div>')
+    else:
+        wh = sum(1 for x in hh if (x['hs'] > x['as_']) == (x['hid'] == f['hid']) and x['hs'] != x['as_'])
+        dr = sum(1 for x in hh if x['hs'] == x['as_'])
+        o.append(f'<div class="sub">{len(hh)} ματς · {esc(f["home"])} {wh} νικες · {dr} ισοπαλιες · {esc(f["away"])} {len(hh) - wh - dr} νικες</div><table>')
+        for x in hh:
+            hn = f['home'] if x['hid'] == f['hid'] else f['away']
+            an = f['away'] if x['hid'] == f['hid'] else f['home']
+            xg = f'{x["xh"]:.2f} – {x["xa"]:.2f}' if x.get('xh') is not None else '—'
+            o.append(f'<tr><td class="mut">{_gr(x["t"]):%d/%m/%y}</td><td class="mut">{esc(x["lbl"])}</td>'
+                     f'<td>{esc(hn)} – {esc(an)}</td><td class="n">{x["hs"]}-{x["as_"]}</td><td class="n mut">{xg}</td></tr>')
+        o.append('</table><div class="sub" style="margin-top:4px">σκορ 90′ · xG χωρις πεναλτι (γηπεδουχος – φιλοξενουμενος)</div>')
+    o.append('</div></div>')
+    return ''.join(o)
+
+
+def sched_html(s):
+    o = ['<div class="hd" style="margin-top:10px">Προγραμμα και ταξιδι</div>']
+    if s.get('prev'):
+        p = s['prev']
+        km = f' · {s["km_last"]:,.0f} χλμ ως το γηπεδο του ματς'.replace(',', '.') if s.get('km_last') else ''
+        o.append(f'<div class="st"><span>Ξεκουραση</span><b>{s["rest"]:.1f} μερες</b></div>'
+                 f'<div class="sub" style="margin:2px 0 4px">Προηγουμενο: {_gr(p["t"]):%d/%m} {esc(p["comp_lbl"])} '
+                 f'{"εντος" if p["home"] else "εκτος"} με {esc(p["opp"])} {p["gf"]}-{p["ga"]}{km}</div>')
+    o.append(f'<div class="st"><span>Ματς τις τελευταιες 14 μερες</span><b>{s.get("n14", 0)} ({s.get("away14", 0)} εκτος)</b></div>')
+    if s.get('km14') is not None:
+        o.append(f'<div class="st"><span>Χιλιομετρα 14 ημερων (μαζι με αυτο)</span><b>{s["km14"]:,.0f}</b></div>'.replace(',', '.'))
+    if s.get('away_streak', 0) >= 2:
+        o.append(f'<div class="st"><span>Συνεχομενα εκτος (μαζι με αυτο)</span><b style="color:#f5a623">{s["away_streak"]}ο</b></div>')
+    if s.get('next'):
+        n = s['next']
+        o.append(f'<div class="st"><span>Επομενο ματς</span><b>σε {n["days"]:.1f} μερες</b></div>'
+                 f'<div class="sub" style="margin-top:2px">{_gr(n["t"]):%d/%m} {esc(n["lbl"])} {"εντος" if n["home"] else "εκτος"} με {esc(n["opp"])}</div>')
+    else:
+        o.append('<div class="sub" style="margin-top:2px">Επομενο ματς: αγνωστο (εχουμε προγραμμα μονο για 7 λιγκες + Ευρωπη).</div>')
+    return ''.join(o)

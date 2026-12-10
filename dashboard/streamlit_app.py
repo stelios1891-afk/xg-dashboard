@@ -424,6 +424,22 @@ def _mp_games(key=None):
     import match_preview as mp
     return mp.load_games()
 
+@st.cache_data(max_entries=1, ttl=24 * 3600, show_spinner="Φορτωνω τα παλια ματς (μεταξυ τους)...")
+def _mp_h2h(key=None):
+    import match_preview as mp
+    return mp.h2h_index()
+
+@st.cache_data(max_entries=2, ttl=3600)
+def _mp_upcoming(key=None, hour=None):
+    import match_preview as mp
+    return mp.upcoming_all()
+
+@st.cache_data(max_entries=20, ttl=600)
+def _mp_market(fkey, f_t, dom, hid, aid, key=None):
+    import match_preview as mp
+    f = dict(key=fkey, t=f_t, dom=dom, hid=hid, aid=aid)
+    return mp.market(f)
+
 @st.cache_data(max_entries=2, ttl=3600)
 def _mp_fixtures(key=None, hour=None):
     import match_preview as mp
@@ -472,6 +488,11 @@ def render_preview(league):
     st.markdown('  \n'.join(parts))
     st.caption("Ολα τα ματς της σεζον 2026/27 (πρωταθλημα + Ευρωπη, μονο 90′) ΠΡΙΝ τη σεντρα. Καθε ομαδα εχει τα δικα της φιλτρα. "
                "xG χωρις πεναλτι. Γκολ ανα 15λεπτο: γκολ στις καθυστερησεις μετρανε στο 31-45 / 76-90.")
+    U = _mp_upcoming(_mt('match_projections_archive.json', 'europe_fixtures_2627.json'), now.strftime('%Y%m%d%H'))
+    mk = _mp_market(k, f['t'], f['dom'], f['hid'], f['aid'], _mt('dom_odds_hist.jsonl', 'euro_odds_hist.jsonl'))
+    hh = mp.h2h(f['hid'], f['aid'], f['t'], _mp_h2h(_mt(*[f'data_{l}_{s_}.json' for l in mp.H2H_LEAGUES for s_ in mp.H2H_SEASONS])), G)
+    pk = mp.picks_for(f)
+    st.components.v1.html(mp.match_html(f, mk, pk, hh), height=430 + 24 * max(len(hh), len(pk) + 6), scrolling=True)
     VEN = {'all': 'Ολα', 'home': 'Εντος', 'away': 'Εκτος'}
     KIND = {'all': 'Ολες', 'Π': 'Πρωταθλημα', 'Ε': 'Ευρωπη'}
     RNG = {0: 'Ολη η σεζον', 5: 'Τελευταια 5', 8: 'Τελευταια 8', 10: 'Τελευταια 10'}
@@ -487,9 +508,10 @@ def render_preview(league):
         g = mp.filt(G.get(tid, []), f['t'], v, kd, r or None)
         lbl = f"{VEN[v]} · {KIND[kd]} · {RNG[r]}"
         ab_e, ab_l = mp.absences(name, f['t'], k[1:])
-        out.append((g, mp.team_html(name, tid, g, mp.summary(g), ab_e, ab_l, lbl), len(ab_l)))
+        sc = mp.schedule(tid, f['t'], f['hid'], G.get(tid, []), U)
+        out.append((g, mp.team_html(name, tid, g, mp.summary(g), ab_e, ab_l, lbl, sc), len(ab_l)))
     st.components.v1.html(mp.page_html(out[0][1], out[1][1]),
-                          height=mp.height(out[0][0], out[1][0]) + 24 * max(out[0][2], out[1][2]), scrolling=True)
+                          height=mp.height(out[0][0], out[1][0]) + 24 * max(out[0][2], out[1][2]) + 230, scrolling=True)
 
 _LATEST_F = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'value_picks_latest.json')
 
