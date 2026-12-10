@@ -44,15 +44,50 @@ def data_files(season=SEASON):
     return sorted(glob.glob(os.path.join(ROOT, f'data_*_{season}.json')))
 
 
+CAL_SEASON = {'2627': '2026'}            # 10/12: πρωταθληματα ημερολογιακης σεζον (Νορβηγια, Σουηδια, Φινλανδια, Καζακσταν...)
+CAL_SKIP = ('Brazil', 'MLS', 'Friendlies', 'WorldCup')   # οχι ευρωπαικες ομαδες / εθνικες
+
+
+def _griffis(seasons):
+    """xG Opta (Ben Griffis, euro-refresh καθε μερα) για λιγκες που το FotMob δινει μονο σκορ.
+    → {(λιγκα, γηπ. ονομα FotMob, φιλοξ. ονομα FotMob): [(ημερομηνια, npxg_h, npxg_a)]}"""
+    out = defaultdict(list)
+    try:
+        import csv
+        with open(os.path.join(ROOT, 'griffis_name_map.json'), encoding='utf-8') as fh:
+            NM = json.load(fh)
+        with open(os.path.join(ROOT, 'griffis_matches.csv'), encoding='utf-8') as fh:
+            for r in csv.DictReader(fh):
+                if str(r.get('season')) not in seasons:
+                    continue
+                lg = r['league']
+                h = (NM.get(f"{lg}|{r['home']}") or {}).get('fotmob')
+                a = (NM.get(f"{lg}|{r['away']}") or {}).get('fotmob')
+                try:
+                    xh, xa = float(r['npxg_h']), float(r['npxg_a'])
+                    d = datetime.date.fromisoformat(r['date'][:10])
+                except (TypeError, ValueError):
+                    continue
+                if h and a:
+                    out[(lg, h, a)].append((d, xh, xa))
+    except Exception:
+        pass
+    return out
+
+
 def load_games(season=SEASON):
     """{team_id: [game]} απο ολα τα πρωταθληματα + Ευρωπη. game: t, comp, comp_lbl, kind ('Π'/'Ε'), home, opp, opp_id,
-    gf, ga, xgf, xga (None αν το ματς δεν εχει σουτ), gmf/gma (λεπτα γκολ)."""
+    gf, ga, xgf, xga (None αν δεν υπαρχει xG), xsrc ('FotMob'/'Opta'), gmf/gma (λεπτα γκολ, μονο με σουτ FotMob).
+    10/12: + πρωταθληματα ημερολογιακης σεζον (data_*_2026) και xG Opta (Griffis) οπου το FotMob δινει μονο σκορ."""
     G = defaultdict(list)
     names = {}
-    for f in data_files(season):
-        lg = os.path.basename(f)[5:-(len(season) + 6)]
+    cal = CAL_SEASON.get(season)
+    files = [(f, season) for f in data_files(season)] + ([(f, cal) for f in data_files(cal)] if cal else [])
+    GR = _griffis({season, cal} if cal else {season})
+    for f, sea in files:
+        lg = os.path.basename(f)[5:-(len(sea) + 6)]
         euro = lg == 'Europe'
-        if not euro and lg.startswith(SKIP):
+        if not euro and (lg.startswith(SKIP) or (sea != season and lg.startswith(CAL_SKIP))):
             continue
         try:
             with open(f, encoding='utf-8') as fh:
@@ -79,12 +114,18 @@ def load_games(season=SEASON):
                 if s.get('goal'):
                     gm[tid].append(int(s.get('min') or 0))
             has_xg = bool(shots)
+            xsrc = 'FotMob' if has_xg else None
+            if not has_xg and not euro:
+                for d, xh_, xa_ in GR.get((lg, m['home']['name'], m['away']['name']), []):
+                    if abs((d - t.date()).days) <= 1:
+                        xg = {h: xh_, a: xa_}; xsrc = 'Opta'
+                        break
             comp = m.get('comp') if euro else lg
             lbl = EURO_LBL.get(comp, comp) if euro else LG_LBL.get(lg, lg[:10])
             for tid, opp, gf, ga, home in ((h, a, m['hs'], m['as'], True), (a, h, m['as'], m['hs'], False)):
                 G[tid].append(dict(t=t, comp=comp, comp_lbl=lbl, kind='Ε' if euro else 'Π', home=home,
                                    opp=names[opp], opp_id=opp, gf=int(gf), ga=int(ga),
-                                   xgf=round(xg[tid], 2) if has_xg else None, xga=round(xg[opp], 2) if has_xg else None,
+                                   xgf=round(xg[tid], 2) if xsrc else None, xga=round(xg[opp], 2) if xsrc else None, xsrc=xsrc,
                                    gmf=gm[tid] if has_xg else None, gma=gm[opp] if has_xg else None))
     for tid in G:
         G[tid].sort(key=lambda g: g['t'])
@@ -123,7 +164,9 @@ def summary(g):
                    gf_x=sum(x['gf'] for x in gx) / k, ga_x=sum(x['ga'] for x in gx) / k)
         out['xgd'] = out['xgf'] - out['xga']
         tf, ta = [0] * 6, [0] * 6
-        for x in gx:
+        out['nopta'] = sum(1 for x in gx if x.get('xsrc') == 'Opta')
+        out['ntime'] = sum(1 for x in g if x['gmf'] is not None)
+        for x in [y for y in g if y['gmf'] is not None]:
             for mn in x['gmf']:
                 tf[min(max(mn - 1, 0) // 15, 5)] += 1
             for mn in x['gma']:
@@ -230,7 +273,7 @@ td.n{font-family:'JetBrains Mono',monospace;text-align:right}
 
 GR_DAYS = ['Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ', 'Κυρ']
 REASON = {'injury': 'τραυματισμος', 'suspension': 'τιμωρια', 'international': 'εθνικη', 'other': 'αλλο'}
-ATYPE = {'predicted': 'προβλεπομενη ενδεκαδα', 'lastStarting11': 'πριν βγει ενδεκαδα', 'unavailable': 'λιστα απουσιων',
+ATYPE = {'predicted': 'προβλεπομενη ενδεκαδα', 'standard': 'λιστα απουσιων', 'lastStarting11': 'πριν βγει ενδεκαδα', 'unavailable': 'λιστα απουσιων',
          'official': 'επισημη ενδεκαδα', 'lineup': 'επισημη ενδεκαδα'}
 
 
@@ -283,15 +326,21 @@ def team_html(name, tid, g, S, ab_entry, ab_list, label, sched=None):
               ('Γκολ κατα μειον xG κατα', f'<span style="color:{ca}">{dga:+.2f}</span>')]
         o.append(''.join(f'<div class="st"><span>{a}</span><b>{b}</b></div>' for a, b in xs))
         if S['nx'] < S['n']:
-            o.append(f'<div class="sub" style="margin-top:4px">xG σε {S["nx"]} απο {S["n"]} ματς (τα υπολοιπα χωρις σουτ στην πηγη).</div>')
+            o.append(f'<div class="sub" style="margin-top:4px">xG σε {S["nx"]} απο {S["n"]} ματς (τα υπολοιπα: η πηγη δινει μονο σκορ).</div>')
+        if S.get('nopta'):
+            o.append(f'<div class="sub" style="margin-top:4px">Σε {S["nopta"]} ματς το xG ειναι Opta (Ben Griffis) — το FotMob δεν δινει xG σε αυτη τη λιγκα· '
+                     'ελαφρως διαφορετικη κλιμακα απο το FotMob.</div>')
+    else:
+        o.append('<div class="sub">Δεν υπαρχει xG (η πηγη δινει μονο σκορ γι αυτη τη λιγκα).</div>')
+    if S.get('ntime'):
         mf, ma = max(S['tf'] + [1]), max(S['ta'] + [1])
-        o.append('<div class="hd" style="margin-top:10px">Γκολ ανα 15λεπτο</div><div class="tm"><div></div>'
+        o.append('<div class="hd" style="margin-top:10px">Γκολ ανα 15λεπτο'
+                 + (f' <span class="mut" style="text-transform:none;font-weight:400">({S["ntime"]} απο {S["n"]} ματς — τα αλλα χωρις λεπτα γκολ)</span>' if S['ntime'] < S['n'] else '')
+                 + '</div><div class="tm"><div></div>'
                  + ''.join(f'<div class="mut">{b}</div>' for b in BUCKETS)
                  + '<div class="mut">υπερ</div>' + ''.join(f'<div style="{_heat(v, mf, "52,209,122")}">{v}</div>' for v in S['tf'])
                  + '<div class="mut">κατα</div>' + ''.join(f'<div style="{_heat(v, ma, "240,79,90")}">{v}</div>' for v in S['ta'])
                  + '</div>')
-    else:
-        o.append('<div class="sub">Δεν υπαρχει xG (η πηγη δινει μονο σκορ γι αυτη τη λιγκα).</div>')
     # απουσιες
     o.append('<div class="hd" style="margin-top:10px">Απουσιες</div>')
     if ab_entry is None:

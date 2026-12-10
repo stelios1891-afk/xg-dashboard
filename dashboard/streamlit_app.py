@@ -457,7 +457,7 @@ def render_preview(league):
     if not F:
         st.info('Δεν βρεθηκαν ματς (−3 ως +9 μερες).')
         return
-    G, _names = _mp_games(_mt('data_*_2627.json'))
+    G, _names = _mp_games(_mt('data_*_2627.json', 'data_*_2026.json', 'griffis_matches.csv'))
     keys = [f['key'] for f in F]
     up = [f for f in F if f['t'] >= now - datetime.timedelta(hours=2)]
     dflt = next((f for f in up if f['comp'] == league), up[0] if up else F[-1])
@@ -486,7 +486,7 @@ def render_preview(league):
     if f.get('score'):
         parts.append(f"**Τελικο:** {f['score']} — τα στατιστικα κατω μετρανε ΜΟΝΟ τα ματς πριν απο αυτο.")
     st.markdown('  \n'.join(parts))
-    st.caption("Ολα τα ματς της σεζον 2026/27 (πρωταθλημα + Ευρωπη, μονο 90′) ΠΡΙΝ τη σεντρα. Καθε ομαδα εχει τα δικα της φιλτρα. "
+    st.caption("Ολα τα ματς της σεζον 2026/27 (πρωταθλημα + Ευρωπη, μονο 90′) ΠΡΙΝ τη σεντρα· για πρωταθληματα ημερολογιακης σεζον (Νορβηγια, Σουηδια, Φινλανδια κ.α.) η σεζον 2026. Καθε ομαδα εχει τα δικα της φιλτρα. "
                "xG χωρις πεναλτι. Γκολ ανα 15λεπτο: γκολ στις καθυστερησεις μετρανε στο 31-45 / 76-90.")
     U = _mp_upcoming(_mt('match_projections_archive.json', 'europe_fixtures_2627.json'), now.strftime('%Y%m%d%H'))
     mk = _mp_market(k, f['t'], f['dom'], f['hid'], f['aid'], _mt('dom_odds_hist.jsonl', 'euro_odds_hist.jsonl'))
