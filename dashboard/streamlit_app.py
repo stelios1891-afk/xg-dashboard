@@ -294,7 +294,7 @@ def render_goals(league):
     gkey = f'Europe:{comp}' if euro else league
     st.caption(f"Υπολογισμενο απο ολα τα αποτελεσματα {SEASON_LABEL[seas]} ως σημερα"
                + (" — λιγες αγωνιστικες ακομα, δειγμα μικρο." if seas == '2627' else ".")
-               + (" Γκολ = τελικο σκορ (στα νοκ-αουτ μαζι με παραταση)." if euro else ""))
+               + (" Μονο κανονικος χρονος 90′: στα νοκ-αουτ η παραταση και τα πεναλτι ΔΕΝ μετρανε (σκορ, γκολ, timing)." if euro else ""))
     _until_note(src, seas)
     league = gkey                      # απο εδω και κατω: _goal_rows/_goal_timing με το κλειδι της διοργανωσης
     n = len(_goal_rows(league, 'total', seas, _mt(f'data_{src}_{seas}.json')))
@@ -389,7 +389,7 @@ def render_xgstats(league):
     if euro:
         _until_note('Europe', seas)
         data = _xgstats_euro(comp, seas, _mt(f'data_Europe_{seas}.json'))
-        st.caption("xG = χωρις πεναλτι (οπως στα πρωταθληματα) · γκολ = τελικο σκορ.")
+        st.caption("xG = χωρις πεναλτι (οπως στα πρωταθληματα) · μονο κανονικος χρονος 90′ (στα νοκ-αουτ η παραταση ΔΕΝ μετραει, ουτε σε xG ουτε σε γκολ).")
         if not data['total']:
             st.info('Δεν υπαρχουν ακομα παιγμενα ματς γι αυτη τη διοργανωση/σεζον.')
             return

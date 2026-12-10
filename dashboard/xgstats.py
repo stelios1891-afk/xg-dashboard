@@ -51,7 +51,7 @@ EURO_COMPS = {'ChampionsLeague': ('Champions League', 42), 'EuropaLeague': ('Eur
 
 def compute_euro(comp, season=SEASON_DEFAULT):
     """10/12 (Στελιος): ιδιοι πινακες ΜΟΝΟ με τα ευρωπαικα ματς μιας διοργανωσης (data_Europe_{season}.json).
-    xG = καθαρο npxG (χωρις πεναλτι, οπως το np_raw των λιγκων) · γκολ = τελικο σκορ (hs/as)."""
+    xG = καθαρο npxG (χωρις πεναλτι, οπως το np_raw των λιγκων) · γκολ = hs/as. Τα data_Europe κρατουν ΜΟΝΟ τα 90′ (euro_regulation: σουτ παρατασης στο shots_et, τελικο στο hs_ft) → η παραταση δεν μετραει."""
     import json
     try:
         with open(os.path.join(ROOT, f'data_Europe_{season}.json'), encoding='utf-8') as fh:
