@@ -267,27 +267,51 @@ def _goal_rows(league, filt, season, key=None):
 def _goal_timing(league, filt, season, key=None):
     return goal_stats.team_timing(league, season, filt=filt)
 
+def _comp_pick(league, key):
+    """10/12/2026 (Στελιος): επιλογη πρωταθλημα / 3 ευρωπαικες διοργανωσεις (XG Stats, Goal Stats)."""
+    return st.selectbox("Διοργανωση", [league] + list(xgstats.EURO_COMPS), key=key,
+                        format_func=lambda c: xgstats.EURO_COMPS[c][0] + ' (μονο ευρωπαικα ματς)' if c in xgstats.EURO_COMPS
+                        else LEAGUE_LABELS.get(c, c) + ' (πρωταθλημα)')
+
+def _euro_header(comp, sub):
+    nm, fid = xgstats.EURO_COMPS[comp]
+    st.markdown(f'<div class="lg-title"><img src="{LEAGUE_LOGO.format(fid)}"><div><div class="nm">{nm}</div>'
+                f'<div class="co">{sub}</div></div></div>', unsafe_allow_html=True)
+
 def render_goals(league):
-    c1, c2 = st.columns([4, 1])
+    c0, c1, c2 = st.columns([2, 3, 1])
+    with c0:
+        comp = _comp_pick(league, f"gs_comp_{league}")
     with c2:
         seas = _season_pick(f"gs_sea_{league}")
+    euro = comp in xgstats.EURO_COMPS
     with c1:
-        _lg_header(league, f"MATCH GOALS STATS · σεζον {SEASON_LABEL[seas]}")
+        if euro:
+            _euro_header(comp, f"MATCH GOALS STATS · σεζον {SEASON_LABEL[seas]} · μονο ευρωπαικα ματς (league phase + νοκ-αουτ)")
+        else:
+            _lg_header(league, f"MATCH GOALS STATS · σεζον {SEASON_LABEL[seas]}")
+    src = 'Europe' if euro else league
+    gkey = f'Europe:{comp}' if euro else league
     st.caption(f"Υπολογισμενο απο ολα τα αποτελεσματα {SEASON_LABEL[seas]} ως σημερα"
-               + (" — λιγες αγωνιστικες ακομα, δειγμα μικρο." if seas == '2627' else "."))
-    _until_note(league, seas)
-    n = len(_goal_rows(league, 'total', seas, _mt(f'data_{league}_{seas}.json')))
+               + (" — λιγες αγωνιστικες ακομα, δειγμα μικρο." if seas == '2627' else ".")
+               + (" Γκολ = τελικο σκορ (στα νοκ-αουτ μαζι με παραταση)." if euro else ""))
+    _until_note(src, seas)
+    league = gkey                      # απο εδω και κατω: _goal_rows/_goal_timing με το κλειδι της διοργανωσης
+    n = len(_goal_rows(league, 'total', seas, _mt(f'data_{src}_{seas}.json')))
+    if n == 0:
+        st.info('Δεν υπαρχουν ακομα παιγμενα ματς γι αυτη τη διοργανωση/σεζον.')
+        return
     h = n * 40 + 130
     tabs = st.tabs(["Total", "Home", "Away", "Last 8", "Timing (15′)"])
     for tab, filt in zip(tabs[:4], ['total', 'home', 'away', 'last8']):
         with tab:
-            st.components.v1.html(goal_view.table_html(_goal_rows(league, filt, seas, _mt(f'data_{league}_{seas}.json')), filt), height=h, scrolling=True)
+            st.components.v1.html(goal_view.table_html(_goal_rows(league, filt, seas, _mt(f'data_{src}_{seas}.json')), filt), height=h, scrolling=True)
     with tabs[4]:
         st.caption("Κατανομη γκολ ανα 15λεπτο — ΥΠΕΡ (αριστερα) & ΚΑΤΑ (δεξια). Χρωμα = ενταση.")
         sub = st.tabs(["Συνολο", "Εντος", "Εκτος"])
         for stab, filt in zip(sub, ['total', 'home', 'away']):
             with stab:
-                st.components.v1.html(goal_view.timing_html(_goal_timing(league, filt, seas, _mt(f'data_{league}_{seas}.json'))), height=h, scrolling=True)
+                st.components.v1.html(goal_view.timing_html(_goal_timing(league, filt, seas, _mt(f'data_{src}_{seas}.json'))), height=h, scrolling=True)
 
 @st.cache_data(max_entries=40, ttl=6 * 3600)
 def _trend_teams(league, season, key=None):
@@ -351,21 +375,15 @@ def _xgstats_euro(comp, season, key=None):
 
 def render_xgstats(league):
     # 10/12/2026 (Στελιος): + οι 3 ευρωπαικες διοργανωσεις — ιδιοι πινακες ΜΟΝΟ με τα ευρωπαικα ματς τους
-    comp_opts = [league] + list(xgstats.EURO_COMPS)
     c0x, c1x, c2x = st.columns([2, 3, 1])
     with c0x:
-        comp = st.selectbox("Διοργανωση", comp_opts, key=f"xg_comp_{league}",
-                            format_func=lambda c: xgstats.EURO_COMPS[c][0] + ' (μονο ευρωπαικα ματς)' if c in xgstats.EURO_COMPS
-                            else LEAGUE_LABELS.get(c, c) + ' (πρωταθλημα)')
+        comp = _comp_pick(league, f"xg_comp_{league}")
     with c2x:
         seas = _season_pick(f"xg_sea_{league}")
     euro = comp in xgstats.EURO_COMPS
     with c1x:
         if euro:
-            nm, fid = xgstats.EURO_COMPS[comp]
-            st.markdown(f'<div class="lg-title"><img src="{LEAGUE_LOGO.format(fid)}"><div><div class="nm">{nm}</div>'
-                        f'<div class="co">XG STATS · σεζον {SEASON_LABEL[seas]} · μονο ευρωπαικα ματς (league phase + νοκ-αουτ) · all averages per game</div></div></div>',
-                        unsafe_allow_html=True)
+            _euro_header(comp, f"XG STATS · σεζον {SEASON_LABEL[seas]} · μονο ευρωπαικα ματς (league phase + νοκ-αουτ) · all averages per game")
         else:
             _lg_header(league, "XG STATS · σεζον " + SEASON_LABEL[seas] + " · all averages per game")
     if euro:

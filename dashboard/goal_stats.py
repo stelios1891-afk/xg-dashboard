@@ -16,9 +16,15 @@ def _load(league, season):
 
 _NAME2ID = {}
 def _matches_by_team(league, season):
-    d = _load(league, season)
+    # 10/12/2026: league = 'Europe:ChampionsLeague' κλπ → μονο τα ευρωπαικα ματς της διοργανωσης (data_Europe_{season}.json)
+    lg, _, comp = league.partition(':')
+    d = _load(lg, season)
     teams = defaultdict(list)
     for m in d.values():
+        if comp and m.get('comp') != comp:
+            continue
+        if m.get('hs') is None or m.get('as') is None:
+            continue
         h, a = m['home'], m['away']; hs, as_ = m['hs'], m['as']; date = m['date']
         _NAME2ID[h['name']] = h['id']; _NAME2ID[a['name']] = a['id']
         gmin = defaultdict(list)
