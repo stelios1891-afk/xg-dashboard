@@ -22,11 +22,13 @@ try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, 'dashboard'))
 P = lambda f: os.path.join(ROOT, f)
-ENGINES = ['live', 'new', 'new_sl', 'new_ins', 'new_k116']
-LAB = {'live': 'live (σημερινη)', 'new': 'νεα λιστα + κ κανονα', 'new_sl': 'νεα + ÷ s_L', 'new_ins': 'νεα + ενημερωση καθε Δευτερα', 'new_k116': 'νεα λιστα + κ 1.16 (απο 9/12)'}
+ENGINES = ['live', 'new', 'new_sl', 'new_ins', 'new_k116', 'new_xgP']
+LAB = {'live': 'live (σημερινη)', 'new': 'νεα λιστα + κ κανονα', 'new_sl': 'νεα + ÷ s_L', 'new_ins': 'νεα + ενημερωση καθε Δευτερα', 'new_xgP': 'νεα κ1.16 + διορθωση xG (απο 10/12)', 'new_k116': 'νεα λιστα + κ 1.16 (απο 9/12)'}
 COMP = {'ChampionsLeague': 'UCL', 'EuropaLeague': 'UEL', 'ConferenceLeague': 'UECL'}
 UTC = dt.timezone.utc
 SAME_RUN_H, FRESH_H = 3.0, 36.0
+LATE = ('new_xgP',)      # παραλλαγες που προστεθηκαν μετα την εναρξη: η φρεσκαδα κρινεται στις αρχικες μηχανες· η καθυστερημενη συγκρινεται με τη live μονο στα ματς που εχει προβλεψη
+CORE = [e for e in ENGINES if e not in LATE]
 
 
 def _dt(s):
@@ -87,9 +89,9 @@ def main():
     # ---- φρεσκαδα: κρινεται στην ΤΕΛΕΥΤΑΙΑ καταγραφη πριν τη σεντρα (mids[m] = τελευταια γραμμη του ματς)
     stale = {}
     for m, r in mids.items():
-        ko = _dt(r['ko']); g = [(r.get('eng') or {}).get(e) or {} for e in ENGINES]
+        ko = _dt(r['ko']); g = [(r.get('eng') or {}).get(e) or {} for e in CORE]
         if not all(x.get('ok') for x in g):
-            stale[m] = 'μηχανη χωρις προβλεψη: ' + ', '.join(e for e, x in zip(ENGINES, g) if not x.get('ok')); continue
+            stale[m] = 'μηχανη χωρις προβλεψη: ' + ', '.join(e for e, x in zip(CORE, g) if not x.get('ok')); continue
         ts = [_dt(x.get('gen')) for x in g]
         if any(t is None for t in ts): stale[m] = 'χωρις ωρα υπολογισμου'; continue
         same = (max(ts) - min(ts)).total_seconds() <= SAME_RUN_H * 3600; fresh = all((ko - t).total_seconds() <= FRESH_H * 3600 for t in ts)
@@ -165,7 +167,7 @@ def main():
     def _grp(v):
         c = [t['clv'] for t in v if t['clv'] is not None]; pp = [t['pnl'] for t in v if t['pnl'] is not None]; return f'{len(v):3d} · {ms(c)} · {sum(pp):+6.2f} ({len(pp)})'
     for e in ENGINES[1:]:
-        A = {t['key']: t for t in T.get(e, []) if not t['shadow']}; L = {t['key']: t for t in T.get('live', []) if not t['shadow']}
+        A = {t['key']: t for t in T.get(e, []) if not t['shadow']}; L = {t['key']: t for t in T.get('live', []) if not t['shadow'] and (e not in LATE or str(t['mid']) in okeng[e])}
         print(f'   {LAB[e]:30s} │ ΚΟΙΝΑ (τιμη παραλλαγης) {_grp([A[k] for k in A if k in L])} │ ΚΟΙΝΑ (τιμη live) {_grp([L[k] for k in L if k in A])} │ ΜΟΝΟ ΠΑΡΑΛΛΑΓΗ {_grp([A[k] for k in A if k not in L])} │ ΜΟΝΟ LIVE {_grp([L[k] for k in L if k not in A])}')
     print('\nΧΩΡΙΣΤΑ (δεν μπαινουν στα παραπανω / υποσυνολο): κανονικα picks n · CLV %')
     for e in ENGINES:

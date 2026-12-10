@@ -326,7 +326,7 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: |
-          for e in new new_sl new_ins new_k116; do
+          for e in new new_sl new_ins new_k116 new_xgP; do
             EURO_PAR_ENGINE=$e EURO_PROJ_OUT=euro_parallel_proj_$e.json python euro_live_projections.py > /tmp/par_$e.log 2>&1 \
               && tail -n 1 /tmp/par_$e.log || { echo "παραλληλη $e (60%) ΑΠΕΤΥΧΕ"; tail -n 5 /tmp/par_$e.log; }
             EURO_BLEND=0.8 EURO_PAR_ENGINE=$e EURO_PROJ_OUT=euro_parallel_proj_${e}_uel80.json python euro_live_projections.py > /tmp/par80_$e.log 2>&1 \
@@ -338,7 +338,7 @@ jobs:
           git config user.name "euro-parallel-bot"
           git config user.email "actions@github.com"
           FILES=""
-          for f in euro_parallel_proj_new.json euro_parallel_proj_new_uel80.json euro_parallel_proj_new_sl.json euro_parallel_proj_new_sl_uel80.json euro_parallel_proj_new_ins.json euro_parallel_proj_new_ins_uel80.json euro_parallel_proj_new_k116.json euro_parallel_proj_new_k116_uel80.json euro_parallel_list_weekly.json euro_parallel_list_hist.jsonl euro_parallel_ratings_cur.json; do
+          for f in euro_parallel_proj_new.json euro_parallel_proj_new_uel80.json euro_parallel_proj_new_sl.json euro_parallel_proj_new_sl_uel80.json euro_parallel_proj_new_ins.json euro_parallel_proj_new_ins_uel80.json euro_parallel_proj_new_k116.json euro_parallel_proj_new_k116_uel80.json euro_parallel_proj_new_xgP.json euro_parallel_proj_new_xgP_uel80.json euro_parallel_list_weekly.json euro_parallel_list_hist.jsonl euro_parallel_ratings_cur.json; do
             if [ -e "$f" ]; then mkdir -p /tmp/par_out && cp "$f" /tmp/par_out/ && FILES="$FILES $f"; fi
           done
           [ -n "$FILES" ] || { echo "κανενα αρχειο"; exit 0; }

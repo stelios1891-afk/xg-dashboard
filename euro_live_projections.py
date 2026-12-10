@@ -51,7 +51,8 @@ if PAR_ENGINE:
     _pe = _ps['engines'][PAR_ENGINE]
     _pl = json.load(open(_pe['list'], encoding='utf-8'))
     PAR = dict(engine=PAR_ENGINE, spec_id=_ps['spec_id'], list_build=_pl['build_id'], list={k: float(v) for k, v in _pl['list'].items()},
-               kappa=float(_pe['kappa']), m8=_ps['m8_coef'], sl=({k: float(v) for k, v in _ps['sl'].items()} if _pe.get('sl') else None))
+               kappa=float(_pe['kappa']), m8=_ps['m8_coef'], sl=({k: float(v) for k, v in _ps['sl'].items()} if _pe.get('sl') else None),
+               dg=({k: float(v) for k, v in _ps['xgP_delta']['delta'].items()} if _pe.get('dg') else None))
     print(f"ΠΑΡΑΛΛΗΛΗ ΜΗΧΑΝΗ {PAR_ENGINE}: προδιαγραφη {PAR['spec_id']} · λιστα {PAR['list_build']} · κ {PAR['kappa']} · s_L {'ναι' if PAR['sl'] else 'οχι'}")
 import euro_engine as EE
 from euro_engine import (Engine, team_xg_raw, kodt, EU_SEASONS, EU_EVAL,
@@ -853,6 +854,8 @@ for key in sorted(fx):
             _sl_a = PAR['sl'].get(sta['lg'], 1.0) if sr_a == 'shots' else 1.0
             att_h /= _sl_h; leak_h /= _sl_h; att_a /= _sl_a; leak_a /= _sl_a
         D = s_v4(sth['lg']) - s_v4(sta['lg'])
+        if PAR and PAR['dg']:   # παραλληλο (new_xgP): παγωμενη διορθωση συντελεστη λιγκας απο xG ευρωπαικων ματς
+            D += PAR['dg'].get(sth['lg'], 0.0) - PAR['dg'].get(sta['lg'], 0.0)
         xgh0 = math.exp(lXs + att_h + leak_a + RHO * D)
         xga0 = math.exp(lXs + att_a + leak_h - RHO * D)
         xgh = xgh0 * HF_LIVE
@@ -905,6 +908,8 @@ for key in sorted(fx):
                     att_h2 /= _sl_h; leak_h2 /= _sl_h; att_a2 /= _sl_a; leak_a2 /= _sl_a
                 lXs2 = math.log(((SLh2 * SLa2) ** 0.5) * ((XLh2 * XLa2) ** 0.5))
                 D2 = s_v4(sh2['lg']) - s_v4(sa2['lg'])
+                if PAR and PAR['dg']:
+                    D2 += PAR['dg'].get(sh2['lg'], 0.0) - PAR['dg'].get(sa2['lg'], 0.0)
                 rec['xgh_ou'] = round(math.exp(lXs2 + att_h2 + leak_a2 + RHO * D2) * HF_LIVE, 3)
                 rec['xga_ou'] = round(math.exp(lXs2 + att_a2 + leak_h2 - RHO * D2) / HF_LIVE, 3)
                 # UCL φαβορι-κλιμακα και στο OU ζευγος (τα εξτρα γκολ ειναι κυριως totals)
@@ -953,7 +958,7 @@ out = dict(generated=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            hfa=round(HF_LIVE, 4),
            matches=matches)
 if PAR:
-    out['parallel'] = dict(engine=PAR['engine'], spec_id=PAR['spec_id'], list_build=PAR['list_build'], kappa=PAR['kappa'], sl=bool(PAR['sl']))
+    out['parallel'] = dict(engine=PAR['engine'], spec_id=PAR['spec_id'], list_build=PAR['list_build'], kappa=PAR['kappa'], sl=bool(PAR['sl']), dg=bool(PAR['dg']))
 with open(PROJ_OUT, 'w', encoding='utf-8') as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 

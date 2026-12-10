@@ -153,12 +153,21 @@
    "kappa": 1.16,
    "sl": false,
    "added": "2026-12-09"
+  },
+  "new_xgP": {
+   "desc": "ΝΕΑ ΠΑΡΑΛΛΑΓΗ (προστεθηκε 10/12/2026, ΕΠΙΛΕΧΘΗΚΕ ΜΕΤΑ ΤΟ ΤΕΣΤ του γυρου 56 — η μορφη Poisson ΔΕΝ ηταν η προ-δηλωμενη μεθοδος εκεινου του τεστ· η δηλωμενη (log-αναλογια) απορριφθηκε πανω στη νεα λιστα): ιδια με τη new_k116 (λιστα Ιουλιου, συντελεστες Μ8 της, κ 1.16) + διορθωση συντελεστη λιγκας δ απο xG ευρωπαικων ματς (xgP_delta). Η διορθωση ΕΦΑΡΜΟΖΕΤΑΙ ΚΑΙ ΣΤΟ ΖΕΥΓΟΣ ΣΥΝΟΛΩΝ ΧΩΡΙΣ ΝΑ ΕΧΕΙ ΜΕΤΡΗΘΕΙ ΕΚΕΙ. Οι προδιαγραφες των αλλων μηχανων ΔΕΝ αλλαζουν.",
+   "list": "euro_parallel_list_july.json",
+   "kappa": 1.16,
+   "sl": false,
+   "dg": true,
+   "added": "2026-12-10"
   }
  },
  "known_deviations": [
   "λεπτα στα ευρωπαικα = εκτιμηση απο βασικος/αλλαγη (82.2′ / 25.4′)",
   "φρενο φρεσκαδας & ενδειξη κουρασης δεν εφαρμοζονται στην παραλληλη καταγραφη (ιδια μεταχειριση και για τις 4 μηχανες)",
-  "1η λιστα εβδομαδας (weekly-2026-12-07) χτιστηκε Τεταρτη 9/12 → εχει και στοιχεια Δευτερας-Τεταρτης"
+  "1η λιστα εβδομαδας (weekly-2026-12-07) χτιστηκε Τεταρτη 9/12 → εχει και στοιχεια Δευτερας-Τεταρτης",
+  "new_xgP προστεθηκε 10/12/2026: δεν εχει προβλεψεις για ματς που καταγραφηκαν πριν· συγκρινεται με τη live μονο στα ματς απο την προσθηκη της και μετα"
  ],
  "m8_coef": {
   "0.6": [
@@ -188,8 +197,95 @@
  "freshness_rule": "αξιολογηση: ενα ματς μετραει μονο αν στην τελευταια καταγραφη πριν τη σεντρα ΟΛΕΣ οι μηχανες εχουν προβλεψη απο το ιδιο τρεξιμο (ωρες υπολογισμου ≤3ω μεταξυ τους) ή καθεμια μεσα στις 36ω πριν τη σεντρα· αλλιως βγαινει για ολες («μπαγιατικο», μετριεται χωριστα)",
  "kill_switch": "euro_parallel_switch.json: enabled=false κλεινει ολη την παραλληλη δουλεια (δουλεια euro-refresh + καταγραφη scanner)· η live δεν το διαβαζει",
  "variants_added": {
-  "new_k116": "2026-12-09"
+  "new_k116": "2026-12-09",
+  "new_xgP": "2026-12-10"
  },
  "reports": "πρωτη αναφορα μετα την πρωτη αγωνιστικη · ΕΝΔΙΑΜΕΣΗ αναφορα στο τελος της φασης ομιλων (μονο ενημερωτικη) · αποφαση στο τελος της σεζον",
- "eval_added": "9/12/2026 (πριν το πρωτο ματς): χωριστη μετρηση κοινα / μονο live / μονο παραλλαγη για καθε παραλλαγη εναντι της live"
+ "eval_added": "9/12/2026 (πριν το πρωτο ματς): χωριστη μετρηση κοινα / μονο live / μονο παραλλαγη για καθε παραλλαγη εναντι της live",
+ "xgP_delta": {
+  "build": "2026-12-10",
+  "n_matches": 1703,
+  "seasons": [
+   "2223",
+   "2324",
+   "2425",
+   "2526"
+  ],
+  "weight": 30.0,
+  "decay": 0.5,
+  "form": "poisson",
+  "delta": {
+   "Allsvenskan": 0.0305,
+   "ArmeniaPremierLeague": -0.079,
+   "AustrianBundesliga": -0.0084,
+   "AzerbaijanPremierLeague": -0.065,
+   "Belgium": 0.0469,
+   "BosniaPremierLeague": -0.0963,
+   "BulgariaFirstLeague": -0.0149,
+   "Bundesliga": 0.0496,
+   "CroatiaHNL": -0.0032,
+   "CyprusFirstDivision": 0.0011,
+   "CzechFirstLeague": -0.0012,
+   "DanishSuperLiga": 0.0702,
+   "Ekstraklasa": 0.0797,
+   "Eliteserien": 0.0432,
+   "Eredivisie": 0.0341,
+   "FinlandVeikkausliiga": -0.0649,
+   "GreeceSL": -0.0308,
+   "HungaryNBI": 0.0464,
+   "IsraelLigatHaAl": -0.0541,
+   "KazakhstanPremierLeague": -0.1157,
+   "LaLiga": 0.0077,
+   "LatviaVirsliga": -0.0489,
+   "Ligue1": 0.0227,
+   "LithuaniaALyga": -0.0038,
+   "PrimeiraLiga": -0.0027,
+   "RomaniaLigaI": -0.0138,
+   "ScottishPrem": -0.0174,
+   "SerbiaSuperLiga": -0.0188,
+   "SerieA": 0.0198,
+   "SlovakiaNikeLiga": -0.0224,
+   "SloveniaPrvaLiga": -0.0157,
+   "SwissSuperleague": 0.0324,
+   "TurkishSuperLig": -0.0946,
+   "UkrainePremierLeague": -0.0831
+  },
+  "n_by_league": {
+   "Allsvenskan": 55,
+   "ArmeniaPremierLeague": 18,
+   "AustrianBundesliga": 90,
+   "AzerbaijanPremierLeague": 34,
+   "Belgium": 156,
+   "BosniaPremierLeague": 21,
+   "BulgariaFirstLeague": 34,
+   "Bundesliga": 298,
+   "CroatiaHNL": 41,
+   "CyprusFirstDivision": 58,
+   "CzechFirstLeague": 107,
+   "DanishSuperLiga": 71,
+   "Ekstraklasa": 62,
+   "Eliteserien": 73,
+   "Eredivisie": 173,
+   "FinlandVeikkausliiga": 23,
+   "GreeceSL": 105,
+   "HungaryNBI": 37,
+   "IsraelLigatHaAl": 38,
+   "KazakhstanPremierLeague": 17,
+   "LaLiga": 293,
+   "LatviaVirsliga": 14,
+   "Ligue1": 232,
+   "LithuaniaALyga": 6,
+   "PrimeiraLiga": 171,
+   "RomaniaLigaI": 38,
+   "ScottishPrem": 86,
+   "SerbiaSuperLiga": 56,
+   "SerieA": 308,
+   "SlovakiaNikeLiga": 33,
+   "SloveniaPrvaLiga": 27,
+   "SwissSuperleague": 83,
+   "TurkishSuperLig": 110,
+   "UkrainePremierLeague": 55
+  }
+ },
+ "xgP_rule": "ΠΑΓΩΜΕΝΗ 10/12/2026, ΔΕΝ ενημερωνεται μεσα στη σεζον. δ ανα λιγκα (Αγγλια = 0) απο ΟΛΑ τα ευρωπαικα ματς 2022-23…2025-26 με xG (1.703): παλινδρομηση Poisson των xG καθε πλευρας με offset την προβλεψη της νεας μηχανης (λιστα Ιουλιου, στρωματα μονο απο προηγουμενες σεζον) χωρις εδρα, οροι: σταθερα, εδρα, ±(δ_γηπ − δ_φιλοξ)· βαρος ματς 0.5^(ηλικια σεζον − 1) (2025-26 = 1)· συρρικνωση καθε δ προς το 0 με βαρος 30 μεσα ματς. Εφαρμογη: D → D + (δ_γηπ − δ_φιλοξ) (πριν το ξεφουσκωμα 0.47 και το κ). Κωδικας: review/euro_audit/role_g.py (fit kind='xgp') & role_g_freeze.py."
 }
