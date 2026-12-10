@@ -538,6 +538,9 @@ def schedule(tid, ko, venue_id, games, U):
     out['dom_known'] = (any(g['kind'] == 'Π' and g['comp'] in LG_LBL for g in games)   # εγχωριο προγραμμα γνωστο
                         or any(u.get('dom') and tid in (u['hid'], u['aid']) for u in U))
     out['gap_days'] = (ko - datetime.datetime.now(UTC)).total_seconds() / 86400
+    # 10/12: φορτος 14 ημερων / χλμ / συνεχομενα εκτος = παιγμενα + ΠΡΟΓΡΑΜΜΑΤΙΣΜΕΝΑ ενδιαμεσα (αλλιως μελλοντικο ματς → 0)
+    prev = prev + [dict(t=u['t'], home=u['hid'] == tid, opp_id=u['aid'] if u['hid'] == tid else u['hid']) for u in mid]
+    prev.sort(key=lambda g: g['t'])
     w = [g for g in prev if g['t'] >= ko - datetime.timedelta(days=14)]
     out['n14'] = len(w)
     out['away14'] = sum(1 for g in w if not g['home'])
