@@ -85,10 +85,11 @@ PAGES = [('guide', 'Model Guide', '📖'),           # 22/9/2026: πως δου�
          ('nba_players', 'NBA Players', '🩹'),   # 20/10/2026: βαση παικτων + «τι γινεται αν λειψει» (dashboard/nba_players_view.py)
          ('intl', 'International', '🌐'),      # 25/9/2026: εθνικες (NL + AFCONQ), 3 εκδοχες μοντελου vs αγορα — ΣΚΙΑ
          ('projections', 'Match Projections', '🗓️'),
+         ('preview', 'Match Preview', '🔎'),   # 10/12/2026: δυο ομαδες διπλα-διπλα (φορμα/γκολ/xG/απουσιες), εγχωρια & Ευρωπη
          ('goals', 'Goal Stats', '⚽'), ('xgstats', 'XG Stats', '📶'),
          ('season', 'Season Projections', '🏆'), ('perf', 'Model Performance', '📐')]
 PAGE_LABEL = {p[0]: p[1] for p in PAGES}
-ACTIVE_PAGES = {'projections', 'goals', 'trend', 'scatter', 'xgstats', 'value', 'ledger', 'moves', 'lineup', 'results', 'europe', 'guide', 'season', 'intl', 'euroleague', 'bcl', 'nba', 'nba_players', 'mybets', 'parallel'}
+ACTIVE_PAGES = {'preview', 'projections', 'goals', 'trend', 'scatter', 'xgstats', 'value', 'ledger', 'moves', 'lineup', 'results', 'europe', 'guide', 'season', 'intl', 'euroleague', 'bcl', 'nba', 'nba_players', 'mybets', 'parallel'}
 
 def _mt(*names):
     """21/10: κλειδι cache = ωρα αλλαγης αρχειων (glob) → νεα δεδομενα φαινονται αμεσως, οχι μετα απο 6 ωρες."""
@@ -417,6 +418,78 @@ def render_xgstats(league):
                 with c2:
                     st.plotly_chart(xgstats_view.xgd_bar_fig(rows), use_container_width=True,
                                     config={'displayModeBar': False})
+
+@st.cache_data(max_entries=2, ttl=6 * 3600, show_spinner="Φορτωνω τα ματς ολων των ομαδων...")
+def _mp_games(key=None):
+    import match_preview as mp
+    return mp.load_games()
+
+@st.cache_data(max_entries=2, ttl=3600)
+def _mp_fixtures(key=None, hour=None):
+    import match_preview as mp
+    return mp.fixtures()
+
+def render_preview(league):
+    """🔎 Match Preview (10/12/2026, Στελιος): ενα ματς, οι δυο ομαδες διπλα-διπλα με δικα τους φιλτρα."""
+    import match_preview as mp
+    import lines_common as lc
+    st.markdown('<div class="lg-title"><div><div class="nm" style="color:#7ea2ff">🔎 MATCH PREVIEW</div>'
+                '<div class="co">ΕΓΧΩΡΙΑ CORE7 + UCL · UEL · UECL — ΦΟΡΜΑ · GOAL STATS · xG STATS · ΑΠΟΥΣΙΕΣ</div></div></div>',
+                unsafe_allow_html=True)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    F = _mp_fixtures(_mt('match_projections_archive.json', 'euro_projections.json', 'euro_odds_latest.json'), now.strftime('%Y%m%d%H'))
+    if not F:
+        st.info('Δεν βρεθηκαν ματς (−3 ως +9 μερες).')
+        return
+    G, _names = _mp_games(_mt('data_*_2627.json'))
+    keys = [f['key'] for f in F]
+    up = [f for f in F if f['t'] >= now - datetime.timedelta(hours=2)]
+    dflt = next((f for f in up if f['comp'] == league), up[0] if up else F[-1])
+    byk = {f['key']: f for f in F}
+    lab = lambda k: (f"{gr_time.stamp(byk[k]['t'].strftime('%Y-%m-%dT%H:%MZ'))} · {byk[k]['comp_lbl']} · "
+                     f"{byk[k]['home']} – {byk[k]['away']}" + (f"  ({byk[k]['score']})" if byk[k].get('score') else ''))
+    k = st.selectbox("Ματς (απο 3 μερες πριν ως 9 μερες μπροστα)", keys, index=keys.index(dflt['key']), format_func=lab, key='mp_match')
+    f = byk[k]
+    # ---- κεφαλιδα: μοντελο + αγορα ----
+    parts = []
+    try:
+        xh, xa = float(f['xh']), float(f['xa'])
+        dist = lc.match_dist(xh, xa, 1.0 if f['dom'] else float(f.get('draw_scale') or 0.85))
+        ml, mt = lc.model_ah_line(dist), lc.model_ou_line(lc.tot_dist(xh, xa, f['dom']))
+        parts.append(f"**Μοντελο:** xG {xh:.2f} – {xa:.2f} · χαντικαπ γηπεδουχου {ml:+.2f} · συνολο {mt:.2f}")
+    except (TypeError, ValueError):
+        parts.append("**Μοντελο:** δεν υπαρχει προβλεψη")
+    mk = []
+    if f.get('line') is not None:
+        mk.append(f"χαντικαπ γηπεδουχου {float(f['line']):+.2f} @ {f.get('oh')} / {f.get('oa')}")
+    if f.get('tl') is not None:
+        mk.append(f"συνολο {float(f['tl']):.2f} over {f.get('to')} / under {f.get('tu')}")
+    if f.get('h'):
+        mk.append(f"1Χ2 {f.get('h')} / {f.get('d')} / {f.get('a')}")
+    parts.append("**Αγορα (Pinnacle, τελευταια τιμη):** " + (' · '.join(mk) if mk else 'δεν υπαρχει ακομα'))
+    if f.get('score'):
+        parts.append(f"**Τελικο:** {f['score']} — τα στατιστικα κατω μετρανε ΜΟΝΟ τα ματς πριν απο αυτο.")
+    st.markdown('  \n'.join(parts))
+    st.caption("Ολα τα ματς της σεζον 2026/27 (πρωταθλημα + Ευρωπη, μονο 90′) ΠΡΙΝ τη σεντρα. Καθε ομαδα εχει τα δικα της φιλτρα. "
+               "xG χωρις πεναλτι. Γκολ ανα 15λεπτο: γκολ στις καθυστερησεις μετρανε στο 31-45 / 76-90.")
+    VEN = {'all': 'Ολα', 'home': 'Εντος', 'away': 'Εκτος'}
+    KIND = {'all': 'Ολες', 'Π': 'Πρωταθλημα', 'Ε': 'Ευρωπη'}
+    RNG = {0: 'Ολη η σεζον', 5: 'Τελευταια 5', 8: 'Τελευταια 8', 10: 'Τελευταια 10'}
+    cols = st.columns(2)
+    out = []
+    for col, side, tid, name, dv in ((cols[0], 'h', f['hid'], f['home'], 'home'), (cols[1], 'a', f['aid'], f['away'], 'away')):
+        with col:
+            st.markdown(f"**{name}**")
+            a1, a2, a3 = st.columns(3)
+            v = a1.selectbox("Εδρα", list(VEN), index=list(VEN).index(dv), format_func=VEN.get, key=f'mp_v_{side}_{k}')
+            kd = a2.selectbox("Διοργανωση", list(KIND), format_func=KIND.get, key=f'mp_k_{side}_{k}')
+            r = a3.selectbox("Διαστημα", list(RNG), format_func=RNG.get, key=f'mp_r_{side}_{k}')
+        g = mp.filt(G.get(tid, []), f['t'], v, kd, r or None)
+        lbl = f"{VEN[v]} · {KIND[kd]} · {RNG[r]}"
+        ab_e, ab_l = mp.absences(name, f['t'], k[1:])
+        out.append((g, mp.team_html(name, tid, g, mp.summary(g), ab_e, ab_l, lbl), len(ab_l)))
+    st.components.v1.html(mp.page_html(out[0][1], out[1][1]),
+                          height=mp.height(out[0][0], out[1][0]) + 24 * max(out[0][2], out[1][2]), scrolling=True)
 
 _LATEST_F = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'value_picks_latest.json')
 
@@ -1582,7 +1655,7 @@ def render_intl(league):
         st.markdown(f'- {line}')
 
 
-RENDER = {'projections': render_projections, 'goals': render_goals, 'trend': render_trend,
+RENDER = {'preview': render_preview, 'projections': render_projections, 'goals': render_goals, 'trend': render_trend,
           'scatter': render_scatter, 'xgstats': render_xgstats, 'value': render_value,
           'ledger': render_ledger, 'moves': render_moves, 'lineup': render_lineup, 'results': render_results,
           'europe': render_europe, 'guide': render_guide, 'season': render_season, 'intl': render_intl,
