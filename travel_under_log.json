@@ -18092,5 +18092,121 @@
 1.83,
 2.07
 ]
+},
+"5749784": {
+"seen": "2026-12-10T19:45",
+"lg": "SerieA",
+"ko": "2026-12-14T19:45",
+"home": "Juventus",
+"away": "Monza",
+"T_model": 2.64,
+"ah_first": [
+-1.25,
+1.94,
+1.97
+],
+"first": {
+"t": "2026-12-10T19:45",
+"line": 2.75,
+"over": 1.91,
+"under": 1.98
+},
+"trav": [
+{
+"side": "home",
+"team": "Juventus",
+"eu_comp": "EuropaLeague",
+"eu_at": "Hapoel Beer Sheva",
+"eu_t": "2026-12-10T17:45",
+"eu_away": true,
+"km": 2806,
+"inzone": true,
+"patt": 1,
+"sup": 1.25,
+"cat": "μεγαλη",
+"focus": true
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "03/12",
+"ha": "εντ",
+"kind": "Κ",
+"comp": "Italy_CoppaItalia",
+"opp": "Sassuolo",
+"km": 136,
+"rest": 4.0
+},
+{
+"d": "06/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Udinese",
+"km": 0,
+"rest": 2.9
+},
+{
+"d": "10/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "EuropaLeague",
+"opp": "Hapoel Beer Sheva",
+"km": 2806,
+"rest": 4.0
+}
+],
+"scen": "Κ🏠 Π🏠 Ε✈ → Π🏠",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 1,
+"here": "εντ",
+"trip_now": 2806,
+"km14": 5748,
+"rest": 4.1,
+"min_rest": 2.9,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 1
+},
+"away": {
+"seq": [
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Como",
+"km": 478,
+"rest": 5.9
+}
+],
+"scen": "Π🏠 → Π✈",
+"n7": 0,
+"n14": 1,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 140,
+"km14": 618,
+"rest": 9.2,
+"min_rest": 5.9,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-10T19:45",
+"line": 2.75,
+"over": 1.91,
+"under": 1.98
+},
+"ah_last": [
+-1.25,
+1.94,
+1.97
+]
 }
 }
