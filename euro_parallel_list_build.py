@@ -11,6 +11,8 @@
 Χρηση:
   python euro_parallel_list_build.py july          → euro_parallel_list_july.json   (μονο σεζον που τελειωσαν πριν την 1/7/2026· τομη 2026.0)
   python euro_parallel_list_build.py weekly        → euro_parallel_list_weekly.json (ξαναχτισιμο καθε Δευτερα, στοιχεια ως την Κυριακη: + φετινες λιστες βαθμων)
+  python euro_parallel_list_build.py january       → euro_parallel_list_january.json (ΜΙΑ φορα, απο 1/1/2027: + ημερολογιακες σεζον που τελειωσαν το 2026· τομη 2026.5· παγωμενη)
+                                                    --test = δοκιμη τωρα χωρις να γραψει τιποτα
   python euro_parallel_list_build.py check 2025.0  → τυπωνει τη λιστα για αλλη τομη (ελεγχος)
 """
 import os, sys, json, gzip, time, datetime as dt, urllib.request
@@ -25,6 +27,7 @@ LEAGUES = SPEC['list_leagues']                 # οι 23 λιγκες που ε�
 CUR_KEYS = tuple(SPEC['current_season_keys'])   # ('2026/2027', '2026')
 BASE_F, CUR_F = P('euro_parallel_ratings.json'), P('euro_parallel_ratings_cur.json')
 JULY_F, WEEK_F, HIST_F = P('euro_parallel_list_july.json'), P('euro_parallel_list_weekly.json'), P('euro_parallel_list_hist.jsonl')
+JAN_F = P('euro_parallel_list_january.json')
 
 
 def endy(sn):
@@ -141,6 +144,30 @@ def main():
         json.dump(out, open(WEEK_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         with open(HIST_F, 'a', encoding='utf-8') as fh: fh.write(json.dumps(out, ensure_ascii=False) + chr(10))
         print(f'{bid}: {info} · φετινες λιστες {len(new)}/{n_exp} (χωρις λιστα βαθμων: {len(fail)}) · μεγιστη αλλαγη απο Ιουλιο {max(abs(lst[k] - july["list"][k]) for k in LEAGUES):.3f}'); return
+    if mode == 'january':
+        # 10/12/2026 (οκ Στελιου): λιστα 1ης Ιανουαριου για την παραλλαγη new_jan. ΜΙΑ φορα, παγωμενη. Δεν αγγιζει τη λιστα Ιουλιου ουτε της εβδομαδας.
+        test = '--test' in sys.argv
+        if os.path.exists(JAN_F) and not test:
+            print('january: υπαρχει ηδη (παγωμενη)'); return
+        if now < dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc) and not test:
+            print('january: πριν την 1/1/2027 — δεν χτιζεται ακομα'); return
+        july = json.load(open(JULY_F, encoding='utf-8')); CAL = CUR_KEYS[1]      # '2026' = ημερολογιακη σεζον
+        base_all = json.load(open(BASE_F, encoding='utf-8'))
+        need = sorted({k.split('|')[0] for k, v in base_all.items() if k.split('|')[1] == CAL and v})      # λιγκες με λιστα βαθμων ημερολογιακης σεζον στο παγωμα
+        new, fail = fetch_current(); cal = {k: v for k, v in new.items() if k.split('|')[1] == CAL}
+        miss_l = [lg for lg in need if f'{lg}|{CAL}' not in cal]
+        if [lg for lg in miss_l if lg in LEAGUES] or len(miss_l) > 1:
+            raise SystemExit(f'january: λειπουν λιστες βαθμων {CAL} για {miss_l} — ΔΕΝ χτιζεται (ξαναδοκιμη στο επομενο τρεξιμο)')
+        RAW = base_raw(); RAW.update(cal)
+        sol, info = solve_list(RAW, 2026.5, eu_cut=2026.0)     # εγχωριες σεζον ως το τελος του 2026 (οχι οι μισες 2026-27)· ευρωπαικες μοναδες ως 2025-26
+        miss = [k for k in LEAGUES if k not in sol]
+        if miss: raise SystemExit(f'january: λιγκες χωρις αρκετες γεφυρες: {miss} — ΔΕΝ χτιζεται')
+        lst = {k: round(sol[k], 5) for k in LEAGUES}
+        out = dict(build_id='january-2027-01-01', spec_id=SPEC['spec_id'], cut=2026.5, built=now.strftime('%Y-%m-%dT%H:%MZ'), calendar_keys=sorted(cal), calendar_missing=miss_l, **info, list=lst)
+        chg = sorted(((lst[k] - july['list'][k], k) for k in LEAGUES), key=lambda t: -abs(t[0]))
+        print(f"{'ΔΟΚΙΜΗ (δεν γραφεται) ' if test else ''}{out['build_id']}: {info} · ημερολογιακες λιστες {len(cal)}/{len(need)} · μεγιστη αλλαγη απο Ιουλιο {abs(chg[0][0]):.3f} · " + ' · '.join(f'{k} {d:+.3f}' for d, k in chg[:6]))
+        if not test: json.dump(out, open(JAN_F, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        return
     raise SystemExit(__doc__)
 
 

@@ -328,13 +328,35 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python euro_parallel_list_build.py weekly
+      # 10/12/2026 (οκ Στελιου): λιστα 1ης Ιανουαριου για την παραλλαγη new_jan — χτιζεται ΜΙΑ φορα στο πρωτο τρεξιμο απο 1/1/2027 (πριν ή αν υπαρχει ηδη: δεν κανει τιποτα)
+      - id: jan
+        name: Λιστα Ιανουαριου (μια φορα απο 1/1/2027)
+        if: steps.sw.outputs.on == 'true'
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python euro_parallel_list_build.py january
+      - name: Ειδοποιηση αν η λιστα Ιανουαριου απετυχε
+        if: steps.sw.outputs.on == 'true' && steps.jan.outcome == 'failure'
+        continue-on-error: true
+        env:
+          PYTHONIOENCODING: utf-8
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_INFO_TOKEN: ${{ secrets.TELEGRAM_INFO_TOKEN }}
+          TELEGRAM_INFO_CHAT_ID: ${{ secrets.TELEGRAM_INFO_CHAT_ID }}
+        run: |
+          python -c "import notify; notify.send('⚠️ Παραλληλο τρεξιμο ευρωπαικων: το χτισιμο της λιστας Ιανουαριου ΑΠΕΤΥΧΕ. Η new_jan δεν εχει προβλεψεις· οι αλλες μηχανες συνεχιζουν κανονικα (λιστα Ιουλιου). Θα ξαναδοκιμασει στο επομενο τρεξιμο.', channel='info')"
       - name: Προβλεψεις παραλληλων μηχανων (60% & 80% xG)
         if: steps.sw.outputs.on == 'true'
         timeout-minutes: 15
         env:
           PYTHONIOENCODING: utf-8
         run: |
-          for e in new new_sl new_ins new_k116 new_xgP; do
+          ENG="new new_sl new_ins new_k116 new_xgP"
+          if [ -e euro_parallel_list_january.json ]; then ENG="$ENG new_jan"; fi     # new_jan μονο αφου χτιστει η λιστα Ιανουαριου
+          for e in $ENG; do
             EURO_PAR_ENGINE=$e EURO_PROJ_OUT=euro_parallel_proj_$e.json python euro_live_projections.py > /tmp/par_$e.log 2>&1 \
               && tail -n 1 /tmp/par_$e.log || { echo "παραλληλη $e (60%) ΑΠΕΤΥΧΕ"; tail -n 5 /tmp/par_$e.log; }
             EURO_BLEND=0.8 EURO_PAR_ENGINE=$e EURO_PROJ_OUT=euro_parallel_proj_${e}_uel80.json python euro_live_projections.py > /tmp/par80_$e.log 2>&1 \
@@ -346,7 +368,7 @@ jobs:
           git config user.name "euro-parallel-bot"
           git config user.email "actions@github.com"
           FILES=""
-          for f in euro_parallel_proj_new.json euro_parallel_proj_new_uel80.json euro_parallel_proj_new_sl.json euro_parallel_proj_new_sl_uel80.json euro_parallel_proj_new_ins.json euro_parallel_proj_new_ins_uel80.json euro_parallel_proj_new_k116.json euro_parallel_proj_new_k116_uel80.json euro_parallel_proj_new_xgP.json euro_parallel_proj_new_xgP_uel80.json euro_parallel_list_weekly.json euro_parallel_list_hist.jsonl euro_parallel_ratings_cur.json; do
+          for f in euro_parallel_proj_new.json euro_parallel_proj_new_uel80.json euro_parallel_proj_new_sl.json euro_parallel_proj_new_sl_uel80.json euro_parallel_proj_new_ins.json euro_parallel_proj_new_ins_uel80.json euro_parallel_proj_new_k116.json euro_parallel_proj_new_k116_uel80.json euro_parallel_proj_new_xgP.json euro_parallel_proj_new_xgP_uel80.json euro_parallel_proj_new_jan.json euro_parallel_proj_new_jan_uel80.json euro_parallel_list_january.json euro_parallel_list_weekly.json euro_parallel_list_hist.jsonl euro_parallel_ratings_cur.json; do
             if [ -e "$f" ]; then mkdir -p /tmp/par_out && cp "$f" /tmp/par_out/ && FILES="$FILES $f"; fi
           done
           [ -n "$FILES" ] || { echo "κανενα αρχειο"; exit 0; }

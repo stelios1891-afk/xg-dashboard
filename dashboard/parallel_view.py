@@ -12,8 +12,8 @@ LOG_F = os.path.join(_ROOT, 'euro_parallel.jsonl')
 HIST_F = os.path.join(_ROOT, 'euro_odds_hist.jsonl')
 FIX_F = os.path.join(_ROOT, 'europe_fixtures_2627.json')
 UTC = dt.timezone.utc
-ENGINES = ['live', 'new', 'new_k116', 'new_xgP', 'new_sl', 'new_ins']
-LAB = {'live': 'live', 'new': 'νεα (P1)', 'new_k116': 'νεα κ1.16', 'new_xgP': 'νεα κ1.16 + xG', 'new_sl': 'νεα ÷s_L', 'new_ins': 'νεα Δευτερας'}
+ENGINES = ['live', 'new', 'new_k116', 'new_xgP', 'new_jan', 'new_sl', 'new_ins']
+LAB = {'live': 'live', 'new': 'νεα (P1)', 'new_k116': 'νεα κ1.16', 'new_xgP': 'νεα κ1.16 + xG', 'new_jan': 'νεα κ1.16 Ιαν.', 'new_sl': 'νεα ÷s_L', 'new_ins': 'νεα Δευτερας'}
 COMP = {'ChampionsLeague': 'UCL', 'EuropaLeague': 'UEL', 'ConferenceLeague': 'UECL'}
 SAME_RUN_H, FRESH_H = 3.0, 36.0
 

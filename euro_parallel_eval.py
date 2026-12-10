@@ -22,12 +22,12 @@ try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, 'dashboard'))
 P = lambda f: os.path.join(ROOT, f)
-ENGINES = ['live', 'new', 'new_sl', 'new_ins', 'new_k116', 'new_xgP']
-LAB = {'live': 'live (σημερινη)', 'new': 'νεα λιστα + κ κανονα', 'new_sl': 'νεα + ÷ s_L', 'new_ins': 'νεα + ενημερωση καθε Δευτερα', 'new_xgP': 'νεα κ1.16 + διορθωση xG (απο 10/12)', 'new_k116': 'νεα λιστα + κ 1.16 (απο 9/12)'}
+ENGINES = ['live', 'new', 'new_sl', 'new_ins', 'new_k116', 'new_xgP', 'new_jan']
+LAB = {'live': 'live (σημερινη)', 'new': 'νεα λιστα + κ κανονα', 'new_sl': 'νεα + ÷ s_L', 'new_ins': 'νεα + ενημερωση καθε Δευτερα', 'new_xgP': 'νεα κ1.16 + διορθωση xG (απο 10/12)', 'new_jan': 'νεα κ1.16 + λιστα Ιανουαριου (απο 1/1)', 'new_k116': 'νεα λιστα + κ 1.16 (απο 9/12)'}
 COMP = {'ChampionsLeague': 'UCL', 'EuropaLeague': 'UEL', 'ConferenceLeague': 'UECL'}
 UTC = dt.timezone.utc
 SAME_RUN_H, FRESH_H = 3.0, 36.0
-LATE = ('new_xgP',)      # παραλλαγες που προστεθηκαν μετα την εναρξη: η φρεσκαδα κρινεται στις αρχικες μηχανες· η καθυστερημενη συγκρινεται με τη live μονο στα ματς που εχει προβλεψη
+LATE = ('new_xgP', 'new_jan')      # παραλλαγες που προστεθηκαν μετα την εναρξη: η φρεσκαδα κρινεται στις αρχικες μηχανες· η καθυστερημενη συγκρινεται με τη live μονο στα ματς που εχει προβλεψη
 CORE = [e for e in ENGINES if e not in LATE]
 
 
@@ -143,7 +143,7 @@ def main():
                 hs, as_ = score[mid]
                 pnl = (intl_pricing.settle_over(hs + as_, r['hcap'], r['odds']) if x.get('mkt') == 'OVER' else intl_pricing.settle_under(hs + as_, r['hcap'], r['odds']) if x.get('mkt') == 'UNDER'
                        else picks.settle(hs - as_, r['side'], r['hcap'], r['odds']))
-            (TS if mid in stale else T).setdefault(e, []).append(dict(key=k, mid=mid, lab=rule_label(x), shadow=bool(x.get('no_play')), clv=clv, pnl=pnl, edge=x.get('edge'), hb=x.get('hours_before'), unt=mid in unt))
+            (TS if mid in stale else T).setdefault(e, []).append(dict(key=k, mid=mid, tot=ou, lab=rule_label(x), shadow=bool(x.get('no_play')), clv=clv, pnl=pnl, edge=x.get('edge'), hb=x.get('hours_before'), unt=mid in unt))
     print('\nΤΙΜΗ ΕΝΑΝΤΙ ΚΛΕΙΣΙΜΑΤΟΣ (CLV % απλη μεθοδος, μεσος ±τυπικο σφαλμα · + = πηραμε καλυτερη τιμη απο το κλεισιμο) — μονο ματς που εχουν παιχτει')
     print(f'   {"μηχανη":30s} │ ΚΑΝΟΝΙΚΑ picks: n · CLV %        · νικες vs κλεισιμο · μοναδες 90′ │ ΣΚΙΕΣ: n · CLV %        │ κοινα με live (κανονικα)')
     liveK = {t['key'] for t in T.get('live', []) if not t['shadow']}
@@ -161,6 +161,16 @@ def main():
             v = [t for t in T.get(e, []) if t['lab'] == lb]; c = [t['clv'] for t in v if t['clv'] is not None]
             cells.append(f'{len(v):3d} · {ms(c)}'.ljust(24))
         print(f'   {lb:44s} │ ' + ' │ '.join(cells))
+    # ---- (προσθηκη 10/12/2026) ΚΑΝΟΝΕΣ ΣΥΝΟΛΩΝ χωριστα: n · CLV % · μοναδες 90′ ανα κανονα και μηχανη (κανονικα picks, ματς που μετρανε)
+    tl = sorted({t['lab'] for e in ENGINES for t in T.get(e, []) if t.get('tot') and not t['shadow']})
+    print('\nΚΑΝΟΝΕΣ ΣΥΝΟΛΩΝ (over/under) — n · CLV % ±τυπικο σφαλμα · μοναδες 90′ (ποσα με αποτελεσμα)')
+    if not tl: print('   κανενα pick συνολων ακομα')
+    for lb in tl + (['ΟΛΑ ΤΑ ΣΥΝΟΛΑ'] if len(tl) > 1 else []):
+        print(f'   {lb}')
+        for e in ENGINES:
+            v = [t for t in T.get(e, []) if t.get('tot') and not t['shadow'] and (lb == 'ΟΛΑ ΤΑ ΣΥΝΟΛΑ' or t['lab'] == lb)]
+            c = [t['clv'] for t in v if t['clv'] is not None]; pp = [t['pnl'] for t in v if t['pnl'] is not None]
+            print(f'      {LAB[e]:38s} {len(v):3d} · {ms(c)} · {sum(pp):+6.2f} ({len(pp)})')
     # ---- picks που ΔΙΑΦΕΡΟΥΝ απο τη live (εκει κρινεται η αλλαγη)
     # (προσθηκη 9/12/2026 βραδυ, πριν το πρωτο ματς: χωριστη μετρηση κοινα / μονο live / μονο παραλλαγη, για ΚΑΘΕ παραλλαγη εναντι της live)
     print('\nΚΑΘΕ ΠΑΡΑΛΛΑΓΗ ΕΝΑΝΤΙ ΤΗΣ LIVE (κανονικα picks, ματς που μετρανε): n · CLV % · μοναδες 90′ (ποσα με αποτελεσμα)')
