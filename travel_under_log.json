@@ -17828,5 +17828,144 @@
 1.95,
 1.89
 ]
+},
+"5749787": {
+"seen": "2026-12-10T08:33",
+"lg": "SerieA",
+"ko": "2026-12-13T19:45",
+"home": "Napoli",
+"away": "Milan",
+"T_model": 2.26,
+"ah_first": [
+-0.25,
+1.99,
+1.92
+],
+"first": {
+"t": "2026-12-10T08:33",
+"line": 2.75,
+"over": 2.05,
+"under": 1.83
+},
+"trav": [
+{
+"side": "home",
+"team": "Napoli",
+"eu_comp": "ChampionsLeague",
+"eu_at": "Napoli",
+"eu_t": "2026-12-08T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 0.25,
+"cat": "γηινη",
+"focus": false
+},
+{
+"side": "away",
+"team": "Milan",
+"eu_comp": "EuropaLeague",
+"eu_at": "Milan",
+"eu_t": "2026-12-10T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": -0.25,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "05/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Lecce",
+"km": 520,
+"rest": 6.2
+},
+{
+"d": "08/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Club Brugge",
+"km": 0,
+"rest": 3.0
+}
+],
+"scen": "Π🏠 Ε🏠 → Π🏠",
+"n7": 1,
+"n14": 2,
+"away_streak_before": 0,
+"here": "εντ",
+"trip_now": 0,
+"km14": 520,
+"rest": 5.0,
+"min_rest": 3.0,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "30/11",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Cagliari",
+"km": 1269,
+"rest": 4.1
+},
+{
+"d": "06/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Parma",
+"km": 698,
+"rest": 6.0
+},
+{
+"d": "10/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "EuropaLeague",
+"opp": "Sunderland",
+"km": 0,
+"rest": 4.0
+}
+],
+"scen": "Π✈ Π🏠 Ε🏠 → Π✈",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 660,
+"km14": 2628,
+"rest": 3.0,
+"min_rest": 3.0,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-10T08:33",
+"line": 2.75,
+"over": 2.05,
+"under": 1.83
+},
+"ah_last": [
+-0.25,
+1.99,
+1.92
+]
 }
 }
