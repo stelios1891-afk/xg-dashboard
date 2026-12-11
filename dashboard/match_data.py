@@ -258,7 +258,8 @@ body{background:#0a0f1e;font-family:'DM Sans','Segoe UI',sans-serif;color:#e8edf
 .hd img{width:20px;height:20px;object-fit:contain}
 .sub{font-size:11.5px;color:#8fa3c8;margin-bottom:6px;line-height:1.45}
 table{border-collapse:collapse;width:100%;font-size:12.5px;table-layout:fixed}
-td{padding:4px 4px;border-bottom:1px solid #16213a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td{padding:4px 4px;border-bottom:1px solid #16213a;white-space:normal;line-height:1.3;vertical-align:middle;word-break:break-word}
+td.n{white-space:nowrap}
 td.n{font-family:'JetBrains Mono',monospace;text-align:right}
 tr.h td{font-size:10.5px;color:#6f82a8;border-bottom:1px solid #2a3a5c;white-space:normal;line-height:1.25;vertical-align:bottom}
 tr.s td{color:#8fa3c8;font-size:11.5px}
@@ -357,7 +358,7 @@ def page_html(left, right):
 
 
 def height(ga, gb):
-    return 660 + 27 * max(len(ga), len(gb), 1)
+    return 760 + 30 * max(len(ga), len(gb), 1)
 
 
 def ranking_html(R, names, hid, aid):
