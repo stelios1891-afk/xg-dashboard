@@ -409,12 +409,13 @@ def team_html(name, tid, g, S, ab_entry, ab_list, label, sched=None):
               ('Γκολ κατα μειον xG κατα', f'<span style="color:{ca}">{dga:+.2f}</span>')]
         o.append(''.join(f'<div class="st"><span>{a}</span><b>{b}</b></div>' for a, b in xs))
         if S['nx'] < S['n']:
-            o.append(f'<div class="sub" style="margin-top:4px">xG σε {S["nx"]} απο {S["n"]} ματς (τα υπολοιπα: η πηγη δινει μονο σκορ).</div>')
+            o.append(f'<div class="sub" style="margin-top:4px">xG σε {S["nx"]} απο {S["n"]} ματς (τα υπολοιπα: κυπελλα ή λιγκες με μονο σκορ).</div>')
         if S.get('nopta'):
             o.append(f'<div class="sub" style="margin-top:4px">Σε {S["nopta"]} ματς το xG ειναι Opta (Ben Griffis) — το FotMob δεν δινει xG σε αυτη τη λιγκα· '
                      'ελαφρως διαφορετικη κλιμακα απο το FotMob.</div>')
     else:
-        o.append('<div class="sub">Δεν υπαρχει xG (η πηγη δινει μονο σκορ γι αυτη τη λιγκα).</div>')
+        o.append('<div class="sub">' + ('Τα κυπελλα δεν εχουν xG (μονο σκορ).' if all(x.get('kind') == 'Κ' for x in g)
+                                         else 'Δεν υπαρχει xG (η πηγη δινει μονο σκορ γι αυτη τη λιγκα).') + '</div>')
     if S.get('ntime'):
         mf, ma = max(S['tf'] + [1]), max(S['ta'] + [1])
         o.append('<div class="hd" style="margin-top:10px">Γκολ ανα 15λεπτο'
