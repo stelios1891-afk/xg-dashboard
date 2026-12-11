@@ -583,7 +583,7 @@ def main(notify_tg=True):
     json.dump(dict(scanned_at=now, hc_min=HC_MIN, tot_min=TOT_MIN, tot_w=TOT_W, n_new=len(new), n_changed=len(changed), picks=picks),
               open(F('nba_value_latest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     new_l = [p for p in new if not p.get('paper', True)]; chg_l = [(p, pr) for p, pr in changed if not p.get('paper', True)]   # 19/10: μονο τα live (χαντικαπ· απο 25/10 και συνολα)
-    if notify_tg and (new_l or chg_l):
+    if notify_tg and new_l:  # 11/12/2026 (Στελιος «κοψτα τελειως»): οχι πια Telegram «ΑΛΛΑΞΑΝ odds» — μενουν νεα / ΔΕΝ ισχυει πια / ΞΑΝΑ PICK
         msg = []
         if new_l:
             try:
@@ -591,7 +591,6 @@ def main(notify_tg=True):
             except Exception:
                 P_ = None
             msg += [f'🏀 {len(new_l)} ΝΕΑ value picks NBA', ''] + [line(p) + inj_block(p, P_) + '\n' for p in sorted(new_l, key=lambda x: x['when'])]
-        if chg_l: msg += [f'🔄 {len(chg_l)} ΑΛΛΑΞΑΝ odds (NBA)'] + [line(p, pr) for p, pr in chg_l]
         try:
             import notify; notify.send('\n'.join(msg))
         except Exception as e:

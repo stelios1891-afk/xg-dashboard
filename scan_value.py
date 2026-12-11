@@ -233,7 +233,7 @@ def scan(notify_tg=True):
             return False
         return md is None or md >= 15
     tg_new = [p for p in new_alerts if _tg_ok(p)]
-    tg_changed = [(p, o) for p, o in changed_alerts if _tg_ok(p)]
+    tg_changed = []  # 11/12/2026 (Στελιος «κοψτα τελειως»): οχι πια Telegram «ΑΛΛΑΞΑΝ odds» — μενουν νεα / ΔΕΝ ισχυει πια / ΞΑΝΑ PICK
     if notify_tg and (tg_new or tg_changed):
         try:
             import notify

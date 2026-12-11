@@ -179,10 +179,9 @@ def main(notify_tg=True):
     json.dump(dict(scanned_at=now, hc_min=HC_MIN, tot_min=TOT_MIN, tot_w=TOT_W, n_new=len(new), n_changed=len(changed), picks=picks),
               open(F('bcl_value_latest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     new = [p for p in new if not p.get('paper')]; changed = [(p, pr) for p, pr in changed if not p.get('paper')]     # 7/10: καταγραφη («λιγα δεδομενα») οχι Telegram
-    if notify_tg and not PAPER and (new or changed):
+    if notify_tg and not PAPER and new:  # 11/12/2026 (Στελιος «κοψτα τελειως»): οχι πια Telegram «ΑΛΛΑΞΑΝ odds» — μενουν νεα / ΔΕΝ ισχυει πια / ΞΑΝΑ PICK
         msg = []
         if new: msg += [f'🏀 {len(new)} ΝΕΑ value picks BCL', ''] + [line(p) + '\n' for p in sorted(new, key=lambda x: x['when'])]
-        if changed: msg += [f'🔄 {len(changed)} ΑΛΛΑΞΑΝ odds (BCL)'] + [line(p, pr) for p, pr in changed]
         try:
             import notify; notify.send('\n'.join(msg))
         except Exception as e:
