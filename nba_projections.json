@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-11T06:30+00:00",
+ "generated": "2026-12-11T07:12+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
  "sigma_margin": 13.5,
  "sigma_total": 18.0,
  "res_t": -3.713948059082031,
- "res_t_alt": -2.6031188770853686,
+ "res_t_alt": -2.603118877085457,
  "games": [
   {
    "code": "pin1633801637",
@@ -22802,7 +22802,7 @@
    "away": "San Antonio Spurs",
    "hcode": "BOS",
    "acode": "SAS",
-   "margin": 3.35,
+   "margin": 3.36,
    "total": 213.2,
    "total_src": "μοντελο",
    "pts_h": 108.3,
@@ -22884,9 +22884,9 @@
   {
    "code": "BRK",
    "name": "Brooklyn Nets",
-   "net": -2.25,
-   "O": -0.32,
-   "D": 1.94,
+   "net": -2.28,
+   "O": -0.33,
+   "D": 1.95,
    "pace": -1.02,
    "games": 23
   },
@@ -22902,16 +22902,16 @@
   {
    "code": "CHO",
    "name": "Charlotte Hornets",
-   "net": -2.8,
-   "O": -2.11,
-   "D": 0.68,
+   "net": -2.77,
+   "O": -2.1,
+   "D": 0.67,
    "pace": -2.99,
    "games": 22
   },
   {
    "code": "CLE",
    "name": "Cleveland Cavaliers",
-   "net": 0.76,
+   "net": 0.77,
    "O": 2.68,
    "D": 1.91,
    "pace": 0.42,
@@ -22929,18 +22929,18 @@
   {
    "code": "DEN",
    "name": "Denver Nuggets",
-   "net": 2.28,
-   "O": 3.26,
-   "D": 0.98,
+   "net": 2.3,
+   "O": 3.27,
+   "D": 0.97,
    "pace": -0.4,
    "games": 22
   },
   {
    "code": "DET",
    "name": "Detroit Pistons",
-   "net": 7.41,
+   "net": 7.42,
    "O": 1.57,
-   "D": -5.84,
+   "D": -5.85,
    "pace": -1.18,
    "games": 23
   },
@@ -22949,7 +22949,7 @@
    "name": "Golden State Warriors",
    "net": 1.11,
    "O": -0.07,
-   "D": -1.18,
+   "D": -1.19,
    "pace": 0.01,
    "games": 23
   },
@@ -22983,7 +22983,7 @@
   {
    "code": "LAL",
    "name": "Los Angeles Lakers",
-   "net": 4.94,
+   "net": 4.95,
    "O": 3.41,
    "D": -1.53,
    "pace": 0.13,
@@ -23003,7 +23003,7 @@
    "name": "Miami Heat",
    "net": 4.4,
    "O": 3.94,
-   "D": -0.45,
+   "D": -0.46,
    "pace": 2.26,
    "games": 23
   },
@@ -23064,7 +23064,7 @@
   {
    "code": "PHI",
    "name": "Philadelphia 76ers",
-   "net": 3.27,
+   "net": 3.28,
    "O": 1.98,
    "D": -1.29,
    "pace": -0.24,
@@ -23073,7 +23073,7 @@
   {
    "code": "PHO",
    "name": "Phoenix Suns",
-   "net": -0.4,
+   "net": -0.39,
    "O": 0.29,
    "D": 0.69,
    "pace": -1.1,
@@ -23091,9 +23091,9 @@
   {
    "code": "SAC",
    "name": "Sacramento Kings",
-   "net": -7.12,
-   "O": -3.41,
-   "D": 3.7,
+   "net": -7.13,
+   "O": -3.42,
+   "D": 3.71,
    "pace": 0.03,
    "games": 23
   },
@@ -23119,7 +23119,7 @@
    "code": "UTA",
    "name": "Utah Jazz",
    "net": -1.24,
-   "O": -1.23,
+   "O": -1.22,
    "D": 0.02,
    "pace": 1.25,
    "games": 25
@@ -23127,9 +23127,9 @@
   {
    "code": "WAS",
    "name": "Washington Wizards",
-   "net": -2.86,
-   "O": -0.85,
-   "D": 2.01,
+   "net": -2.84,
+   "O": -0.84,
+   "D": 2.0,
    "pace": 0.44,
    "games": 24
   }
