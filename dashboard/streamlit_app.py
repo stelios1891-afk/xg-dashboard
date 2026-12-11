@@ -86,10 +86,11 @@ PAGES = [('guide', 'Model Guide', '📖'),           # 22/9/2026: πως δου�
          ('intl', 'International', '🌐'),      # 25/9/2026: εθνικες (NL + AFCONQ), 3 εκδοχες μοντελου vs αγορα — ΣΚΙΑ
          ('projections', 'Match Projections', '🗓️'),
          ('preview', 'Match Preview', '🔎'),   # 10/12/2026: δυο ομαδες διπλα-διπλα (φορμα/γκολ/xG/απουσιες), εγχωρια & Ευρωπη
+         ('matchdata', 'Match Data', '📋'),    # 11/12/2026: τυπου Form Labs — δεικτες απεναντι σε τυπο αντιπαλου (δυναμη μοντελου τη μερα του ματς)
          ('goals', 'Goal Stats', '⚽'), ('xgstats', 'XG Stats', '📶'),
          ('season', 'Season Projections', '🏆'), ('perf', 'Model Performance', '📐')]
 PAGE_LABEL = {p[0]: p[1] for p in PAGES}
-ACTIVE_PAGES = {'preview', 'projections', 'goals', 'trend', 'scatter', 'xgstats', 'value', 'ledger', 'moves', 'lineup', 'results', 'europe', 'guide', 'season', 'intl', 'euroleague', 'bcl', 'nba', 'nba_players', 'mybets', 'parallel'}
+ACTIVE_PAGES = {'preview', 'matchdata', 'projections', 'goals', 'trend', 'scatter', 'xgstats', 'value', 'ledger', 'moves', 'lineup', 'results', 'europe', 'guide', 'season', 'intl', 'euroleague', 'bcl', 'nba', 'nba_players', 'mybets', 'parallel'}
 
 def _mt(*names):
     """21/10: κλειδι cache = ωρα αλλαγης αρχειων (glob) → νεα δεδομενα φαινονται αμεσως, οχι μετα απο 6 ωρες."""
@@ -1677,7 +1678,78 @@ def render_intl(league):
         st.markdown(f'- {line}')
 
 
-RENDER = {'preview': render_preview, 'projections': render_projections, 'goals': render_goals, 'trend': render_trend,
+@st.cache_data(max_entries=2, ttl=6 * 3600, show_spinner="Υπολογιζω τη δυναμη του μοντελου σε καθε ματς...")
+def _md_all(key=None):
+    import match_data as md
+    return md.load_all()
+
+def render_match_data(league):
+    """📋 Match Data (11/12/2026, Στελιος): τυπου Form Labs — καθε ομαδα απεναντι σε αντιπαλους του τυπου του σημερινου αντιπαλου
+    (Top 6 / μεσαιες / κατω 6 στη ΔΥΝΑΜΗ ΤΟΥ ΜΟΝΤΕΛΟΥ τη μερα του καθε ματς) vs απεναντι σε ολους."""
+    import match_data as md
+    st.markdown('<div class="lg-title"><div><div class="nm" style="color:#7ea2ff">📋 MATCH DATA</div>'
+                '<div class="co">ΕΓΧΩΡΙΑ CORE7 — ΑΠΕΝΑΝΤΙ ΣΕ ΤΥΠΟ ΑΝΤΙΠΑΛΟΥ vs ΑΠΕΝΑΝΤΙ ΣΕ ΟΛΟΥΣ</div></div></div>',
+                unsafe_allow_html=True)
+    now = datetime.datetime.now(datetime.timezone.utc)
+    F = [f for f in _mp_fixtures(_mt('match_projections_archive.json', 'euro_projections.json', 'euro_odds_latest.json'), now.strftime('%Y%m%d%H'))
+         if f['dom'] and f['comp'] in md.LEAGUES]
+    if not F:
+        st.info('Δεν βρεθηκαν ματς CORE7 (−3 ως +9 μερες).')
+        return
+    D, P = _md_all(_mt('match_data_hist.csv', 'data_*_2627.json', 'match_projections_archive.json', 'dom_odds_hist.jsonl'))
+    up = [f for f in F if f['t'] >= now - datetime.timedelta(hours=2)]
+    dflt = next((f for f in up if f['comp'] == league), up[0] if up else F[-1])
+    keys = [f['key'] for f in F]; byk = {f['key']: f for f in F}
+    lab = lambda k: (f"{gr_time.stamp(byk[k]['t'].strftime('%Y-%m-%dT%H:%MZ'))} · {byk[k]['comp_lbl']} · "
+                     f"{byk[k]['home']} – {byk[k]['away']}" + (f"  ({byk[k]['score']})" if byk[k].get('score') else ''))
+    c1, c2 = st.columns([3, 1])
+    k = c1.selectbox("Ματς (απο 3 μερες πριν ως 9 μερες μπροστα)", keys, index=keys.index(dflt['key']), format_func=lab, key='md_match')
+    per = c2.selectbox("Διαστημα", list(md.PERIODS), index=1, format_func=md.PERIOD_LBL.get, key='md_per')
+    f = byk[k]; lg = f['comp']; seas = md.PERIODS[per]
+    day = f['t'].date().isoformat()
+    Dp = D[D.date < day]                              # μονο ματς ΠΡΙΝ απο αυτο (και ενα παιγμενο δειχνει την εικονα «πριν»)
+    R = md.ratings_now(P, lg, f['t'])
+    names = dict(zip(D.h, D.hn)); names.update(zip(D.a, D.an)); names.update({f['hid']: f['home'], f['aid']: f['away']})
+    th, rh = md.rank_of(R, f['hid']); ta, ra = md.rank_of(R, f['aid'])
+    # αγορα τωρα (μονο πληροφορια — ιδια μορφη με τις στηλες «η αγορα περιμενε»)
+    mk = []
+    try:
+        ph, pd_, pa = md._fair(float(f['h']), float(f['d']), float(f['a']))
+        mk.append(f"νικη {f['home']} {ph * 100:.0f}% · ισοπαλια {pd_ * 100:.0f}% · νικη {f['away']} {pa * 100:.0f}%")
+    except (TypeError, ValueError, KeyError):
+        pass
+    try:
+        if float(f['tl']) == 2.5:
+            mk.append(f"over 2.5 {md._fair(float(f['to']), float(f['tu']))[0] * 100:.0f}%")
+    except (TypeError, ValueError, KeyError):
+        pass
+    st.markdown(f"**Δυναμη μοντελου σημερα:** {f['home']} {rh or '?'}η · {f['away']} {ra or '?'}η (απο {len(R)})  \n"
+                + "**Αγορα τωρα (Pinnacle χωρις γκανιοτα):** " + (' · '.join(mk) if mk else 'δεν υπαρχει ακομα'))
+    st.caption("Τυπος αντιπαλου = θεση του αντιπαλου στη ΔΥΝΑΜΗ ΤΟΥ ΜΟΝΤΕΛΟΥ τη μερα εκεινου του ματς (Top 6 / μεσαιες / κατω 6), οχι η βαθμολογια — "
+               "η δυναμη βγαινει απο τις προ-αγωνα προβλεψεις xG του μοντελου των προηγουμενων 5 εβδομαδων, αρα στην αρχη της σεζον στηριζεται στην περσινη εικονα. "
+               "Μονο πρωταθλημα, 90′, ματς ΠΡΙΝ απο αυτο. xG χωρις πεναλτι. Αγορα = πιθανοτητα απο τιμες Pinnacle χωρις γκανιοτα "
+               "(παλιες σεζον: κλεισιμο· φετος: τελευταια τιμη πριν τη σεντρα). ROI = κερδος ανα 1 μοναδα αν επαιζες καθε φορα στην τιμη αυτη.")
+    VEN = {'all': 'Εντος + εκτος', 'home': 'Μονο εντος', 'away': 'Μονο εκτος'}
+    cols = st.columns(2); out = []
+    for col, side, tid, name, dv, opp_t, opp_r, opp_n in ((cols[0], 'h', f['hid'], f['home'], 'home', ta, ra, f['away']),
+                                                          (cols[1], 'a', f['aid'], f['away'], 'away', th, rh, f['home'])):
+        with col:
+            a1, a2 = st.columns(2)
+            v = a1.selectbox(f"Εδρα ({name})", list(VEN), index=list(VEN).index(dv), format_func=VEN.get, key=f'md_v_{side}_{k}')
+            opts = ['Π', 'Μ', 'Κ']
+            tr = a2.selectbox(f"Τυπος αντιπαλου ({name})", opts, index=opts.index(opp_t or 'Μ'),
+                              format_func=lambda x: md.TIER_LBL[x] + (' ← ο σημερινος' if x == opp_t else ''), key=f'md_t_{side}_{k}')
+        Y = md.team_view(Dp, lg, tid, v, seas)
+        T = Y[Y.ot == tr]
+        L = md.league_avg(Dp, lg, v, tr, seas)
+        out.append((T, md.card_html(name, tid, VEN[v], tr, opp_n, opp_r if tr == opp_t else None, md.stats(T), md.stats(Y), L, T, len(R))))
+    st.components.v1.html(md.page_html(out[0][1], out[1][1]), height=md.height(out[0][0], out[1][0]), scrolling=True)
+    with st.expander(f"Δυναμη μοντελου σημερα — {LEAGUE_LABELS.get(lg, lg)}"):
+        h_, hh = md.ranking_html(R, names, f['hid'], f['aid'])
+        st.components.v1.html(h_, height=hh, scrolling=False)
+
+
+RENDER = {'preview': render_preview, 'matchdata': render_match_data, 'projections': render_projections, 'goals': render_goals, 'trend': render_trend,
           'scatter': render_scatter, 'xgstats': render_xgstats, 'value': render_value,
           'ledger': render_ledger, 'moves': render_moves, 'lineup': render_lineup, 'results': render_results,
           'europe': render_europe, 'guide': render_guide, 'season': render_season, 'intl': render_intl,
