@@ -146,13 +146,14 @@ def load_games(season=SEASON):
         if not m['finished']:
             continue
         sc = _cup_score(m.get('score'))
-        if sc is None:
+        if sc is None or m.get('reason') == 'AW':          # AW = κριθηκε στα χαρτια, οχι πραγματικο σκορ
             continue
         h, a = m['hid'], m['aid']
         names.setdefault(h, m['hname']); names.setdefault(a, m['aname'])
         for tid, opp, oname, gf, ga, home in ((h, a, m['aname'], sc[0], sc[1], True), (a, h, m['hname'], sc[1], sc[0], False)):
             G[tid].append(dict(t=m['t'], comp=m['cup'], comp_lbl=m['lbl'], kind='Κ', home=home, opp=oname, opp_id=opp,
-                               gf=gf, ga=ga, xgf=None, xga=None, xsrc=None, gmf=None, gma=None))
+                               gf=gf, ga=ga, xgf=None, xga=None, xsrc=None, gmf=None, gma=None,
+                               end=m.get('reason') or '', out=(m.get('elim') == tid) if m.get('elim') else None))
     for tid in G:
         G[tid].sort(key=lambda g: g['t'])
     return dict(G), names
@@ -172,6 +173,16 @@ def _cup_lbl(cup):
     if 'LeagueCup' in cup or cup == 'TacaDaLiga':
         return 'Λιγκ Καπ'
     return 'Κυπελλο'
+
+
+def _cup_note(x):
+    """11/12: κυπελλο — παραταση / πεναλτι / προκριση-αποκλεισμος διπλα στον αντιπαλο."""
+    if x.get('kind') != 'Κ':
+        return ''
+    t = {'AET': 'παρ.', 'Pen': 'πεν.'}.get(x.get('end'), '')
+    o = {True: 'αποκλ.', False: 'προκρ.'}.get(x.get('out'), '')
+    t = ' · '.join(v for v in (t, o) if v)
+    return f' <span class="mut" style="font-size:11px">({t})</span>' if t else ''
 
 
 def _cup_score(s):
@@ -197,7 +208,8 @@ def cup_rows(season=SEASON):
             if t is None or not m.get('hid') or not m.get('aid'):
                 continue
             out.append(dict(t=t, cup=f'{country}_{cup}', lbl=lbl, hid=int(m['hid']), aid=int(m['aid']),
-                            hname=m.get('hname'), aname=m.get('aname'), score=m.get('score'), finished=bool(m.get('finished'))))
+                            hname=m.get('hname'), aname=m.get('aname'), score=m.get('score'), finished=bool(m.get('finished')),
+                            reason=m.get('reason', ''), elim=m.get('elim')))
     return out
 
 
@@ -432,11 +444,11 @@ def team_html(name, tid, g, S, ab_entry, ab_list, label, sched=None):
         t = _gr(x['t'])
         xg = f'{x["xgf"]:.2f} – {x["xga"]:.2f}' if x['xgf'] is not None else '—'
         o.append(f'<tr><td class="mut">{t:%d/%m}</td><td class="mut">{esc(x["comp_lbl"])}</td><td class="mut">{"εντ" if x["home"] else "εκτ"}</td>'
-                 f'<td>{esc(x["opp"])}</td><td class="n"><span class="pill {_res(x)}" style="width:auto;padding:1px 5px">{x["gf"]}-{x["ga"]}</span></td>'
+                 f'<td>{esc(x["opp"])}{_cup_note(x)}</td><td class="n"><span class="pill {_res(x)}" style="width:auto;padding:1px 5px">{x["gf"]}-{x["ga"]}</span></td>'
                  f'<td class="n mut">{xg}</td></tr>')
     o.append('</table>')
     if any(x['kind'] == 'Κ' for x in g):
-        o.append('<div class="sub" style="margin-top:4px">Κυπελλο: τελικο σκορ οπως το δινει η FotMob (αν πηγε παραταση, μετραει κι αυτη) · χωρις xG.</div>')
+        o.append('<div class="sub" style="margin-top:4px">Κυπελλο: σκορ οπως το δινει η FotMob · «παρ.» = μετα απο παραταση (το σκορ μετραει και την παραταση) · «πεν.» = κριθηκε στα πεναλτι (το σκορ ειναι πριν τα πεναλτι) · «αποκλ./προκρ.» = αποκλεισμος/προκριση · χωρις xG.</div>')
     o.append('</div>')
     return ''.join(o)
 

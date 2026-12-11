@@ -3,7 +3,7 @@
 league_fixtures_fetch.py — 10/12/2026 (Στελιος): ΠΡΟΓΡΑΜΜΑ πρωταθληματων (FotMob) για το Match Preview του dashboard.
 
 CORE7 + οι 32 ευρω-λιγκες του euro_refresh (ιδια ids, φετινη σεζον 2627 / ημερολογιακες 2026).
-Ενα αιτημα ανα λιγκα (leagues?id=..&season=..) → league_fixtures.json:
+Ενα αιτημα ανα λιγκα (leagues?id=..&season=..)· ημερολογιακες: + και η επομενη χρονια (2027) → league_fixtures.json:
     {"_updated": "...", "EPL": [{"mid","utc","hid","hname","aid","aname","finished","score"}, ...], ...}
 Κραταει ματς απο −30 ως +120 μερες. ΜΟΝΟ για το dashboard (ξεκουραση / επομενο ματς) — δεν το διαβαζει
 κανενα μοντελο. Αν μια λιγκα αποτυχει, κρατιεται η προηγουμενη εκδοχη της· αν αποτυχουν ολες, το αρχειο δεν αλλαζει.
@@ -65,6 +65,14 @@ def main():
         try:
             d = json.loads(get(f'https://www.fotmob.com/api/data/leagues?id={lid}&season={fm_season_param(sea)}'))
             R = rows(d, lo, hi)
+            if len(sea) == 4 and sea.startswith('20'):   # ημερολογιακη: + η ΕΠΟΜΕΝΗ σεζον μολις βγει το προγραμμα της (Ιαν-Μαρ)
+                try:
+                    time.sleep(0.4)
+                    d2 = json.loads(get(f'https://www.fotmob.com/api/data/leagues?id={lid}&season={int(sea) + 1}', tries=1))
+                    have = {r['mid'] for r in R}
+                    R = sorted(R + [r for r in rows(d2, lo, hi) if r['mid'] not in have], key=lambda r: (r['utc'], r['mid']))
+                except Exception:
+                    pass
             new[lg] = R
             ok += 1
             nf = [r for r in R if not r['finished']]

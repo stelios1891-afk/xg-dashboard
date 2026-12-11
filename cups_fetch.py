@@ -113,7 +113,10 @@ def parse_rows(d):
                          aid=int(m['away']['id']), aname=m['away']['name'],
                          score=st.get('scoreStr', '') if st.get('finished') else '',
                          round=str(m.get('round', '')),
-                         finished=bool(st.get('finished'))))
+                         finished=bool(st.get('finished')),
+                         # 11/12/2026: πως τελειωσε (FT / AET παραταση / Pen πεναλτι / AW στα χαρτια) + ποιος αποκλειστηκε
+                         reason=(st.get('reason') or {}).get('short', '') if st.get('finished') else '',
+                         elim=int(m['eliminatedTeamId']) if str(m.get('eliminatedTeamId') or '').isdigit() else None))
     rows.sort(key=lambda r: (r['utc'], r['mid']))
     return rows
 
