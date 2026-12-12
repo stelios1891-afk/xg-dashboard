@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-12T23:34+00:00",
+ "scanned_at": "2026-12-12T23:45+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
   {
@@ -23,9 +23,9 @@
    "side": 1,
    "hcap": 1.5,
    "odds": 1.99,
-   "edge": 0.1104,
-   "proj_odds": 1.79,
-   "model_line": -0.5,
+   "edge": 0.1273,
+   "proj_odds": 1.77,
+   "model_line": -0.8,
    "mkt_line": 1.5,
    "first": {
     "line": 3.0,
@@ -71,6 +71,39 @@
    "fat_note": "😴 Jazz: αλλαγη ωρας 1ω −0.7 · Nuggets: αλλαγη ωρας 1ω −0.7 · αλληλοαναιρουνται",
    "fat_pts": 0.0,
    "hrs_birth": 26.9
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "Cleveland Cavaliers",
+   "away": "Golden State Warriors",
+   "hcode": "CLE",
+   "acode": "GSW",
+   "code": "pin1641423806",
+   "round": 8,
+   "group": null,
+   "when": "2026-12-13T01:10",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "hcap",
+   "side": 1,
+   "hcap": -3.0,
+   "odds": 1.98,
+   "edge": 0.0935,
+   "proj_odds": 1.81,
+   "model_line": -4.8,
+   "mkt_line": -3.0,
+   "first": {
+    "line": -3.0,
+    "oh": 1.962,
+    "oa": 1.926,
+    "seen": "2026-12-12T01:30+00:00"
+   },
+   "move_note": "ανοιγμα Cleveland Cavaliers -3 @1.96 → τωρα -3 @1.98 · ουσιαστικα ιδια",
+   "move_pts": -0.1,
+   "fat_note": "😴 Warriors: αλλαγη ωρας 3ω −2.0 · καθαρο 2.0 π. ΥΠΕΡ μας",
+   "fat_pts": 2.04,
+   "hrs_birth": 1.4
   },
   {
    "lg": "NBA",
