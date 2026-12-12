@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T17:47+00:00",
+ "generated": "2026-12-12T18:07+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -23204,12 +23204,12 @@
    "away": "Minnesota Timberwolves",
    "hcode": "PHO",
    "acode": "MIN",
-   "margin": 0.22,
-   "total": 214.6,
+   "margin": 0.47,
+   "total": 214.5,
    "total_src": "μοντελο",
-   "pts_h": 107.4,
-   "pts_a": 107.2,
-   "p_home": 0.507,
+   "pts_h": 107.5,
+   "pts_a": 107.0,
+   "p_home": 0.514,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -23224,9 +23224,9 @@
    "rl_a": "2026-12-10",
    "margin_base": -4.02,
    "total_base": 216.9,
-   "abs_dm": 3.83,
-   "abs_dt": -2.27,
-   "abs_shadow": 0.0,
+   "abs_dm": 4.08,
+   "abs_dt": -2.38,
+   "abs_shadow": -0.08,
    "abs_h": [],
    "abs_a": [
     [
@@ -23242,13 +23242,20 @@
      0,
      "Out",
      1.0
+    ],
+    [
+     "ShannonJr,Terrence",
+     27.0,
+     1,
+     "Questionable",
+     0.46
     ]
    ],
    "inj_src": "official",
    "abs_lo": 4.223,
    "abs_ld": -0.157,
-   "abs_lop": 4.223,
-   "abs_ldp": -0.157,
+   "abs_lop": 4.288,
+   "abs_ldp": -0.232,
    "trade_dm": 0.41,
    "trades": [
     [
