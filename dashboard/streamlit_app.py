@@ -1736,13 +1736,34 @@ def render_match_data(league):
         with col:
             a1, a2 = st.columns(2)
             v = a1.selectbox(f"Εδρα ({name})", list(VEN), index=list(VEN).index(dv), format_func=VEN.get, key=f'md_v_{side}_{k}')
-            opts = ['Π', 'Μ', 'Κ']
+            opts = md.OPP_OPTS
             tr = a2.selectbox(f"Τυπος αντιπαλου ({name})", opts, index=opts.index(opp_t or 'Μ'),
-                              format_func=lambda x: md.TIER_LBL[x] + (' ← ο σημερινος' if x == opp_t else ''), key=f'md_t_{side}_{k}')
+                              format_func=lambda x, _r=opp_r, _t=opp_t: (md.TIER_LBL[x] if not x.startswith('±') or not _r else
+                                                     f"{md.TIER_LBL[x]} ({md.opp_label(x, _r)})") + (' ← ο σημερινος' if x == _t else ''),
+                              key=f'md_t_{side}_{k}')
+            b1, b2 = st.columns(2)
+            gm = b1.selectbox(f"Ματς ({name})", list(md.GAMES_LBL), format_func=md.GAMES_LBL.get, key=f'md_g_{side}_{k}')
+            mdr = b2.selectbox(f"Αγωνιστικες ({name})", list(md.MD_LBL), format_func=md.MD_LBL.get, key=f'md_m_{side}_{k}')
         Y = md.team_view(Dp, lg, tid, v, seas)
-        T = Y[Y.ot == tr]
-        L = md.league_avg(Dp, lg, v, tr, seas)
-        out.append((T, md.card_html(name, tid, VEN[v], tr, opp_n, opp_r if tr == opp_t else None, md.stats(T), md.stats(Y), L, T, len(R))))
+        Y = Y[md.md_mask(Y, mdr)]
+        flbl = []
+        if gm == 'mgr':
+            last = md.team_view(Dp, lg, tid, 'all', md.PERIODS['all'])
+            cur_m = last.mgr.dropna().iloc[-1] if last.mgr.notna().any() else None
+            if cur_m is not None:
+                Y = Y[Y.mgr == cur_m]
+                since = last[last.mgr == cur_m].date.min()
+                flbl.append(f"με τον τωρινο προπονητη (απο {datetime.date.fromisoformat(since):%d/%m/%y} στη λιγκα)")
+        T = Y[md.opp_mask(Y, tr, opp_r)]
+        if gm in ('l10', 'l20'):
+            nn = 10 if gm == 'l10' else 20
+            T, Y = T.tail(nn), Y.tail(2 * nn)
+            flbl.append(f"τελευταια {nn} ματς με αυτον τον τυπο · συγκριση με τα τελευταια {2 * nn} συνολικα")
+        if mdr != 'all':
+            flbl.append(md.MD_LBL[mdr].lower())
+        L = md.league_avg(Dp, lg, v, tr, seas, opp_r, mdr)
+        tl = md.opp_label(tr, opp_r)
+        out.append((T, md.card_html(name, tid, VEN[v], tl, opp_n, opp_r, md.stats(T), md.stats(Y), L, T, len(R), ' · '.join(flbl))))
     st.components.v1.html(md.page_html(out[0][1], out[1][1]), height=md.height(out[0][0], out[1][0]), scrolling=True)
     with st.expander(f"Δυναμη μοντελου σημερα — {LEAGUE_LABELS.get(lg, lg)}"):
         h_, hh = md.ranking_html(R, names, f['hid'], f['aid'])

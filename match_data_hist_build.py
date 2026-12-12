@@ -23,6 +23,7 @@ P = pd.read_csv(os.path.join(ROOT, 'core7_mech_preds_cur_0.75_6_13~emps.csv'), d
 P = P.rename(columns={'home': 'hid', 'away': 'aid'})[['league', 'season', 'date', 'hid', 'aid', 'xg_h', 'xg_a']]
 P['date'] = pd.to_datetime(P.date)
 
+MG = json.load(open(os.path.join(ROOT, 'managers_all.json'), encoding='utf-8'))   # προπονητης ανα ματς (FotMob)
 out = []
 for lg in LEAGUES:
     for sea in SEAS:
@@ -42,9 +43,10 @@ for lg in LEAGUES:
                 nm += g['oh'] is not None
         md.add_tiers(G, PP)
         for g in G:
-            g.update(lg=lg, sea=sea)
+            mg = MG.get(g['mid']) or {}
+            g.update(lg=lg, sea=sea, hm=(mg.get('h') or [None])[0], am=(mg.get('a') or [None])[0])
         out += G
-        print(lg, sea, 'ματς', len(G), 'με τιμες', nm, 'με τυπο', sum(g['th'] is not None for g in G))
+        print(lg, sea, 'ματς', len(G), 'με προπονητη', sum(g['hm'] is not None for g in G), 'με τιμες', nm, 'με τυπο', sum(g['th'] is not None for g in G))
 D = pd.DataFrame(out)[md.COLS]
 D.to_csv(os.path.join(HERE, 'match_data_hist.csv'), index=False)
 print('γραφτηκε match_data_hist.csv', len(D))

@@ -18,8 +18,13 @@ UTC = datetime.timezone.utc
 LEAGUES = ['EPL', 'LaLiga', 'SerieA', 'Bundesliga', 'Ligue1', 'Eredivisie', 'PrimeiraLiga']
 CUR = '2627'
 WIN = 35
-COLS = ['lg', 'sea', 'date', 'h', 'a', 'hn', 'an', 'hs', 'as_', 'xh', 'xa', 'first', 'oh', 'od', 'oa', 'ov', 'un', 'th', 'ta', 'rh', 'ra']
-TIER_LBL = {'Π': 'Top 6', 'Μ': 'μεσαιες (7η ως 6η απο το τελος)', 'Κ': 'κατω 6'}
+COLS = ['lg', 'sea', 'mid', 'date', 'h', 'a', 'hn', 'an', 'hs', 'as_', 'xh', 'xa', 'first', 'oh', 'od', 'oa', 'ov', 'un', 'th', 'ta', 'rh', 'ra', 'hm', 'am']
+TIER_LBL = {'Π': 'Top 6', 'ΠΜ': 'Πανω μισο', 'Μ': 'Μεσαιες (εξω απο Top 6 / κατω 6)', 'ΚΜ': 'Κατω μισο', 'Κ': 'Κατω 6',
+            '±2': '± 2 θεσεις γυρω απο τον σημερινο', '±3': '± 3 θεσεις γυρω απο τον σημερινο', '±4': '± 4 θεσεις γυρω απο τον σημερινο',
+            'ΝΕΟ': 'Νεοφωτιστοι', 'ΟΛ': 'Ολοι (χωρις φιλτρο)'}
+OPP_OPTS = ['Π', 'ΠΜ', 'Μ', 'ΚΜ', 'Κ', '±2', '±3', '±4', 'ΝΕΟ']
+GAMES_LBL = {'all': 'Ολα τα ματς', 'l10': 'Τελευταια 10', 'l20': 'Τελευταια 20', 'mgr': 'Με τον τωρινο προπονητη'}
+MD_LBL = {'all': 'Ολες οι αγωνιστικες', 'e': 'Αγωνιστικες 1-14', 'l': 'Αγωνιστικες 15+'}
 TIER_SHORT = {'Π': 'Top 6', 'Μ': 'μεσαιες', 'Κ': 'κατω 6'}
 PERIODS = {'cur': ['2627'], '2': ['2526', '2627'], 'all': ['2223', '2324', '2425', '2526', '2627']}
 PERIOD_LBL = {'cur': 'Φετος (2026/27)', '2': 'Περσι + φετος', 'all': 'Απο 2022/23'}
@@ -53,7 +58,7 @@ def games_from_json(path):
             first = 0
         elif len(gm) == m['hs'] + m['as']:
             first = min(gm)[1]
-        out.append(dict(date=_date(m['date']), h=h, a=a, hn=m['home']['name'], an=m['away']['name'], hs=int(m['hs']), as_=int(m['as']),
+        out.append(dict(mid=str(m.get('mid') or ''), date=_date(m['date']), h=h, a=a, hn=m['home']['name'], an=m['away']['name'], hs=int(m['hs']), as_=int(m['as']),
                         xh=round(xg[h], 3), xa=round(xg[a], 3), first=first, oh=None, od=None, oa=None, ov=None, un=None))
     return out
 
@@ -153,6 +158,11 @@ def load_all():
         H = pd.read_csv(os.path.join(ROOT, 'match_data_hist.csv'), dtype={'sea': str})
     except Exception:
         H = pd.DataFrame(columns=COLS)
+    try:
+        with open(os.path.join(ROOT, 'managers_2627.json'), encoding='utf-8') as fh:
+            MG = json.load(fh)
+    except Exception:
+        MG = {}
     A = _archive(); P = preds_cur(A); O = _dom_odds(); AO = _arch_odds(A); cur = []
     for lg in LEAGUES:
         G = games_from_json(os.path.join(ROOT, f'data_{lg}_{CUR}.json'))
@@ -167,15 +177,70 @@ def load_all():
                 g.update(ov=r.get('to'), un=r.get('tu'))
             elif q.get('ov') and q.get('un'):
                 g.update(ov=q['ov'], un=q['un'])
-            g.update(lg=lg, sea=CUR)
+            mg = MG.get(g['mid']) or {}
+            g.update(lg=lg, sea=CUR, hm=(mg.get('h') or [None])[0], am=(mg.get('a') or [None])[0])
         add_tiers(G, P[P.league == lg])
         cur += G
     D = pd.concat([H, pd.DataFrame(cur, columns=COLS)], ignore_index=True)
     for c in ('h', 'a', 'hs', 'as_'):
         D[c] = D[c].astype(int)
-    for c in ('xh', 'xa', 'first', 'oh', 'od', 'oa', 'ov', 'un', 'rh', 'ra'):
+    for c in ('xh', 'xa', 'first', 'oh', 'od', 'oa', 'ov', 'un', 'rh', 'ra', 'hm', 'am'):
         D[c] = pd.to_numeric(D[c], errors='coerce')
+    D = D.sort_values(['lg', 'sea', 'date']).reset_index(drop=True)
+    # αριθμος ματς καθε ομαδας μεσα στη σεζον (≈ αγωνιστικη) · ομαδες ανα σεζον · νεοφωτιστοι (δεν ηταν στη λιγκα την προηγουμενη σεζον)
+    L = pd.concat([D[['lg', 'sea', 'date', 'h']].rename(columns={'h': 't'}).assign(i=D.index, s='h'),
+                   D[['lg', 'sea', 'date', 'a']].rename(columns={'a': 't'}).assign(i=D.index, s='a')]).sort_values(['date', 'i'])
+    L['no'] = L.groupby(['lg', 'sea', 't']).cumcount() + 1
+    D['gh'] = L[L.s == 'h'].set_index('i').no.reindex(D.index).values
+    D['ga_'] = L[L.s == 'a'].set_index('i').no.reindex(D.index).values
+    teams = L.groupby(['lg', 'sea']).t.apply(set).to_dict()
+    prev = {'2223': '2122', '2324': '2223', '2425': '2324', '2526': '2425', '2627': '2526'}
+    for lg in LEAGUES:
+        if (lg, '2122') not in teams:
+            try:
+                with open(os.path.join(ROOT, f'data_{lg}_2122.json'), encoding='utf-8') as fh:
+                    J = json.load(fh)
+                teams[(lg, '2122')] = {int(m[x]['id']) for m in (J.values() if isinstance(J, dict) else J) for x in ('home', 'away')}
+            except Exception:
+                pass
+    newc = {k: (v - teams[(k[0], prev[k[1]])]) if (k[0], prev.get(k[1])) in teams else set() for k, v in teams.items()}
+    D['nt'] = [len(teams.get((l, s_), ())) for l, s_ in zip(D.lg, D.sea)]
+    D['ph'] = [h in newc.get((l, s_), ()) for l, s_, h in zip(D.lg, D.sea, D.h)]
+    D['pa'] = [a in newc.get((l, s_), ()) for l, s_, a in zip(D.lg, D.sea, D.a)]
     return D, P
+
+
+def opp_mask(Y, choice, opp_rank_now=None):
+    """Φιλτρο τυπου αντιπαλου πανω σε team_view/league view (στηλες ot, ork, opn, oprom)."""
+    if choice in ('Π', 'Μ', 'Κ'):
+        return Y.ot == choice
+    if choice == 'ΠΜ':
+        return Y.ork <= Y.opn / 2
+    if choice == 'ΚΜ':
+        return Y.ork > Y.opn / 2
+    if choice and choice.startswith('±'):
+        if not opp_rank_now:
+            return Y.ork != Y.ork
+        d = int(choice[1:])
+        return (Y.ork >= opp_rank_now - d) & (Y.ork <= opp_rank_now + d)
+    if choice == 'ΝΕΟ':
+        return Y.oprom.astype(bool)
+    return pd.Series(True, index=Y.index)
+
+
+def opp_label(choice, opp_rank_now=None):
+    if choice and choice.startswith('±') and opp_rank_now:
+        d = int(choice[1:])
+        return f'{max(1, opp_rank_now - d)}η-{opp_rank_now + d}η'
+    return {'Π': 'Top 6', 'ΠΜ': 'πανω μισο', 'Μ': 'μεσαιες', 'ΚΜ': 'κατω μισο', 'Κ': 'κατω 6', 'ΝΕΟ': 'νεοφωτιστους'}.get(choice, choice)
+
+
+def md_mask(Y, md):
+    if md == 'e':
+        return Y.gno <= 14
+    if md == 'l':
+        return Y.gno >= 15
+    return pd.Series(True, index=Y.index)
 
 
 def ratings_now(P, lg, t):
@@ -200,14 +265,16 @@ def team_view(D, lg, team, venue, seas):
         h = side == 'home'
         Y = pd.DataFrame(dict(date=X.date, sea=X.sea, home=h, opp=X.an if h else X.hn,
                               gf=X.hs if h else X.as_, ga=X.as_ if h else X.hs, xf=X.xh if h else X.xa, xa=X.xa if h else X.xh,
-                              ot=X.ta if h else X.th, ork=X.ra if h else X.rh, first=X['first'],
+                              ot=X.ta if h else X.th, ork=X.ra if h else X.rh, opn=X.nt, oprom=X.pa if h else X.ph,
+                              gno=X.gh if h else X.ga_, mgr=X.hm if h else X.am, first=X['first'],
                               ow=X.oh if h else X.oa, oh=X.oh, od=X.od, oa=X.oa, ov=X.ov, un=X.un))
         Y['sf'] = Y['first'].map(lambda f: np.nan if pd.isna(f) else float(f == team))
         Y['pw'] = [(_fair(a, b, c)[0 if h else 2] if pd.notna(a) and pd.notna(b) and pd.notna(c) else np.nan)
                    for a, b, c in zip(Y.oh, Y.od, Y.oa)]
         out.append(Y)
     if not out:
-        return pd.DataFrame(columns=['date', 'sea', 'home', 'opp', 'gf', 'ga', 'xf', 'xa', 'ot', 'ork', 'sf', 'ow', 'pw', 'ov', 'un'])
+        return pd.DataFrame(columns=['date', 'sea', 'home', 'opp', 'gf', 'ga', 'xf', 'xa', 'ot', 'ork', 'opn', 'oprom', 'gno', 'mgr',
+                                     'sf', 'ow', 'pw', 'ov', 'un', 'po'])
     Y = pd.concat(out).sort_values('date')
     Y['po'] = [(_fair(a, b)[0] if pd.notna(a) and pd.notna(b) else np.nan) for a, b in zip(Y.ov, Y.un)]
     return Y
@@ -232,16 +299,16 @@ def stats(S):
     return out
 
 
-def league_avg(D, lg, venue, tier, seas):
-    """Μεσος ορος λιγκας: ομαδες στην ιδια εδρα απεναντι σε αντιπαλο του ιδιου τυπου."""
+def league_avg(D, lg, venue, choice, seas, opp_rank_now=None, md='all'):
+    """Μεσος ορος λιγκας: ομαδες στην ιδια εδρα απεναντι σε αντιπαλο του ιδιου τυπου (ιδιες αγωνιστικες)."""
     S = D[(D.lg == lg) & D.sea.isin(seas)]
     parts = []
     if venue in ('home', 'all'):
-        parts.append(pd.DataFrame(dict(gf=S.hs, ga=S.as_, ot=S.ta, xf=S.xh, xa=S.xa)))
+        parts.append(pd.DataFrame(dict(gf=S.hs, ga=S.as_, ot=S.ta, ork=S.ra, opn=S.nt, oprom=S.pa, gno=S.gh, xf=S.xh, xa=S.xa)))
     if venue in ('away', 'all'):
-        parts.append(pd.DataFrame(dict(gf=S.as_, ga=S.hs, ot=S.th, xf=S.xa, xa=S.xh)))
+        parts.append(pd.DataFrame(dict(gf=S.as_, ga=S.hs, ot=S.th, ork=S.rh, opn=S.nt, oprom=S.ph, gno=S.ga_, xf=S.xa, xa=S.xh)))
     X = pd.concat(parts)
-    X = X[X.ot == tier]
+    X = X[opp_mask(X, choice, opp_rank_now) & md_mask(X, md)]
     if not len(X):
         return None
     return dict(n=len(X), win=(X.gf > X.ga).mean(), o25=(X.gf + X.ga >= 3).mean(), btts=((X.gf > 0) & (X.ga > 0)).mean(),
@@ -298,12 +365,11 @@ def _dl(a, b, pct, good_up):
     return f'<span class="{"up" if (d > 0) == good_up else "dn"}">{txt}</span>'
 
 
-def card_html(name, tid, venue_lbl, tier, opp_name, opp_rank, T, A, L, games, n_teams):
-    tl = TIER_SHORT[tier]
+def card_html(name, tid, venue_lbl, tl, opp_name, opp_rank, T, A, L, games, n_teams, filt_lbl=''):
     o = [f'<div class="card"><div class="hd"><img src="{TLOGO.format(tid)}">{esc(name)}</div>',
-         f'<div class="sub">{esc(venue_lbl)} · αντιπαλος σε αυτο το ματς: <b style="color:#e8edf8">{esc(opp_name)}</b>'
-         + (f' ({opp_rank}η απο {n_teams} στη δυναμη του μοντελου → <b style="color:#e8edf8">{tl}</b>)' if opp_rank else '')
-         + f'<br>Συγκρινουμε τα ματς της με αντιπαλους «{tl}» (οπως τους εβλεπε το μοντελο τη μερα του ματς) με ολα τα ματς της.</div>']
+         f'<div class="sub">{esc(venue_lbl)}{(" · " + esc(filt_lbl)) if filt_lbl else ""} · αντιπαλος σε αυτο το ματς: <b style="color:#e8edf8">{esc(opp_name)}</b>'
+         + (f' ({opp_rank}η απο {n_teams} στη δυναμη του μοντελου)' if opp_rank else '')
+         + f'<br>Συγκρινουμε τα ματς της με αντιπαλους «{esc(tl)}» (οπως τους εβλεπε το μοντελο τη μερα του ματς) με ολα τα ματς της (ιδια φιλτρα).</div>']
     if not A:
         o.append('<div class="sub">Κανενα ματς με αυτα τα φιλτρα.</div></div>')
         return ''.join(o)
