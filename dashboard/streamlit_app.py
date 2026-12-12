@@ -969,6 +969,38 @@ def _moves_hist(stamp_key=None):
     import moves_view
     return moves_view.load_history()
 
+@st.cache_data(max_entries=2, ttl=6 * 3600, show_spinner="Φορτωνω τις παλιες τιμες...")
+def _tm_all(key=None):
+    import team_market as tm
+    return tm.load_all()
+
+def _team_market_section(league):
+    """📜 Ιστορικο τιμων ομαδας: τα προηγουμενα ματς μιας ομαδας με πρωτη τιμη → κλεισιμο (χαντικαπ, νικη, συνολο)."""
+    import team_market as tm
+    with st.expander("📜 Ιστορικο τιμων ομαδας — προηγουμενα ματς, πρωτη τιμη → κλεισιμο", expanded=False):
+        D = _tm_all(_mt('market_hist.csv', 'odds_history.jsonl', 'data_*_2627.json'))
+        c1, c2, c3, c4 = st.columns([1.2, 1.6, 1.2, 1])
+        lgs = tm.LEAGUES
+        lg = c1.selectbox("Πρωταθλημα", lgs, index=lgs.index(league) if league in lgs else 0,
+                          format_func=lambda x: LEAGUE_LABELS.get(x, x), key='tm_lg')
+        ids, nm = tm.teams(D, lg)
+        if not ids:
+            st.info('Δεν υπαρχουν τιμες για αυτο το πρωταθλημα.')
+            return
+        tid = c2.selectbox("Ομαδα", ids, format_func=lambda t: nm.get(t, t), key=f'tm_team_{lg}')
+        per = c3.selectbox("Διαστημα", list(tm.PERIODS), index=2, format_func=tm.PERIOD_LBL.get, key='tm_per')
+        ven = c4.selectbox("Εδρα", ['all', 'home', 'away'], format_func={'all': 'Ολα', 'home': 'Εντος', 'away': 'Εκτος'}.get, key='tm_ven')
+        T = tm.team_rows(D, lg, tid, tm.PERIODS[per], ven)
+        st.caption("Χαντικαπ και πιθανοτητα νικης απο τη μερια της ομαδας (αρνητικο χαντικαπ = φαβορι). "
+                   "**Πρωτη τιμη:** φετος η πρωτη καταγραφη του scanner (Pinnacle, απο 28/8/2026)· παλιες σεζον η πρωιμη τιμη του football-data (~1-3 μερες πριν, Pinnacle). "
+                   "**Κλεισιμο:** φετος η τελευταια καταγραφη πριν τη σεντρα· παλιες σεζον το κλεισιμο Pinnacle. "
+                   "Πρασινο = η αγορα κινηθηκε ΥΠΕΡ της ομαδας (πιο αρνητικο χαντικαπ / μεγαλυτερη πιθανοτητα νικης), κοκκινο = ΚΑΤΑ. "
+                   "Στο συνολο: παλιες σεζον μονο γραμμη 2.5· φετος η κυρια γραμμη. Μονο πρωταθλημα CORE7.")
+        st.components.v1.html(tm.cards_html(nm.get(tid), tm.summary(T)), height=105)
+        if len(T):
+            st.plotly_chart(tm.trend_fig(T, nm.get(tid)), use_container_width=True, config={'displayModeBar': False})
+            st.components.v1.html(tm.table_html(T), height=min(tm.table_height(T), 900), scrolling=True)
+
 def render_moves(league):
     import moves_view as mv
     st.markdown('<div class="lg-title"><div><div class="nm" style="color:#7ea2ff">📡 MARKET WATCH</div>'
@@ -1015,6 +1047,8 @@ def render_moves(league):
     sel_lg = st.selectbox("Πρωταθλημα", lgs,
                           index=lgs.index(_def) if _def in lgs else 0, key='mw_lg')
     st.components.v1.html(mv.league_html(H, sel_lg), height=560, scrolling=True)
+    # ---- 2β. Ιστορικο τιμων ομαδας (12/12/2026, Στελιος): προηγουμενα ματς με πρωτη τιμη → κλεισιμο ----
+    _team_market_section(league)
     # ---- 3. Διαγραμμα ματς ----
     ups = [(k, d, ko) for k, d, ko in mv.upcoming(H) if d['meta']['lg'] == sel_lg and len(d['snaps']) >= 2]
     if not ups:
