@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T01:07+00:00",
+ "generated": "2026-12-12T01:19+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -22808,7 +22808,7 @@
    "pts_h": 107.1,
    "pts_a": 105.7,
    "p_home": 0.54,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -23267,12 +23267,12 @@
    "away": "Atlanta Hawks",
    "hcode": "POR",
    "acode": "ATL",
-   "margin": 1.0,
-   "total": 222.3,
+   "margin": -0.17,
+   "total": 222.4,
    "total_src": "μοντελο",
-   "pts_h": 111.6,
-   "pts_a": 110.6,
-   "p_home": 0.53,
+   "pts_h": 111.1,
+   "pts_a": 111.3,
+   "p_home": 0.495,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -23287,16 +23287,23 @@
    "rl_a": "2026-12-08",
    "margin_base": 1.05,
    "total_base": 223.6,
-   "abs_dm": -0.05,
-   "abs_dt": -1.36,
+   "abs_dm": -1.22,
+   "abs_dt": -1.2,
    "abs_shadow": 0.0,
    "abs_h": [
     [
-     "Damian Lillard",
-     29.5,
+     "Holiday,Jrue",
+     30.3,
      0,
      "Out",
      1.0
+    ],
+    [
+     "Lillard,Damian",
+     29.5,
+     0,
+     "Doubtful",
+     0.963
     ]
    ],
    "abs_a": [
@@ -23315,11 +23322,11 @@
      1.0
     ]
    ],
-   "inj_src": "espn",
-   "abs_lo": 2.614,
-   "abs_ld": -0.052,
-   "abs_lop": 2.614,
-   "abs_ldp": -0.052,
+   "inj_src": "official",
+   "abs_lo": 1.162,
+   "abs_ld": 0.847,
+   "abs_lop": 3.174,
+   "abs_ldp": 0.387,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
