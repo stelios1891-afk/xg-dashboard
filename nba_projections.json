@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T17:35+00:00",
+ "generated": "2026-12-12T17:47+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -23141,12 +23141,12 @@
    "away": "New York Knicks",
    "hcode": "MIA",
    "acode": "NYK",
-   "margin": 2.27,
+   "margin": 2.24,
    "total": 221.2,
    "total_src": "μοντελο",
    "pts_h": 111.7,
-   "pts_a": 109.4,
-   "p_home": 0.567,
+   "pts_a": 109.5,
+   "p_home": 0.566,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -23161,16 +23161,16 @@
    "rl_a": "2026-12-10",
    "margin_base": 2.28,
    "total_base": 220.5,
-   "abs_dm": -0.01,
-   "abs_dt": 0.66,
-   "abs_shadow": 0.41,
+   "abs_dm": -0.04,
+   "abs_dt": 0.67,
+   "abs_shadow": 0.43,
    "abs_h": [
     [
      "Larsson,Pelle",
      26.2,
      1,
-     "Doubtful",
-     0.963
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -23183,10 +23183,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0,
-   "abs_ld": 0,
-   "abs_lop": 0.48,
-   "abs_ldp": 0.903,
+   "abs_lo": 0.097,
+   "abs_ld": 0.319,
+   "abs_lop": 0.483,
+   "abs_ldp": 0.915,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
