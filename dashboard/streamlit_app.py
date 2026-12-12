@@ -996,7 +996,7 @@ def _team_market_section(league):
                    "**Κλεισιμο:** φετος η τελευταια καταγραφη πριν τη σεντρα· παλιες σεζον το κλεισιμο Pinnacle. "
                    "Πρασινο = η αγορα κινηθηκε ΥΠΕΡ της ομαδας (πιο αρνητικο χαντικαπ / μεγαλυτερη πιθανοτητα νικης), κοκκινο = ΚΑΤΑ. "
                    "Στο συνολο: παλιες σεζον μονο γραμμη 2.5· φετος η κυρια γραμμη. Μονο πρωταθλημα CORE7.")
-        st.components.v1.html(tm.cards_html(nm.get(tid), tm.summary(T)), height=105)
+        st.components.v1.html(tm.cards_html(nm.get(tid), tm.summary(T)), height=150, scrolling=True)
         if len(T):
             st.plotly_chart(tm.trend_fig(T, nm.get(tid)), use_container_width=True, config={'displayModeBar': False})
             st.components.v1.html(tm.table_html(T), height=min(tm.table_height(T), 900), scrolling=True)

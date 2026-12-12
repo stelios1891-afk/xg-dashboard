@@ -159,7 +159,7 @@ def summary(T):
 CSS = """<style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0a0f1e;font-family:'DM Sans','Segoe UI',sans-serif;color:#e8edf8;padding:2px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px}
 .c{background:#0f1830;border:1px solid #1e2d47;border-radius:10px;padding:8px 10px}
 .c .l{font-size:11px;color:#8fa3c8}.c .v{font-size:19px;font-weight:700;font-family:'JetBrains Mono',monospace;margin-top:2px}
 .c .s{font-size:11px;color:#6f82a8;margin-top:2px;line-height:1.35}
