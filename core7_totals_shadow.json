@@ -1285,7 +1285,11 @@
 "close_t": "2026-12-12T19:39",
 "clv_line": 0.0,
 "clv_price": 0.065,
-"close_lim": 20000
+"close_lim": 20000,
+"score": "2-1",
+"tg": 3,
+"pnl": -0.5,
+"pnl_close": -0.5
 },
 "5795561": {
 "seen": "2026-12-06T19:03",
@@ -1316,7 +1320,11 @@
 "close_t": "2026-12-12T14:58",
 "clv_line": 0.25,
 "clv_price": null,
-"close_lim": 20000
+"close_lim": 20000,
+"score": "0-3",
+"tg": 3,
+"pnl": 0.0,
+"pnl_close": -0.5
 },
 "5749787": {
 "seen": "2026-12-06T22:01",
@@ -1390,6 +1398,31 @@
 0.096
 ],
 "T_market": 3.277,
+"paper": true,
+"window": "15+"
+},
+"5868168": {
+"seen": "2026-12-08T03:50",
+"backfill": true,
+"lg": "LaLiga",
+"gw": 16,
+"grp": "top-5",
+"home": "Real Madrid",
+"away": "Osasuna",
+"ko": "2026-12-13T20:00",
+"hours_before": 136.2,
+"side": "under",
+"line": 3.75,
+"odds": 1.926,
+"edge": 0.1021,
+"lim": 2000,
+"T_model": 3.002,
+"T_anchor": 3.528,
+"anchor": [
+0.597,
+-0.071
+],
+"T_market": 3.9,
 "paper": true,
 "window": "15+"
 }
