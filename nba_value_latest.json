@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-13T04:36+00:00",
+ "scanned_at": "2026-12-13T04:42+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
@@ -71,6 +71,37 @@
   {
    "lg": "NBA",
    "paper": false,
+   "home": "Oklahoma City Thunder",
+   "away": "Toronto Raptors",
+   "hcode": "OKC",
+   "acode": "TOR",
+   "code": "pin1641427427",
+   "round": 8,
+   "group": null,
+   "when": "2026-12-13T20:40",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "hcap",
+   "side": -1,
+   "hcap": 4.0,
+   "odds": 1.99,
+   "edge": 0.0837,
+   "proj_odds": 1.83,
+   "model_line": -2.5,
+   "mkt_line": -4.0,
+   "first": {
+    "line": -4.5,
+    "oh": 1.952,
+    "oa": 1.935,
+    "seen": "2026-12-13T01:37+00:00"
+   },
+   "move_note": "ανοιγμα Toronto Raptors +4.5 @1.94 → τωρα +4 @1.99 · ουσιαστικα ιδια",
+   "move_pts": 0.0,
+   "hrs_birth": 19.1
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
    "home": "San Antonio Spurs",
    "away": "Los Angeles Clippers",
    "hcode": "SAS",
@@ -84,8 +115,8 @@
    "mkt": "hcap",
    "side": 1,
    "hcap": -7.0,
-   "odds": 2.0,
-   "edge": 0.2693,
+   "odds": 1.98,
+   "edge": 0.2569,
    "proj_odds": 1.57,
    "model_line": -11.7,
    "mkt_line": -7.0,
@@ -95,8 +126,8 @@
     "oa": 1.877,
     "seen": "2026-12-13T01:37+00:00"
    },
-   "move_note": "ανοιγμα San Antonio Spurs -7 @2.01 → τωρα -7 @2.00 · ουσιαστικα ιδια",
-   "move_pts": 0.1,
+   "move_note": "ανοιγμα San Antonio Spurs -7 @2.01 → τωρα -7 @1.98 · αγορα 0.3 π. ΥΠΕΡ μας",
+   "move_pts": 0.3,
    "hrs_birth": 22.6
   },
   {
