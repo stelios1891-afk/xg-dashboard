@@ -1,37 +1,14 @@
 {
- "scanned_at": "2026-12-13T09:34",
+ "scanned_at": "2026-12-13T09:52",
  "ratings_season": "2526",
- "gross": 0.3235294262094172,
- "scale": 0.6181817905816768,
+ "gross": 0.32352942620941716,
+ "scale": 0.6181817905816769,
  "cap": 0.2,
  "credits_remaining": null,
  "credits_cost": 0,
  "n_new": 0,
  "n_changed": 0,
  "picks": [
-  {
-   "lg": "EPL",
-   "home": "Manchester City",
-   "away": "Hull City",
-   "home_id": 8456,
-   "away_id": 8667,
-   "when": "2026-12-19T15:00",
-   "md": 15,
-   "role": "dog",
-   "mxh": 2.123,
-   "mxa": 0.798,
-   "side": -1,
-   "hcap": 2.0,
-   "odds": 1.877,
-   "pw": 0.5635419368856134,
-   "pp": 0.20627298488143564,
-   "edge": 0.24921441205627148,
-   "proj_odds": 1.4084613108033404,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.035520868309046674,
-   "stake_final": 0.02195835397430241
-  },
   {
    "lg": "EPL",
    "home": "AFC Bournemouth",
@@ -53,7 +30,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.02105154432829762,
-   "stake_final": 0.013013681367376564
+   "stake_final": 0.013013681367376568
   },
   {
    "lg": "EPL",
@@ -79,7 +56,30 @@
    "hnote": "",
    "anote": "",
    "stake": 0.02774852069734191,
-   "stake_final": 0.01715363021067554
+   "stake_final": 0.017153630210675543
+  },
+  {
+   "lg": "EPL",
+   "home": "Manchester City",
+   "away": "Hull City",
+   "home_id": 8456,
+   "away_id": 8667,
+   "when": "2026-12-19T15:00",
+   "md": 15,
+   "role": "dog",
+   "mxh": 2.123,
+   "mxa": 0.798,
+   "side": -1,
+   "hcap": 2.0,
+   "odds": 1.877,
+   "pw": 0.5635419368856134,
+   "pp": 0.20627298488143564,
+   "edge": 0.24921441205627148,
+   "proj_odds": 1.4084613108033404,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.035520868309046674,
+   "stake_final": 0.021958353974302413
   },
   {
    "lg": "LaLiga",
@@ -105,7 +105,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.04722111868309415,
-   "stake_final": 0.029191235700785013
+   "stake_final": 0.029191235700785016
   },
   {
    "lg": "LaLiga",
@@ -128,7 +128,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.01822477020039243,
-   "stake_final": 0.011266221075418177
+   "stake_final": 0.011266221075418179
   },
   {
    "lg": "LaLiga",
@@ -151,7 +151,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.031229106417009315,
-   "stake_final": 0.019305264923132552
+   "stake_final": 0.019305264923132556
   },
   {
    "lg": "SerieA",
@@ -178,32 +178,6 @@
   },
   {
    "lg": "Ligue1",
-   "home": "Lens",
-   "away": "Paris Saint-Germain",
-   "home_id": 8588,
-   "away_id": 9847,
-   "when": "2027-01-03T19:45",
-   "md": 15,
-   "role": "dog",
-   "coach_notes": [
-    "Lens: νεος προπονητης Didier Digard απο 2026-11-21 — 5ο ματς · πριν: τυχερη (αποτελεσματα καλυτερα απο τα data)"
-   ],
-   "mxh": 1.262,
-   "mxa": 1.694,
-   "side": 1,
-   "hcap": 1.0,
-   "odds": 1.833,
-   "pw": 0.5278400284506782,
-   "pp": 0.21923638951572602,
-   "edge": 0.17357643935483674,
-   "proj_odds": 1.4791671120054684,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.02604688465708835,
-   "stake_final": 0.01610170979639328
-  },
-  {
-   "lg": "Ligue1",
    "home": "Paris FC",
    "away": "Le Havre",
    "home_id": 6379,
@@ -226,30 +200,33 @@
    "hnote": "",
    "anote": "",
    "stake": 0.031045569688715677,
-   "stake_final": 0.019191805859798485
+   "stake_final": 0.01919180585979849
   },
   {
-   "lg": "PrimeiraLiga",
-   "home": "FC Porto",
-   "away": "Estrela da Amadora",
-   "home_id": 9773,
-   "away_id": 1074320,
-   "when": "2026-12-13T20:30",
-   "md": 14,
+   "lg": "Ligue1",
+   "home": "Lens",
+   "away": "Paris Saint-Germain",
+   "home_id": 8588,
+   "away_id": 9847,
+   "when": "2027-01-03T19:45",
+   "md": 15,
    "role": "dog",
-   "mxh": 2.415,
-   "mxa": 0.615,
-   "side": -1,
-   "hcap": 2.25,
-   "odds": 1.826,
-   "pw": 0.6798324560758832,
-   "pp": 0.0,
-   "edge": 0.22452781653300224,
-   "proj_odds": 1.4709506600673088,
+   "coach_notes": [
+    "Lens: νεος προπονητης Didier Digard απο 2026-11-21 — 5ο ματς · πριν: τυχερη (αποτελεσματα καλυτερα απο τα data)"
+   ],
+   "mxh": 1.262,
+   "mxa": 1.694,
+   "side": 1,
+   "hcap": 1.0,
+   "odds": 1.833,
+   "pw": 0.5278400284506782,
+   "pp": 0.21923638951572602,
+   "edge": 0.17357643935483674,
+   "proj_odds": 1.4791671120054684,
    "hnote": "",
    "anote": "",
-   "stake": 0.033978180468069344,
-   "stake_final": 0.021004692442458464
+   "stake": 0.02604688465708835,
+   "stake_final": 0.016101709796393283
   },
   {
    "lg": "PrimeiraLiga",
@@ -275,7 +252,30 @@
    "hnote": "",
    "anote": "",
    "stake": 0.024798691475436122,
-   "stake_final": 0.015330099500367666
+   "stake_final": 0.015330099500367669
+  },
+  {
+   "lg": "PrimeiraLiga",
+   "home": "FC Porto",
+   "away": "Estrela da Amadora",
+   "home_id": 9773,
+   "away_id": 1074320,
+   "when": "2026-12-13T20:30",
+   "md": 14,
+   "role": "dog",
+   "mxh": 2.415,
+   "mxa": 0.615,
+   "side": -1,
+   "hcap": 2.25,
+   "odds": 1.826,
+   "pw": 0.6798324560758832,
+   "pp": 0.0,
+   "edge": 0.22452781653300224,
+   "proj_odds": 1.4709506600673088,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.033978180468069344,
+   "stake_final": 0.021004692442458468
   }
  ]
 }
