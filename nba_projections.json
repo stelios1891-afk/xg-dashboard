@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T11:56+00:00",
+ "generated": "2026-12-14T16:38+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -23965,12 +23965,12 @@
    "away": "Toronto Raptors",
    "hcode": "CHO",
    "acode": "TOR",
-   "margin": 2.73,
-   "total": 210.4,
+   "margin": 2.26,
+   "total": 210.1,
    "total_src": "μοντελο",
-   "pts_h": 106.5,
-   "pts_a": 103.8,
-   "p_home": 0.58,
+   "pts_h": 106.2,
+   "pts_a": 103.9,
+   "p_home": 0.566,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -23985,31 +23985,31 @@
    "rl_a": "2026-12-13",
    "margin_base": -0.65,
    "total_base": 210.7,
-   "abs_dm": 3.38,
-   "abs_dt": -0.3,
+   "abs_dm": 2.91,
+   "abs_dt": -0.58,
    "abs_shadow": 0.0,
    "abs_h": [],
    "abs_a": [
+    [
+     "Collin Murray-Boyles",
+     25.0,
+     0,
+     "Questionable",
+     0.46
+    ],
     [
      "Kawhi Leonard",
      26.0,
      0,
      "Out",
      1.0
-    ],
-    [
-     "Collin Murray-Boyles",
-     25.0,
-     0,
-     "Out",
-     1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 2.673,
-   "abs_ld": 1.041,
-   "abs_lop": 2.673,
-   "abs_ldp": 1.041,
+   "abs_lo": 2.505,
+   "abs_ld": 0.425,
+   "abs_lop": 2.582,
+   "abs_ldp": 0.708,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -24027,12 +24027,12 @@
    "away": "Brooklyn Nets",
    "hcode": "DET",
    "acode": "BRK",
-   "margin": 6.72,
-   "total": 214.8,
+   "margin": 7.75,
+   "total": 214.1,
    "total_src": "μοντελο",
-   "pts_h": 110.8,
-   "pts_a": 104.0,
-   "p_home": 0.691,
+   "pts_h": 110.9,
+   "pts_a": 103.2,
+   "p_home": 0.717,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -24047,27 +24047,27 @@
    "rl_a": "2026-12-13",
    "margin_base": 10.74,
    "total_base": 213.7,
-   "abs_dm": -4.09,
-   "abs_dt": 1.14,
+   "abs_dm": -3.06,
+   "abs_dt": 0.41,
    "abs_shadow": 0.0,
    "abs_h": [
-    [
-     "Cade Cunningham",
-     35.1,
-     0,
-     "Out",
-     1.0
-    ],
     [
      "Javonte Green",
      20.3,
      0,
-     "Out",
-     1.0
+     "Questionable",
+     0.46
     ],
     [
      "Paul Reed",
      23.2,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Cade Cunningham",
+     35.1,
      0,
      "Out",
      1.0
@@ -24083,10 +24083,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 2.256,
-   "abs_ld": 2.265,
-   "abs_lop": 2.256,
-   "abs_ldp": 2.265,
+   "abs_lo": 2.063,
+   "abs_ld": 0.814,
+   "abs_lop": 2.152,
+   "abs_ldp": 1.481,
    "trade_dm": 0.07,
    "trades": [
     [
@@ -24125,12 +24125,12 @@
    "away": "Washington Wizards",
    "hcode": "BOS",
    "acode": "WAS",
-   "margin": 8.34,
-   "total": 210.9,
+   "margin": 11.0,
+   "total": 210.4,
    "total_src": "μοντελο",
-   "pts_h": 109.6,
-   "pts_a": 101.3,
-   "p_home": 0.732,
+   "pts_h": 110.7,
+   "pts_a": 99.7,
+   "p_home": 0.792,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -24145,30 +24145,30 @@
    "rl_a": "2026-12-12",
    "margin_base": 11.87,
    "total_base": 210.5,
-   "abs_dm": -3.52,
-   "abs_dt": 0.4,
+   "abs_dm": -0.86,
+   "abs_dt": -0.12,
    "abs_shadow": 0.14,
    "abs_h": [
     [
      "Paul George",
      32.2,
      0,
-     "Out",
-     1.0
+     "Questionable",
+     0.42
     ],
     [
      "Neemias Queta",
      25.2,
      0,
-     "Out",
-     1.0
+     "Probable",
+     0.07
     ],
     [
      "Payton Pritchard",
      29.8,
      0,
-     "Out",
-     1.0
+     "Questionable",
+     0.46
     ]
    ],
    "abs_a": [
@@ -24181,10 +24181,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 2.544,
-   "abs_ld": 1.532,
-   "abs_lop": 2.486,
-   "abs_ldp": 1.646,
+   "abs_lo": 0,
+   "abs_ld": 0,
+   "abs_lop": 0.937,
+   "abs_ldp": 0.352,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -24283,12 +24283,12 @@
    "away": "Miami Heat",
    "hcode": "CHI",
    "acode": "MIA",
-   "margin": -8.05,
-   "total": 234.4,
+   "margin": -7.4,
+   "total": 234.7,
    "total_src": "μοντελο",
-   "pts_h": 113.2,
-   "pts_a": 121.2,
-   "p_home": 0.276,
+   "pts_h": 113.6,
+   "pts_a": 121.0,
+   "p_home": 0.292,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -24303,16 +24303,16 @@
    "rl_a": "2026-12-12",
    "margin_base": -6.54,
    "total_base": 234.7,
-   "abs_dm": -1.5,
-   "abs_dt": -0.28,
+   "abs_dm": -0.85,
+   "abs_dt": -0.06,
    "abs_shadow": 0.0,
    "abs_h": [
     [
      "Norman Powell",
      29.8,
      0,
-     "Out",
-     1.0
+     "Questionable",
+     0.46
     ],
     [
      "Caleb Wilson",
@@ -24332,10 +24332,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.856,
-   "abs_ld": 0.027,
-   "abs_lop": 0.901,
-   "abs_ldp": 0.174,
+   "abs_lo": 0.0,
+   "abs_ld": 0.0,
+   "abs_lop": 0.438,
+   "abs_ldp": 0.159,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
