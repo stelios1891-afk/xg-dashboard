@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T18:48+00:00",
+ "generated": "2026-12-14T19:02+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -24340,12 +24340,12 @@
    "away": "Milwaukee Bucks",
    "hcode": "DAL",
    "acode": "MIL",
-   "margin": 9.18,
-   "total": 228.5,
+   "margin": 10.06,
+   "total": 228.3,
    "total_src": "μοντελο",
-   "pts_h": 118.9,
-   "pts_a": 109.7,
-   "p_home": 0.752,
+   "pts_h": 119.2,
+   "pts_a": 109.1,
+   "p_home": 0.772,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -24360,9 +24360,9 @@
    "rl_a": "2026-12-12",
    "margin_base": 9.94,
    "total_base": 228.9,
-   "abs_dm": -0.76,
-   "abs_dt": -0.34,
-   "abs_shadow": 0.15,
+   "abs_dm": 0.12,
+   "abs_dt": -0.59,
+   "abs_shadow": 0.11,
    "abs_h": [
     [
      "Irving,Kyrie",
@@ -24374,11 +24374,18 @@
    ],
    "abs_a": [
     [
+     "JaquezJr.,Jaime",
+     27.4,
+     1,
+     "Out",
+     1.0
+    ],
+    [
      "Kuzma,Kyle",
      27.6,
      0,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ],
     [
      "Turner,Myles",
@@ -24389,10 +24396,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": -0.152,
-   "abs_ld": 0.682,
-   "abs_lop": 1.492,
-   "abs_ldp": 0.407,
+   "abs_lo": -0.194,
+   "abs_ld": 0.303,
+   "abs_lop": 1.544,
+   "abs_ldp": 0.177,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -24410,12 +24417,12 @@
    "away": "New York Knicks",
    "hcode": "HOU",
    "acode": "NYK",
-   "margin": 4.2,
-   "total": 213.2,
+   "margin": 1.63,
+   "total": 213.7,
    "total_src": "μοντελο",
-   "pts_h": 108.7,
-   "pts_a": 104.5,
-   "p_home": 0.622,
+   "pts_h": 107.7,
+   "pts_a": 106.1,
+   "p_home": 0.548,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -24430,10 +24437,25 @@
    "rl_a": "2026-12-12",
    "margin_base": 3.41,
    "total_base": 214.0,
-   "abs_dm": 0.79,
-   "abs_dt": -0.75,
-   "abs_shadow": 0.02,
-   "abs_h": [],
+   "abs_dm": -1.78,
+   "abs_dt": -0.22,
+   "abs_shadow": 1.74,
+   "abs_h": [
+    [
+     "Sengun,Alperen",
+     32.2,
+     1,
+     "Questionable",
+     0.42
+    ],
+    [
+     "VanVleet,Fred",
+     29.3,
+     1,
+     "Out",
+     1.0
+    ]
+   ],
    "abs_a": [
     [
      "Brunson,Jalen",
@@ -24444,10 +24466,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0,
-   "abs_ld": 0,
-   "abs_lop": 1.191,
-   "abs_ldp": -0.154,
+   "abs_lo": 0.944,
+   "abs_ld": 0.951,
+   "abs_lop": 2.467,
+   "abs_ldp": 1.009,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
