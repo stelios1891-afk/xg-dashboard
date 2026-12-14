@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T23:42+00:00",
+ "generated": "2026-12-14T23:53+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -24402,12 +24402,12 @@
    "away": "New York Knicks",
    "hcode": "HOU",
    "acode": "NYK",
-   "margin": 1.63,
-   "total": 213.7,
+   "margin": 0.83,
+   "total": 214.5,
    "total_src": "μοντελο",
    "pts_h": 107.7,
-   "pts_a": 106.1,
-   "p_home": 0.548,
+   "pts_a": 106.8,
+   "p_home": 0.525,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -24422,9 +24422,9 @@
    "rl_a": "2026-12-12",
    "margin_base": 3.41,
    "total_base": 214.0,
-   "abs_dm": -1.78,
-   "abs_dt": -0.22,
-   "abs_shadow": 1.74,
+   "abs_dm": -2.57,
+   "abs_dt": 0.53,
+   "abs_shadow": 1.72,
    "abs_h": [
     [
      "Sengun,Alperen",
@@ -24441,20 +24441,12 @@
      1.0
     ]
    ],
-   "abs_a": [
-    [
-     "Brunson,Jalen",
-     36.0,
-     1,
-     "Questionable",
-     0.42
-    ]
-   ],
+   "abs_a": [],
    "inj_src": "official",
    "abs_lo": 0.944,
    "abs_ld": 0.951,
-   "abs_lop": 2.467,
-   "abs_ldp": 1.009,
+   "abs_lop": 1.276,
+   "abs_ldp": 1.163,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
