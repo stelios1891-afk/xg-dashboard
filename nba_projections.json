@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T04:57+00:00",
+ "generated": "2026-12-14T05:09+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -23954,6 +23954,159 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+  },
+  {
+   "code": "pin1641413663",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-15T00:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Toronto Raptors",
+   "hcode": "CHO",
+   "acode": "TOR",
+   "margin": 0.21,
+   "total": 211.2,
+   "total_src": "μοντελο",
+   "pts_h": 105.7,
+   "pts_a": 105.5,
+   "p_home": 0.506,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 24,
+   "gp_h": 23,
+   "gp_a": 24,
+   "rl_h": "2026-12-12",
+   "rl_a": "2026-12-13",
+   "margin_base": -0.67,
+   "total_base": 210.7,
+   "abs_dm": 0.87,
+   "abs_dt": 0.53,
+   "abs_shadow": 0.0,
+   "abs_h": [],
+   "abs_a": [
+    [
+     "Collin Murray-Boyles",
+     25.0,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 0.168,
+   "abs_ld": 0.616,
+   "abs_lop": 0.168,
+   "abs_ldp": 0.616,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+  },
+  {
+   "code": "pin1641415915",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-15T00:10:00Z",
+   "home": "Detroit Pistons",
+   "away": "Brooklyn Nets",
+   "hcode": "DET",
+   "acode": "BRK",
+   "margin": 6.73,
+   "total": 214.8,
+   "total_src": "μοντελο",
+   "pts_h": 110.8,
+   "pts_a": 104.0,
+   "p_home": 0.691,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 24,
+   "gp_h": 24,
+   "gp_a": 24,
+   "rl_h": "2026-12-13",
+   "rl_a": "2026-12-13",
+   "margin_base": 10.75,
+   "total_base": 213.7,
+   "abs_dm": -4.09,
+   "abs_dt": 1.14,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Paul Reed",
+     23.2,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Javonte Green",
+     20.3,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Cade Cunningham",
+     35.1,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Nolan Traore",
+     24.2,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "espn",
+   "abs_lo": 2.256,
+   "abs_ld": 2.265,
+   "abs_lop": 2.256,
+   "abs_ldp": 2.265,
+   "trade_dm": 0.07,
+   "trades": [
+    [
+     "BRK",
+     "Michael Porter Jr.",
+     -1.51
+    ],
+    [
+     "BRK",
+     "Trey Murphy III",
+     1.18
+    ],
+    [
+     "BRK",
+     "Jordan Poole",
+     0.29
+    ],
+    [
+     "BRK",
+     "Terance Mann",
+     -0.04
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
   },
   {
    "code": "pin1641415916",
