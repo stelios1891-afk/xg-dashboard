@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T05:09+00:00",
+ "generated": "2026-12-14T05:21+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -24109,6 +24109,83 @@
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
   },
   {
+   "code": "pin1641415912",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-15T00:40:00Z",
+   "home": "Boston Celtics",
+   "away": "Washington Wizards",
+   "hcode": "BOS",
+   "acode": "WAS",
+   "margin": 8.37,
+   "total": 210.9,
+   "total_src": "μοντελο",
+   "pts_h": 109.7,
+   "pts_a": 101.3,
+   "p_home": 0.732,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 26,
+   "gp_h": 26,
+   "gp_a": 25,
+   "rl_h": "2026-12-13",
+   "rl_a": "2026-12-12",
+   "margin_base": 11.89,
+   "total_base": 210.5,
+   "abs_dm": -3.52,
+   "abs_dt": 0.4,
+   "abs_shadow": 0.14,
+   "abs_h": [
+    [
+     "Neemias Queta",
+     25.2,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Paul George",
+     32.2,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Payton Pritchard",
+     29.8,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "George,Kyshawn",
+     34.9,
+     1,
+     "Questionable",
+     0.42
+    ]
+   ],
+   "inj_src": "espn",
+   "abs_lo": 2.544,
+   "abs_ld": 1.532,
+   "abs_lop": 2.486,
+   "abs_ldp": 1.646,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+  },
+  {
    "code": "pin1641415916",
    "round": 9,
    "phase": "RS",
@@ -24188,6 +24265,457 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+  },
+  {
+   "code": "pin1641423795",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-15T01:10:00Z",
+   "home": "Chicago Bulls",
+   "away": "Miami Heat",
+   "hcode": "CHI",
+   "acode": "MIA",
+   "margin": -7.98,
+   "total": 234.4,
+   "total_src": "μοντελο",
+   "pts_h": 113.2,
+   "pts_a": 121.2,
+   "p_home": 0.277,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 24,
+   "gp_h": 24,
+   "gp_a": 24,
+   "rl_h": "2026-12-13",
+   "rl_a": "2026-12-12",
+   "margin_base": -6.48,
+   "total_base": 234.7,
+   "abs_dm": -1.5,
+   "abs_dt": -0.28,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Norman Powell",
+     29.8,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Caleb Wilson",
+     30.7,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Larsson,Pelle",
+     26.2,
+     0,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "inj_src": "espn",
+   "abs_lo": 0.856,
+   "abs_ld": 0.027,
+   "abs_lop": 0.901,
+   "abs_ldp": 0.174,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+  },
+  {
+   "code": "pin1641423797",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-15T01:10:00Z",
+   "home": "Dallas Mavericks",
+   "away": "Milwaukee Bucks",
+   "hcode": "DAL",
+   "acode": "MIL",
+   "margin": 9.22,
+   "total": 228.5,
+   "total_src": "μοντελο",
+   "pts_h": 118.9,
+   "pts_a": 109.7,
+   "p_home": 0.753,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 26,
+   "gp_h": 23,
+   "gp_a": 26,
+   "rl_h": "2026-12-10",
+   "rl_a": "2026-12-12",
+   "margin_base": 9.98,
+   "total_base": 228.9,
+   "abs_dm": -0.76,
+   "abs_dt": -0.34,
+   "abs_shadow": 0.15,
+   "abs_h": [
+    [
+     "Irving,Kyrie",
+     32.0,
+     1,
+     "Doubtful",
+     0.965
+    ]
+   ],
+   "abs_a": [
+    [
+     "Kuzma,Kyle",
+     27.6,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Turner,Myles",
+     25.0,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": -0.152,
+   "abs_ld": 0.682,
+   "abs_lop": 1.492,
+   "abs_ldp": 0.407,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+  },
+  {
+   "code": "pin1641413664",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-15T01:40:00Z",
+   "home": "Houston Rockets",
+   "away": "New York Knicks",
+   "hcode": "HOU",
+   "acode": "NYK",
+   "margin": 4.2,
+   "total": 213.2,
+   "total_src": "μοντελο",
+   "pts_h": 108.7,
+   "pts_a": 104.5,
+   "p_home": 0.622,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 25,
+   "gp_h": 25,
+   "gp_a": 25,
+   "rl_h": "2026-12-13",
+   "rl_a": "2026-12-12",
+   "margin_base": 3.41,
+   "total_base": 214.0,
+   "abs_dm": 0.79,
+   "abs_dt": -0.75,
+   "abs_shadow": 0.02,
+   "abs_h": [],
+   "abs_a": [
+    [
+     "Brunson,Jalen",
+     36.0,
+     1,
+     "Questionable",
+     0.42
+    ]
+   ],
+   "inj_src": "espn",
+   "abs_lo": 0,
+   "abs_ld": 0,
+   "abs_lop": 1.191,
+   "abs_ldp": -0.154,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+  },
+  {
+   "code": "pin1641415909",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-15T02:10:00Z",
+   "home": "Phoenix Suns",
+   "away": "Atlanta Hawks",
+   "hcode": "PHO",
+   "acode": "ATL",
+   "margin": -0.55,
+   "total": 223.1,
+   "total_src": "μοντελο",
+   "pts_h": 111.3,
+   "pts_a": 111.8,
+   "p_home": 0.484,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 24,
+   "gp_h": 24,
+   "gp_a": 24,
+   "rl_h": "2026-12-12",
+   "rl_a": "2026-12-12",
+   "margin_base": -3.3,
+   "total_base": 223.1,
+   "abs_dm": 2.35,
+   "abs_dt": -0.03,
+   "abs_shadow": 0.76,
+   "abs_h": [
+    [
+     "Maluach,Khaman",
+     20.6,
+     1,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "abs_a": [
+    [
+     "Dort,Luguentz",
+     24.0,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Johnson,Jalen",
+     31.6,
+     1,
+     "Out",
+     1.0
+    ],
+    [
+     "McCollum,CJ",
+     26.2,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 1.633,
+   "abs_ld": 0.212,
+   "abs_lop": 1.402,
+   "abs_ldp": 0.672,
+   "trade_dm": 0.41,
+   "trades": [
+    [
+     "PHO",
+     "Dejounte Murray",
+     1.19
+    ],
+    [
+     "PHO",
+     "Jalen Green",
+     -0.79
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
+  },
+  {
+   "code": "pin1641423802",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-15T02:10:00Z",
+   "home": "Utah Jazz",
+   "away": "Minnesota Timberwolves",
+   "hcode": "UTA",
+   "acode": "MIN",
+   "margin": -3.66,
+   "total": 220.9,
+   "total_src": "μοντελο",
+   "pts_h": 108.6,
+   "pts_a": 112.3,
+   "p_home": 0.393,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 26,
+   "gp_h": 26,
+   "gp_a": 26,
+   "rl_h": "2026-12-12",
+   "rl_a": "2026-12-12",
+   "margin_base": -6.24,
+   "total_base": 222.4,
+   "abs_dm": 2.59,
+   "abs_dt": -1.5,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "JacksonJr.,Jaren",
+     26.0,
+     0,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "abs_a": [
+    [
+     "Ball,LaMelo",
+     30.1,
+     0,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Edwards,Anthony",
+     33.8,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "ShannonJr,Terrence",
+     27.0,
+     0,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 2.278,
+   "abs_ld": -0.187,
+   "abs_lop": 3.205,
+   "abs_ldp": 0.104,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+  },
+  {
+   "code": "pin1641423803",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-15T03:10:00Z",
+   "home": "Los Angeles Lakers",
+   "away": "New Orleans Pelicans",
+   "hcode": "LAL",
+   "acode": "NOP",
+   "margin": 10.14,
+   "total": 227.5,
+   "total_src": "μοντελο",
+   "pts_h": 118.8,
+   "pts_a": 108.7,
+   "p_home": 0.774,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 26,
+   "gp_h": 24,
+   "gp_a": 26,
+   "rl_h": "2026-12-10",
+   "rl_a": "2026-12-13",
+   "margin_base": 13.53,
+   "total_base": 229.1,
+   "abs_dm": -3.29,
+   "abs_dt": -1.58,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Doncic,Luka",
+     37.1,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [],
+   "inj_src": "official",
+   "abs_lo": 3.607,
+   "abs_ld": 0.223,
+   "abs_lop": 3.607,
+   "abs_ldp": 0.223,
+   "trade_dm": -0.1,
+   "trades": [
+    [
+     "NOP",
+     "Michael Porter Jr.",
+     1.51
+    ],
+    [
+     "NOP",
+     "Trey Murphy III",
+     -1.18
+    ],
+    [
+     "NOP",
+     "Dejounte Murray",
+     -1.19
+    ],
+    [
+     "NOP",
+     "Jordan Poole",
+     -0.29
+    ],
+    [
+     "NOP",
+     "Jalen Green",
+     0.79
+    ],
+    [
+     "LAL",
+     "Carson Cooper",
+     0.23
+    ],
+    [
+     "LAL",
+     "Lawson Lovering",
+     -0.71
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
   }
  ],
  "ratings": [
