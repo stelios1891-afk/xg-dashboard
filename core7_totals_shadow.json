@@ -1355,7 +1355,11 @@
 "close_t": "2026-12-13T19:44",
 "clv_line": -0.25,
 "clv_price": null,
-"close_lim": 20000
+"close_lim": 20000,
+"score": "1-1",
+"tg": 2,
+"pnl": 1.08,
+"pnl_close": 0.952
 },
 "5887706": {
 "seen": "2026-12-07T17:01",
@@ -1436,6 +1440,60 @@
 "close_t": "2026-12-13T19:44",
 "clv_line": 0.0,
 "clv_price": 0.0089,
-"close_lim": 10000
+"close_lim": 10000,
+"score": "5-0",
+"tg": 5,
+"pnl": -1.0,
+"pnl_close": -1.0
+},
+"5749793": {
+"seen": "2026-12-13T20:19",
+"backfill": true,
+"lg": "SerieA",
+"gw": 16,
+"grp": "top-5",
+"home": "Fiorentina",
+"away": "Bologna",
+"ko": "2026-12-20T11:30",
+"hours_before": 159.2,
+"side": "under",
+"line": 2.5,
+"odds": 1.952,
+"edge": 0.1016,
+"lim": 2000,
+"T_model": 2.503,
+"T_anchor": 2.388,
+"anchor": [
+-0.096,
+-0.019
+],
+"T_market": 2.692,
+"paper": true,
+"window": "15+"
+},
+"5803032": {
+"seen": "2026-12-14T05:39",
+"backfill": false,
+"lg": "Ligue1",
+"gw": 15,
+"grp": "top-5",
+"home": "Paris FC",
+"away": "Le Havre",
+"ko": "2027-01-03T16:15",
+"hours_before": 490.6,
+"side": "under",
+"line": 3.0,
+"odds": 1.893,
+"edge": 0.1266,
+"lim": 500,
+"T_model": 2.609,
+"T_anchor": 2.735,
+"anchor": [
+0.14,
+-0.014
+],
+"T_market": 3.136,
+"paper": true,
+"window": "15+"
 }
 }
