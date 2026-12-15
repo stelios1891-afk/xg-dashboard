@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-15T23:19+00:00",
+ "generated": "2026-12-15T23:38+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
  "sigma_margin": 13.5,
  "sigma_total": 18.0,
  "res_t": -3.5776151529947917,
- "res_t_alt": -2.597521703240729,
+ "res_t_alt": -2.597521703240765,
  "games": [
   {
    "code": "pin1633801637",
@@ -24704,12 +24704,12 @@
    "away": "San Antonio Spurs",
    "hcode": "CLE",
    "acode": "SAS",
-   "margin": -4.48,
+   "margin": -3.85,
    "total": 222.8,
    "total_src": "μοντελο",
-   "pts_h": 109.1,
-   "pts_a": 113.6,
-   "p_home": 0.37,
+   "pts_h": 109.5,
+   "pts_a": 113.3,
+   "p_home": 0.388,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -24722,10 +24722,10 @@
    "gp_a": 27,
    "rl_h": "2026-12-12",
    "rl_a": "2026-12-13",
-   "margin_base": -6.34,
+   "margin_base": -6.36,
    "total_base": 222.9,
-   "abs_dm": 1.86,
-   "abs_dt": -0.15,
+   "abs_dm": 2.51,
+   "abs_dt": -0.08,
    "abs_shadow": 0.56,
    "abs_h": [
     [
@@ -24748,8 +24748,8 @@
      "Harper,Dylan",
      28.7,
      0,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ],
     [
      "Johnson,Keldon",
@@ -24760,10 +24760,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 1.665,
-   "abs_ld": 0.462,
-   "abs_lop": 2.405,
-   "abs_ldp": 1.057,
+   "abs_lo": 2.371,
+   "abs_ld": 0.93,
+   "abs_lop": 2.787,
+   "abs_ldp": 1.31,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -24847,14 +24847,14 @@
    "name": "Atlanta Hawks",
    "net": 4.51,
    "O": 0.65,
-   "D": -3.86,
+   "D": -3.85,
    "pace": 2.46,
    "games": 25
   },
   {
    "code": "BOS",
    "name": "Boston Celtics",
-   "net": 10.61,
+   "net": 10.62,
    "O": 3.07,
    "D": -7.54,
    "pace": -3.01,
@@ -24917,7 +24917,7 @@
   {
    "code": "DET",
    "name": "Detroit Pistons",
-   "net": 6.42,
+   "net": 6.43,
    "O": 1.29,
    "D": -5.14,
    "pace": -1.21,
@@ -24989,9 +24989,9 @@
   {
    "code": "MIL",
    "name": "Milwaukee Bucks",
-   "net": -5.98,
+   "net": -5.99,
    "O": -1.51,
-   "D": 4.47,
+   "D": 4.48,
    "pace": 0.52,
    "games": 27
   },
@@ -25025,8 +25025,8 @@
   {
    "code": "OKC",
    "name": "Oklahoma City Thunder",
-   "net": 5.55,
-   "O": 1.89,
+   "net": 5.56,
+   "O": 1.9,
    "D": -3.66,
    "pace": -0.01,
    "games": 25
@@ -25036,7 +25036,7 @@
    "name": "Orlando Magic",
    "net": 3.8,
    "O": 0.81,
-   "D": -3.0,
+   "D": -2.99,
    "pace": -1.74,
    "games": 24
   },
@@ -25052,9 +25052,9 @@
   {
    "code": "PHO",
    "name": "Phoenix Suns",
-   "net": 0.15,
-   "O": 1.27,
-   "D": 1.12,
+   "net": 0.13,
+   "O": 1.26,
+   "D": 1.13,
    "pace": -1.27,
    "games": 25
   },
@@ -25071,7 +25071,7 @@
    "code": "SAC",
    "name": "Sacramento Kings",
    "net": -7.41,
-   "O": -3.87,
+   "O": -3.86,
    "D": 3.55,
    "pace": 0.36,
    "games": 24
@@ -25079,9 +25079,9 @@
   {
    "code": "SAS",
    "name": "San Antonio Spurs",
-   "net": 9.72,
-   "O": 3.8,
-   "D": -5.92,
+   "net": 9.74,
+   "O": 3.81,
+   "D": -5.93,
    "pace": -0.39,
    "games": 27
   },
