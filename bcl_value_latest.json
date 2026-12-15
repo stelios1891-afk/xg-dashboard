@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-15T11:38+00:00",
+ "scanned_at": "2026-12-15T11:50+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 2,
  "n_changed": 0,
  "picks": [
   {
@@ -126,6 +126,56 @@
    "mkt_line": 167.5,
    "gno": null,
    "hrs_birth": 26.4
+  },
+  {
+   "lg": "BCL",
+   "paper": false,
+   "home": "FC Porto",
+   "away": "Bnei Herzliya",
+   "hcode": "Oxl4DF93",
+   "acode": "QBvnpKKH",
+   "code": "pin1641978753",
+   "round": 9,
+   "group": null,
+   "when": "2026-12-16T19:30",
+   "bcl": true,
+   "model": "BCL: (1−0.75)·μονο BCL (περσι 1.4, λ 8, HL 9999, τυχη 0.5) +",
+   "mkt": "total",
+   "side": 0,
+   "hcap": 165.0,
+   "bet": "Over 165",
+   "odds": 1.901,
+   "edge": 0.1082,
+   "proj_odds": 1.71,
+   "model_total": 168.6,
+   "mix_total": 168.6,
+   "mkt_total": 165.0,
+   "mkt_line": 165.0,
+   "gno": null,
+   "hrs_birth": 31.7
+  },
+  {
+   "lg": "BCL",
+   "paper": false,
+   "home": "Baskets Bonn",
+   "away": "Club Joventut Badalona",
+   "hcode": "86MXctlE",
+   "acode": "Sn9ppE18",
+   "code": "pin1641974856",
+   "round": 9,
+   "group": null,
+   "when": "2026-12-16T19:00",
+   "bcl": true,
+   "model": "BCL: (1−0.75)·μονο BCL (περσι 1.4, λ 8, HL 9999, τυχη 0.5) +",
+   "mkt": "hcap",
+   "side": -1,
+   "hcap": -3.5,
+   "odds": 1.901,
+   "edge": 0.1024,
+   "proj_odds": 1.72,
+   "model_line": 5.9,
+   "mkt_line": 3.5,
+   "hrs_birth": 31.2
   }
  ]
 }
