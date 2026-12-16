@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T14:27+00:00",
+ "generated": "2026-12-16T14:38+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -24989,12 +24989,12 @@
    "away": "Golden State Warriors",
    "hcode": "IND",
    "acode": "GSW",
-   "margin": 1.74,
-   "total": 223.6,
+   "margin": 2.78,
+   "total": 223.0,
    "total_src": "μοντελο",
-   "pts_h": 112.7,
-   "pts_a": 110.9,
-   "p_home": 0.551,
+   "pts_h": 112.9,
+   "pts_a": 110.1,
+   "p_home": 0.581,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -25009,9 +25009,9 @@
    "rl_a": "2026-12-14",
    "margin_base": 3.11,
    "total_base": 223.5,
-   "abs_dm": -1.37,
-   "abs_dt": 0.06,
-   "abs_shadow": 0.53,
+   "abs_dm": -0.33,
+   "abs_dt": -0.55,
+   "abs_shadow": 0.5,
    "abs_h": [
     [
      "Haliburton,Tyrese",
@@ -25030,6 +25030,13 @@
    ],
    "abs_a": [
     [
+     "Curry,Stephen",
+     27.6,
+     1,
+     "Questionable",
+     0.46
+    ],
+    [
      "Green,Draymond",
      25.2,
      1,
@@ -25040,8 +25047,8 @@
    "inj_src": "official",
    "abs_lo": 0.174,
    "abs_ld": 0.033,
-   "abs_lop": 0.925,
-   "abs_ldp": 0.521,
+   "abs_lop": 1.835,
+   "abs_ldp": 0.369,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
