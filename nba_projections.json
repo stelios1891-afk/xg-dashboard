@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T03:41+00:00",
+ "generated": "2026-12-16T03:53+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -25099,6 +25099,104 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+  },
+  {
+   "code": "pin1641985908",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-17T00:40:00Z",
+   "home": "Brooklyn Nets",
+   "away": "Dallas Mavericks",
+   "hcode": "BRK",
+   "acode": "DAL",
+   "margin": -0.53,
+   "total": 222.6,
+   "total_src": "μοντελο",
+   "pts_h": 111.1,
+   "pts_a": 111.6,
+   "p_home": 0.484,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 25,
+   "gp_h": 25,
+   "gp_a": 24,
+   "rl_h": "2026-12-14",
+   "rl_a": "2026-12-14",
+   "margin_base": -1.55,
+   "total_base": 222.3,
+   "abs_dm": 1.09,
+   "abs_dt": 0.36,
+   "abs_shadow": 0.6,
+   "abs_h": [
+    [
+     "Sharpe,Day'Ron",
+     27.8,
+     1,
+     "Probable",
+     0.07
+    ],
+    [
+     "Traore,Nolan",
+     24.2,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Irving,Kyrie",
+     32.0,
+     0,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Washington,P.J.",
+     28.5,
+     1,
+     "Doubtful",
+     0.963
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": -0.492,
+   "abs_ld": -0.045,
+   "abs_lop": 0.072,
+   "abs_ldp": 0.395,
+   "trade_dm": -0.07,
+   "trades": [
+    [
+     "BRK",
+     "Michael Porter Jr.",
+     -1.51
+    ],
+    [
+     "BRK",
+     "Trey Murphy III",
+     1.18
+    ],
+    [
+     "BRK",
+     "Jordan Poole",
+     0.29
+    ],
+    [
+     "BRK",
+     "Terance Mann",
+     -0.04
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
   },
   {
    "code": "pin1641985789",
