@@ -19017,5 +19017,121 @@
 1.98,
 1.93
 ]
+},
+"5781841": {
+"seen": "2026-12-16T15:47",
+"lg": "Eredivisie",
+"ko": "2026-12-20T15:45",
+"home": "Go Ahead Eagles",
+"away": "Ajax",
+"T_model": 3.57,
+"ah_first": [
+1.0,
+1.88,
+1.98
+],
+"first": {
+"t": "2026-12-16T15:47",
+"line": 3.5,
+"over": 1.94,
+"under": 1.89
+},
+"trav": [
+{
+"side": "away",
+"team": "Ajax",
+"eu_comp": "ConferenceLeague",
+"eu_at": "Ajax",
+"eu_t": "2026-12-17T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 1.0,
+"cat": "δυνατη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "12/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "SC Heerenveen",
+"km": 79,
+"rest": 6.2
+}
+],
+"scen": "Π✈ → Π🏠",
+"n7": 0,
+"n14": 1,
+"away_streak_before": 1,
+"here": "εντ",
+"trip_now": 79,
+"km14": 158,
+"rest": 7.9,
+"min_rest": 6.2,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "10/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "St.Truiden",
+"km": 168,
+"rest": 4.3
+},
+{
+"d": "13/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "Cambuur",
+"km": 168,
+"rest": 3.0
+},
+{
+"d": "17/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "Getafe",
+"km": 0,
+"rest": 4.0
+}
+],
+"scen": "Ε✈ Π🏠 Ε🏠 → Π✈",
+"n7": 2,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 84,
+"km14": 419,
+"rest": 2.8,
+"min_rest": 2.8,
+"euro14": 2,
+"euro_away14": 1,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-16T15:47",
+"line": 3.5,
+"over": 1.94,
+"under": 1.89
+},
+"ah_last": [
+1.0,
+1.88,
+1.98
+]
 }
 }
