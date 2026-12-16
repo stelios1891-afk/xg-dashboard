@@ -19258,5 +19258,139 @@
 2.1,
 1.82
 ]
+},
+"5749792": {
+"seen": "2026-12-16T19:48",
+"lg": "SerieA",
+"ko": "2026-12-20T19:45",
+"home": "Atalanta",
+"away": "Napoli",
+"T_model": 2.71,
+"ah_first": [
+0.25,
+1.82,
+2.1
+],
+"first": {
+"t": "2026-12-16T19:48",
+"line": 3.25,
+"over": 1.96,
+"under": 1.93
+},
+"trav": [
+{
+"side": "home",
+"team": "Atalanta",
+"eu_comp": "ConferenceLeague",
+"eu_at": "Atalanta",
+"eu_t": "2026-12-17T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": -0.25,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "10/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "Riga FC",
+"km": 1866,
+"rest": 4.2
+},
+{
+"d": "14/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Genoa",
+"km": 1597,
+"rest": 4.0
+},
+{
+"d": "17/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "Mjällby",
+"km": 0,
+"rest": 3.1
+}
+],
+"scen": "Ε✈ Π🏠 Ε🏠 → Π🏠",
+"n7": 2,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εντ",
+"trip_now": 0,
+"km14": 3462,
+"rest": 3.0,
+"min_rest": 3.0,
+"euro14": 2,
+"euro_away14": 1,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "08/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Club Brugge",
+"km": 0,
+"rest": 3.0
+},
+{
+"d": "13/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "SerieA",
+"opp": "Milan",
+"km": 0,
+"rest": 5.0
+},
+{
+"d": "16/12",
+"ha": "εντ",
+"kind": "Κ",
+"comp": "Italy_CoppaItalia",
+"opp": "Fiorentina",
+"km": 0,
+"rest": 3.0
+}
+],
+"scen": "Ε🏠 Π🏠 Κ🏠 → Π✈",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 654,
+"km14": 654,
+"rest": 4.0,
+"min_rest": 3.0,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 1
+}
+},
+"last": {
+"t": "2026-12-16T19:48",
+"line": 3.25,
+"over": 1.96,
+"under": 1.93
+},
+"ah_last": [
+0.25,
+1.82,
+2.1
+]
 }
 }
