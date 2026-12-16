@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T18:12+00:00",
+ "generated": "2026-12-16T18:23+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -25175,12 +25175,12 @@
    "away": "Dallas Mavericks",
    "hcode": "BRK",
    "acode": "DAL",
-   "margin": -1.23,
-   "total": 223.4,
+   "margin": -1.13,
+   "total": 223.3,
    "total_src": "μοντελο",
    "pts_h": 111.1,
-   "pts_a": 112.3,
-   "p_home": 0.464,
+   "pts_a": 112.2,
+   "p_home": 0.467,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -25195,17 +25195,10 @@
    "rl_a": "2026-12-14",
    "margin_base": -1.52,
    "total_base": 222.6,
-   "abs_dm": 0.36,
-   "abs_dt": 0.81,
-   "abs_shadow": 0.62,
+   "abs_dm": 0.46,
+   "abs_dt": 0.76,
+   "abs_shadow": 0.55,
    "abs_h": [
-    [
-     "Sharpe,Day'Ron",
-     27.8,
-     1,
-     "Probable",
-     0.07
-    ],
     [
      "Traore,Nolan",
      24.2,
@@ -25226,8 +25219,8 @@
    "inj_src": "official",
    "abs_lo": -0.704,
    "abs_ld": 0.412,
-   "abs_lop": -0.692,
-   "abs_ldp": 0.466,
+   "abs_lop": -0.704,
+   "abs_ldp": 0.412,
    "trade_dm": -0.07,
    "trades": [
     [
@@ -25654,12 +25647,12 @@
    "away": "Milwaukee Bucks",
    "hcode": "HOU",
    "acode": "MIL",
-   "margin": 16.31,
-   "total": 228.0,
+   "margin": 16.58,
+   "total": 227.9,
    "total_src": "μοντελο",
-   "pts_h": 122.1,
-   "pts_a": 105.8,
-   "p_home": 0.886,
+   "pts_h": 122.2,
+   "pts_a": 105.6,
+   "p_home": 0.89,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -25674,8 +25667,8 @@
    "rl_a": "2026-12-14",
    "margin_base": 15.52,
    "total_base": 227.3,
-   "abs_dm": 0.79,
-   "abs_dt": 0.65,
+   "abs_dm": 1.06,
+   "abs_dt": 0.57,
    "abs_shadow": 0.0,
    "abs_h": [
     [
@@ -25691,8 +25684,8 @@
      "Ament,Nate",
      20.1,
      1,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ],
     [
      "JaquezJr.,Jaime",
@@ -25705,8 +25698,8 @@
      "Kuzma,Kyle",
      27.6,
      0,
-     "Probable",
-     0.07
+     "Questionable",
+     0.46
     ],
     [
      "Turner,Myles",
@@ -25719,8 +25712,8 @@
    "inj_src": "official",
    "abs_lo": 0.011,
    "abs_ld": 0.627,
-   "abs_lop": 0.328,
-   "abs_ldp": 0.817,
+   "abs_lop": 0.248,
+   "abs_ldp": 0.69,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
