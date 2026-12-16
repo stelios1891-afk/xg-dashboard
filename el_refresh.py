@@ -112,6 +112,15 @@ def is_neutral(x):
     if x.get('phase') == 'FF' or x.get('neutral'): return True
     th, v = TRUE_HOME.get(x['hcode']), ll(x.get('vname'))
     return bool(th and v and km(th, v) > 300)
+# 16/12/2026 (Στελιος «ναι προχωρα»): ΞΕΝΗ ΕΔΡΑ («εντος» >300 χλμ απο την πραγματικη πολη, π.χ. Χαποελ Σοφια / Μακαμπι Λεμεσος)
+#   = 2/3 της εδρας στην ΠΡΟΒΛΕΨΗ (οχι ουδετερο 0). el_neutral_all_test: ξενη +2.6±1.6 vs κανονικη +3.8 (αγορα +2.1)·
+#   el_exile_bets_test: picks ξενης εδρας 0 → −5.5μ / 2/3 → −1.2μ, 3/4 σεζον (προ-δηλωμενο ΠΕΡΝΑ, p τυχη .24).
+#   Final Four / επισημα ουδετερα = 0. Η προσαρμογη δυναμεων (fit) και ο κανονας ταξιδιου μενουν οπως ηταν (is_neutral).
+#   ΚΡΙΣΗ ξανα στο τελος της σεζον (Στελιος). EXILE_HFA = 0.0 επαναφερει το παλιο.
+EXILE_HFA = 2 / 3
+def hfa_frac(x):
+    if x.get('phase') == 'FF' or x.get('neutral'): return 0.0
+    return EXILE_HFA if is_neutral(x) else 1.0
 
 LG_PREV = ns['lg_prev']
 def luck_eff(w):
@@ -228,8 +237,8 @@ def state_at(c, cut, dom=True):
         mu, O, Dd, pm, Pc = c['mu0'], o0, d0, c['pm0'], c['p0']
     st = dict(mu=mu, pm=pm, O={t: O[i] for t, i in ix.items()}, D={t: Dd[i] for t, i in ix.items()}, P={t: Pc[i] for t, i in ix.items()})
     c['cache'][(cut, dom)] = st; return st
-def predict(st, hcode, acode, neu, h):
-    hb = 0 if neu else h / 2
+def predict(st, hcode, acode, neu, h, frac=None):
+    hb = (h / 2) * (frac if frac is not None else (0.0 if neu else 1.0))   # 16/12: frac = hfa_frac (ξενη εδρα 2/3)
     eh = st['mu'] + st['O'][hcode] + st['D'][acode] + hb; ea = st['mu'] + st['O'][acode] + st['D'][hcode] - hb
     poss = st['pm'] + st['P'][hcode] + st['P'][acode]
     return poss * (eh - ea) / 100, poss * (eh + ea) / 100, poss
@@ -269,24 +278,24 @@ for x in sorted(S[SEASON], key=lambda y: y['utc']):
     gdate = pd.Timestamp(x['utc']).date()
     played = bool(x['played']) and x.get('hs') is not None
     cut = (gdate - d0date).days if played or gdate <= dt.date.today() else today_cut
-    neu = is_neutral(x)
+    neu = is_neutral(x); hf = hfa_frac(x)
     _dom = GNO.get(x['code'], GMAX) >= ENG_SPREAD.get('domestic_from', 1)
-    mg, tt1, poss = predict(state_at(CTX, cut, _dom), hcode, acode, neu, ENG_SPREAD['h'])
-    mgf = predict(state_at(CTX_F, cut, _dom), hcode, acode, neu, ENG_SPREAD['h'])[0] if CTX_F else None
+    mg, tt1, poss = predict(state_at(CTX, cut, _dom), hcode, acode, neu, ENG_SPREAD['h'], hf)
+    mgf = predict(state_at(CTX_F, cut, _dom), hcode, acode, neu, ENG_SPREAD['h'], hf)[0] if CTX_F else None
     if GNO.get(x['code'], GMAX) >= ENG_SPREAD['stretch_from']:
         mg *= ENG_SPREAD['stretch']   # Β1: ανοιγμα ×1.1 απο τον 7ο αγωνα
         if mgf is not None: mgf *= ENG_SPREAD['stretch']
     _tr = TRAVEL.get(x['code'])
     if _tr: mg += _tr['adj']                                          # 1/10: ταξιδι 2ου ματς διαβολοβδομαδας (υπερ γηπεδουχου)
-    mg1, tt1, _ = predict(state_at(CTX_V1, cut), hcode, acode, neu, ENG_V1['h'])
-    _, tt, _ = predict(state_at(CTX_T, cut), hcode, acode, neu, ENG_TOTAL['h'])
+    mg1, tt1, _ = predict(state_at(CTX_V1, cut), hcode, acode, neu, ENG_V1['h'], hf)
+    _, tt, _ = predict(state_at(CTX_T, cut), hcode, acode, neu, ENG_TOTAL['h'], hf)
     tt += CURVE_A + CURVE_B * GNO.get(x['code'], GMAX)
     if x.get('phase') != 'RS': tt += PO_TOT_ADJ        # 5/10: πλει-ιν/πλει-οφ/F4 — πιο σφιχτα ματς (el_clean_tests ΤΕΣΤ 4, el_po_totals_test)
     tt_base = tt                           # συνολο ΧΩΡΙΣ προετοιμασια («παλιο») — για την ενδειξη ✓/✗ στα picks
     if PRESEASON and PRESEASON.get('rT') and GNO.get(x['code'], GMAX) <= PRE_T_UNTIL:   # 1/10: ταση ποντων φιλικων, αγων 1-10
         tt += PRESEASON.get('kappa_T', 0.25) * (PRESEASON['rT'].get(hcode, 0.0) + PRESEASON['rT'].get(acode, 0.0))
     rec = dict(code=x['code'], round=x['rnd'], phase=x['phase'], utc=x['utc'], home=x['home'], away=x['away'], hcode=hcode, acode=acode,
-               venue=x.get('vname'), neutral=neu, pts_h=round((tt + mg) / 2, 1), pts_a=round((tt - mg) / 2, 1),
+               venue=x.get('vname'), neutral=neu, home_frac=round(hf, 3), pts_h=round((tt + mg) / 2, 1), pts_a=round((tt - mg) / 2, 1),
                margin=round(mg, 2), total=round(tt, 1), poss=round(poss, 1), p_home=round(Phi(mg / SIGMA_MARGIN), 3),
                played=played, version='v4', hcrest=x.get('hcrest'), acrest=x.get('acrest'), total_base=round(tt_base, 1), travel=_tr, coach_notes=COACH_NOTES.get(x['code']),
                versions={'v1': dict(pts_h=round((tt1 + mg1) / 2, 1), pts_a=round((tt1 - mg1) / 2, 1), margin=round(mg1, 2), total=round(tt1, 1),

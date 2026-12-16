@@ -29,7 +29,8 @@ CITY = {  # γηπεδο -> (lat, lon)
  'LA FONTETA': (39.45, -0.36), 'PABELLON FUENTE DE SAN LUIS': (39.45, -0.36), 'ROIG ARENA': (39.46, -0.36), 'ACCOR ARENA': (48.84, 2.38),
  'ADIDAS ARENA': (48.89, 2.36), 'KALNAPILIO ARENA': (55.73, 24.36), 'ULKER SPORTS AND EVENT HALL': (40.98, 29.06),
  'PALADOZZA': (44.49, 11.33), 'UNIPOL ARENA': (44.47, 11.25), 'VIRTUS ARENA': (44.50, 11.40), 'VIRTUS SEGAFREDO ARENA': (44.50, 11.40),
-        'UNIPOL HALL': (44.51, 11.37)}   # 16/12/2026: νεο γηπεδο Βιρτους (BolognaFiere, απο 11/12/2026) — ΔΕΝ ειναι το UNIPOL ARENA του Casalecchio
+        'UNIPOL HALL': (44.51, 11.37),
+        'SPYROS KYPRIANOU ATHLETIC CENTER': (34.68, 33.04)}   # 16/12/2026: Λεμεσος (Μακαμπι «εντος» 2026-27) → ξενη εδρα (el_refresh.hfa_frac)   # 16/12/2026: νεο γηπεδο Βιρτους (BolognaFiere, απο 11/12/2026) — ΔΕΝ ειναι το UNIPOL ARENA του Casalecchio
 def ll(v):
     return CITY.get(str(v).strip().upper()) if v else None
 def km(a, b):
