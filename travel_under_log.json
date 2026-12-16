@@ -18883,5 +18883,139 @@
 1.92,
 1.99
 ]
+},
+"5881264": {
+"seen": "2026-12-16T14:33",
+"lg": "Bundesliga",
+"ko": "2026-12-20T14:30",
+"home": "Freiburg",
+"away": "VfB Stuttgart",
+"T_model": 3.31,
+"ah_first": [
+-0.5,
+1.98,
+1.93
+],
+"first": {
+"t": "2026-12-16T14:33",
+"line": 3.25,
+"over": 2.06,
+"under": 1.84
+},
+"trav": [
+{
+"side": "home",
+"team": "Freiburg",
+"eu_comp": "ConferenceLeague",
+"eu_at": "FK Kauno Žalgiris",
+"eu_t": "2026-12-17T20:00",
+"eu_away": true,
+"km": 1348,
+"inzone": true,
+"patt": 1,
+"sup": 0.5,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "10/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "Panathinaikos",
+"km": 0,
+"rest": 5.1
+},
+{
+"d": "13/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Bundesliga",
+"opp": "Mainz 05",
+"km": 220,
+"rest": 2.9
+},
+{
+"d": "17/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "FK Kauno Žalgiris",
+"km": 1193,
+"rest": 4.2
+}
+],
+"scen": "Ε🏠 Π✈ Ε✈ → Π🏠",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 2,
+"here": "εντ",
+"trip_now": 1348,
+"km14": 2761,
+"rest": 2.8,
+"min_rest": 2.8,
+"euro14": 2,
+"euro_away14": 1,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "06/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Bundesliga",
+"opp": "Elversberg",
+"km": 165,
+"rest": 5.0
+},
+{
+"d": "09/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Lille",
+"km": 165,
+"rest": 3.1
+},
+{
+"d": "12/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Bundesliga",
+"opp": "Union Berlin",
+"km": 0,
+"rest": 2.8
+}
+],
+"scen": "Π✈ Ε🏠 Π🏠 → Π✈",
+"n7": 0,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 134,
+"km14": 463,
+"rest": 8.0,
+"min_rest": 2.8,
+"euro14": 1,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-16T14:33",
+"line": 3.25,
+"over": 2.06,
+"under": 1.84
+},
+"ah_last": [
+-0.5,
+1.98,
+1.93
+]
 }
 }
