@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T18:23+00:00",
+ "generated": "2026-12-16T18:43+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -25259,12 +25259,12 @@
    "away": "San Antonio Spurs",
    "hcode": "TOR",
    "acode": "SAS",
-   "margin": -1.53,
-   "total": 217.9,
+   "margin": -0.06,
+   "total": 218.3,
    "total_src": "μοντελο",
-   "pts_h": 108.2,
-   "pts_a": 109.7,
-   "p_home": 0.455,
+   "pts_h": 109.1,
+   "pts_a": 109.2,
+   "p_home": 0.498,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -25279,9 +25279,9 @@
    "rl_a": "2026-12-15",
    "margin_base": -0.88,
    "total_base": 218.8,
-   "abs_dm": -0.65,
-   "abs_dt": -0.89,
-   "abs_shadow": -0.04,
+   "abs_dm": 0.82,
+   "abs_dt": -0.51,
+   "abs_shadow": 1.33,
    "abs_h": [
     [
      "Battle,Jamison",
@@ -25307,32 +25307,39 @@
    ],
    "abs_a": [
     [
-     "Dylan Harper",
-     28.7,
-     0,
-     "Questionable",
-     0.46
-    ],
-    [
-     "De'Aaron Fox",
+     "Fox,De'Aaron",
      30.1,
      0,
      "Out",
      1.0
     ],
     [
-     "Keldon Johnson",
+     "Harper,Dylan",
+     28.7,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Johnson,Keldon",
      22.5,
      0,
      "Out",
      1.0
+    ],
+    [
+     "Wembanyama,Victor",
+     34.8,
+     1,
+     "Questionable",
+     0.42
     ]
    ],
    "inj_src": "official",
    "abs_lo": 4.169,
    "abs_ld": 0.887,
-   "abs_lop": 4.515,
-   "abs_ldp": 1.366,
+   "abs_lop": 5.583,
+   "abs_ldp": 2.285,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -25559,12 +25566,12 @@
    "away": "Sacramento Kings",
    "hcode": "OKC",
    "acode": "SAC",
-   "margin": 11.28,
-   "total": 221.9,
+   "margin": 11.0,
+   "total": 221.7,
    "total_src": "μοντελο",
-   "pts_h": 116.6,
-   "pts_a": 105.3,
-   "p_home": 0.798,
+   "pts_h": 116.4,
+   "pts_a": 105.4,
+   "p_home": 0.792,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -25579,8 +25586,8 @@
    "rl_a": "2026-12-13",
    "margin_base": 15.03,
    "total_base": 220.0,
-   "abs_dm": -3.92,
-   "abs_dt": 1.89,
+   "abs_dm": -4.2,
+   "abs_dt": 1.67,
    "abs_shadow": 0.0,
    "abs_h": [
     [
@@ -25605,20 +25612,12 @@
      1.0
     ]
    ],
-   "abs_a": [
-    [
-     "Murray,Keegan",
-     34.8,
-     0,
-     "Questionable",
-     0.42
-    ]
-   ],
+   "abs_a": [],
    "inj_src": "official",
    "abs_lo": 1.947,
    "abs_ld": 2.064,
-   "abs_lop": 2.15,
-   "abs_ldp": 2.963,
+   "abs_lop": 2.132,
+   "abs_ldp": 2.732,
    "trade_dm": 0.16,
    "trades": [
     [
