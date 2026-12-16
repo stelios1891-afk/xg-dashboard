@@ -18624,5 +18624,148 @@
 "tg": 5,
 "pnl_first": -1.0,
 "pnl_close": -1.0
+},
+"5781843": {
+"seen": "2026-12-16T13:31",
+"lg": "Eredivisie",
+"ko": "2026-12-20T13:30",
+"home": "Feyenoord",
+"away": "FC Twente",
+"T_model": 3.33,
+"ah_first": [
+-0.25,
+1.93,
+1.93
+],
+"first": {
+"t": "2026-12-16T13:31",
+"line": 3.5,
+"over": 2.02,
+"under": 1.82
+},
+"trav": [
+{
+"side": "away",
+"team": "FC Twente",
+"eu_comp": "ConferenceLeague",
+"eu_at": "FC Twente",
+"eu_t": "2026-12-17T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": -0.25,
+"cat": "γηινη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "08/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ChampionsLeague",
+"opp": "Viking",
+"km": 821,
+"rest": 3.1
+},
+{
+"d": "13/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "FC Groningen",
+"km": 637,
+"rest": 4.8
+},
+{
+"d": "16/12",
+"ha": "εκτ",
+"kind": "Κ",
+"comp": "Netherlands_KNVBBeker",
+"opp": "GVVV Veenendaal",
+"km": 0,
+"rest": 3.2
+}
+],
+"scen": "Ε✈ Π✈ Κ✈ → Π🏠",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 4,
+"here": "εντ",
+"trip_now": 202,
+"km14": 1660,
+"rest": 3.8,
+"min_rest": 3.1,
+"euro14": 1,
+"euro_away14": 1,
+"cups14": 1
+},
+"away": {
+"seq": [
+{
+"d": "06/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "Go Ahead Eagles",
+"km": 143,
+"rest": 3.7
+},
+{
+"d": "10/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "AGF",
+"km": 510,
+"rest": 4.3
+},
+{
+"d": "12/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "Eredivisie",
+"opp": "Sparta Rotterdam",
+"km": 491,
+"rest": 2.0
+},
+{
+"d": "17/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "Kairat Almaty",
+"km": 0,
+"rest": 5.0
+}
+],
+"scen": "Π✈ Ε✈ Π🏠 Ε🏠 → Π✈",
+"n7": 1,
+"n14": 4,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 163,
+"km14": 1307,
+"rest": 2.7,
+"min_rest": 2.0,
+"euro14": 2,
+"euro_away14": 1,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-16T13:31",
+"line": 3.5,
+"over": 2.02,
+"under": 1.82
+},
+"ah_last": [
+-0.25,
+1.93,
+1.93
+]
 }
 }
