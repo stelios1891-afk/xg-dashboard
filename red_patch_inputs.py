@@ -8,7 +8,7 @@ import json, sys
 import numpy as np, pandas as pd
 sys.stdout.reconfigure(encoding='utf-8')
 import red_modes, shot_weight
-W = shot_weight.weight
+W = shot_weight.phase_weights
 T = pd.read_csv('teamgame_inputs.csv', dtype={'mid': str}); T['season'] = T['season'].astype(str)
 T['ns'] = T['ns'].astype(float)
 old = T.copy(); upd = {}
@@ -19,10 +19,10 @@ for (lg, sea), g in T.groupby(['league', 'season']):
         if m is None: continue
         hid, aid = int(m['home']['id']), int(m['away']['id'])
         agg = {hid: [0., 0., 0], aid: [0., 0., 0]}
-        for s in m['shots']:
+        for s, _pw in zip(m['shots'], W(m['shots'])):
             x = s.get('xg'); t = s.get('tid')
             if x is None or t not in agg or s.get('sit') == 'Penalty': continue
-            agg[t][0] += x; agg[t][1] += x * W(x); agg[t][2] += 1
+            agg[t][0] += x; agg[t][1] += x * _pw; agg[t][2] += 1
         R = red_modes.live_adj(m)
         for t in (hid, aid):
             upd[(str(mid), t)] = (agg[t][0] * R[t]['fr'], agg[t][1] * R[t]['fc'], agg[t][2] * R[t]['fn'], R[t]['term'], bool(m.get('reds')))

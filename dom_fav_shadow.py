@@ -72,7 +72,7 @@ def state_of(diff):
     return '-2-'
 
 
-from shot_weight import weight as w_comp   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
+from shot_weight import phase_weights   # 16/12/2026: σωστος Caley + ενωση σουτ ιδιας φασης (ριμπαουντ), ενας τυπος παντου
 
 
 def load_league_season(lg, sea, id2name):
@@ -98,11 +98,11 @@ def load_league_season(lg, sea, id2name):
         _RADJ = red_modes.live_adj(m)          # 5/10/2026: κοκκινες = red_modes.LIVE_MODE (ιδιο με build_inputs_5s)
         red = {hid: _RADJ[hid]['term'], aid: _RADJ[aid]['term']}
         # ανακατασκευη σκορ για game-state: goal=true σουτ κατα (min, σειρα αρχειου)
-        shots = sorted(enumerate(m['shots']), key=lambda t: ((t[1].get('min') or 0), t[0]))
+        shots = sorted(enumerate(m['shots']), key=lambda t: ((t[1].get('min') or 0), t[0])); _PW = phase_weights(m['shots'])
         sh = sa = 0
         agg = {hid: dict(raw=0.0, comp=0.0, s2=0.0, pen=0, ns=0),
                aid: dict(raw=0.0, comp=0.0, s2=0.0, pen=0, ns=0)}
-        for _, s in shots:
+        for _i, s in shots:
             tid = s.get('tid'); xg = s.get('xg')
             if tid not in agg:
                 continue
@@ -112,7 +112,7 @@ def load_league_season(lg, sea, id2name):
                     agg[tid]['pen'] += 1
                 else:
                     agg[tid]['raw'] += xg
-                    agg[tid]['comp'] += xg * w_comp(xg)
+                    agg[tid]['comp'] += xg * _PW[_i]
                     agg[tid]['s2'] += xg / MULTS[state_of(diff)]
                     agg[tid]['ns'] += 1
             if s.get('goal'):

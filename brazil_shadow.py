@@ -45,7 +45,7 @@ def fot(url):
     return json.loads(raw)
 
 
-from shot_weight import weight as wcomp   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
+from shot_weight import phase_weights   # 16/12/2026: σωστος Caley + ενωση σουτ ιδιας φασης (ριμπαουντ), ενας τυπος παντου
 
 
 def norm(s):
@@ -67,14 +67,14 @@ def build_hist():
             continue
         hid = int(m['home']['id']); aid = int(m['away']['id'])
         agg = {hid: dict(raw=0.0, comp=0.0, pen=0, ns=0), aid: dict(raw=0.0, comp=0.0, pen=0, ns=0)}
-        for s in m['shots']:
+        for s, _pw in zip(m['shots'], phase_weights(m['shots'])):
             xg = s.get('xg'); tid = s.get('tid')
             if xg is None or tid not in agg:
                 continue
             if s.get('sit') == 'Penalty':
                 agg[tid]['pen'] += 1
             else:
-                agg[tid]['raw'] += xg; agg[tid]['comp'] += xg * wcomp(xg); agg[tid]['ns'] += 1
+                agg[tid]['raw'] += xg; agg[tid]['comp'] += xg * _pw; agg[tid]['ns'] += 1
         ft = 95; dh = da = 0.0
         for r in m.get('reds', []):
             dur = max(0, ft - (r.get('min') or 0))

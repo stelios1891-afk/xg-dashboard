@@ -146,7 +146,7 @@ def fm_parse(mid):
         if s.get('isOwnGoal'):
             continue
         shots.append({'tid': s.get('teamId'), 'xg': s.get('expectedGoals'),
-                      'min': s.get('min'), 'sit': s.get('situation'),
+                      'min': s.get('min'), 'ov': s.get('minAdded') or 0, 'sit': s.get('situation'),
                       'goal': s.get('eventType') == 'Goal'})
     reds = red_events.from_details(d, mid)[0]   # 16/12/2026: ενας ορισμος αποβολης παντου (red_events.py): κοκκινη ή 2η κιτρινη, μονο παικτης στο γηπεδο
     rec = {'mid': mid, 'date': gen.get('matchTimeUTC') or gen.get('matchTimeUTCDate'),

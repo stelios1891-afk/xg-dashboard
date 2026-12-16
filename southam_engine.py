@@ -24,7 +24,7 @@ FILES = {'Brazil': {'2023': 'data_Brazil_2023.json', '2024': 'data_Brazil_2024.j
                  '2024': 'data_MLS_2024.json', '2025': 'data_MLS_2025.json', '2026': 'data_MLS_2026.json'}}
 K = BD.K_WARM; KN = BD.KN_NORM
 
-from shot_weight import weight as wcomp   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
+from shot_weight import phase_weights   # 16/12/2026: σωστος Caley + ενωση σουτ ιδιας φασης (ριμπαουντ), ενας τυπος παντου
 
 def kodt(s):
     return datetime.strptime(s.replace(' UTC', ''), '%a, %b %d, %Y, %H:%M')
@@ -38,12 +38,12 @@ for lg, ss in FILES.items():
             hid, aid = int(m['home']['id']), int(m['away']['id'])
             id2name[hid] = m['home']['name']; id2name[aid] = m['away']['name']
             agg = {hid: dict(np_raw=0., np_comp=0., pen=0, ns=0), aid: dict(np_raw=0., np_comp=0., pen=0, ns=0)}
-            for s in m['shots']:
+            for s, _pw in zip(m['shots'], phase_weights(m['shots'])):
                 xg = s.get('xg'); t = s.get('tid')
                 if xg is None or t not in agg: continue
                 if s.get('sit') == 'Penalty': agg[t]['pen'] += 1
                 else:
-                    agg[t]['np_raw'] += xg; agg[t]['np_comp'] += xg * wcomp(xg); agg[t]['ns'] += 1
+                    agg[t]['np_raw'] += xg; agg[t]['np_comp'] += xg * _pw; agg[t]['ns'] += 1
             dh = da = 0.
             for r in m.get('reds') or []:
                 dur = max(0, 95 - (r.get('min') or 0))

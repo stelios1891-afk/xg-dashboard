@@ -52,15 +52,15 @@ SECOND_DIV = {'EPL': 'Championship', 'LaLiga': 'LaLiga2', 'SerieA': 'SerieB',
 PROMO_SEASON = '2526'
 PROMO_LAMBDA = 0.5
 PROMO_COEF = {   # σχετικα με τον μεσο ορο της λιγκας (xGF, xGA, σουτ-υπερ, σουτ-κατα)
-    'EPL':          dict(xf=0.772, xa=1.239, sf=0.812, sa=1.192),
-    'Eredivisie':   dict(xf=0.800, xa=1.192, sf=0.829, sa=1.147),
-    'Ligue1':       dict(xf=0.817, xa=1.152, sf=0.859, sa=1.098),
-    'Bundesliga':   dict(xf=0.835, xa=1.176, sf=0.885, sa=1.110),
-    'LaLiga':       dict(xf=0.839, xa=1.185, sf=0.873, sa=1.143),
-    'SerieA':       dict(xf=0.852, xa=1.160, sf=0.880, sa=1.108),
-    'PrimeiraLiga': dict(xf=0.853, xa=1.129, sf=0.902, sa=1.128),
+    'EPL':          dict(xf=0.758, xa=1.270, sf=0.811, sa=1.194),
+    'Eredivisie':   dict(xf=0.790, xa=1.210, sf=0.830, sa=1.155),
+    'Ligue1':       dict(xf=0.804, xa=1.183, sf=0.859, sa=1.103),
+    'Bundesliga':   dict(xf=0.820, xa=1.212, sf=0.886, sa=1.115),
+    'LaLiga':       dict(xf=0.825, xa=1.219, sf=0.874, sa=1.152),
+    'SerieA':       dict(xf=0.853, xa=1.191, sf=0.884, sa=1.107),
+    'PrimeiraLiga': dict(xf=0.832, xa=1.124, sf=0.896, sa=1.130),
 }
-PROMO_POOLED = dict(xf=0.828, xa=1.159, sf=0.861, sa=1.134)   # fallback (78 ομαδες)
+PROMO_POOLED = dict(xf=0.811, xa=1.202, sf=0.861, sa=1.138)   # fallback (78 ομαδες)
 
 # ΑΠΟΦΑΣΗ (Stelios): FLAT για ΟΛΕΣ, με τα playoffs ΜΕΣΑ. Το Belgium regular-only εβγαζε −11% αλλα
 # n=68 (μια σεζον) → δεν ρισκαρουμε overfit· το flat-all ειναι ηδη −4.9% vs decay, ασφαλες κερδος.

@@ -55,6 +55,7 @@ if PAR_ENGINE:
                dg=({k: float(v) for k, v in _ps['xgP_delta']['delta'].items()} if _pe.get('dg') else None))
     print(f"ΠΑΡΑΛΛΗΛΗ ΜΗΧΑΝΗ {PAR_ENGINE}: προδιαγραφη {PAR['spec_id']} · λιστα {PAR['list_build']} · κ {PAR['kappa']} · s_L {'ναι' if PAR['sl'] else 'οχι'}")
 import euro_engine as EE
+from shot_weight import phase_weights   # 16/12/2026: σωστος Caley + ενωση σουτ ιδιας φασης (ριμπαουντ)
 from euro_engine import (Engine, team_xg_raw, kodt, EU_SEASONS, EU_EVAL,
                          GAMMA_PLAYER, NS_CONST, EPS, w, player_offsets)
 
@@ -236,7 +237,7 @@ class GEngine(Engine):
                             continue
                         agg = {hid: dict(np_raw=0.0, np_comp=0.0, pen=0, ns=0),
                                aid: dict(np_raw=0.0, np_comp=0.0, pen=0, ns=0)}
-                        for s in m['shots']:
+                        for s, _pw in zip(m['shots'], phase_weights(m['shots'])):
                             xg = s.get('xg')
                             if xg is None: continue
                             tid = s.get('tid')
@@ -245,7 +246,7 @@ class GEngine(Engine):
                                 agg[tid]['pen'] += 1
                             else:
                                 agg[tid]['np_raw'] += xg
-                                agg[tid]['np_comp'] += xg * w(xg)
+                                agg[tid]['np_comp'] += xg * _pw
                                 agg[tid]['ns'] += 1
                         ft = 95; dis_home = 0.0; dis_away = 0.0
                         for r in (m.get('reds') or []):
@@ -575,7 +576,7 @@ def team_elo(name, lg):
 W_EU = 2.0
 EU_DRAW_SCALE = 0.85
 GAMMA_LG_DEFLATE = -0.470   # lg_deflate_test 10/9: full-4σ fit (LOSO folds -0.40..-0.54)
-UCL_FAV_SCALE = 1.16        # euro_ucl_goals/kappa2/cover_calib 11/9 (αποφαση Στελιου):
+UCL_FAV_SCALE = 1.144       # 16/12/2026: 1.16 → 1.144 (ξαναμετρηθηκε με τον σωστο Caley, εγκριση Στελιου) · euro_ucl_goals/kappa2/cover_calib 11/9 (αποφαση Στελιου):
                             # στο 36-ομαδων format τα UCL φαβορι σκοραρουν +0.28 γκολ που το
                             # εγχωριο rating δεν βλεπει (κυνηγι διαφορας τερματων 61'-75')·
                             # LOSO 2-fold 1.115/1.215. Κριτηρια: γκολ z −3.9→−0.8, Χ −2.1→−1.1,

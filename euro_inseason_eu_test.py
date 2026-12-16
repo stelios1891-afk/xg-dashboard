@@ -8,7 +8,7 @@ BASELINE = LIVE ευρωπαικο stack (euro_live_projections.py), σε LOSO �
   V4 engine (GEngine+Griffis, K=8, ρ=1.0, s_v4 ιεραρχια POFF→bridge→ClubElo→FIT2, CAL goals→Elo,
   HFA Ευρωπης LOSO) + prior-EU w=2 (t−1 ευρωπαικα στο prior)
   + ξεφουσκωμα λιγκας c = −0.470·D (D = s_v4(γηπ) − s_v4(φιλοξ)): λh−c/2, λa+c/2, clip 0.05
-  + UCL_FAV_SCALE 1.16 στη πλευρα του φαβορι (μεγαλυτερο λ μετα το ξεφουσκωμα), ΜΟΝΟ UCL
+  + UCL_FAV_SCALE 1.144 (1.16 ως 16/12/2026) στη πλευρα του φαβορι (μεγαλυτερο λ μετα το ξεφουσκωμα), ΜΟΝΟ UCL
     νεου format (2425, 2526 — το 2627 live ειναι νεο format· το κ βγηκε/επικυρωθηκε μονο εκει)
   + EU_DRAW_SCALE 0.85 στο P(X) (αναλογικη ανακατανομη στο 1/2) για RPS και pricing.
   (Το OU ζευγος πεναλτι-0.76 ΔΕΝ υπαρχει στο harness → ROI μονο AH, χωρις overs.)
@@ -51,6 +51,7 @@ except Exception:
 import picks
 import euro_engine as EE
 import red_modes
+from shot_weight import phase_weights   # 16/12/2026: σωστος Caley + ενωση σουτ ιδιας φασης (ριμπαουντ)
 from euro_engine import (Engine, team_xg_raw, kodt, EU_SEASONS, EU_EVAL,
                          GAMMA_PLAYER, NS_CONST, EPS, w, _shrink)
 
@@ -248,7 +249,7 @@ class GEngine(Engine):
                             continue
                         agg = {hid: dict(np_raw=0.0, np_comp=0.0, pen=0, ns=0),
                                aid: dict(np_raw=0.0, np_comp=0.0, pen=0, ns=0)}
-                        for s in m['shots']:
+                        for s, _pw in zip(m['shots'], phase_weights(m['shots'])):
                             xg = s.get('xg')
                             if xg is None: continue
                             tid = s.get('tid')
@@ -257,7 +258,7 @@ class GEngine(Engine):
                                 agg[tid]['pen'] += 1
                             else:
                                 agg[tid]['np_raw'] += xg
-                                agg[tid]['np_comp'] += xg * w(xg)
+                                agg[tid]['np_comp'] += xg * _pw
                                 agg[tid]['ns'] += 1
                         ft = 95; dis_home = 0.0; dis_away = 0.0
                         for r in (m.get('reds') or []):
@@ -665,7 +666,7 @@ W_PRIOR = 2.0                    # live prior-EU
 W_IN_GRID = [0.5, 1.0, 2.0]      # προδηλωμενο
 GAMMA_LG_DEFLATE = -0.470        # live
 EU_DRAW_SCALE = 0.85             # live
-UCL_FAV_SCALE = 1.16             # live (UCL, φαβορι, νεο format)
+UCL_FAV_SCALE = 1.144             # live (UCL, φαβορι, νεο format)
 NEW_FMT = {'2425', '2526'}
 CLOSE_TOL = 900
 

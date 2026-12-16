@@ -46,6 +46,7 @@ except Exception:
 
 import picks
 import euro_engine as EE
+from shot_weight import phase_weights   # 16/12/2026: σωστος Caley + ενωση σουτ ιδιας φασης (ριμπαουντ)
 from euro_engine import (Engine, team_xg_raw, kodt, EU_SEASONS, EU_EVAL,
                          GAMMA_PLAYER, NS_CONST, EPS, w, _shrink)
 
@@ -241,7 +242,7 @@ class GEngine(Engine):
                             continue
                         agg = {hid: dict(np_raw=0.0, np_comp=0.0, pen=0, ns=0),
                                aid: dict(np_raw=0.0, np_comp=0.0, pen=0, ns=0)}
-                        for s in m['shots']:
+                        for s, _pw in zip(m['shots'], phase_weights(m['shots'])):
                             xg = s.get('xg')
                             if xg is None: continue
                             tid = s.get('tid')
@@ -250,7 +251,7 @@ class GEngine(Engine):
                                 agg[tid]['pen'] += 1
                             else:
                                 agg[tid]['np_raw'] += xg
-                                agg[tid]['np_comp'] += xg * w(xg)
+                                agg[tid]['np_comp'] += xg * _pw
                                 agg[tid]['ns'] += 1
                         ft = 95; dis_home = 0.0; dis_away = 0.0
                         for r in (m.get('reds') or []):

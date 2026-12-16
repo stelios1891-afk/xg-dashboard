@@ -61,7 +61,7 @@ EPS = 1e-9
 
 
 # ---------- ορισμοι inputs (αντιγραφη expansion_test.py / build_inputs_5s.py) ----------
-from shot_weight import weight as w   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
+from shot_weight import phase_weights, weight as w   # w: για παλια τεστ που το παιρνουν απο εδω · 16/12/2026: σωστος Caley + ενωση σουτ ιδιας φασης (ριμπαουντ), ενας τυπος παντου
 
 
 def kodt(s):
@@ -163,7 +163,7 @@ class Engine:
                         continue    # λιγκα με σουτ αλλα ματς χωρις -> εξω (οπως build_inputs)
                     agg = {hid: dict(np_raw=0.0, np_comp=0.0, pen=0, ns=0),
                            aid: dict(np_raw=0.0, np_comp=0.0, pen=0, ns=0)}
-                    for s in m['shots']:
+                    for s, _pw in zip(m['shots'], phase_weights(m['shots'])):
                         xg = s.get('xg')
                         if xg is None: continue
                         tid = s.get('tid')
@@ -172,7 +172,7 @@ class Engine:
                             agg[tid]['pen'] += 1
                         else:
                             agg[tid]['np_raw'] += xg
-                            agg[tid]['np_comp'] += xg * w(xg)
+                            agg[tid]['np_comp'] += xg * _pw
                             agg[tid]['ns'] += 1
                     ft = 95; dis_home = 0.0; dis_away = 0.0
                     for r in (m.get('reds') or []):

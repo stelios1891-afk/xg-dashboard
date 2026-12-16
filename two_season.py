@@ -12,7 +12,7 @@ JOBS=[('Bundesliga2',['2425','2526']),('Eredivisie',['2425','2526']),
 def isodate(s):
     try: return datetime.strptime(s.replace(' UTC',''),'%a, %b %d, %Y, %H:%M').strftime('%Y-%m-%d')
     except: return s[:10]
-from shot_weight import weight as w   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
+from shot_weight import phase_weights   # 16/12/2026: σωστος Caley + ενωση σουτ ιδιας φασης (ριμπαουντ), ενας τυπος παντου
 
 def build(lg,sea):
     d=json.load(open(f'data_{lg}_{sea}.json')); rows=[]; id2name={}
@@ -20,11 +20,11 @@ def build(lg,sea):
         if m['hs'] is None: continue
         hid=int(m['home']['id']); aid=int(m['away']['id']); id2name[hid]=m['home']['name']; id2name[aid]=m['away']['name']
         agg={hid:dict(nr=0.,nc=0.,pen=0,ns=0),aid:dict(nr=0.,nc=0.,pen=0,ns=0)}
-        for s in m['shots']:
+        for s, _pw in zip(m['shots'], phase_weights(m['shots'])):
             xg=s.get('xg')
             if xg is None or s['tid'] not in agg: continue
             if s.get('sit')=='Penalty': agg[s['tid']]['pen']+=1
-            else: agg[s['tid']]['nr']+=xg; agg[s['tid']]['nc']+=xg*w(xg); agg[s['tid']]['ns']+=1
+            else: agg[s['tid']]['nr']+=xg; agg[s['tid']]['nc']+=xg*_pw; agg[s['tid']]['ns']+=1
         reds=m.get('reds',[]); ft=95
         dh=sum(max(0,ft-(r.get('min') or 0)) for r in reds if r['home']); da=sum(max(0,ft-(r.get('min') or 0)) for r in reds if not r['home'])
         for ih,tid,gf,ds,do in [(1,hid,m['hs'],dh,da),(0,aid,m['as'],da,dh)]:

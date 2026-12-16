@@ -381,7 +381,7 @@ def test_b_regulation_time_90():
 
 def test_b_euro_locked_constants():
     """Ευρωπαικο stack (μεσω AST — το euro_live_projections.py τρεχει βαρια δουλεια στο import)."""
-    exp_proj = dict(GAMMA_LG_DEFLATE=-0.470, UCL_FAV_SCALE=1.16, EU_DRAW_SCALE=0.85, W_EU=2.0)
+    exp_proj = dict(GAMMA_LG_DEFLATE=-0.470, UCL_FAV_SCALE=1.144, EU_DRAW_SCALE=0.85, W_EU=2.0)
     bad = [f'{k}={_src_const("euro_live_projections.py", k)!r} (περιμενα {v})' for k, v in exp_proj.items()
            if not _approx(_src_const('euro_live_projections.py', k), v)]
     assert not bad, 'euro_live_projections.py: αλλαξαν σταθερες (γ ξεφουσκωμα / κ UCL / X-scale / w prior): ' + ', '.join(bad)
@@ -398,7 +398,7 @@ def test_b_euro_locked_constants():
 def test_b_euro_projections_header_matches_source():
     """Το euro_projections.json (εισοδος του euro scanner) πρεπει να εχει βγει με τις live σταθερες."""
     d = _json('euro_projections.json')
-    exp = dict(lg_deflate=-0.470, ucl_fav_scale=1.16, eu_draw_scale=0.85, w_eu_prior=2.0)
+    exp = dict(lg_deflate=-0.470, ucl_fav_scale=1.144, eu_draw_scale=0.85, w_eu_prior=2.0)
     bad = [f'{k}={d.get(k)!r} (περιμενα {v})' for k, v in exp.items() if not _approx(d.get(k), v)]
     assert not bad, 'euro_projections.json βγηκε με ΑΛΛΕΣ σταθερες απο τις live: ' + ', '.join(bad)
 
@@ -866,14 +866,14 @@ def test_e_zone_role_and_thresholds():
 
 
 def test_e_ucl_kappa_applied():
-    """Το κ (UCL_FAV_SCALE=1.16) εφαρμοζεται στα projections· ο euro scanner τιμολογει απο εκει.
+    """Το κ (UCL_FAV_SCALE=1.144· 1.16 ως 16/12/2026) εφαρμοζεται στα projections· ο euro scanner τιμολογει απο εκει.
     Ελεγχος: header του euro_projections.json + τα xG του pick ταυτιζονται με το projection."""
     _, P = _euro()
     if not os.path.exists(_p('euro_projections.json')):
         pytest.skip('euro_projections.json δεν υπαρχει')
     proj = _json('euro_projections.json')
-    assert _approx(proj.get('ucl_fav_scale'), 1.16), \
-        f'euro_projections.ucl_fav_scale={proj.get("ucl_fav_scale")!r} — το κ=1.16 ΔΕΝ εφαρμοστηκε στα projections'
+    assert _approx(proj.get('ucl_fav_scale'), 1.144), \
+        f'euro_projections.ucl_fav_scale={proj.get("ucl_fav_scale")!r} — το κ=1.144 ΔΕΝ εφαρμοστηκε στα projections'
     by_mid = {str(m.get('mid')): m for m in proj.get('matches', [])}
     # 9/10/2026: το euro-refresh ξαναγραφει τα projections ΠΡΙΝ ξανατρεξει ο scanner → τα picks ειναι (σωστα) απο τα
     # προηγουμενα projections. Η συνεπεια xG ελεγχεται ΜΟΝΟ αν η σαρωση ειναι νεοτερη απο τα projections (αλλιως
@@ -889,7 +889,7 @@ def test_e_ucl_kappa_applied():
             if not (_approx(p.get('xgh'), m.get('xgh'), 1e-6) and _approx(p.get('xga'), m.get('xga'), 1e-6)):
                 bad.append(f'{_elab(p)}: xG pick {p.get("xgh")}/{p.get("xga")} ≠ projection {m.get("xgh")}/{m.get("xga")} (μπαγιατικο pricing)')
         if p.get('comp') == 'ChampionsLeague' and m.get('covered'):
-            # με κ=1.16 η πλευρα του φαβορι πρεπει να ειναι > ουδετερη·HFA (xgh0·hfa ή xga0/hfa)
+            # με κ=1.144 η πλευρα του φαβορι πρεπει να ειναι > ουδετερη·HFA (xgh0·hfa ή xga0/hfa)
             hfa = float(proj.get('hfa', 1.0))
             base_h, base_a = m['xgh0'] * hfa, m['xga0'] / hfa
             fav_ratio = (m['xgh'] / base_h) if m['xgh'] >= m['xga'] else (m['xga'] / base_a)
@@ -1194,14 +1194,31 @@ def test_shot_compression_is_caley():
     vals = [sw.value(i / 1000) for i in range(1001)]
     assert all(b > a for a, b in zip(vals, vals[1:])), 'καλυτερη ευκαιρια πρεπει παντα να μετραει περισσοτερο'
     assert red_modes.CW is sw.weight
-    for p in ('add_current_season.py', 'build_inputs.py', 'build_inputs_5s_wf.py', 'dom_fav_shadow.py', 'euro_engine.py', 'brazil_shadow.py'):
-        assert 'from shot_weight import weight' in open(os.path.join(ROOT, p), encoding='utf-8').read(), p
+    for p in ('add_current_season.py', 'build_inputs.py', 'build_inputs_5s_wf.py', 'dom_fav_shadow.py', 'euro_engine.py', 'euro_live_projections.py', 'brazil_shadow.py'):
+        assert 'from shot_weight import phase_weights' in open(os.path.join(ROOT, p), encoding='utf-8').read(), p
     old = re.compile(r'<= ?0?\.4\b[^\n]{0,20}(return|else)? ?\(?0?\.45|0?\.45 if x <= ?0?\.4')
     for p in glob.glob(os.path.join(ROOT, '*.py')):
         assert not old.search(open(p, encoding='utf-8', errors='replace').read()), f'{os.path.basename(p)}: παλιος (λαθος) πινακας συμπιεσης'
     import pandas as pd
     t = pd.read_csv(os.path.join(ROOT, 'teamgame_inputs.csv'), dtype={'mid': str}); r = t[(t.mid == '4813473') & (t.team == 8455)]   # Τοτεναμ-Τσελσι 0-1, 1/11/2025: ωμο xG 3.68
-    assert abs(float(r.np_comp.iloc[0]) - 2.3747) < 1e-3 and t.sf.between(1.0, 1.35).all(), 'το teamgame_inputs.csv δεν ειναι χτισμενο με τον σωστο τυπο'
+    assert abs(float(r.np_comp.iloc[0]) - 2.3487) < 1e-3 and t.sf.between(1.0, 1.35).all(), 'το teamgame_inputs.csv δεν ειναι χτισμενο με τον σωστο τυπο'   # 2.3747 χωρις την ενωση ιδιας φασης
+
+
+def test_same_phase_shots_merged():
+    """16/12/2026 (Στελιος «ανεβασε … και τα ριμπαουντ»): σουτ ιδιας ομαδας στο ιδιο λεπτο = μια φαση → 1-(1-xG1)(1-xG2), και μετα συμπιεση."""
+    import shot_weight as sw
+    S = lambda xg, mn=10, tid=1, sit='RegularPlay', **k: dict(tid=tid, xg=xg, min=mn, sit=sit, **k)
+    def val(sh): return [round(s['xg'] * w, 6) for s, w in zip(sh, sw.phase_weights(sh))]
+    assert abs(sum(val([S(.3), S(.4)])) - sw.value(.58)) < 1e-5 and abs(sw.value(.58) - .327) < 1e-9
+    assert val([S(.3), S(.4, tid=2)]) == [.245, .29] and val([S(.3), S(.4, mn=11)]) == [.245, .29]            # αλλη ομαδα / αλλο λεπτο
+    assert val([S(.3), S(.4, sit='Penalty')])[0] == .245                                                        # το πεναλτι δεν ενωνεται
+    assert val([S(.3, 90), S(.4, 90)]) == [.245, .29]                                                            # καθυστερησεις χωρις ov: δεν ξερουμε
+    assert abs(sum(val([S(.3, 90, ov=2), S(.4, 90, ov=2)])) - .327) < 1e-5 and val([S(.3, 90, ov=2), S(.4, 90, ov=3)]) == [.245, .29]
+    for p in ('dl.py', 'euro_refresh.py', 'euro_regulation.py', 'euro_domestic_dl.py', 'brazil_refresh.py'):
+        assert "'ov': s.get('minAdded') or 0" in open(os.path.join(ROOT, p), encoding='utf-8').read(), f'{p}: δεν γραφει το λεπτο καθυστερησης'
+    for p in ('add_current_season.py', 'build_inputs_5s_wf.py', 'dom_fav_shadow.py', 'euro_engine.py', 'euro_live_projections.py', 'red_modes.py', 'brazil_shadow.py', 'southam_engine.py'):
+        t = open(os.path.join(ROOT, p), encoding='utf-8').read()
+        assert 'phase_weights' in t and not re.search(r'\+= ?x(g)? ?\* ?(w|wcomp|w_comp|CW|W)\(', t), f'{p}: σουτ που μετραει χωρις την ενωση φασης'
 
 
 def test_coach_filter():
