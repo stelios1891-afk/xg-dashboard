@@ -72,12 +72,7 @@ def state_of(diff):
     return '-2-'
 
 
-def w_comp(xg):     # ΙΔΙΟ με build_inputs_5s.w()
-    if xg <= 0.2: return 1.00
-    if xg <= 0.4: return 0.45
-    if xg <= 0.5: return 0.25
-    if xg <= 0.7: return 0.15
-    return 0.05
+from shot_weight import weight as w_comp   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 
 
 def load_league_season(lg, sea, id2name):

@@ -31,12 +31,7 @@ SEASONS=['2122','2223','2324','2425','2526']     # κλειδωμενες (ιδ�
 if os.environ.get('WF_SEASONS'): SEASONS=os.environ['WF_SEASONS'].split(',')   # 10/11: π.χ. +2627 για τεστ φετινης (core7_totals_early_mech)
 KF=4.0
 
-def w(xg):
-    if xg<=0.2: return 1.00
-    if xg<=0.4: return 0.45
-    if xg<=0.5: return 0.25
-    if xg<=0.7: return 0.15
-    return 0.05
+from shot_weight import weight as w   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 
 rows=[]
 for lg in LEAGUES:

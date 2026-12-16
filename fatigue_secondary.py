@@ -7,12 +7,7 @@ def d2(s): return datetime.strptime(s,'%Y-%m-%d')
 BLEND=0.80; MIN_PRIOR=6; DECAY=0.96; OMIN,OMAX=1.70,2.10
 HFA_FIX={'Bundesliga2':1.102,'Eredivisie':1.130,'PrimeiraLiga':1.116,'GreeceSL':1.133}
 JOBS=[('Bundesliga2',['2425','2526']),('Eredivisie',['2425','2526']),('PrimeiraLiga',['2425','2526']),('GreeceSL',['2526'])]
-def w(x):
-    if x<=0.2: return 1.00
-    if x<=0.4: return 0.45
-    if x<=0.5: return 0.25
-    if x<=0.7: return 0.15
-    return 0.05
+from shot_weight import weight as w   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 def build(lg,sea,hf):
     d=json.load(open(f'data_{lg}_{sea}.json')); rows=[]; id2name={}
     for mid,m in d.items():

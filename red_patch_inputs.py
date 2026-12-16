@@ -1,14 +1,14 @@
 """
 red_patch_inputs.py — 5/10/2026 (μια φορα): ξαναυπολογιζει στο LIVE teamgame_inputs.csv τις στηλες που εξαρτωνται απο τις κοκκινες
 (np_raw, np_comp, ns, red_xg, comp_np_scaled, xg_model, ns_eff, xgps) για ΟΛΕΣ τις σεζον, με red_modes.LIVE_MODE.
-Ξεκινα παντα απο τα ωμα σουτ (data_*.json) → idempotent. Κραταει τον υπαρχοντα συντελεστη sf της καθε λιγκας-σεζον.
+Ξεκινα παντα απο τα ωμα σουτ (data_*.json) → idempotent. Ξαναϋπολογιζει και τον συντελεστη sf της καθε λιγκας-σεζον (16/12/2026).
 Ελεγχος: γραμμες ματς ΧΩΡΙΣ κοκκινη πρεπει να βγαινουν ιδιες (εγγυαται οτι ξαναχτιζουμε σωστα).
 """
 import json, sys
 import numpy as np, pandas as pd
 sys.stdout.reconfigure(encoding='utf-8')
-import red_modes
-W = lambda x: 1.0 if x <= .2 else (.45 if x <= .4 else (.25 if x <= .5 else (.15 if x <= .7 else .05)))
+import red_modes, shot_weight
+W = shot_weight.weight
 T = pd.read_csv('teamgame_inputs.csv', dtype={'mid': str}); T['season'] = T['season'].astype(str)
 T['ns'] = T['ns'].astype(float)
 old = T.copy(); upd = {}
@@ -31,6 +31,8 @@ miss = sum(1 for x in k if x is None); print('γραμμες χωρις json:', 
 has = [x is not None for x in k]
 T.loc[has, 'np_raw'] = [x[0] for x in k if x]; T.loc[has, 'np_comp'] = [x[1] for x in k if x]
 T.loc[has, 'ns'] = [x[2] for x in k if x]; T.loc[has, 'red_xg'] = [x[3] for x in k if x]
+# 16/12/2026: ο συντελεστης επαναφορας ΞΑΝΑΫΠΟΛΟΓΙΖΕΤΑΙ (αλλαξε ο τυπος συμπιεσης)· η φετινη σεζον ξαναγραφεται μετα απο το add_current_season.py
+G = T.groupby(['league', 'season']); T['sf'] = G.np_raw.transform('sum') / G.np_comp.transform('sum')
 T['comp_np_scaled'] = T.np_comp * T.sf
 T['xg_model'] = T.comp_np_scaled + 0.25 * T.pen + T.red_xg
 T['ns_eff'] = np.maximum(T.ns + T.pen + T.red_xg / 0.10, 0.5 * (T.ns + T.pen))

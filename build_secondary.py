@@ -7,12 +7,7 @@ SEA='2526'; BLEND=0.80; MIN_PRIOR=6; DECAY=0.96
 def isodate(s):
     try: return datetime.strptime(s.replace(' UTC',''),'%a, %b %d, %Y, %H:%M').strftime('%Y-%m-%d')
     except: return s[:10]
-def w(xg):
-    if xg<=0.2: return 1.00
-    if xg<=0.4: return 0.45
-    if xg<=0.5: return 0.25
-    if xg<=0.7: return 0.15
-    return 0.05
+from shot_weight import weight as w   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 
 # ---- INPUTS (compression + penalty + red adj) ----
 rows=[]; id2name={}

@@ -61,12 +61,7 @@ EPS = 1e-9
 
 
 # ---------- ορισμοι inputs (αντιγραφη expansion_test.py / build_inputs_5s.py) ----------
-def w(xg):
-    if xg <= 0.2: return 1.00
-    if xg <= 0.4: return 0.45
-    if xg <= 0.5: return 0.25
-    if xg <= 0.7: return 0.15
-    return 0.05
+from shot_weight import weight as w   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 
 
 def kodt(s):

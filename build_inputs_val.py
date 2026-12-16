@@ -9,12 +9,7 @@ def isodate(s):
     except Exception: return str(s)[:10]
 LEAGUES=['LaLiga','PrimeiraLiga']
 SEASONS=sorted({os.path.basename(p)[:-5].split('_')[-1] for lg in LEAGUES for p in glob.glob(f'data_{lg}_*.json')})
-def w(xg):
-    if xg<=0.2: return 1.00
-    if xg<=0.4: return 0.45
-    if xg<=0.5: return 0.25
-    if xg<=0.7: return 0.15
-    return 0.05
+from shot_weight import weight as w   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 rows=[]
 for lg in LEAGUES:
     for sea in SEASONS:

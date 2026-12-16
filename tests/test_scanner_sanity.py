@@ -1186,6 +1186,24 @@ def test_dismissal_definition():
         assert 'red_events.from_details' in open(os.path.join(ROOT, p), encoding='utf-8').read(), p
 
 
+def test_shot_compression_is_caley():
+    """16/12/2026 (Στελιος «περασε τον σωστο Caley στο live»): οι συντελεστες ειναι κλιμακια (οπως ο φορος), οχι σε ολο το σουτ· ΕΝΑΣ τυπος (shot_weight.py) παντου."""
+    import glob, shot_weight as sw, red_modes
+    for x, v in ((.1, .1), (.2, .2), (.3, .245), (.4, .29), (.5, .315), (.6, .33), (.7, .345), (.92, .356), (1., .36)):
+        assert abs(sw.value(x) - v) < 1e-9 and abs(x * sw.weight(x) - v) < 1e-9, (x, sw.value(x))
+    vals = [sw.value(i / 1000) for i in range(1001)]
+    assert all(b > a for a, b in zip(vals, vals[1:])), 'καλυτερη ευκαιρια πρεπει παντα να μετραει περισσοτερο'
+    assert red_modes.CW is sw.weight
+    for p in ('add_current_season.py', 'build_inputs.py', 'build_inputs_5s_wf.py', 'dom_fav_shadow.py', 'euro_engine.py', 'brazil_shadow.py'):
+        assert 'from shot_weight import weight' in open(os.path.join(ROOT, p), encoding='utf-8').read(), p
+    old = re.compile(r'<= ?0?\.4\b[^\n]{0,20}(return|else)? ?\(?0?\.45|0?\.45 if x <= ?0?\.4')
+    for p in glob.glob(os.path.join(ROOT, '*.py')):
+        assert not old.search(open(p, encoding='utf-8', errors='replace').read()), f'{os.path.basename(p)}: παλιος (λαθος) πινακας συμπιεσης'
+    import pandas as pd
+    t = pd.read_csv(os.path.join(ROOT, 'teamgame_inputs.csv'), dtype={'mid': str}); r = t[(t.mid == '4813473') & (t.team == 8455)]   # Τοτεναμ-Τσελσι 0-1, 1/11/2025: ωμο xG 3.68
+    assert abs(float(r.np_comp.iloc[0]) - 2.3747) < 1e-3 and t.sf.between(1.0, 1.35).all(), 'το teamgame_inputs.csv δεν ειναι χτισμενο με τον σωστο τυπο'
+
+
 def test_coach_filter():
     """5/10/2026 (manager_picks_test): κοψιμο dog 15η+ ΥΠΕΡ ομαδας στα 1-8 ματς μετα απο αλλαγη προπονητη, αν πριν ηταν «κακη και στα δυο»."""
     import coach_flags as cf

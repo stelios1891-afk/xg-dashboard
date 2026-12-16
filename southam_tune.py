@@ -14,7 +14,7 @@ import json, sys, math
 from datetime import datetime
 import numpy as np, pandas as pd
 sys.stdout.reconfigure(encoding='utf-8')
-import picks
+import picks, shot_weight
 
 FILES = {'Brazil': {'2023': 'data_Brazil_2023.json', '2024': 'data_Brazil_2024.json', '2025': 'data_Brazil_2025.json', '2026': 'data_Brazil_2026.json'},
          'MLS': {'2021': 'data_MLS_2021.json', '2022': 'data_MLS_2022.json', '2023': 'data_MLS_2023.json', '2024': 'data_MLS_2024.json',
@@ -40,7 +40,7 @@ def load_raw():
                             [(s.get('tid'), s.get('xg'), s.get('sit'), s.get('min') or 0, bool(s.get('goal'))) for s in m['shots'] if s.get('xg') is not None],
                             [(r.get('home'), r.get('min') or 0) for r in (m.get('reds') or [])]))
     return RAW
-CW = {'std': lambda x: 1.0 if x <= .2 else (.45 if x <= .4 else (.25 if x <= .5 else (.15 if x <= .7 else .05))),
+CW = {'std': shot_weight.weight,
       'none': lambda x: 1.0,
       'mild': lambda x: 1.0 if x <= .2 else (.7 if x <= .4 else (.5 if x <= .5 else (.4 if x <= .7 else .3)))}
 _INP = {}

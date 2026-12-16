@@ -45,12 +45,7 @@ def fot(url):
     return json.loads(raw)
 
 
-def wcomp(xg):
-    if xg <= 0.2: return 1.00
-    if xg <= 0.4: return 0.45
-    if xg <= 0.5: return 0.25
-    if xg <= 0.7: return 0.15
-    return 0.05
+from shot_weight import weight as wcomp   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 
 
 def norm(s):

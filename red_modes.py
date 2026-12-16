@@ -23,7 +23,8 @@ def ns_eff(ns, pen, red):
     """«σουτ» με το προσθετο xG της κοκκινης ως ψευδο-σουτ 0.10 (με προσημο)· ποτε κατω απο το μισο των πραγματικων."""
     return max(ns + pen + red / 0.10, 0.5 * (ns + pen))
 
-CW = lambda x: 1.0 if x <= .2 else (.45 if x <= .4 else (.25 if x <= .5 else (.15 if x <= .7 else .05)))
+import shot_weight
+CW = shot_weight.weight                     # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 EMP_ATT = 1.72; EMP_DEF = 0.0072; EMP_ATT_ADD = 0.0058
 EMPS = {'ahead': (2.17, 1.04 / 90), 'level': (1.72, 0.62 / 90), 'behind': (1.45, 0.44 / 90)}
 

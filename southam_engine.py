@@ -24,12 +24,7 @@ FILES = {'Brazil': {'2023': 'data_Brazil_2023.json', '2024': 'data_Brazil_2024.j
                  '2024': 'data_MLS_2024.json', '2025': 'data_MLS_2025.json', '2026': 'data_MLS_2026.json'}}
 K = BD.K_WARM; KN = BD.KN_NORM
 
-def wcomp(xg):
-    if xg <= 0.2: return 1.00
-    if xg <= 0.4: return 0.45
-    if xg <= 0.5: return 0.25
-    if xg <= 0.7: return 0.15
-    return 0.05
+from shot_weight import weight as wcomp   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 
 def kodt(s):
     return datetime.strptime(s.replace(' UTC', ''), '%a, %b %d, %Y, %H:%M')

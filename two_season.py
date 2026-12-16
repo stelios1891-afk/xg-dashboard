@@ -12,12 +12,7 @@ JOBS=[('Bundesliga2',['2425','2526']),('Eredivisie',['2425','2526']),
 def isodate(s):
     try: return datetime.strptime(s.replace(' UTC',''),'%a, %b %d, %Y, %H:%M').strftime('%Y-%m-%d')
     except: return s[:10]
-def w(x):
-    if x<=0.2: return 1.00
-    if x<=0.4: return 0.45
-    if x<=0.5: return 0.25
-    if x<=0.7: return 0.15
-    return 0.05
+from shot_weight import weight as w   # 16/12/2026: σωστος Caley (κλιμακια), ενας τυπος παντου
 
 def build(lg,sea):
     d=json.load(open(f'data_{lg}_{sea}.json')); rows=[]; id2name={}
