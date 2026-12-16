@@ -1166,6 +1166,26 @@ def test_red_card_direction():
     assert 'redsj=' in open(os.path.join(ROOT, 'intl_build.py'), encoding='utf-8').read(), 'intl_build χωρις στηλη redsj'
 
 
+def test_dismissal_definition():
+    """16/12/2026 (τεστ 14, Στελιος): αποβολη = κοκκινη Ή δευτερη κιτρινη σε παικτη ΣΤΟ ΓΗΠΕΔΟ, σκορ απο ολα τα γκολ· ΕΝΑΣ ορισμος (red_events.py) για ολους τους fetchers."""
+    import glob, red_events, red_modes
+    f = lambda cards, **k: red_events.dismissals('x', cards, k.get('subs', []), k.get('goals', []), [1, 2, 3, 4], [1, 2, 3])
+    reds, off = f([(49, None, 'h', 1, 'YellowRed')], goals=[(38, None, 'h'), (58, None, 'a')])
+    assert [(r['home'], r['min'], r['kind'], r['st']) for r in reds] == [(True, 49, 'Y2', 'ahead')] and not off
+    assert f([(60, None, 'a', None, 'Red')])[0] == [], 'προπονητης δεν μετραει'
+    assert f([(60, None, 'a', 9, 'Red')])[0] == [], 'παγκος δεν μετραει'
+    assert f([(60, None, 'h', 2, 'Red')], subs=[(50, None, 'h', 4, 2)])[0] == [], 'αλλαγμενος παικτης δεν μετραει'
+    assert len(f([(40, None, 'h', 2, 'Red')], subs=[(50, None, 'h', 4, 2)])[0]) == 1
+    assert f([(40, None, 'h', 1, 'Yellow')])[0] == []
+    m = dict(home=dict(id=1), away=dict(id=2), reds=reds, shots=[dict(tid=1, xg=0.1, min=80, sit='RegularPlay', goal=False), dict(tid=2, xg=2.0, min=80, sit='RegularPlay', goal=False)])
+    assert abs(red_modes.live_adj(m)[1]['fr'] - 2.17) < 1e-9, 'το σκορ της αποβολης (st) πρεπει να διαβαζεται απο το red_modes'
+    for p in glob.glob(os.path.join(ROOT, '*.py')):
+        if os.path.basename(p) != 'red_events.py':
+            assert "'RedYellow'" not in open(p, encoding='utf-8', errors='replace').read(), f'{os.path.basename(p)}: παλιο φιλτρο καρτων (χανει τις δευτερες κιτρινες)'
+    for p in ('dl.py', 'euro_refresh.py', 'intl_fetch.py', 'brazil_refresh.py'):
+        assert 'red_events.from_details' in open(os.path.join(ROOT, p), encoding='utf-8').read(), p
+
+
 def test_coach_filter():
     """5/10/2026 (manager_picks_test): κοψιμο dog 15η+ ΥΠΕΡ ομαδας στα 1-8 ματς μετα απο αλλαγη προπονητη, αν πριν ηταν «κακη και στα δυο»."""
     import coach_flags as cf

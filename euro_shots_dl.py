@@ -1,5 +1,6 @@
 """Κατεβαζει shot-level xG απο FotMob για τα 402 ευρωπαικα ματς 25/26 (CL/EL/Conference),
 matched στα Excel ματς με fuzzy (date+ονοματα). Αποθηκευει euro_shots.json."""
+import red_events
 import urllib.request, json, gzip, time, sys, pandas as pd, unicodedata, re, os
 import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
@@ -45,10 +46,7 @@ for comp,lid in FOT.items():
             for s in md.get('content',{}).get('shotmap',{}).get('shots',[]) or []:
                 if s.get('isOwnGoal'): continue
                 shots.append(dict(tid=s.get('teamId'),xg=s.get('expectedGoals'),sit=s.get('situation'),min=s.get('min'),goal=s.get('eventType')=='Goal'))
-            reds=[]
-            for e in md.get('content',{}).get('matchFacts',{}).get('events',{}).get('events',[]) or []:
-                if e.get('type')=='Card' and e.get('card') in ('Red','RedYellow'):
-                    reds.append(dict(home=bool(e.get('isHome')),min=e.get('time')))
+            reds = red_events.from_details(md, mid)[0]   # 16/12/2026: ενας ορισμος αποβολης παντου (red_events.py): κοκκινη ή 2η κιτρινη, μονο παικτης στο γηπεδο
             key=f"{comp}|{dt}|{h}|{a}"
             res[key]=dict(mid=mid,hid=hid,aid=aid,hs=gen['homeTeam'].get('id') and (md.get('header',{}).get('teams',[{}])[0].get('score')),
                           shots=shots,reds=reds)

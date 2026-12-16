@@ -122,7 +122,7 @@ def adj_xg(shots_json, fav, mode, reds_json=None):
         import red_modes
         sh = json.loads(shots_json); rd = json.loads(reds_json)
         if rd:
-            mj = dict(home=dict(id=1), away=dict(id=2), reds=[dict(home=bool(h), min=mn) for h, mn in rd],
+            mj = dict(home=dict(id=1), away=dict(id=2), reds=[dict(home=bool(r[0]), min=r[1], st=(r[2] if len(r) > 2 else None), ov=(r[3] if len(r) > 3 else 0)) for r in rd],   # 16/12: + σκορ αποβολης (red_events)
                       shots=[dict(tid=1 if is_h else 2, xg=xg, min=mn or 0, sit='Penalty' if pen else 'RegularPlay', goal=bool(goal))
                              for is_h, mn, xg, goal, pen in sh])
             a = red_modes.live_adj(mj)

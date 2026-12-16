@@ -10,6 +10,7 @@ intl_fetch.py — ΕΘΝΙΚΕΣ ΟΜΑΔΕΣ: κατεβασμα ματς (σο
         intl_squads.json          ({mid: {h:{t, mv, p:{pid:min}}, a:{...}}})
 Resumable (υπαρχοντα mids δεν ξανακατεβαινουν). Χρηση: python intl_fetch.py [comp ...]
 """
+import red_events
 import sys, os, json, gzip, time, urllib.request
 import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor
@@ -98,10 +99,7 @@ def parse(mid, comp):
             continue
         shots.append({'tid': s.get('teamId'), 'xg': s.get('expectedGoals'), 'min': s.get('min'),
                       'sit': s.get('situation'), 'goal': s.get('eventType') == 'Goal'})
-    reds = []
-    for e in ((c.get('matchFacts') or {}).get('events') or {}).get('events', []) or []:
-        if e.get('type') == 'Card' and e.get('card') in ('Red', 'RedYellow'):
-            reds.append({'home': bool(e.get('isHome')), 'min': e.get('time')})
+    reds = red_events.from_details(d, mid)[0]   # 16/12/2026: ενας ορισμος αποβολης παντου (red_events.py): κοκκινη ή 2η κιτρινη, μονο παικτης στο γηπεδο
     info = (c.get('matchFacts') or {}).get('infoBox') or {}
     stad = info.get('Stadium') or {}
     rec = {'mid': str(mid), 'date': gen.get('matchTimeUTC') or gen.get('matchTimeUTCDate'),

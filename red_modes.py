@@ -44,6 +44,9 @@ def team_adj(m, mode):
     for s in shots:
         if s.get('goal') and (s.get('min') or 0) <= r0 and s.get('tid') in g: g[s['tid']] += 1
     st = 'ahead' if g[ten] > g[H if ten == A else A] else ('level' if g[H] == g[A] else 'behind')
+    # 16/12/2026 (τεστ 14, αποφαση Στελιου): το σκορ της πρωτης αποβολης απο ΟΛΑ τα γκολ το γραφει το red_events.py στο πεδιο st· αν λειπει → ο παλιος υπολογισμος απο τα σουτ
+    _st0 = min(m['reds'], key=lambda r: ((r.get('min') or 0), (r.get('ov') or 0))).get('st')
+    if _st0 in EMPS: st = _st0
     for team in (H, A):
         raw = comp = n = 0.; raw2 = comp2 = n2 = 0.; post_raw_up = 0.; up_min = 0
         for s in shots:

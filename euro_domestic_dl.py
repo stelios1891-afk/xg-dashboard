@@ -1,4 +1,5 @@
 """Turkish + Danish domestic shot-level (25/26) απο FotMob, ιδια μορφη με dl.py."""
+import red_events
 import urllib.request, json, gzip, time, sys, os
 import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 sys.stdout.reconfigure(encoding='utf-8')
@@ -20,9 +21,7 @@ def parse(mid):
     for s in c.get('shotmap',{}).get('shots',[]) or []:
         if s.get('isOwnGoal'): continue
         shots.append({'tid':s.get('teamId'),'xg':s.get('expectedGoals'),'min':s.get('min'),'sit':s.get('situation'),'goal':s.get('eventType')=='Goal'})
-    reds=[]
-    for e in c.get('matchFacts',{}).get('events',{}).get('events',[]) or []:
-        if e.get('type')=='Card' and e.get('card') in ('Red','RedYellow'): reds.append({'home':bool(e.get('isHome')),'min':e.get('time')})
+    reds = red_events.from_details(d, mid)[0]   # 16/12/2026: ενας ορισμος αποβολης παντου (red_events.py): κοκκινη ή 2η κιτρινη, μονο παικτης στο γηπεδο
     return {'mid':mid,'date':gen.get('matchTimeUTC') or gen.get('matchTimeUTCDate'),
             'home':{'name':gen['homeTeam']['name'],'id':hid},'away':{'name':gen['awayTeam']['name'],'id':aid},
             'hs':hs,'as':as_,'shots':shots,'reds':reds}

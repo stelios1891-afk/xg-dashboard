@@ -1,5 +1,6 @@
 """βιβλιοθηκη (10/10/2026): one(mid) ενδεκαδες + player(pid) αξιες — απο core7_lineups_fetch.py / core7_player_values.py."""
 """core7_lineups_fetch.py — ενδεκαδες (FotMob matchDetails) για ΟΛΑ τα ματς των CORE7 5σ (teamgame_inputs_5s_wf.csv, ~12k), 20/9/2026 — τεστ στρωματος αξιας ροστερ στις CORE7. Resumable."""
+import red_events
 import sys, os, json, gzip, time, glob, urllib.request
 import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from concurrent.futures import ThreadPoolExecutor
@@ -55,10 +56,7 @@ def parse(mid, comp):
             continue
         shots.append({'tid': s.get('teamId'), 'xg': s.get('expectedGoals'), 'min': s.get('min'),
                       'sit': s.get('situation'), 'goal': s.get('eventType') == 'Goal'})
-    reds = []
-    for e in ((c.get('matchFacts') or {}).get('events') or {}).get('events', []) or []:
-        if e.get('type') == 'Card' and e.get('card') in ('Red', 'RedYellow'):
-            reds.append({'home': bool(e.get('isHome')), 'min': e.get('time')})
+    reds = red_events.from_details(d, mid)[0]   # 16/12/2026: ενας ορισμος αποβολης παντου (red_events.py): κοκκινη ή 2η κιτρινη, μονο παικτης στο γηπεδο
     info = (c.get('matchFacts') or {}).get('infoBox') or {}
     stad = info.get('Stadium') or {}
     rec = {'mid': str(mid), 'date': gen.get('matchTimeUTC') or gen.get('matchTimeUTCDate'),

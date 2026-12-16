@@ -14,6 +14,7 @@ dl.py  -  ΒΗΜΑ 2 του pipeline: κατεβασμα shot-level data απο 
     python dl.py EPL_2526 --out data_test.json --limit 5     # κατεβασε 5 σε αλλο αρχειο
     python dl.py EPL_2526 --now 2025-08-18                   # "σημερα" = δοσμενη μερα (test re-check)
 """
+import red_events
 import urllib.request, json, gzip, time, sys, os
 import fotmob_compat  # 1/12/2026: FotMob api → σελιδα οταν ζηταει κλειδι x-mas (401)
 from datetime import datetime, timezone
@@ -56,10 +57,7 @@ def parse(mid):
         shots.append({'tid': s.get('teamId'), 'xg': s.get('expectedGoals'),
                       'min': s.get('min'), 'sit': s.get('situation'),
                       'goal': s.get('eventType') == 'Goal'})
-    reds = []
-    for e in c.get('matchFacts', {}).get('events', {}).get('events', []):
-        if e.get('type') == 'Card' and e.get('card') in ('Red', 'RedYellow'):
-            reds.append({'home': bool(e.get('isHome')), 'min': e.get('time')})
+    reds = red_events.from_details(d, mid)[0]   # 16/12/2026: ενας ορισμος αποβολης παντου (red_events.py): κοκκινη ή 2η κιτρινη, μονο παικτης στο γηπεδο
     rec = {'mid': mid, 'date': gen.get('matchTimeUTC') or gen.get('matchTimeUTCDate'),
            'home': {'name': gen['homeTeam']['name'], 'id': hid},
            'away': {'name': gen['awayTeam']['name'], 'id': aid},
