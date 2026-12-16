@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-16T02:03+00:00",
+ "scanned_at": "2026-12-16T02:08+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
   {
@@ -260,6 +260,33 @@
    "mkt_line": 236.0,
    "gno": 27,
    "hrs_birth": 23.4
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "Minnesota Timberwolves",
+   "away": "Los Angeles Lakers",
+   "hcode": "MIN",
+   "acode": "LAL",
+   "code": "pin1641978820",
+   "round": 9,
+   "group": null,
+   "when": "2026-12-17T02:40",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "total",
+   "side": 0,
+   "hcap": 224.5,
+   "bet": "Under 224.5",
+   "odds": 1.935,
+   "edge": 0.1709,
+   "proj_odds": 1.65,
+   "model_total": 219.7,
+   "mix_total": 219.7,
+   "mkt_total": 224.5,
+   "mkt_line": 224.5,
+   "gno": 27,
+   "hrs_birth": 24.5
   }
  ]
 }
