@@ -246,6 +246,10 @@ def compute():
         if pin.get('tl') is not None and pin.get('to') and pin.get('tu'):
             T, ov, un = float(pin['tl']), float(pin['to']), float(pin['tu'])
             t = float(g['total']) + tadj
+            if ab.get('abs_type_flag'):                                  # 16/12 ΣΚΙΑ «ποιος λειπει» (2Α / Α28) — μονο καταγραφη, δεν αλλαζει picks
+                try:
+                    import el_abs_type_shadow as _ATS; _ATS.log(g, ab, T, ov, un, t, now, ko)
+                except Exception as _e: print('σκια «ποιος λειπει» σφαλμα:', _e)
             po, pq = cover(t, -T, st); pu_ = 1 - po - pq
             for nm, p_, od in (('Over', po, ov), ('Under', pu_, un)):
                 e = p_ * od + pq - 1

@@ -298,6 +298,15 @@ def adjustments(games, B=None):
         if shh['ok'] and sha['ok']:                                # 23/10 ΣΚΙΑ «δικο box» (el_box_shadow) — μονο καταγραφη στο el_picks
             res[str(g['code'])].update(adj_box=round(sha['box'] - shh['box'], 2), cost_box_h=round(shh['box'], 2), cost_box_a=round(sha['box'], 2))
         if tot: parts.append(f'συνολο {tot:+.1f} (on/off αμυνα & επιθεση)'); res[str(g['code'])]['note'] = ' · '.join(parts)
+        try:                                                       # 16/12 ΣΚΙΑ ΣΥΝΟΛΩΝ «ποιος λειπει» (el_abs_type_shadow) — μονο καταγραφη
+            import el_abs_type_shadow as _ATS
+            _dh = _ATS.classify(B, season, g['hcode'], out_h, g['utc']); _da = _ATS.classify(B, season, g['acode'], out_a, g['utc'])
+            _fl, _side = _ATS.flag(_dh, _da)
+            if _fl:
+                _det = _dh if _side == 'home' else _da
+                res[str(g['code'])].update(abs_type_flag=_fl, abs_type_team=g['hcode'] if _side == 'home' else g['acode'],
+                                           abs_type_players=[dict(name=x['name'], k=x['k'], usg=x['usg'], ast=x['ast']) for x in _det if x['typ'] == 'Α' and x['k'] <= 3])
+        except Exception as _e: print('σκια «ποιος λειπει» σφαλμα:', _e)
     return res
 
 if __name__ == '__main__':

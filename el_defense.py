@@ -147,6 +147,9 @@ def update(season=None, local_dir=None, sleep=1.0):
         except Exception as e: print('el_defense: σφαλμα', key, e); continue
         if not st or not vec: continue
         S[key] = dict(utc=x['utcDate'], H=H, A=A, st=st, p=vec); new += 1
+        try:                                                       # 16/12: box για τη σκια συνολων «ποιος λειπει» (el_usage_box.json) — δεν αγγιζει την αμυνα
+            import el_abs_type_shadow as _ATS; _ATS.add_game(key, x['utcDate'], b, H, A)
+        except Exception as _e: print('el_usage_box σφαλμα', key, _e)
     if new: json.dump(S, open(STINTS, 'w', encoding='utf-8'), separators=(',', ':'))
     V = values(P_, [v for k, v in S.items() if k.startswith(season + '_')])
     json.dump(dict(updated=now.isoformat(timespec='seconds'), season=season, games=sum(1 for k in S if k.startswith(season + '_')), players=V),
