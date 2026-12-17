@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T01:33+00:00",
+ "generated": "2026-12-17T01:46+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -25638,7 +25638,7 @@
    "pts_h": 122.6,
    "pts_a": 105.1,
    "p_home": 0.903,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -25708,12 +25708,12 @@
    "away": "Los Angeles Lakers",
    "hcode": "MIN",
    "acode": "LAL",
-   "margin": 1.76,
-   "total": 220.5,
+   "margin": 1.1,
+   "total": 220.4,
    "total_src": "μοντελο",
-   "pts_h": 111.1,
-   "pts_a": 109.4,
-   "p_home": 0.552,
+   "pts_h": 110.8,
+   "pts_a": 109.7,
+   "p_home": 0.533,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -25728,9 +25728,9 @@
    "rl_a": "2026-12-14",
    "margin_base": 4.41,
    "total_base": 222.1,
-   "abs_dm": -3.13,
-   "abs_dt": -1.6,
-   "abs_shadow": 0.15,
+   "abs_dm": -3.78,
+   "abs_dt": -1.64,
+   "abs_shadow": 0.33,
    "abs_h": [
     [
      "Edwards,Anthony",
@@ -25743,8 +25743,8 @@
      "Hyland,Bones",
      24.4,
      1,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ],
     [
      "ShannonJr,Terrence",
@@ -25756,10 +25756,10 @@
    ],
    "abs_a": [],
    "inj_src": "official",
-   "abs_lo": 2.419,
-   "abs_ld": -0.349,
-   "abs_lop": 2.666,
-   "abs_ldp": -0.264,
+   "abs_lo": 2.957,
+   "abs_ld": -0.166,
+   "abs_lop": 2.957,
+   "abs_ldp": -0.166,
    "trade_dm": 0.48,
    "trades": [
     [
