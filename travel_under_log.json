@@ -19392,5 +19392,121 @@
 2.08,
 1.81
 ]
+},
+"5887711": {
+"seen": "2026-12-18T18:50",
+"lg": "PrimeiraLiga",
+"ko": "2026-12-22T18:45",
+"home": "Braga",
+"away": "Académico Viseu",
+"T_model": 2.86,
+"ah_first": [
+-1.25,
+1.96,
+1.89
+],
+"first": {
+"t": "2026-12-18T18:50",
+"line": 2.75,
+"over": 1.94,
+"under": 1.89
+},
+"trav": [
+{
+"side": "home",
+"team": "Braga",
+"eu_comp": "ConferenceLeague",
+"eu_at": "Braga",
+"eu_t": "2026-12-17T20:00",
+"eu_away": false,
+"km": 0,
+"inzone": true,
+"patt": 1,
+"sup": 1.25,
+"cat": "μεγαλη",
+"focus": false
+}
+],
+"sched": {
+"home": {
+"seq": [
+{
+"d": "10/12",
+"ha": "εκτ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "Brann",
+"km": 2292,
+"rest": 4.9
+},
+{
+"d": "14/12",
+"ha": "εκτ",
+"kind": "Π",
+"comp": "PrimeiraLiga",
+"opp": "Benfica",
+"km": 2610,
+"rest": 4.1
+},
+{
+"d": "17/12",
+"ha": "εντ",
+"kind": "Ε",
+"comp": "ConferenceLeague",
+"opp": "Egnatia",
+"km": 320,
+"rest": 3.0
+}
+],
+"scen": "Ε✈ Π✈ Ε🏠 → Π🏠",
+"n7": 1,
+"n14": 3,
+"away_streak_before": 0,
+"here": "εντ",
+"trip_now": 0,
+"km14": 5222,
+"rest": 4.9,
+"min_rest": 3.0,
+"euro14": 2,
+"euro_away14": 1,
+"cups14": 0
+},
+"away": {
+"seq": [
+{
+"d": "11/12",
+"ha": "εντ",
+"kind": "Π",
+"comp": "PrimeiraLiga",
+"opp": "Arouca",
+"km": 98,
+"rest": 5.0
+}
+],
+"scen": "Π🏠 → Π✈",
+"n7": 0,
+"n14": 1,
+"away_streak_before": 0,
+"here": "εκτ",
+"trip_now": 110,
+"km14": 207,
+"rest": 10.9,
+"min_rest": 5.0,
+"euro14": 0,
+"euro_away14": 0,
+"cups14": 0
+}
+},
+"last": {
+"t": "2026-12-18T18:50",
+"line": 2.75,
+"over": 1.94,
+"under": 1.89
+},
+"ah_last": [
+-1.25,
+1.96,
+1.89
+]
 }
 }
