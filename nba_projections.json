@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T22:43+00:00",
+ "generated": "2026-12-18T22:54+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -26115,12 +26115,12 @@
    "away": "New York Knicks",
    "hcode": "WAS",
    "acode": "NYK",
-   "margin": -4.59,
-   "total": 217.3,
+   "margin": -3.96,
+   "total": 217.5,
    "total_src": "μοντελο",
-   "pts_h": 106.3,
-   "pts_a": 110.9,
-   "p_home": 0.367,
+   "pts_h": 106.8,
+   "pts_a": 110.7,
+   "p_home": 0.385,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -26135,24 +26135,32 @@
    "rl_a": "2026-12-16",
    "margin_base": -4.25,
    "total_base": 217.1,
-   "abs_dm": -0.34,
-   "abs_dt": 0.13,
-   "abs_shadow": 0.12,
+   "abs_dm": 0.3,
+   "abs_dt": 0.38,
+   "abs_shadow": 1.1,
    "abs_h": [
     [
-     "Sarr,Alex",
-     25.3,
+     "Davis,Anthony",
+     35.5,
      1,
      "Questionable",
-     0.46
+     0.42
     ]
    ],
-   "abs_a": [],
+   "abs_a": [
+    [
+     "Shamet,Landry",
+     31.0,
+     1,
+     "Out",
+     1.0
+    ]
+   ],
    "inj_src": "official",
-   "abs_lo": 0,
-   "abs_ld": 0,
-   "abs_lop": -0.058,
-   "abs_ldp": 0.102,
+   "abs_lo": 0.537,
+   "abs_ld": 0.384,
+   "abs_lop": 0.754,
+   "abs_ldp": 0.753,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -26170,12 +26178,12 @@
    "away": "Orlando Magic",
    "hcode": "BRK",
    "acode": "ORL",
-   "margin": 0.07,
-   "total": 214.2,
+   "margin": -0.18,
+   "total": 214.3,
    "total_src": "μοντελο",
-   "pts_h": 107.1,
-   "pts_a": 107.1,
-   "p_home": 0.502,
+   "pts_h": 107.0,
+   "pts_a": 107.2,
+   "p_home": 0.495,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -26190,16 +26198,16 @@
    "rl_a": "2026-12-16",
    "margin_base": -2.73,
    "total_base": 213.8,
-   "abs_dm": 2.87,
-   "abs_dt": 0.36,
-   "abs_shadow": 0.66,
+   "abs_dm": 2.61,
+   "abs_dt": 0.46,
+   "abs_shadow": 0.77,
    "abs_h": [
     [
      "Demin,Egor",
      20.4,
      1,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ],
     [
      "Traore,Nolan",
@@ -26233,10 +26241,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 1.56,
-   "abs_ld": 0.564,
-   "abs_lop": 1.463,
-   "abs_ldp": 1.09,
+   "abs_lo": 1.522,
+   "abs_ld": 0.733,
+   "abs_lop": 1.442,
+   "abs_ldp": 1.181,
    "trade_dm": -0.07,
    "trades": [
     [
