@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T22:19+00:00",
+ "generated": "2026-12-18T22:31+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -26421,12 +26421,12 @@
    "away": "Golden State Warriors",
    "hcode": "TOR",
    "acode": "GSW",
-   "margin": 1.93,
-   "total": 223.5,
+   "margin": 2.03,
+   "total": 223.3,
    "total_src": "μοντελο",
-   "pts_h": 112.7,
-   "pts_a": 110.8,
-   "p_home": 0.557,
+   "pts_h": 112.6,
+   "pts_a": 110.6,
+   "p_home": 0.56,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -26441,8 +26441,8 @@
    "rl_a": "2026-12-16",
    "margin_base": 4.49,
    "total_base": 222.0,
-   "abs_dm": -2.56,
-   "abs_dt": 1.46,
+   "abs_dm": -2.46,
+   "abs_dt": 1.22,
    "abs_shadow": 3.27,
    "abs_h": [
     [
@@ -26456,8 +26456,8 @@
      "Battle,Jamison",
      22.6,
      0,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ],
     [
      "Leonard,Kawhi",
@@ -26465,13 +26465,6 @@
      0,
      "Out",
      1.0
-    ],
-    [
-     "Murray-Boyles,Collin",
-     25.0,
-     0,
-     "Questionable",
-     0.46
     ]
    ],
    "abs_a": [
@@ -26498,10 +26491,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 3.274,
-   "abs_ld": 3.449,
-   "abs_lop": 4.205,
-   "abs_ldp": 3.561,
+   "abs_lo": 3.152,
+   "abs_ld": 3.406,
+   "abs_lop": 4.061,
+   "abs_ldp": 3.255,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
