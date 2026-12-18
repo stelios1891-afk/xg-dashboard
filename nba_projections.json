@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T01:40+00:00",
+ "generated": "2026-12-18T01:52+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -26145,6 +26145,230 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+  },
+  {
+   "code": "pin1642100530",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-19T00:10:00Z",
+   "home": "Miami Heat",
+   "away": "Los Angeles Clippers",
+   "hcode": "MIA",
+   "acode": "LAC",
+   "margin": 11.69,
+   "total": 225.1,
+   "total_src": "μοντελο",
+   "pts_h": 118.4,
+   "pts_a": 106.7,
+   "p_home": 0.807,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 1.0,
+   "tz_a": 0.0,
+   "gno": 26,
+   "gp_h": 26,
+   "gp_a": 25,
+   "rl_h": "2026-12-16",
+   "rl_a": "2026-12-16",
+   "margin_base": 9.59,
+   "total_base": 225.1,
+   "abs_dm": 0.0,
+   "abs_dt": 0.0,
+   "abs_shadow": 0.0,
+   "abs_h": [],
+   "abs_a": [],
+   "inj_src": "official",
+   "abs_lo": 0,
+   "abs_ld": 0,
+   "abs_lop": 0,
+   "abs_ldp": 0,
+   "trade_dm": 2.1,
+   "trades": [
+    [
+     "LAC",
+     "Derrick Jones Jr.",
+     -1.04
+    ],
+    [
+     "LAC",
+     "Rui Hachimura",
+     -0.32
+    ],
+    [
+     "LAC",
+     "Kris Dunn",
+     -0.74
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+  },
+  {
+   "code": "pin1642100573",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-19T00:40:00Z",
+   "home": "Brooklyn Nets",
+   "away": "Orlando Magic",
+   "hcode": "BRK",
+   "acode": "ORL",
+   "margin": -0.2,
+   "total": 213.4,
+   "total_src": "μοντελο",
+   "pts_h": 106.6,
+   "pts_a": 106.8,
+   "p_home": 0.494,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 26,
+   "gp_h": 26,
+   "gp_a": 25,
+   "rl_h": "2026-12-16",
+   "rl_a": "2026-12-16",
+   "margin_base": -2.72,
+   "total_base": 213.6,
+   "abs_dm": 2.58,
+   "abs_dt": -0.22,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Traore,Nolan",
+     24.2,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Banchero,Paolo",
+     33.5,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Wagner,Franz",
+     33.9,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 1.56,
+   "abs_ld": 0.564,
+   "abs_lop": 1.56,
+   "abs_ldp": 0.564,
+   "trade_dm": -0.07,
+   "trades": [
+    [
+     "BRK",
+     "Michael Porter Jr.",
+     -1.51
+    ],
+    [
+     "BRK",
+     "Trey Murphy III",
+     1.18
+    ],
+    [
+     "BRK",
+     "Jordan Poole",
+     0.29
+    ],
+    [
+     "BRK",
+     "Terance Mann",
+     -0.04
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+  },
+  {
+   "code": "pin1642095613",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-19T00:40:00Z",
+   "home": "Boston Celtics",
+   "away": "Utah Jazz",
+   "hcode": "BOS",
+   "acode": "UTA",
+   "margin": 15.25,
+   "total": 216.1,
+   "total_src": "μοντελο",
+   "pts_h": 115.7,
+   "pts_a": 100.4,
+   "p_home": 0.871,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 28,
+   "gp_h": 28,
+   "gp_a": 28,
+   "rl_h": "2026-12-16",
+   "rl_a": "2026-12-16",
+   "margin_base": 15.23,
+   "total_base": 216.5,
+   "abs_dm": 0.02,
+   "abs_dt": -0.34,
+   "abs_shadow": 0.15,
+   "abs_h": [
+    [
+     "Pritchard,Payton",
+     29.8,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Scheierman,Baylor",
+     21.6,
+     1,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "abs_a": [
+    [
+     "Peterson,Darryn",
+     30.6,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 0.0,
+   "abs_ld": 0.0,
+   "abs_lop": 0.695,
+   "abs_ldp": 0.007,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
   }
  ],
  "ratings": [
