@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-18T19:08+00:00",
+ "scanned_at": "2026-12-18T19:14+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
@@ -152,8 +152,8 @@
    "mkt": "hcap",
    "side": -1,
    "hcap": 13.0,
-   "odds": 1.917,
-   "edge": 0.0949,
+   "odds": 1.926,
+   "edge": 0.0999,
    "proj_odds": 1.75,
    "model_line": -10.6,
    "mkt_line": -13.0,
@@ -163,8 +163,8 @@
     "oa": 1.909,
     "seen": "2026-12-18T02:03+00:00"
    },
-   "move_note": "ανοιγμα Chicago Bulls +13 @1.91 → τωρα +13 @1.92 · ουσιαστικα ιδια",
-   "move_pts": 0.0,
+   "move_note": "ανοιγμα Chicago Bulls +13 @1.91 → τωρα +13 @1.93 · ουσιαστικα ιδια",
+   "move_pts": -0.1,
    "fat_note": "😴 Spurs: αλλαγη ωρας 1ω −0.7 · καθαρο 0.7 π. ΥΠΕΡ μας",
    "fat_pts": 0.68,
    "hrs_birth": 23.1
@@ -228,6 +228,33 @@
    "mkt_line": 223.5,
    "gno": 28,
    "hrs_birth": 22.8
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "New Orleans Pelicans",
+   "away": "Sacramento Kings",
+   "hcode": "NOP",
+   "acode": "SAC",
+   "code": "pin1642100907",
+   "round": 9,
+   "group": null,
+   "when": "2026-12-19T01:10",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "total",
+   "side": 0,
+   "hcap": 231.5,
+   "bet": "Under 231.5",
+   "odds": 1.971,
+   "edge": 0.1073,
+   "proj_odds": 1.78,
+   "model_total": 228.7,
+   "mix_total": 228.7,
+   "mkt_total": 231.8,
+   "mkt_line": 231.5,
+   "gno": 28,
+   "hrs_birth": 23.1
   }
  ]
 }
