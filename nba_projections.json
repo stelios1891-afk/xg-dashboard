@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T04:15+00:00",
+ "generated": "2026-12-19T04:26+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -27148,6 +27148,144 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+  },
+  {
+   "code": "pin1642177259",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-20T01:10:00Z",
+   "home": "Dallas Mavericks",
+   "away": "Chicago Bulls",
+   "hcode": "DAL",
+   "acode": "CHI",
+   "margin": 5.41,
+   "total": 231.1,
+   "total_src": "μοντελο",
+   "pts_h": 118.3,
+   "pts_a": 112.8,
+   "p_home": 0.656,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 1.0,
+   "tz_a": 0.0,
+   "gno": 27,
+   "gp_h": 26,
+   "gp_a": 27,
+   "rl_h": "2026-12-17",
+   "rl_a": "2026-12-18",
+   "margin_base": 7.21,
+   "total_base": 231.5,
+   "abs_dm": -1.8,
+   "abs_dt": -0.44,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Irving,Kyrie",
+     31.3,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Washington,P.J.",
+     28.5,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Caleb Wilson",
+     30.7,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 1.55,
+   "abs_ld": 0.33,
+   "abs_lop": 1.55,
+   "abs_ldp": 0.33,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+  },
+  {
+   "code": "pin1642177258",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-20T02:10:00Z",
+   "home": "Denver Nuggets",
+   "away": "Los Angeles Lakers",
+   "hcode": "DEN",
+   "acode": "LAL",
+   "margin": 2.49,
+   "total": 230.5,
+   "total_src": "μοντελο",
+   "pts_h": 116.5,
+   "pts_a": 114.0,
+   "p_home": 0.573,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 27,
+   "gp_h": 25,
+   "gp_a": 27,
+   "rl_h": "2026-12-17",
+   "rl_a": "2026-12-18",
+   "margin_base": 3.28,
+   "total_base": 230.5,
+   "abs_dm": 0.0,
+   "abs_dt": 0.0,
+   "abs_shadow": 0.0,
+   "abs_h": [],
+   "abs_a": [],
+   "inj_src": "official",
+   "abs_lo": 0,
+   "abs_ld": 0,
+   "abs_lop": 0,
+   "abs_ldp": 0,
+   "trade_dm": -0.78,
+   "trades": [
+    [
+     "DEN",
+     "Aaron Gordon",
+     -1.23
+    ],
+    [
+     "DEN",
+     "Zeke Nnaji",
+     -0.03
+    ],
+    [
+     "LAL",
+     "Carson Cooper",
+     0.23
+    ],
+    [
+     "LAL",
+     "Lawson Lovering",
+     -0.71
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
   }
  ],
  "ratings": [
