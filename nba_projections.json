@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T00:01+00:00",
+ "generated": "2026-12-19T00:24+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -26038,7 +26038,7 @@
    "pts_h": 104.8,
    "pts_a": 105.3,
    "p_home": 0.485,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -26121,7 +26121,7 @@
    "pts_h": 106.5,
    "pts_a": 111.4,
    "p_home": 0.357,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -26577,12 +26577,12 @@
    "away": "Los Angeles Lakers",
    "hcode": "MIN",
    "acode": "LAL",
-   "margin": 2.78,
-   "total": 221.5,
+   "margin": 1.41,
+   "total": 222.2,
    "total_src": "μοντελο",
-   "pts_h": 112.2,
-   "pts_a": 109.4,
-   "p_home": 0.581,
+   "pts_h": 111.8,
+   "pts_a": 110.4,
+   "p_home": 0.541,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -26597,9 +26597,9 @@
    "rl_a": "2026-12-16",
    "margin_base": 3.5,
    "total_base": 223.7,
-   "abs_dm": -1.2,
-   "abs_dt": -2.22,
-   "abs_shadow": 0.39,
+   "abs_dm": -2.57,
+   "abs_dt": -1.56,
+   "abs_shadow": 0.0,
    "abs_h": [
     [
      "Edwards,Anthony",
@@ -26616,20 +26616,12 @@
      1.0
     ]
    ],
-   "abs_a": [
-    [
-     "Doncic,Luka",
-     37.0,
-     1,
-     "Questionable",
-     0.42
-    ]
-   ],
+   "abs_a": [],
    "inj_src": "official",
    "abs_lo": 2.419,
    "abs_ld": -0.349,
-   "abs_lop": 3.93,
-   "abs_ldp": -0.255,
+   "abs_lop": 2.419,
+   "abs_ldp": -0.349,
    "trade_dm": 0.48,
    "trades": [
     [
