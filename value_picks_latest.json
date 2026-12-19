@@ -1,60 +1,14 @@
 {
- "scanned_at": "2026-12-19T03:57",
+ "scanned_at": "2026-12-19T04:14",
  "ratings_season": "2526",
- "gross": 0.30238536707922076,
- "scale": 0.6614076664219098,
+ "gross": 0.29548122109957115,
+ "scale": 0.6768619652231778,
  "cap": 0.2,
  "credits_remaining": null,
  "credits_cost": 0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
-  {
-   "lg": "EPL",
-   "home": "AFC Bournemouth",
-   "away": "Coventry City",
-   "home_id": 8678,
-   "away_id": 8669,
-   "when": "2026-12-19T15:00",
-   "md": 16,
-   "role": "dog",
-   "mxh": 2.203,
-   "mxa": 0.94,
-   "side": -1,
-   "hcap": 1.25,
-   "odds": 2.06,
-   "pw": 0.5732081061247626,
-   "pp": 0.0,
-   "edge": 0.16258068084224353,
-   "proj_odds": 1.7445670940709679,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.01917225009932117,
-   "stake_final": 0.012680673198249245
-  },
-  {
-   "lg": "EPL",
-   "home": "Manchester City",
-   "away": "Hull City",
-   "home_id": 8456,
-   "away_id": 8667,
-   "when": "2026-12-19T15:00",
-   "md": 16,
-   "role": "dog",
-   "mxh": 2.139,
-   "mxa": 0.823,
-   "side": -1,
-   "hcap": 1.75,
-   "odds": 2.07,
-   "pw": 0.5648102132325398,
-   "pp": 0.0,
-   "edge": 0.15102673354659268,
-   "proj_odds": 1.770506227705707,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.01764330999376083,
-   "stake_final": 0.011669420490931712
-  },
   {
    "lg": "EPL",
    "home": "Hull City",
@@ -76,7 +30,30 @@
    "hnote": "",
    "anote": "",
    "stake": 0.02543436772236354,
-   "stake_final": 0.016822485802165214
+   "stake_final": 0.017215556120767944
+  },
+  {
+   "lg": "EPL",
+   "home": "AFC Bournemouth",
+   "away": "Coventry City",
+   "home_id": 8678,
+   "away_id": 8669,
+   "when": "2026-12-19T15:00",
+   "md": 16,
+   "role": "dog",
+   "mxh": 2.203,
+   "mxa": 0.94,
+   "side": -1,
+   "hcap": 1.25,
+   "odds": 2.06,
+   "pw": 0.5732081061247626,
+   "pp": 0.0,
+   "edge": 0.16258068084224353,
+   "proj_odds": 1.7445670940709679,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.01917225009932117,
+   "stake_final": 0.012976966879976792
   },
   {
    "lg": "LaLiga",
@@ -99,7 +76,63 @@
    "hnote": "",
    "anote": "",
    "stake": 0.024297998329760866,
-   "stake_final": 0.0160708823740106
+   "stake_final": 0.016446390900471432
+  },
+  {
+   "lg": "LaLiga",
+   "home": "Sevilla",
+   "away": "Racing Santander",
+   "home_id": 8302,
+   "away_id": 8696,
+   "when": "2026-12-19T13:00",
+   "md": 17,
+   "role": "dog",
+   "mxh": 2.178,
+   "mxa": 1.127,
+   "side": -1,
+   "hcap": 1.25,
+   "odds": 1.885,
+   "pw": 0.6147535758990753,
+   "pp": 0.0,
+   "edge": 0.14248878312963642,
+   "proj_odds": 1.6266680491244039,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.02012553434034413,
+   "stake_final": 0.013622208724771876
+  },
+  {
+   "lg": "LaLiga",
+   "home": "Barcelona",
+   "away": "Real Sociedad",
+   "home_id": 8634,
+   "away_id": 8560,
+   "when": "2026-12-19T20:00",
+   "md": 18,
+   "mxh": 4.041,
+   "mxa": 0.876,
+   "side": 1,
+   "hcap": -2.5,
+   "odds": 1.909,
+   "pw": 0.6015498986587078,
+   "pp": 0.0,
+   "edge": 0.13195449080305022,
+   "role": "fav",
+   "proj_odds": 1.6623724851915482,
+   "hnote": "",
+   "anote": "",
+   "anchor": {
+    "o_h": 0.36,
+    "o_a": 0.079,
+    "w": 0.7,
+    "shift": 0.197,
+    "xg_raw": [
+     3.943,
+     0.974
+    ]
+   },
+   "stake": 0.018145557041123517,
+   "stake_final": 0.012282037398924134
   },
   {
    "lg": "LaLiga",
@@ -122,40 +155,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.042337988197141456,
-   "stake_final": 0.028002669974469693
-  },
-  {
-   "lg": "LaLiga",
-   "home": "Barcelona",
-   "away": "Real Sociedad",
-   "home_id": 8634,
-   "away_id": 8560,
-   "when": "2026-12-19T20:00",
-   "md": 18,
-   "mxh": 4.041,
-   "mxa": 0.876,
-   "side": 1,
-   "hcap": -2.5,
-   "odds": 1.87,
-   "pw": 0.6015498986587078,
-   "pp": 0.0,
-   "edge": 0.10919785813679128,
-   "role": "fav",
-   "proj_odds": 1.6623724851915482,
-   "hnote": "",
-   "anote": "",
-   "anchor": {
-    "o_h": 0.36,
-    "o_a": 0.079,
-    "w": 0.7,
-    "shift": 0.197,
-    "xg_raw": [
-     3.943,
-     0.974
-    ]
-   },
-   "stake": 0.01568934743344702,
-   "stake_final": 0.010377054673638775
+   "stake_final": 0.028656973894712872
   },
   {
    "lg": "SerieA",
@@ -178,30 +178,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.04331734945006244,
-   "stake_final": 0.028650427015348198
-  },
-  {
-   "lg": "Bundesliga",
-   "home": "Bayer Leverkusen",
-   "away": "Eintracht Frankfurt",
-   "home_id": 8178,
-   "away_id": 9810,
-   "when": "2026-12-19T14:30",
-   "md": 14,
-   "role": "dog",
-   "mxh": 2.639,
-   "mxa": 1.244,
-   "side": -1,
-   "hcap": 1.25,
-   "odds": 2.09,
-   "pw": 0.5362695265754582,
-   "pp": 0.0,
-   "edge": 0.1032672970236902,
-   "proj_odds": 1.8647339638816685,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.011842579933909428,
-   "stake_final": 0.00783277315850197
+   "stake_final": 0.0293198662770284
   },
   {
    "lg": "Ligue1",
@@ -227,7 +204,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.025966599911455206,
-   "stake_final": 0.017174508252346957
+   "stake_final": 0.017575803846231565
   },
   {
    "lg": "Ligue1",
@@ -253,7 +230,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.02433892895277619,
-   "stake_final": 0.01609795420186436
+   "stake_final": 0.016474095282403393
   },
   {
    "lg": "PrimeiraLiga",
@@ -279,7 +256,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.03083770954144047,
-   "stake_final": 0.020396297505600805
+   "stake_final": 0.020872872683200937
   },
   {
    "lg": "PrimeiraLiga",
@@ -305,7 +282,7 @@
    "hnote": "",
    "anote": "",
    "stake": 0.02150693751378214,
-   "stake_final": 0.014224853352872475
+   "stake_final": 0.014557227991510662
   }
  ]
 }

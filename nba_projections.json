@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T04:03+00:00",
+ "generated": "2026-12-19T04:15+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -26987,6 +26987,167 @@
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
    "hs": 113,
    "as_": 119
+  },
+  {
+   "code": "pin1642166481",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-19T23:10:00Z",
+   "home": "Charlotte Hornets",
+   "away": "Portland Trail Blazers",
+   "hcode": "CHO",
+   "acode": "POR",
+   "margin": -5.09,
+   "total": 209.0,
+   "total_src": "μοντελο",
+   "pts_h": 101.9,
+   "pts_a": 107.0,
+   "p_home": 0.353,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 27,
+   "gp_h": 26,
+   "gp_a": 27,
+   "rl_h": "2026-12-18",
+   "rl_a": "2026-12-17",
+   "margin_base": -6.14,
+   "total_base": 211.3,
+   "abs_dm": 1.05,
+   "abs_dt": -2.35,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Coby White",
+     30.0,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Holiday,Jrue",
+     30.3,
+     0,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Lillard,Damian",
+     29.5,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "espn",
+   "abs_lo": 3.093,
+   "abs_ld": -0.843,
+   "abs_lop": 3.36,
+   "abs_ldp": -0.666,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+  },
+  {
+   "code": "pin1642170219",
+   "round": 9,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-20T00:10:00Z",
+   "home": "Atlanta Hawks",
+   "away": "Orlando Magic",
+   "hcode": "ATL",
+   "acode": "ORL",
+   "margin": 6.62,
+   "total": 219.3,
+   "total_src": "μοντελο",
+   "pts_h": 113.0,
+   "pts_a": 106.3,
+   "p_home": 0.688,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 2.0,
+   "tz_a": 0.0,
+   "gno": 26,
+   "gp_h": 26,
+   "gp_a": 26,
+   "rl_h": "2026-12-17",
+   "rl_a": "2026-12-18",
+   "margin_base": 5.4,
+   "total_base": 218.8,
+   "abs_dm": 1.22,
+   "abs_dt": 0.53,
+   "abs_shadow": 0.48,
+   "abs_h": [
+    [
+     "Johnson,Jalen",
+     31.6,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "McCollum,CJ",
+     26.2,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Wiggins,Aaron",
+     24.8,
+     1,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Wendell Carter Jr.",
+     30.0,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Paolo Banchero",
+     33.5,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Franz Wagner",
+     33.9,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 3.467,
+   "abs_ld": 2.267,
+   "abs_lop": 3.467,
+   "abs_ldp": 2.267,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
   }
  ],
  "ratings": [
