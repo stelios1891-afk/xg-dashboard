@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T05:08+00:00",
+ "generated": "2026-12-19T05:19+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -27060,12 +27060,12 @@
    "away": "Orlando Magic",
    "hcode": "ATL",
    "acode": "ORL",
-   "margin": 6.62,
-   "total": 219.3,
+   "margin": 5.44,
+   "total": 218.1,
    "total_src": "μοντελο",
-   "pts_h": 113.0,
+   "pts_h": 111.8,
    "pts_a": 106.3,
-   "p_home": 0.688,
+   "p_home": 0.657,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -27080,8 +27080,8 @@
    "rl_a": "2026-12-18",
    "margin_base": 5.4,
    "total_base": 218.8,
-   "abs_dm": 1.22,
-   "abs_dt": 0.53,
+   "abs_dm": 0.04,
+   "abs_dt": -0.63,
    "abs_shadow": 0.48,
    "abs_h": [
     [
@@ -27108,13 +27108,6 @@
    ],
    "abs_a": [
     [
-     "Wendell Carter Jr.",
-     30.0,
-     0,
-     "Out",
-     1.0
-    ],
-    [
      "Paolo Banchero",
      33.5,
      0,
@@ -27130,10 +27123,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 3.467,
-   "abs_ld": 2.267,
-   "abs_lop": 3.467,
-   "abs_ldp": 2.267,
+   "abs_lo": 3.658,
+   "abs_ld": 1.199,
+   "abs_lop": 3.658,
+   "abs_ldp": 1.199,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
