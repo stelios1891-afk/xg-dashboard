@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T13:10+00:00",
+ "generated": "2026-12-20T13:22+00:00",
  "season": 2026,
  "comp": "BCL",
  "model": "BCL: (1−0.75)·μονο BCL (περσι 1.4, λ 8, HL 9999, τυχη 0.5) + 0.75·κοινη κλιμακα (ολα τα ματς, περσι 1.3, λ 1.5, φιλικα 0.5, εγχωρια ×1.5) + αποδοσεις νικητη 2.5·z·4/(4+ματς BCL)",
@@ -1959,11 +1959,47 @@
  ],
  "ratings": [
   {
+   "code": "bH3GbrA3",
+   "name": "Igokea",
+   "net": -2.53,
+   "O": -2.89,
+   "D": 3.81,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
    "code": "Oxl4DF93",
    "name": "FC Porto",
    "net": -1.35,
    "O": -0.91,
    "D": -1.83,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "A9r0pkx2",
+   "name": "BK Pardubice",
+   "net": -11.18,
+   "O": -2.05,
+   "D": -1.48,
+   "pace": 0.0,
+   "games": 4
+  },
+  {
+   "code": "Sju1Skf8",
+   "name": "UCAM Murcia",
+   "net": 10.46,
+   "O": 10.28,
+   "D": -12.63,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "6TSpW3Cb",
+   "name": "Cholet Basket",
+   "net": -0.88,
+   "O": 4.22,
+   "D": -3.15,
    "pace": 0.0,
    "games": 5
   },
@@ -1977,74 +2013,29 @@
    "games": 5
   },
   {
+   "code": "d2OmwT1J",
+   "name": "Rytas Vilnius",
+   "net": 3.12,
+   "O": 13.45,
+   "D": -0.83,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "vaT6tQCQ",
+   "name": "BK Sabah Baku",
+   "net": -1.05,
+   "O": 0.64,
+   "D": 1.25,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
    "code": "vy2cTqpo",
    "name": "Rasta Vechta",
    "net": -3.23,
    "O": 1.89,
    "D": -0.59,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "4hrT8BJq",
-   "name": "Pallacanestro Varese",
-   "net": 6.15,
-   "O": -0.92,
-   "D": -3.15,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "bH3GbrA3",
-   "name": "Igokea",
-   "net": -2.53,
-   "O": -2.89,
-   "D": 3.81,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "Cjh1xKbk",
-   "name": "SK Slavia Prague ERA NBK",
-   "net": -11.84,
-   "O": 0,
-   "D": 0,
-   "pace": 0.0,
-   "games": 4
-  },
-  {
-   "code": "A9r0pkx2",
-   "name": "BK Pardubice",
-   "net": -11.18,
-   "O": -2.05,
-   "D": -1.48,
-   "pace": 0.0,
-   "games": 4
-  },
-  {
-   "code": "4IvWGyfG",
-   "name": "Pallacanestro Reggiana",
-   "net": -0.38,
-   "O": 4.57,
-   "D": -2.91,
-   "pace": 0.0,
-   "games": 4
-  },
-  {
-   "code": "E9uuQfaG",
-   "name": "Antwerp Giants",
-   "net": -1.45,
-   "O": 0.09,
-   "D": -1.68,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "6TSpW3Cb",
-   "name": "Cholet Basket",
-   "net": -0.88,
-   "O": 4.22,
-   "D": -3.15,
    "pace": 0.0,
    "games": 5
   },
@@ -2067,11 +2058,83 @@
    "games": 5
   },
   {
+   "code": "K6HkdCoR",
+   "name": "Unicaja Malaga",
+   "net": 10.5,
+   "O": 15.86,
+   "D": -14.61,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "4IvWGyfG",
+   "name": "Pallacanestro Reggiana",
+   "net": -0.38,
+   "O": 4.57,
+   "D": -2.91,
+   "pace": 0.0,
+   "games": 4
+  },
+  {
+   "code": "pGKYY0dJ",
+   "name": "Salon Vilpas Vikings",
+   "net": -3.83,
+   "O": 0.91,
+   "D": -1.13,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "4hrT8BJq",
+   "name": "Pallacanestro Varese",
+   "net": 6.15,
+   "O": -0.92,
+   "D": -3.15,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
    "code": "Sn9ppE18",
    "name": "Club Joventut Badalona",
    "net": 7.73,
    "O": 6.31,
    "D": -8.74,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "UylfCwh5",
+   "name": "BC Juventus Utena",
+   "net": -5.74,
+   "O": 4.3,
+   "D": 1.48,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "drJ5oMza",
+   "name": "Hapoel Holon",
+   "net": -2.6,
+   "O": -2.68,
+   "D": -5.89,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "pYaI8xaK",
+   "name": "KK Cibona",
+   "net": -3.34,
+   "O": 1.54,
+   "D": -0.35,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "GQjgX5W0",
+   "name": "Trabzonspor",
+   "net": -0.79,
+   "O": 1.14,
+   "D": 1.83,
    "pace": 0.0,
    "games": 5
   },
@@ -2085,11 +2148,29 @@
    "games": 5
   },
   {
-   "code": "UylfCwh5",
-   "name": "BC Juventus Utena",
-   "net": -5.74,
-   "O": 4.3,
-   "D": 1.48,
+   "code": "UJluM9H6",
+   "name": "Falco KC Szombathely",
+   "net": -2.69,
+   "O": 2.08,
+   "D": 6.14,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "f3MFiPKg",
+   "name": "Spartak Subotica",
+   "net": 3.68,
+   "O": 1.63,
+   "D": -4.02,
+   "pace": 0.0,
+   "games": 5
+  },
+  {
+   "code": "86MXctlE",
+   "name": "Baskets Bonn",
+   "net": 1.83,
+   "O": -0.0,
+   "D": -0.62,
    "pace": 0.0,
    "games": 5
   },
@@ -2112,15 +2193,6 @@
    "games": 5
   },
   {
-   "code": "drJ5oMza",
-   "name": "Hapoel Holon",
-   "net": -2.6,
-   "O": -2.68,
-   "D": -5.89,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
    "code": "QBvnpKKH",
    "name": "Bnei Herzliya",
    "net": -4.47,
@@ -2130,11 +2202,11 @@
    "games": 5
   },
   {
-   "code": "K6HkdCoR",
-   "name": "Unicaja Malaga",
-   "net": 10.5,
-   "O": 15.86,
-   "D": -14.61,
+   "code": "E9uuQfaG",
+   "name": "Antwerp Giants",
+   "net": -1.45,
+   "O": 0.09,
+   "D": -1.68,
    "pace": 0.0,
    "games": 5
   },
@@ -2148,92 +2220,11 @@
    "games": 5
   },
   {
-   "code": "pYaI8xaK",
-   "name": "KK Cibona",
-   "net": -3.34,
-   "O": 1.54,
-   "D": -0.35,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "d2OmwT1J",
-   "name": "Rytas Vilnius",
-   "net": 3.12,
-   "O": 13.45,
-   "D": -0.83,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "UJluM9H6",
-   "name": "Falco KC Szombathely",
-   "net": -2.69,
-   "O": 2.08,
-   "D": 6.14,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "Sju1Skf8",
-   "name": "UCAM Murcia",
-   "net": 10.46,
-   "O": 10.28,
-   "D": -12.63,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "pGKYY0dJ",
-   "name": "Salon Vilpas Vikings",
-   "net": -3.83,
-   "O": 0.91,
-   "D": -1.13,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
    "code": "GWZ15Sne",
    "name": "Bilbao Basket",
    "net": 7.09,
    "O": 3.06,
    "D": -1.69,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "GQjgX5W0",
-   "name": "Trabzonspor",
-   "net": -0.79,
-   "O": 1.14,
-   "D": 1.83,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "86MXctlE",
-   "name": "Baskets Bonn",
-   "net": 1.83,
-   "O": -0.0,
-   "D": -0.62,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "f3MFiPKg",
-   "name": "Spartak Subotica",
-   "net": 3.68,
-   "O": 1.63,
-   "D": -4.02,
-   "pace": 0.0,
-   "games": 5
-  },
-  {
-   "code": "vaT6tQCQ",
-   "name": "BK Sabah Baku",
-   "net": -1.05,
-   "O": 0.64,
-   "D": 1.25,
    "pace": 0.0,
    "games": 5
   },
@@ -2245,6 +2236,15 @@
    "D": -3.25,
    "pace": 0.0,
    "games": 5
+  },
+  {
+   "code": "Cjh1xKbk",
+   "name": "SK Slavia Prague ERA NBK",
+   "net": -11.84,
+   "O": 0,
+   "D": 0,
+   "pace": 0.0,
+   "games": 4
   }
  ]
 }
