@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T18:46+00:00",
+ "generated": "2026-12-20T19:06+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -27305,12 +27305,12 @@
    "away": "Washington Wizards",
    "hcode": "BRK",
    "acode": "WAS",
-   "margin": 3.26,
-   "total": 222.5,
+   "margin": 2.53,
+   "total": 222.2,
    "total_src": "μοντελο",
-   "pts_h": 112.9,
-   "pts_a": 109.6,
-   "p_home": 0.595,
+   "pts_h": 112.4,
+   "pts_a": 109.8,
+   "p_home": 0.574,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -27325,8 +27325,8 @@
    "rl_a": "2026-12-18",
    "margin_base": 2.89,
    "total_base": 222.0,
-   "abs_dm": 0.43,
-   "abs_dt": 0.46,
+   "abs_dm": -0.29,
+   "abs_dt": 0.2,
    "abs_shadow": 0.0,
    "abs_h": [
     [
@@ -27337,20 +27337,12 @@
      1.0
     ]
    ],
-   "abs_a": [
-    [
-     "Davis,Anthony",
-     35.5,
-     0,
-     "Questionable",
-     0.42
-    ]
-   ],
+   "abs_a": [],
    "inj_src": "official",
    "abs_lo": -0.492,
    "abs_ld": -0.045,
-   "abs_lop": -0.274,
-   "abs_ldp": 0.324,
+   "abs_lop": -0.492,
+   "abs_ldp": -0.045,
    "trade_dm": -0.07,
    "trades": [
     [
@@ -27389,12 +27381,12 @@
    "away": "Houston Rockets",
    "hcode": "TOR",
    "acode": "HOU",
-   "margin": -7.94,
-   "total": 225.2,
+   "margin": -7.97,
+   "total": 225.6,
    "total_src": "μοντελο",
-   "pts_h": 108.6,
-   "pts_a": 116.6,
-   "p_home": 0.278,
+   "pts_h": 108.8,
+   "pts_a": 116.8,
+   "p_home": 0.277,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -27409,9 +27401,9 @@
    "rl_a": "2026-12-18",
    "margin_base": -2.28,
    "total_base": 224.6,
-   "abs_dm": -5.65,
-   "abs_dt": 0.64,
-   "abs_shadow": 0.78,
+   "abs_dm": -5.69,
+   "abs_dt": 1.02,
+   "abs_shadow": 1.26,
    "abs_h": [
     [
      "Barnes,Scottie",
@@ -27419,13 +27411,6 @@
      0,
      "Out",
      1.0
-    ],
-    [
-     "Battle,Jamison",
-     22.6,
-     0,
-     "Questionable",
-     0.46
     ],
     [
      "Leonard,Kawhi",
@@ -27438,23 +27423,16 @@
      "Poeltl,Jakob",
      28.4,
      1,
-     "Questionable",
-     0.46
-    ],
-    [
-     "Shead,Jamal",
-     23.0,
-     1,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [],
    "inj_src": "official",
-   "abs_lo": 3.661,
-   "abs_ld": 1.888,
-   "abs_lop": 3.661,
-   "abs_ldp": 2.467,
+   "abs_lo": 3.695,
+   "abs_ld": 2.863,
+   "abs_lop": 3.695,
+   "abs_ldp": 2.863,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
