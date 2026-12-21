@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T02:53+00:00",
+ "generated": "2026-12-21T03:05+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -28233,6 +28233,83 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+  },
+  {
+   "code": "pin1642228399",
+   "round": 10,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-22T00:40:00Z",
+   "home": "Miami Heat",
+   "away": "Chicago Bulls",
+   "hcode": "MIA",
+   "acode": "CHI",
+   "margin": 6.27,
+   "total": 236.9,
+   "total_src": "μοντελο",
+   "pts_h": 121.6,
+   "pts_a": 115.3,
+   "p_home": 0.679,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 28,
+   "gp_h": 28,
+   "gp_a": 28,
+   "rl_h": "2026-12-20",
+   "rl_a": "2026-12-19",
+   "margin_base": 4.91,
+   "total_base": 236.2,
+   "abs_dm": 1.36,
+   "abs_dt": 0.77,
+   "abs_shadow": 0.01,
+   "abs_h": [
+    [
+     "Andrew Wiggins",
+     20.7,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Claxton,Nic",
+     20.3,
+     1,
+     "Probable",
+     0.07
+    ],
+    [
+     "Smith,Jalen",
+     25.9,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Wilson,Caleb",
+     30.7,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "espn",
+   "abs_lo": 0.437,
+   "abs_ld": 0.977,
+   "abs_lop": 0.423,
+   "abs_ldp": 0.986,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
   }
  ],
  "ratings": [
