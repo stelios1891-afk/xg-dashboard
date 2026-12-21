@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T00:08+00:00",
+ "generated": "2026-12-21T00:20+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -27684,7 +27684,7 @@
    "pts_h": 107.3,
    "pts_a": 116.5,
    "p_home": 0.248,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -27784,7 +27784,7 @@
    "pts_h": 113.8,
    "pts_a": 112.0,
    "p_home": 0.552,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 1,
@@ -27945,12 +27945,12 @@
    "away": "Golden State Warriors",
    "hcode": "MIL",
    "acode": "GSW",
-   "margin": -4.55,
-   "total": 227.0,
+   "margin": -5.14,
+   "total": 227.9,
    "total_src": "μοντελο",
-   "pts_h": 111.2,
-   "pts_a": 115.8,
-   "p_home": 0.368,
+   "pts_h": 111.4,
+   "pts_a": 116.5,
+   "p_home": 0.352,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -27965,9 +27965,9 @@
    "rl_a": "2026-12-18",
    "margin_base": -3.91,
    "total_base": 226.2,
-   "abs_dm": -0.64,
-   "abs_dt": 0.86,
-   "abs_shadow": 0.01,
+   "abs_dm": -1.22,
+   "abs_dt": 1.7,
+   "abs_shadow": 0.0,
    "abs_h": [
     [
      "Ament,Nate",
@@ -28000,13 +28000,6 @@
    ],
    "abs_a": [
     [
-     "Curry,Stephen",
-     27.9,
-     1,
-     "Questionable",
-     0.46
-    ],
-    [
      "Green,Draymond",
      26.1,
      0,
@@ -28017,22 +28010,15 @@
      "Melton,De'Anthony",
      25.0,
      0,
-     "Questionable",
-     0.46
-    ],
-    [
-     "Santos,Gui",
-     21.9,
-     1,
-     "Probable",
-     0.07
+     "Out",
+     1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.368,
-   "abs_ld": 1.418,
-   "abs_lop": 1.381,
-   "abs_ldp": 1.55,
+   "abs_lo": 0.548,
+   "abs_ld": 1.974,
+   "abs_lop": 0.548,
+   "abs_ldp": 1.974,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
