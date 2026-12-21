@@ -588,6 +588,15 @@ def test_d_fav_shadow_sos_matches_live():
     assert all(abs(a - b) < 1e-9 for a, b in zip(got, exp)), 'FAV S2: SoS οχι στα φετινα πριν το shrink'
 
 
+def test_d_fav_shadow_newcomers_match_live():
+    """21/12/2026: οι νεοφωτιστες της καταγραφης φαβορι ξεκινουν οπως στη live (promoted_priors), οχι απο τον μεσο ορο της λιγκας."""
+    import build_data as BD, dom_fav_shadow as F
+    pr = [(0, 0, t, 0, 12.0, 1.3, 11.0, 1.2, 1.3, 1.2) for t in (1, 2)] * 5
+    E = F.LeagueEngine('EPL', pr, [(0, 0, 3, 1, 10.0, 1.0, 12.0, 1.5, 1.0, 2.0)], teams={4}); exp = BD.promoted_priors('EPL', [3, 4], E.ls, E.lx)
+    assert E.prior[3] == BD._rating(exp[3][1]) and E.warm(4) == BD._rating(exp[4][1]) and E.prior[3] != E.mean_prior
+    assert 3 not in F.LeagueEngine('EPL', pr, [], live_promo=False).prior and F.PROMO_TAG == 'live_2026-12-21'
+
+
 def test_d_fav15_rule():
     """1/10/2026: ΦΑΒΟΡΙ 15η+ κανονικα picks — μονο πλευρα <= -0.5, 1.70-2.10, edge >=10% με ΣΩΣΤΑ τεταρτα, αγκυρα .7 απο την 15η."""
     import picks, core7_anchor

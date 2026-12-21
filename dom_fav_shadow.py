@@ -16,9 +16,10 @@ dom_fav_shadow.py — LIVE ΣΚΙΑ «FAV S2» για τον scanner (εγκρι
 Ratings «ως σημερα»: warm-start μηχανικη gamestate_v2/fav_combo (flat περσινο prior
 2526, K=8, ραμπα blend_at, DECAY 0.96 wmean, SoS picks.SOS «σωστο» (φετινα πριν τη μιξη, 1/10) gate n=6..13, HFA_FIX, norms
 περσινης σεζον) πανω στα committed data_{lg}_{sea}.json (2526 prior + 2627 φετινη).
-ΑΠΟΚΛΙΣΗ (τεκμηριωμενη): prior νεοφερτων = μεσος ορος prior λιγκας (οχι promo-coef
-LOSO του corrected_config — δεν ειναι διαθεσιμο/αναγκαιο live· η σκια ειναι συνεπης
-με τον εαυτο της).
+ΑΛΛΑΓΗ (αποφαση 16/12/2026 ελεγκτης + Στελιος, ανεβηκε 21/12/2026): prior νεοφερτων = της live (build_data.promoted_priors:
+συντελεστης λιγκας × θεση στη 2η κατηγορια). Ως τοτε ηταν ο μεσος ορος της λιγκας. Οι εγγραφες με το
+πεδιο promo_prior="live_2026-12-21" ειναι με τον νεο τροπο· οσες δεν το εχουν, με τον παλιο.
+Το dom_uncomp_pairs.json (τιμες ΓΚΟΛ στις καρτες του dashboard) ΔΕΝ αλλαξε: μενει με τον παλιο τροπο.
 
 Αποδοσεις: dom_odds_latest.json (κλειδια "{hid}_{aid}", πεδια line/oh/oa/ko/lg),
 ΜΟΝΟ pre-KO. Αποτυπωση: append-on-change στο dom_fav_shadow.jsonl με state στο
@@ -39,6 +40,8 @@ except Exception:
     pass
 
 import picks
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dashboard'))
+import build_data                      # promoted_priors: αφετηρια νεοφωτιστων, ιδια με τη live (21/12/2026)
 from picks import BLEND, HFA_FIX, MARGIN, OMIN, OMAX, wmean, blend_at
 
 CORE7 = ['EPL', 'LaLiga', 'SerieA', 'Bundesliga', 'Ligue1', 'PrimeiraLiga', 'Eredivisie']
@@ -53,6 +56,7 @@ MULTS = {'+2+': 1.001, '+1': 0.988, '0': 1.000, '-1': 1.144, '-2-': 1.171}  # PO
 OUT = 'dom_fav_shadow.jsonl'
 STATE_F = 'dom_fav_shadow_state.json'
 ODDS_F = 'dom_odds_latest.json'
+PROMO_TAG = 'live_2026-12-21'          # απο ποτε οι νεοφωτιστες ξεκινουν οπως στη live (πεδιο promo_prior καθε εγγραφης)
 
 
 # ---------- helpers δεδομενων (ιδια logic με build_inputs_5s / gamestate_v2.load_raw) ----------
@@ -150,7 +154,9 @@ def teamgames(matches, variant):
 
 # ---------- warm-start engine (μηχανικη gamestate_v2.run, κατασταση «ως σημερα») ----------
 class LeagueEngine:
-    def __init__(self, lg, prior_rows, cur_rows):
+    def __init__(self, lg, prior_rows, cur_rows, teams=(), live_promo=True):
+        """teams = ids ομαδων με ματς στο αρχειο τιμων (νεοφωτιστη χωρις κανενα ματς ακομα).
+        live_promo=False → παλιος τροπος (νεοφωτιστες απο τον μεσο ορο της λιγκας)."""
         self.lg = lg
         self.hf = HFA_FIX[lg]
         # flat περσινο prior + norms (gamestate_v2.build_flat_norm)
@@ -172,7 +178,7 @@ class LeagueEngine:
         axf = [v for d in agg.values() for v in d['xf']]
         self.ls = sum(asf) / max(len(asf), 1)
         self.lx = sum(axf) / max(sum(asf), 1e-9)
-        # ΑΠΟΚΛΙΣΗ: prior νεοφερτων = μεσος prior λιγκας (αντι promo-coef LOSO)
+        # εφεδρεια: μεσος prior λιγκας (παλιος τροπος για ολους τους νεοφερτους ως τις 21/12/2026)
         P = list(self.prior.values())
         self.mean_prior = tuple(sum(p[i] for p in P) / len(P) for i in range(4))
         # φετινο ιστορικο (με σειρα ημερομηνιας — το wmean/DECAY εξαρταται απο τη σειρα)
@@ -182,6 +188,10 @@ class LeagueEngine:
             for k, v in [('sf', sf), ('xf', xf), ('sa', sa), ('xa', xa),
                          ('gf', gf), ('ga', ga), ('opp', opp)]:
                 d[k].append(v)
+        if live_promo:
+            new = sorted(t for t in set(self.hist) | set(teams) if t not in self.prior)
+            for t, (_, h) in build_data.promoted_priors(lg, new, self.ls, self.lx).items():
+                self.prior[t] = build_data._rating(h)
         self._cache = {}
 
     def n_of(self, tid):
@@ -333,9 +343,10 @@ def main():
             print(f'{lg}: λειπει data_{lg}_{PRIOR_SEA if prior_m is None else CUR_SEA}.json — '
                   f'παραλειπεται.')
             continue
-        ENG[lg] = dict(
-            base=LeagueEngine(lg, teamgames(prior_m, 'base'), teamgames(cur_m, 'base')),
-            gs=LeagueEngine(lg, teamgames(prior_m, 'gs'), teamgames(cur_m, 'gs')))
+        tm = {int(x) for k, v in odds.items() if v.get('lg') == lg and k.count('_') == 1 for x in k.split('_') if x.isdigit()}
+        T = {v: (teamgames(prior_m, v), teamgames(cur_m, v)) for v in ('base', 'gs')}
+        ENG[lg] = {v: LeagueEngine(lg, *T[v], teams=tm) for v in T}
+        ENG[lg].update({v + '_old': LeagueEngine(lg, *T[v], live_promo=False) for v in T})   # μονο για dom_uncomp_pairs (dashboard)
     if not ENG:
         print('καμια λιγκα με πληρη data JSONs — exit 0.')
         return
@@ -389,7 +400,8 @@ def main():
             lam_h = xh_s2 if (swap and side == 1) else xh_b
             lam_a = xa_s2 if (swap and side == -1) else xa_b
             if swap:   # συνθεση γκολ dashboard: λ_fav αποσυμπιεσμενο, ντογκ base, χωρις tilt
-                uncomp_pairs[key] = dict(xh=round(lam_h, 3), xa=round(lam_a, 3))
+                o_b, o_s = ENG[lg]['base_old'].predict(hid, aid), ENG[lg]['gs_old'].predict(hid, aid)   # τιμες ΓΚΟΛ dashboard: οπως πριν
+                uncomp_pairs[key] = dict(xh=round(o_s[0] if side == 1 else o_b[0], 3), xa=round(o_s[1] if side == -1 else o_b[1], 3))
             e_s2, pw, pp, _, _ = price_s2(lam_h, lam_a, side, ud, o)
             e_b, _, _ = price_base(xh_b, xa_b, side, ud, o)
             c = dict(t=ts, key=key, lg=lg, ko=str(v.get('ko')),
@@ -400,7 +412,7 @@ def main():
                      pw_s2=round(pw, 4), pp_s2=round(pp, 4),
                      xh_b=round(xh_b, 3), xa_b=round(xa_b, 3),
                      xh_s2=round(xh_s2, 3), xa_s2=round(xa_s2, 3),
-                     n_h=ENG[lg]['base'].n_of(hid), n_a=ENG[lg]['base'].n_of(aid))
+                     n_h=ENG[lg]['base'].n_of(hid), n_a=ENG[lg]['base'].n_of(aid), promo_prior=PROMO_TAG)
             # πληρης ακριβεια για το παραδειγμα (ΔΕΝ γραφεται στο jsonl)
             c['_lam'] = dict(xh_b=xh_b, xa_b=xa_b, xh_s2=xh_s2, xa_s2=xa_s2)
             if far:
