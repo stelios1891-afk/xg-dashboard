@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T22:21+00:00",
+ "generated": "2026-12-21T22:32+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -28341,12 +28341,12 @@
    "away": "Chicago Bulls",
    "hcode": "MIA",
    "acode": "CHI",
-   "margin": 6.6,
-   "total": 237.0,
+   "margin": 6.87,
+   "total": 236.9,
    "total_src": "μοντελο",
-   "pts_h": 121.8,
-   "pts_a": 115.2,
-   "p_home": 0.688,
+   "pts_h": 121.9,
+   "pts_a": 115.0,
+   "p_home": 0.695,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -28361,18 +28361,10 @@
    "rl_a": "2026-12-19",
    "margin_base": 4.92,
    "total_base": 236.4,
-   "abs_dm": 1.68,
-   "abs_dt": 0.59,
+   "abs_dm": 1.95,
+   "abs_dt": 0.43,
    "abs_shadow": 0.01,
-   "abs_h": [
-    [
-     "Wiggins,Andrew",
-     20.7,
-     0,
-     "Questionable",
-     0.46
-    ]
-   ],
+   "abs_h": [],
    "abs_a": [
     [
      "Claxton,Nic",
@@ -28399,8 +28391,8 @@
    "inj_src": "official",
    "abs_lo": 0.389,
    "abs_ld": 0.609,
-   "abs_lop": 0.396,
-   "abs_ldp": 0.787,
+   "abs_lop": 0.374,
+   "abs_ldp": 0.618,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -28418,12 +28410,12 @@
    "away": "Portland Trail Blazers",
    "hcode": "BRK",
    "acode": "POR",
-   "margin": -11.05,
-   "total": 217.7,
+   "margin": -11.57,
+   "total": 217.6,
    "total_src": "μοντελο",
-   "pts_h": 103.3,
-   "pts_a": 114.4,
-   "p_home": 0.207,
+   "pts_h": 103.0,
+   "pts_a": 114.6,
+   "p_home": 0.196,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -28438,9 +28430,9 @@
    "rl_a": "2026-12-19",
    "margin_base": -7.62,
    "total_base": 218.9,
-   "abs_dm": -2.18,
-   "abs_dt": -1.25,
-   "abs_shadow": 1.32,
+   "abs_dm": -2.7,
+   "abs_dt": -1.29,
+   "abs_shadow": 1.04,
    "abs_h": [
     [
      "BrownJr.,Mikel",
@@ -28480,13 +28472,6 @@
    ],
    "abs_a": [
     [
-     "Holiday,Jrue",
-     31.2,
-     1,
-     "Questionable",
-     0.42
-    ],
-    [
      "Lillard,Damian",
      29.5,
      0,
@@ -28497,8 +28482,8 @@
    "inj_src": "official",
    "abs_lo": 2.825,
    "abs_ld": 0.105,
-   "abs_lop": 3.098,
-   "abs_ldp": 0.299,
+   "abs_lop": 2.822,
+   "abs_ldp": 0.117,
    "trade_dm": -1.25,
    "trades": [
     [
