@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T19:07+00:00",
+ "generated": "2026-12-21T19:19+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -28634,12 +28634,12 @@
    "away": "Memphis Grizzlies",
    "hcode": "NOP",
    "acode": "MEM",
-   "margin": -5.07,
-   "total": 227.0,
+   "margin": -4.86,
+   "total": 227.2,
    "total_src": "μοντελο",
-   "pts_h": 110.9,
+   "pts_h": 111.2,
    "pts_a": 116.0,
-   "p_home": 0.354,
+   "p_home": 0.359,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -28654,9 +28654,9 @@
    "rl_a": "2026-12-20",
    "margin_base": -5.37,
    "total_base": 227.8,
-   "abs_dm": 1.11,
-   "abs_dt": -0.87,
-   "abs_shadow": -0.05,
+   "abs_dm": 1.32,
+   "abs_dt": -0.62,
+   "abs_shadow": 0.14,
    "abs_h": [
     [
      "PorterJr.,Michael",
@@ -28668,25 +28668,32 @@
    ],
    "abs_a": [
     [
-     "Cameron Boozer",
+     "Boozer,Cameron",
      30.6,
      0,
      "Questionable",
      0.42
     ],
     [
-     "Ty Jerome",
+     "Jerome,Ty",
      27.8,
      0,
      "Out",
      1.0
+    ],
+    [
+     "Stewart,Isaiah",
+     20.3,
+     1,
+     "Questionable",
+     0.46
     ]
    ],
    "inj_src": "official",
    "abs_lo": 1.092,
    "abs_ld": 0.115,
-   "abs_lop": 1.717,
-   "abs_ldp": -0.015,
+   "abs_lop": 1.569,
+   "abs_ldp": 0.16,
    "trade_dm": -0.81,
    "trades": [
     [
@@ -28745,12 +28752,12 @@
    "away": "Milwaukee Bucks",
    "hcode": "SAS",
    "acode": "MIL",
-   "margin": 12.77,
-   "total": 222.7,
+   "margin": 14.2,
+   "total": 222.0,
    "total_src": "μοντελο",
-   "pts_h": 117.7,
-   "pts_a": 105.0,
-   "p_home": 0.828,
+   "pts_h": 118.1,
+   "pts_a": 103.9,
+   "p_home": 0.854,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -28765,9 +28772,9 @@
    "rl_a": "2026-12-20",
    "margin_base": 17.86,
    "total_base": 221.9,
-   "abs_dm": -5.09,
-   "abs_dt": 0.86,
-   "abs_shadow": 3.68,
+   "abs_dm": -3.66,
+   "abs_dt": 0.17,
+   "abs_shadow": 3.21,
    "abs_h": [
     [
      "Fox,De'Aaron",
@@ -28800,28 +28807,28 @@
    ],
    "abs_a": [
     [
-     "Tyler Herro",
+     "Herro,Tyler",
      33.1,
      0,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ],
     [
-     "Jaime Jaquez",
+     "JaquezJr.,Jaime",
      27.4,
      0,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ],
     [
-     "Nate Ament",
-     20.1,
-     0,
-     "Questionable",
-     0.46
+     "Kuzma,Kyle",
+     28.4,
+     1,
+     "Out",
+     1.0
     ],
     [
-     "Myles Turner",
+     "Turner,Myles",
      25.0,
      0,
      "Out",
@@ -28829,10 +28836,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 4.72,
-   "abs_ld": 3.568,
-   "abs_lop": 5.183,
-   "abs_ldp": 3.452,
+   "abs_lo": 5.595,
+   "abs_ld": 2.964,
+   "abs_lop": 5.595,
+   "abs_ldp": 2.964,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
