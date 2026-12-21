@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T17:21+00:00",
+ "generated": "2026-12-21T17:40+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -28188,12 +28188,12 @@
    "away": "New York Knicks",
    "hcode": "CLE",
    "acode": "NYK",
-   "margin": -0.55,
-   "total": 218.1,
+   "margin": -0.78,
+   "total": 218.2,
    "total_src": "μοντελο",
-   "pts_h": 108.8,
-   "pts_a": 109.3,
-   "p_home": 0.484,
+   "pts_h": 108.7,
+   "pts_a": 109.5,
+   "p_home": 0.477,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -28208,10 +28208,18 @@
    "rl_a": "2026-12-18",
    "margin_base": -3.44,
    "total_base": 219.8,
-   "abs_dm": 2.89,
-   "abs_dt": -1.71,
-   "abs_shadow": 0.04,
-   "abs_h": [],
+   "abs_dm": 2.65,
+   "abs_dt": -1.62,
+   "abs_shadow": 0.13,
+   "abs_h": [
+    [
+     "Watson,Peyton",
+     26.2,
+     1,
+     "Questionable",
+     0.46
+    ]
+   ],
    "abs_a": [
     [
      "Brunson,Jalen",
@@ -28231,8 +28239,8 @@
    "inj_src": "official",
    "abs_lo": 3.436,
    "abs_ld": 0.008,
-   "abs_lop": 3.436,
-   "abs_ldp": 0.008,
+   "abs_lop": 3.411,
+   "abs_ldp": 0.085,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
