@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T10:36+00:00",
+ "generated": "2026-12-21T10:48+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -28585,6 +28585,379 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+  },
+  {
+   "code": "pin1642228398",
+   "round": 10,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-22T01:10:00Z",
+   "home": "New Orleans Pelicans",
+   "away": "Memphis Grizzlies",
+   "hcode": "NOP",
+   "acode": "MEM",
+   "margin": -3.87,
+   "total": 227.4,
+   "total_src": "μοντελο",
+   "pts_h": 111.8,
+   "pts_a": 115.6,
+   "p_home": 0.387,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 30,
+   "gp_h": 30,
+   "gp_a": 30,
+   "rl_h": "2026-12-20",
+   "rl_a": "2026-12-20",
+   "margin_base": -5.37,
+   "total_base": 227.8,
+   "abs_dm": 2.32,
+   "abs_dt": -0.43,
+   "abs_shadow": 0.0,
+   "abs_h": [],
+   "abs_a": [
+    [
+     "Cameron Boozer",
+     30.6,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Ty Jerome",
+     27.8,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 1.092,
+   "abs_ld": 0.115,
+   "abs_lop": 1.092,
+   "abs_ldp": 0.115,
+   "trade_dm": -0.81,
+   "trades": [
+    [
+     "NOP",
+     "Michael Porter Jr.",
+     1.51
+    ],
+    [
+     "NOP",
+     "Trey Murphy III",
+     -1.18
+    ],
+    [
+     "NOP",
+     "Dejounte Murray",
+     -1.19
+    ],
+    [
+     "NOP",
+     "Jordan Poole",
+     -0.29
+    ],
+    [
+     "NOP",
+     "Jalen Green",
+     0.79
+    ],
+    [
+     "NOP",
+     "Terance Mann",
+     0.04
+    ],
+    [
+     "MEM",
+     "Carson Cooper",
+     -0.23
+    ],
+    [
+     "MEM",
+     "Lawson Lovering",
+     0.71
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+  },
+  {
+   "code": "pin1642231968",
+   "round": 10,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-22T01:10:00Z",
+   "home": "San Antonio Spurs",
+   "away": "Milwaukee Bucks",
+   "hcode": "SAS",
+   "acode": "MIL",
+   "margin": 18.73,
+   "total": 221.4,
+   "total_src": "μοντελο",
+   "pts_h": 120.1,
+   "pts_a": 101.4,
+   "p_home": 0.917,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 31,
+   "gp_h": 31,
+   "gp_a": 30,
+   "rl_h": "2026-12-20",
+   "rl_a": "2026-12-20",
+   "margin_base": 17.86,
+   "total_base": 221.9,
+   "abs_dm": 0.88,
+   "abs_dt": -0.43,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "De'Aaron Fox",
+     30.1,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Keldon Johnson",
+     22.5,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Tyler Herro",
+     33.1,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Jaime Jaquez",
+     27.4,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Nate Ament",
+     20.1,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Myles Turner",
+     25.0,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 2.599,
+   "abs_ld": 0.874,
+   "abs_lop": 2.599,
+   "abs_ldp": 0.874,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+  },
+  {
+   "code": "pin1642220403",
+   "round": 10,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-22T03:10:00Z",
+   "home": "Los Angeles Lakers",
+   "away": "Indiana Pacers",
+   "hcode": "LAL",
+   "acode": "IND",
+   "margin": 9.14,
+   "total": 227.9,
+   "total_src": "μοντελο",
+   "pts_h": 118.5,
+   "pts_a": 109.4,
+   "p_home": 0.751,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 1.0,
+   "tz_a": 0.0,
+   "gno": 28,
+   "gp_h": 28,
+   "gp_a": 28,
+   "rl_h": "2026-12-19",
+   "rl_a": "2026-12-20",
+   "margin_base": 7.59,
+   "total_base": 228.6,
+   "abs_dm": 2.24,
+   "abs_dt": -0.68,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Thybulle,Matisse",
+     21.3,
+     0,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "abs_a": [
+    [
+     "Tyrese Haliburton",
+     26.8,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Quenton Jackson",
+     20.2,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 2.267,
+   "abs_ld": 0.118,
+   "abs_lop": 2.229,
+   "abs_ldp": 0.439,
+   "trade_dm": -0.68,
+   "trades": [
+    [
+     "IND",
+     "Blake Wesley",
+     0.21
+    ],
+    [
+     "LAL",
+     "Carson Cooper",
+     0.23
+    ],
+    [
+     "LAL",
+     "Lawson Lovering",
+     -0.71
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+  },
+  {
+   "code": "pin1642228397",
+   "round": 10,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-22T03:40:00Z",
+   "home": "Los Angeles Clippers",
+   "away": "Denver Nuggets",
+   "hcode": "LAC",
+   "acode": "DEN",
+   "margin": -10.13,
+   "total": 224.2,
+   "total_src": "μοντελο",
+   "pts_h": 107.0,
+   "pts_a": 117.2,
+   "p_home": 0.227,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 27,
+   "gp_h": 27,
+   "gp_a": 26,
+   "rl_h": "2026-12-20",
+   "rl_a": "2026-12-19",
+   "margin_base": -6.97,
+   "total_base": 224.2,
+   "abs_dm": 0.0,
+   "abs_dt": 0.0,
+   "abs_shadow": 0.0,
+   "abs_h": [],
+   "abs_a": [],
+   "inj_src": "official",
+   "abs_lo": 0,
+   "abs_ld": 0,
+   "abs_lop": 0,
+   "abs_ldp": 0,
+   "trade_dm": -3.16,
+   "trades": [
+    [
+     "LAC",
+     "Derrick Jones Jr.",
+     -1.04
+    ],
+    [
+     "DEN",
+     "Derrick Jones Jr.",
+     1.04
+    ],
+    [
+     "LAC",
+     "Rui Hachimura",
+     -0.32
+    ],
+    [
+     "DEN",
+     "Rui Hachimura",
+     0.32
+    ],
+    [
+     "LAC",
+     "Kris Dunn",
+     -0.74
+    ],
+    [
+     "DEN",
+     "Kris Dunn",
+     0.74
+    ],
+    [
+     "DEN",
+     "Aaron Gordon",
+     -1.23
+    ],
+    [
+     "DEN",
+     "Zeke Nnaji",
+     -0.03
+    ],
+    [
+     "LAC",
+     "Blake Wesley",
+     -0.21
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
   }
  ],
  "ratings": [
