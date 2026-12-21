@@ -1510,3 +1510,60 @@ def test_e_fresh_guard_string_team_ids(monkeypatch, tmp_path):
     rows, age = G.fixtures('EPL', now, ids=({'EPL': 47}, set(), ('2627', '2026')), cache={}, fetch=lambda u: json.dumps(raw))
     assert age == 0.0 and rows[0][2] == 1 and rows[0][3] == 7 and rows[0][6] is True and rows[0][7] is True
 
+
+def test_core7_totals_live_rule(tmp_path, monkeypatch):
+    """14/12/2026 LIVE συνολα 5 ημερων (παραλλαγη 80/20): pick ΜΟΝΟ αν αγωνιστικη ≥15, οριο Pinnacle ≥ κατωφλι λιγκας, τρεχουσα τιμη
+    (dom_odds_latest προσφατο & ιδιο), προβλεψη που περιεχει το προηγουμενο ματς (warm_cur)· η καταγραφη στα χαρτια δεν αλλαζει."""
+    import core7_totals_shadow as C
+    assert C.LIVE_MIN_GW == 15 and C.LIVE_ARCH == 'match_projections_archive_b80.json' and C.MIN_H == 120 and C.EDGE == 0.10
+    assert C.LIVE_LIM == {'EPL': 2000, 'LaLiga': 2000, 'SerieA': 2000, 'Bundesliga': 1000, 'Ligue1': 1000, 'Eredivisie': 450, 'PrimeiraLiga': 450}
+    monkeypatch.setattr(C, 'ROOT', str(tmp_path))
+    U = datetime.timezone.utc; now = datetime.datetime(2026, 12, 14, 9, 0, tzinfo=U); ko = now + datetime.timedelta(days=6)
+    iso = lambda d: d.strftime('%Y-%m-%dT%H:%M')
+
+    def case(gw=16, lim=2000, warm=0.0, dom_age=10, dom_to=2.00, prev=None, lg='EPL'):
+        A = {'1': dict(league=lg, gw=gw, home='H', away='A', home_id=1, away_id=2, utc=iso(ko) + ':00Z', home_adj_xg=2.2, away_adj_xg=1.5,
+                       score=None, warm_cur=warm)}
+        if prev:                                             # προηγουμενο ματς του γηπεδουχου (χωρις τιμες → δεν μαθαινει η αγκυρα)
+            A['0'] = dict(league=lg, gw=gw - 1, home='H', away='B', home_id=1, away_id=3, utc=iso(now - datetime.timedelta(hours=prev)) + ':00Z',
+                          home_adj_xg=1.5, away_adj_xg=1.2, score=None, warm_cur=0.0)
+        json.dump(A, open(tmp_path / C.LIVE_ARCH, 'w', encoding='utf-8'))
+        row = dict(t=iso(now - datetime.timedelta(hours=3)) + '+00:00', lg=lg, hid=1, aid=2, ko=iso(ko), inplay=False,
+                   ou=[2.5, 2.00, 1.85], lim=dict(totals=lim))
+        open(tmp_path / 'odds_history.jsonl', 'w', encoding='utf-8').write(json.dumps(row) + chr(10))
+        dom = dict(odds={'1_2': dict(ko=iso(ko) + ':00+00:00', when=iso(now - datetime.timedelta(minutes=dom_age)), tl=2.5, to=dom_to, tu=1.85)})
+        json.dump(dom, open(tmp_path / 'dom_odds_latest.json', 'w', encoding='utf-8'))
+        f = tmp_path / 'live.json'
+        if f.exists():
+            f.unlink()
+        log, todo = C.live_run(now=now, log_f=str(f), send=False)
+        return log, todo
+
+    log, todo = case()                                       # μοντελο 3.7 γκολ vs over 2.5 @2.00, οριο 2000 → pick
+    assert len(todo) == 1 and todo[0]['side'] == 'over' and todo[0]['line'] == 2.5 and todo[0]['paper'] is False and todo[0]['tg_sent'] is False
+    assert todo[0]['edge'] >= C.EDGE and C.OMIN <= C.min_odds(todo[0]) <= todo[0]['odds'] and 'OVER 2.5 @2.00' in C.live_msg(todo[0])
+    assert case(gw=14)[1] == []                              # πριν τη 15η → μονο χαρτια
+    assert case(lim=1000)[1] == [] and len(case(lim=1000, lg='Bundesliga')[1]) == 1 and case(lim=225, lg='Eredivisie')[1] == []
+    assert case(dom_age=C.LIVE_MAX_AGE_MIN + 5)[1] == [] and case(dom_to=1.90)[1] == []      # παλια / διαφορετικη τρεχουσα τιμη
+    assert case(prev=20)[1] == []                            # ο γηπεδουχος επαιξε πριν 20ω, η προβλεψη (warm 0) δεν το εχει → περιμενει
+    assert len(case(prev=20, warm=round((1 / 9) / 2, 3))[1]) == 1                            # … μολις η μηχανη το περασει → pick
+    assert case(prev=3)[1] == []                             # προηγουμενο ματς πριν 3ω, η προβλεψη δεν το εχει → οχι ακομα
+    # η καταγραφη στα χαρτια (live=None) γραφει οπως παντα, απο την 8η, χωρις ελεγχο οριου
+    case(gw=9, lim=225)
+    P = C.run(now=now, arch=C.LIVE_ARCH, log_f=str(tmp_path / 'paper.json'))
+    assert len(P) == 1 and P['1']['paper'] is True and 'tg_sent' not in P['1']
+    # 14/12: αρχειο μηχανης συνολων για το dashboard (συνολο 80/20 + διορθωσεις αγκυρας) και ο πινακας ΓΚΟΛ των projections που το διαβαζει
+    C.run(now=now, arch=C.LIVE_ARCH, log_f=str(tmp_path / 'paper.json'), eng_f=str(tmp_path / 'eng.json'))
+    E = json.load(open(tmp_path / 'eng.json', encoding='utf-8'))
+    assert E == {'1_2': dict(lg='EPL', gw=9, ko=iso(ko), T=3.7, s=0.7, oh=0.0, oa=0.0)}
+    E['1_2'].update(oh=0.3, oa=0.2); json.dump(E, open(tmp_path / 'eng.json', 'w', encoding='utf-8'))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dashboard'))
+    import lines_common as LC
+    monkeypatch.setattr(C, 'ENG_F', str(tmp_path / 'eng.json')); LC._TOT.update(mt=None, d={})
+    tot, mark = LC.totals_engine(dict(lg='EPL', hid=1, aid=2, md=9))
+    d = C.tdist((4.2 + 0.7) / 2, (4.2 - 0.7) / 2)
+    assert mark is True and max(abs(tot.get(k, 0.0) - d[k]) for k in range(25)) < 1e-9
+    e = LC.side_edges(LC.ou_probs(tot, 3.25), (1.95, 1.90))
+    assert abs(e[0] - C.edge(d, 3.25, True, 1.95)) < 1e-9 and abs(e[1] - C.edge(d, 3.25, False, 1.90)) < 1e-9      # ιδιο edge με τη μηχανη (τεταρτα)
+    assert LC.totals_engine(dict(lg='EPL', hid=9, aid=8, md=9)) is None and LC.totals_engine(None) is None            # χωρις εγγραφη → οπως πριν
+    LC._TOT.update(mt=None, d={})

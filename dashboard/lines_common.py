@@ -240,6 +240,39 @@ def engine_edges(eng, xgh, xga, ln, mo):
         return None
 
 
+_TOT = {'mt': None, 'd': {}}
+
+
+def totals_engine(eng):
+    """14/12/2026 (Στελιος: «να περασουμε και στα projections τις τιμες των συνολων με την αγκυρα»): κατανομη συνολου γκολ ΟΠΩΣ Η ΜΗΧΑΝΗ ΤΩΝ
+    ΠΡΩΙΜΩΝ ΣΥΝΟΛΩΝ (core7_totals_shadow: μειγμα xG/γκολ 80/20 + αγκυρα αγορας ανα ομαδα, απο την 8η αγωνιστικη) για επερχομενο εγχωριο ματς.
+    eng = dict(lg, hid, aid, md) → (κατανομη, εχει_αγκυρα) ή None (πριν την 8η / χωρις εγγραφη → μενει το ζευγος του dashboard οπως πριν).
+    Τεστ 14/12 (15η+, 2223-2526, 5+ μερες): ΧΩΡΙΣ αγκυρα −4.7% (201 επιλογες/σεζον, 0/4 σε ακριβεια) · ΜΕ αγκυρα +16.1% (42/σεζον, 4/4)."""
+    if not eng:
+        return None
+    try:
+        import os, json
+        import core7_totals_shadow as cts
+        try:
+            mt = os.path.getmtime(cts.ENG_F)
+        except OSError:
+            mt = None
+        if mt != _TOT['mt']:
+            _TOT['mt'] = mt
+            try:
+                with open(cts.ENG_F, encoding='utf-8') as fh:
+                    _TOT['d'] = json.load(fh)
+            except Exception:
+                _TOT['d'] = {}
+        r = _TOT['d'].get(f"{eng['hid']}_{eng['aid']}")
+        if not r:
+            return None
+        T = r['T'] + r['oh'] + r['oa']
+        return tot_dist(max((T + r['s']) / 2, 0.05), max((T - r['s']) / 2, 0.05)), abs(r['oh'] + r['oa']) >= 0.005
+    except Exception:
+        return None
+
+
 def side_edges(probs, mo):
     """probs = ((pw, pp) πλευρα 1, (pw, pp) πλευρα 2) · mo = τιμες αγορας → (edge1, edge2), ιδιος τυπος με τον scanner."""
     if not probs or not mo:
@@ -293,6 +326,9 @@ def odds_pane(xgh, xga, mk, draw_scale=1.0, ou_pair=None, eng=None):
     mk = mk or {}
     dist = match_dist(xgh, xga, draw_scale)
     tot = tot_dist(*ou_pair) if ou_pair else tot_dist(xgh, xga)
+    te = totals_engine(eng) if draw_scale == 1.0 else None       # 14/12: εγχωρια επερχομενα απο την 8η → πινακας ΓΚΟΛ = μηχανη συνολων (80/20 + αγκυρα)
+    if te:
+        tot = te[0]
     ml_ah = model_ah_line(dist)
     ml_ou = model_ou_line(tot)
     ah_lad = mk.get('ah') or ([[mk['line'], mk['oh'], mk['oa']]] if mk.get('line') is not None else [])
@@ -307,10 +343,11 @@ def odds_pane(xgh, xga, mk, draw_scale=1.0, ou_pair=None, eng=None):
                      main_ah, ml_ah, True, s_ah, probs_fn=lambda ln: ah_probs(dist, ln),
                      edge_fn=(lambda ln, mo: engine_edges(eng, xgh, xga, ln, mo)) if use_eng else None)
     t2 = ladder_html('ΓΚΟΛ (over/under)', rows_ou, lambda ln: fair_ou(tot, ln),
-                     main_ou, ml_ou, False, s_ou, probs_fn=lambda ln: ou_probs(tot, ln))
+                     main_ou, ml_ou, False, s_ou, probs_fn=lambda ln: ou_probs(tot, ln),
+                     edge_fn=(lambda ln, mo: side_edges(ou_probs(tot, ln), mo) + (te[1], te[1])) if te else None)
     # BTTS (17/9): ιδιο ζευγος xg με τα γκολ (αποσυμπιεση οπου ισχυει), αγορα by/bn
     t3 = btts_html(*(ou_pair or (xgh, xga)), mk)
-    ou_note = ' &nbsp;·&nbsp; γκολ: συνθεση αποσυμπιεσης (φαβορι)' if ou_pair else ''
+    ou_note = '' if te else (' &nbsp;·&nbsp; γκολ: συνθεση αποσυμπιεσης (φαβορι)' if ou_pair else '')
     leg = ('<div style="font-size:8px;color:#5a6b8c;text-align:center;padding-top:5px">'
            '<span style="color:#f5b731">●</span> κυρια γραμμη αγορας &nbsp; '
            '<span style="color:#7ea2ff">◆</span> γραμμη μοντελου (ισορροπια) &nbsp;·&nbsp; '
@@ -319,6 +356,11 @@ def odds_pane(xgh, xga, mk, draw_scale=1.0, ou_pair=None, eng=None):
         leg += ('<div style="font-size:8px;color:#5a6b8c;text-align:center;padding-top:3px">'
                 'edge ασιατικου = οπως το μετρα η μηχανη των picks (pick: edge απο +10% ΚΑΙ τιμη 1.70–2.10, γραμμη απο ±0.5) — μπορει να διαφερει απο τη στηλη ΜΟΝΤ, που ειναι το σκετο μοντελο &nbsp;·&nbsp; '
                 '<span style="color:#f5b731;font-weight:700">α</span> = με αγκυρα αγορας (απο τη 15η αγωνιστικη: αουτσαιντερ +0.5/+0.75, φαβορι ολες οι γραμμες)</div>')
+    if te:
+        leg += ('<div style="font-size:8px;color:#5a6b8c;text-align:center;padding-top:3px">'
+                'γκολ = μηχανη πρωιμων συνολων: μειγμα xG/γκολ 80/20 + αγκυρα αγορας ανα ομαδα (απο την 8η αγωνιστικη) · '
+                'pick μονο απο τη 15η, 5+ μερες πριν, με ανεβασμενο οριο Pinnacle, edge απο +10% στην κυρια γραμμη · '
+                '<span style="color:#f5b731;font-weight:700">α</span> = με αγκυρα · BTTS: οπως πριν</div>')
     return (f'<div style="display:flex;gap:34px;justify-content:center;flex-wrap:wrap;'
             f'padding:9px 0 4px">{t1}{t2}{t3}</div>{leg}')
 
