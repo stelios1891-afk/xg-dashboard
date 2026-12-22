@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T06:28+00:00",
+ "generated": "2026-12-22T06:37+00:00",
  "season": "E2026",
  "model": "v4: χαντικαπ/1-2 = Β1 (0.5 ομαδα + 0.42 BasketNews · K12 · HL60 · εδρα 5/100 · ανοιγμα ×1.1 απο 7ο αγωνα · τυχη 3P/FT 50%) + προετοιμασια (φιλικα/Super Cups, κ 0.5) + φετινα εγχωρια απο τον 11ο αγωνα (κ 0.5, ταβανι 20) · συνολο = v2 (τυχη 25%, χωρις φθορα, επιπεδο λιγκας σταθερο) + καμπυλη σεζον 0.34+0.098×αγων (με παρατασεις) + ταση ποντων προετοιμασιας (κ 0.25, αγων 1-10) · ταξιδι 2ου ματς διαβολοβδομαδας (φιλοξ. ≥1000 χλμ, γηπ. σπιτι: +4.5/+6.6, μονο χαντικαπ) · νεες ομαδες κατω απο μεση · ουδετερο εκτος πολης",
  "sigma_margin": 11.5,
@@ -8063,7 +8063,9 @@
    "acrest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
    "total_base": 169.7,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 1ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
      "pts_h": 85.0,
@@ -8220,11 +8222,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 87.0,
-   "pts_a": 85.3,
-   "margin": 1.7,
+   "pts_a": 85.4,
+   "margin": 1.67,
    "total": 172.4,
    "poss": 73.7,
-   "p_home": 0.559,
+   "p_home": 0.558,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
@@ -8234,7 +8236,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 86.6,
+     "pts_h": 86.7,
      "pts_a": 82.9,
      "margin": 3.72,
      "total": 169.6,
@@ -8243,9 +8245,9 @@
     "fantasy (σκια)": {
      "pts_h": 87.2,
      "pts_a": 85.2,
-     "margin": 2.0,
+     "margin": 1.98,
      "total": 172.4,
-     "p_home": 0.569
+     "p_home": 0.568
     }
    }
   },
@@ -8263,10 +8265,10 @@
    "home_frac": 1.0,
    "pts_h": 93.1,
    "pts_a": 90.6,
-   "margin": 2.47,
+   "margin": 2.5,
    "total": 183.7,
    "poss": 76.3,
-   "p_home": 0.585,
+   "p_home": 0.586,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -8280,14 +8282,14 @@
     "v1": {
      "pts_h": 91.1,
      "pts_a": 90.5,
-     "margin": 0.58,
+     "margin": 0.59,
      "total": 181.6,
      "p_home": 0.52
     },
     "fantasy (σκια)": {
      "pts_h": 92.9,
      "pts_a": 90.8,
-     "margin": 2.14,
+     "margin": 2.16,
      "total": 183.7,
      "p_home": 0.574
     }
@@ -8329,7 +8331,7 @@
     "fantasy (σκια)": {
      "pts_h": 93.8,
      "pts_a": 82.9,
-     "margin": 10.87,
+     "margin": 10.88,
      "total": 176.7,
      "p_home": 0.828
     }
@@ -8389,9 +8391,9 @@
    "venue": "UNIPOL FORUM",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 91.1,
+   "pts_h": 91.0,
    "pts_a": 85.8,
-   "margin": 5.21,
+   "margin": 5.2,
    "total": 176.9,
    "poss": 76.6,
    "p_home": 0.675,
@@ -8407,15 +8409,15 @@
    "versions": {
     "v1": {
      "pts_h": 89.1,
-     "pts_a": 84.3,
+     "pts_a": 84.4,
      "margin": 4.79,
      "total": 173.5,
      "p_home": 0.662
     },
     "fantasy (σκια)": {
      "pts_h": 90.4,
-     "pts_a": 86.4,
-     "margin": 4.0,
+     "pts_a": 86.5,
+     "margin": 3.99,
      "total": 176.9,
      "p_home": 0.636
     }
@@ -8434,11 +8436,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 84.2,
-   "pts_a": 81.1,
-   "margin": 3.06,
+   "pts_a": 81.2,
+   "margin": 3.04,
    "total": 165.4,
    "poss": 73.4,
-   "p_home": 0.605,
+   "p_home": 0.604,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png",
@@ -8450,14 +8452,14 @@
     "v1": {
      "pts_h": 83.5,
      "pts_a": 78.5,
-     "margin": 4.99,
-     "total": 161.9,
+     "margin": 4.98,
+     "total": 162.0,
      "p_home": 0.668
     },
     "fantasy (σκια)": {
      "pts_h": 83.9,
      "pts_a": 81.4,
-     "margin": 2.51,
+     "margin": 2.49,
      "total": 165.4,
      "p_home": 0.586
     }
@@ -8477,7 +8479,7 @@
    "home_frac": 0.667,
    "pts_h": 92.3,
    "pts_a": 87.1,
-   "margin": 5.21,
+   "margin": 5.23,
    "total": 179.5,
    "poss": 75.6,
    "p_home": 0.675,
@@ -8487,7 +8489,9 @@
    "acrest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
    "total_base": 179.5,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 2ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
      "pts_h": 92.0,
@@ -8499,9 +8503,9 @@
     "fantasy (σκια)": {
      "pts_h": 92.2,
      "pts_a": 87.3,
-     "margin": 4.88,
+     "margin": 4.9,
      "total": 179.5,
-     "p_home": 0.664
+     "p_home": 0.665
     }
    }
   },
@@ -8519,7 +8523,7 @@
    "home_frac": 1.0,
    "pts_h": 91.0,
    "pts_a": 93.6,
-   "margin": -2.57,
+   "margin": -2.58,
    "total": 184.6,
    "poss": 77.0,
    "p_home": 0.411,
@@ -8541,7 +8545,7 @@
     "fantasy (σκια)": {
      "pts_h": 90.7,
      "pts_a": 93.9,
-     "margin": -3.26,
+     "margin": -3.27,
      "total": 184.6,
      "p_home": 0.388
     }
@@ -8561,10 +8565,10 @@
    "home_frac": 1.0,
    "pts_h": 86.1,
    "pts_a": 81.8,
-   "margin": 4.33,
+   "margin": 4.31,
    "total": 167.9,
    "poss": 73.2,
-   "p_home": 0.647,
+   "p_home": 0.646,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
@@ -8578,16 +8582,16 @@
     "v1": {
      "pts_h": 85.6,
      "pts_a": 80.0,
-     "margin": 5.6,
+     "margin": 5.59,
      "total": 165.6,
      "p_home": 0.687
     },
     "fantasy (σκια)": {
-     "pts_h": 85.8,
+     "pts_h": 85.7,
      "pts_a": 82.1,
-     "margin": 3.66,
+     "margin": 3.64,
      "total": 167.9,
-     "p_home": 0.625
+     "p_home": 0.624
     }
    }
   },
@@ -8605,7 +8609,7 @@
    "home_frac": 1.0,
    "pts_h": 94.5,
    "pts_a": 86.2,
-   "margin": 8.33,
+   "margin": 8.36,
    "total": 180.7,
    "poss": 76.2,
    "p_home": 0.766,
@@ -8627,7 +8631,7 @@
     "fantasy (σκια)": {
      "pts_h": 93.8,
      "pts_a": 86.9,
-     "margin": 6.93,
+     "margin": 6.95,
      "total": 180.7,
      "p_home": 0.727
     }
@@ -8647,7 +8651,7 @@
    "home_frac": 1.0,
    "pts_h": 87.5,
    "pts_a": 82.0,
-   "margin": 5.47,
+   "margin": 5.48,
    "total": 169.6,
    "poss": 74.6,
    "p_home": 0.683,
@@ -8689,7 +8693,7 @@
    "home_frac": 1.0,
    "pts_h": 93.2,
    "pts_a": 84.0,
-   "margin": 9.19,
+   "margin": 9.21,
    "total": 177.2,
    "poss": 75.4,
    "p_home": 0.788,
@@ -8705,13 +8709,13 @@
      "pts_h": 89.8,
      "pts_a": 84.7,
      "margin": 5.1,
-     "total": 174.6,
+     "total": 174.5,
      "p_home": 0.671
     },
     "fantasy (σκια)": {
      "pts_h": 93.2,
      "pts_a": 84.0,
-     "margin": 9.15,
+     "margin": 9.17,
      "total": 177.2,
      "p_home": 0.787
     }
@@ -8731,7 +8735,7 @@
    "home_frac": 1.0,
    "pts_h": 81.6,
    "pts_a": 94.1,
-   "margin": -12.49,
+   "margin": -12.48,
    "total": 175.8,
    "poss": 75.0,
    "p_home": 0.139,
@@ -8746,14 +8750,14 @@
     "v1": {
      "pts_h": 81.7,
      "pts_a": 91.2,
-     "margin": -9.45,
+     "margin": -9.44,
      "total": 172.9,
      "p_home": 0.206
     },
     "fantasy (σκια)": {
      "pts_h": 82.4,
-     "pts_a": 93.4,
-     "margin": -10.94,
+     "pts_a": 93.3,
+     "margin": -10.91,
      "total": 175.8,
      "p_home": 0.171
     }
@@ -8773,7 +8777,7 @@
    "home_frac": 1.0,
    "pts_h": 88.5,
    "pts_a": 86.1,
-   "margin": 2.45,
+   "margin": 2.44,
    "total": 174.6,
    "poss": 75.3,
    "p_home": 0.584,
@@ -8817,7 +8821,7 @@
    "home_frac": 1.0,
    "pts_h": 91.8,
    "pts_a": 89.6,
-   "margin": 2.22,
+   "margin": 2.23,
    "total": 181.4,
    "poss": 77.7,
    "p_home": 0.577,
@@ -8832,14 +8836,14 @@
     "v1": {
      "pts_h": 90.2,
      "pts_a": 88.3,
-     "margin": 1.97,
+     "margin": 1.98,
      "total": 178.5,
      "p_home": 0.568
     },
     "fantasy (σκια)": {
      "pts_h": 92.0,
      "pts_a": 89.4,
-     "margin": 2.58,
+     "margin": 2.59,
      "total": 181.4,
      "p_home": 0.589
     }
@@ -8859,7 +8863,7 @@
    "home_frac": 1.0,
    "pts_h": 92.6,
    "pts_a": 81.6,
-   "margin": 11.02,
+   "margin": 11.01,
    "total": 174.2,
    "poss": 75.2,
    "p_home": 0.831,
@@ -8874,14 +8878,14 @@
     "v1": {
      "pts_h": 90.8,
      "pts_a": 80.8,
-     "margin": 9.95,
+     "margin": 9.94,
      "total": 171.6,
      "p_home": 0.806
     },
     "fantasy (σκια)": {
      "pts_h": 92.6,
      "pts_a": 81.6,
-     "margin": 10.99,
+     "margin": 10.98,
      "total": 174.2,
      "p_home": 0.83
     }
@@ -8914,9 +8918,9 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 84.1,
+     "pts_h": 84.2,
      "pts_a": 86.0,
-     "margin": -1.84,
+     "margin": -1.83,
      "total": 170.1,
      "p_home": 0.437
     },
@@ -8943,10 +8947,10 @@
    "home_frac": 1.0,
    "pts_h": 82.5,
    "pts_a": 81.9,
-   "margin": 0.59,
+   "margin": 0.6,
    "total": 164.4,
    "poss": 73.7,
-   "p_home": 0.52,
+   "p_home": 0.521,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
@@ -8965,7 +8969,7 @@
     "fantasy (σκια)": {
      "pts_h": 82.8,
      "pts_a": 81.6,
-     "margin": 1.15,
+     "margin": 1.17,
      "total": 164.4,
      "p_home": 0.54
     }
@@ -8985,10 +8989,10 @@
    "home_frac": 1.0,
    "pts_h": 94.7,
    "pts_a": 89.1,
-   "margin": 5.61,
+   "margin": 5.63,
    "total": 183.8,
    "poss": 77.4,
-   "p_home": 0.687,
+   "p_home": 0.688,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -9002,14 +9006,14 @@
     "v1": {
      "pts_h": 92.4,
      "pts_a": 88.2,
-     "margin": 4.25,
+     "margin": 4.26,
      "total": 180.6,
      "p_home": 0.644
     },
     "fantasy (σκια)": {
      "pts_h": 94.2,
      "pts_a": 89.6,
-     "margin": 4.58,
+     "margin": 4.59,
      "total": 183.8,
      "p_home": 0.655
     }
@@ -9029,10 +9033,10 @@
    "home_frac": 1.0,
    "pts_h": 89.4,
    "pts_a": 83.9,
-   "margin": 5.47,
+   "margin": 5.46,
    "total": 173.3,
    "poss": 74.4,
-   "p_home": 0.683,
+   "p_home": 0.682,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -9044,7 +9048,7 @@
     "v1": {
      "pts_h": 88.3,
      "pts_a": 81.2,
-     "margin": 7.1,
+     "margin": 7.11,
      "total": 169.5,
      "p_home": 0.732
     },
@@ -9071,31 +9075,33 @@
    "home_frac": 1.0,
    "pts_h": 89.1,
    "pts_a": 84.7,
-   "margin": 4.4,
+   "margin": 4.37,
    "total": 173.7,
    "poss": 74.7,
-   "p_home": 0.649,
+   "p_home": 0.648,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
    "acrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
    "total_base": 173.7,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 3ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
      "pts_h": 87.6,
      "pts_a": 84.0,
      "margin": 3.53,
      "total": 171.6,
-     "p_home": 0.621
+     "p_home": 0.62
     },
     "fantasy (σκια)": {
      "pts_h": 88.5,
      "pts_a": 85.2,
-     "margin": 3.33,
+     "margin": 3.3,
      "total": 173.7,
-     "p_home": 0.614
+     "p_home": 0.613
     }
    }
   },
@@ -9113,7 +9119,7 @@
    "home_frac": 1.0,
    "pts_h": 90.2,
    "pts_a": 86.2,
-   "margin": 4.02,
+   "margin": 4.04,
    "total": 176.4,
    "poss": 75.7,
    "p_home": 0.637,
@@ -9135,9 +9141,9 @@
     "fantasy (σκια)": {
      "pts_h": 90.0,
      "pts_a": 86.4,
-     "margin": 3.65,
+     "margin": 3.66,
      "total": 176.4,
-     "p_home": 0.624
+     "p_home": 0.625
     }
    }
   },
@@ -9155,10 +9161,10 @@
    "home_frac": 1.0,
    "pts_h": 93.7,
    "pts_a": 84.3,
-   "margin": 9.44,
+   "margin": 9.39,
    "total": 177.9,
    "poss": 74.7,
-   "p_home": 0.794,
+   "p_home": 0.793,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
@@ -9170,16 +9176,16 @@
     "v1": {
      "pts_h": 93.5,
      "pts_a": 82.0,
-     "margin": 11.47,
+     "margin": 11.46,
      "total": 175.5,
-     "p_home": 0.841
+     "p_home": 0.84
     },
     "fantasy (σκια)": {
-     "pts_h": 93.9,
+     "pts_h": 93.8,
      "pts_a": 84.1,
-     "margin": 9.78,
+     "margin": 9.74,
      "total": 177.9,
-     "p_home": 0.803
+     "p_home": 0.801
     }
    }
   },
@@ -9197,7 +9203,7 @@
    "home_frac": 1.0,
    "pts_h": 97.3,
    "pts_a": 81.5,
-   "margin": 15.8,
+   "margin": 15.78,
    "total": 178.8,
    "poss": 76.4,
    "p_home": 0.915,
@@ -9212,16 +9218,16 @@
     "v1": {
      "pts_h": 96.3,
      "pts_a": 81.7,
-     "margin": 14.66,
+     "margin": 14.65,
      "total": 178.0,
      "p_home": 0.899
     },
     "fantasy (σκια)": {
      "pts_h": 96.8,
      "pts_a": 82.0,
-     "margin": 14.84,
+     "margin": 14.82,
      "total": 178.8,
-     "p_home": 0.902
+     "p_home": 0.901
     }
    }
   },
@@ -9254,9 +9260,9 @@
     "v1": {
      "pts_h": 90.9,
      "pts_a": 87.9,
-     "margin": 2.98,
-     "total": 178.9,
-     "p_home": 0.602
+     "margin": 2.99,
+     "total": 178.8,
+     "p_home": 0.603
     },
     "fantasy (σκια)": {
      "pts_h": 91.1,
@@ -9281,7 +9287,7 @@
    "home_frac": 1.0,
    "pts_h": 86.2,
    "pts_a": 83.5,
-   "margin": 2.67,
+   "margin": 2.66,
    "total": 169.7,
    "poss": 73.5,
    "p_home": 0.592,
@@ -9296,14 +9302,14 @@
     "v1": {
      "pts_h": 85.1,
      "pts_a": 82.0,
-     "margin": 3.1,
-     "total": 167.0,
+     "margin": 3.11,
+     "total": 167.1,
      "p_home": 0.606
     },
     "fantasy (σκια)": {
      "pts_h": 86.6,
      "pts_a": 83.1,
-     "margin": 3.53,
+     "margin": 3.52,
      "total": 169.7,
      "p_home": 0.62
     }
@@ -9323,7 +9329,7 @@
    "home_frac": 0.667,
    "pts_h": 94.8,
    "pts_a": 91.2,
-   "margin": 3.56,
+   "margin": 3.59,
    "total": 186.0,
    "poss": 77.8,
    "p_home": 0.622,
@@ -9333,21 +9339,23 @@
    "acrest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
    "total_base": 186.0,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 4ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
      "pts_h": 93.1,
-     "pts_a": 88.8,
+     "pts_a": 88.7,
      "margin": 4.31,
      "total": 181.8,
      "p_home": 0.646
     },
     "fantasy (σκια)": {
      "pts_h": 94.7,
-     "pts_a": 91.3,
-     "margin": 3.45,
+     "pts_a": 91.2,
+     "margin": 3.47,
      "total": 186.0,
-     "p_home": 0.618
+     "p_home": 0.619
     }
    }
   },
@@ -9365,7 +9373,7 @@
    "home_frac": 1.0,
    "pts_h": 87.2,
    "pts_a": 93.9,
-   "margin": -6.7,
+   "margin": -6.71,
    "total": 181.1,
    "poss": 76.1,
    "p_home": 0.28,
@@ -9382,8 +9390,8 @@
     "v1": {
      "pts_h": 88.8,
      "pts_a": 91.2,
-     "margin": -2.39,
-     "total": 180.1,
+     "margin": -2.38,
+     "total": 180.0,
      "p_home": 0.418
     },
     "fantasy (σκια)": {
@@ -9409,10 +9417,10 @@
    "home_frac": 1.0,
    "pts_h": 89.2,
    "pts_a": 90.2,
-   "margin": -0.98,
+   "margin": -1.0,
    "total": 179.3,
-   "poss": 77.1,
-   "p_home": 0.466,
+   "poss": 77.0,
+   "p_home": 0.465,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
@@ -9431,7 +9439,7 @@
     "fantasy (σκια)": {
      "pts_h": 89.7,
      "pts_a": 89.7,
-     "margin": 0.03,
+     "margin": 0.02,
      "total": 179.3,
      "p_home": 0.501
     }
@@ -9451,10 +9459,10 @@
    "home_frac": 1.0,
    "pts_h": 92.7,
    "pts_a": 86.2,
-   "margin": 6.55,
+   "margin": 6.56,
    "total": 178.9,
    "poss": 75.5,
-   "p_home": 0.715,
+   "p_home": 0.716,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
@@ -9473,9 +9481,9 @@
     "fantasy (σκια)": {
      "pts_h": 92.9,
      "pts_a": 86.0,
-     "margin": 6.95,
+     "margin": 6.97,
      "total": 178.9,
-     "p_home": 0.727
+     "p_home": 0.728
     }
    }
   },
@@ -9493,7 +9501,7 @@
    "home_frac": 0.667,
    "pts_h": 90.7,
    "pts_a": 87.3,
-   "margin": 3.41,
+   "margin": 3.38,
    "total": 178.0,
    "poss": 75.3,
    "p_home": 0.616,
@@ -9508,16 +9516,16 @@
     "v1": {
      "pts_h": 91.0,
      "pts_a": 85.1,
-     "margin": 5.9,
+     "margin": 5.89,
      "total": 176.0,
      "p_home": 0.696
     },
     "fantasy (σκια)": {
      "pts_h": 91.0,
      "pts_a": 87.1,
-     "margin": 3.91,
+     "margin": 3.89,
      "total": 178.0,
-     "p_home": 0.633
+     "p_home": 0.632
     }
    }
   },
@@ -9535,10 +9543,10 @@
    "home_frac": 1.0,
    "pts_h": 89.0,
    "pts_a": 86.4,
-   "margin": 2.59,
+   "margin": 2.57,
    "total": 175.4,
    "poss": 75.6,
-   "p_home": 0.589,
+   "p_home": 0.588,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
@@ -9550,14 +9558,14 @@
     "v1": {
      "pts_h": 88.7,
      "pts_a": 84.0,
-     "margin": 4.69,
+     "margin": 4.68,
      "total": 172.7,
      "p_home": 0.658
     },
     "fantasy (σκια)": {
      "pts_h": 89.0,
      "pts_a": 86.4,
-     "margin": 2.65,
+     "margin": 2.63,
      "total": 175.4,
      "p_home": 0.591
     }
@@ -9580,7 +9588,7 @@
    "margin": 2.6,
    "total": 169.2,
    "poss": 74.2,
-   "p_home": 0.589,
+   "p_home": 0.59,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png",
@@ -9594,14 +9602,14 @@
      "pts_a": 81.3,
      "margin": 4.29,
      "total": 166.9,
-     "p_home": 0.645
+     "p_home": 0.646
     },
     "fantasy (σκια)": {
      "pts_h": 86.4,
      "pts_a": 82.9,
-     "margin": 3.5,
+     "margin": 3.51,
      "total": 169.2,
-     "p_home": 0.619
+     "p_home": 0.62
     }
    }
   },
@@ -9619,7 +9627,7 @@
    "home_frac": 1.0,
    "pts_h": 80.9,
    "pts_a": 85.7,
-   "margin": -4.78,
+   "margin": -4.77,
    "total": 166.6,
    "poss": 73.3,
    "p_home": 0.339,
@@ -9632,18 +9640,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 80.8,
+     "pts_h": 80.9,
      "pts_a": 82.5,
-     "margin": -1.66,
+     "margin": -1.65,
      "total": 163.4,
      "p_home": 0.443
     },
     "fantasy (σκια)": {
      "pts_h": 81.6,
      "pts_a": 85.0,
-     "margin": -3.38,
+     "margin": -3.37,
      "total": 166.6,
-     "p_home": 0.384
+     "p_home": 0.385
     }
    }
   },
@@ -9676,14 +9684,14 @@
     "v1": {
      "pts_h": 91.5,
      "pts_a": 78.3,
-     "margin": 13.12,
+     "margin": 13.11,
      "total": 169.8,
      "p_home": 0.873
     },
     "fantasy (σκια)": {
      "pts_h": 94.7,
      "pts_a": 79.4,
-     "margin": 15.26,
+     "margin": 15.27,
      "total": 174.1,
      "p_home": 0.908
     }
@@ -9702,11 +9710,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 89.9,
-   "pts_a": 86.5,
-   "margin": 3.47,
+   "pts_a": 86.4,
+   "margin": 3.5,
    "total": 176.4,
    "poss": 75.4,
-   "p_home": 0.619,
+   "p_home": 0.62,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -9720,16 +9728,16 @@
     "v1": {
      "pts_h": 88.5,
      "pts_a": 87.0,
-     "margin": 1.48,
+     "margin": 1.49,
      "total": 175.4,
-     "p_home": 0.551
+     "p_home": 0.552
     },
     "fantasy (σκια)": {
      "pts_h": 89.6,
      "pts_a": 86.8,
-     "margin": 2.82,
+     "margin": 2.84,
      "total": 176.4,
-     "p_home": 0.597
+     "p_home": 0.598
     }
    }
   },
@@ -9747,31 +9755,33 @@
    "home_frac": 0.667,
    "pts_h": 93.3,
    "pts_a": 92.8,
-   "margin": 0.44,
+   "margin": 0.47,
    "total": 186.1,
    "poss": 76.8,
-   "p_home": 0.515,
+   "p_home": 0.516,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
    "acrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
    "total_base": 186.1,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 5ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
      "pts_h": 91.7,
      "pts_a": 91.1,
-     "margin": 0.63,
+     "margin": 0.64,
      "total": 182.8,
      "p_home": 0.522
     },
     "fantasy (σκια)": {
      "pts_h": 93.6,
-     "pts_a": 92.6,
-     "margin": 1.0,
+     "pts_a": 92.5,
+     "margin": 1.04,
      "total": 186.1,
-     "p_home": 0.535
+     "p_home": 0.536
     }
    }
   },
@@ -9789,10 +9799,10 @@
    "home_frac": 1.0,
    "pts_h": 92.9,
    "pts_a": 81.1,
-   "margin": 11.8,
+   "margin": 11.78,
    "total": 173.9,
    "poss": 74.5,
-   "p_home": 0.848,
+   "p_home": 0.847,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
@@ -9804,14 +9814,14 @@
     "v1": {
      "pts_h": 91.2,
      "pts_a": 79.1,
-     "margin": 12.15,
+     "margin": 12.14,
      "total": 170.3,
      "p_home": 0.855
     },
     "fantasy (σκια)": {
      "pts_h": 92.9,
      "pts_a": 81.1,
-     "margin": 11.83,
+     "margin": 11.81,
      "total": 173.9,
      "p_home": 0.848
     }
@@ -9831,7 +9841,7 @@
    "home_frac": 1.0,
    "pts_h": 94.6,
    "pts_a": 80.0,
-   "margin": 14.57,
+   "margin": 14.56,
    "total": 174.6,
    "poss": 75.3,
    "p_home": 0.897,
@@ -9844,18 +9854,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 92.5,
+     "pts_h": 92.4,
      "pts_a": 80.5,
-     "margin": 11.97,
+     "margin": 11.96,
      "total": 172.9,
      "p_home": 0.851
     },
     "fantasy (σκια)": {
      "pts_h": 93.7,
      "pts_a": 80.9,
-     "margin": 12.78,
+     "margin": 12.76,
      "total": 174.6,
-     "p_home": 0.867
+     "p_home": 0.866
     }
    }
   },
@@ -9889,13 +9899,13 @@
      "pts_h": 91.6,
      "pts_a": 82.0,
      "margin": 9.6,
-     "total": 173.7,
+     "total": 173.6,
      "p_home": 0.798
     },
     "fantasy (σκια)": {
      "pts_h": 92.5,
      "pts_a": 83.1,
-     "margin": 9.42,
+     "margin": 9.41,
      "total": 175.5,
      "p_home": 0.794
     }
@@ -9915,7 +9925,7 @@
    "home_frac": 1.0,
    "pts_h": 95.1,
    "pts_a": 81.8,
-   "margin": 13.29,
+   "margin": 13.27,
    "total": 176.9,
    "poss": 74.5,
    "p_home": 0.876,
@@ -9942,7 +9952,7 @@
     "fantasy (σκια)": {
      "pts_h": 92.8,
      "pts_a": 84.2,
-     "margin": 8.63,
+     "margin": 8.61,
      "total": 176.9,
      "p_home": 0.773
     }
@@ -9961,8 +9971,8 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 89.1,
-   "pts_a": 88.8,
-   "margin": 0.37,
+   "pts_a": 88.7,
+   "margin": 0.38,
    "total": 177.9,
    "poss": 75.9,
    "p_home": 0.513,
@@ -9977,14 +9987,14 @@
     "v1": {
      "pts_h": 87.9,
      "pts_a": 86.7,
-     "margin": 1.16,
+     "margin": 1.17,
      "total": 174.6,
-     "p_home": 0.54
+     "p_home": 0.541
     },
     "fantasy (σκια)": {
      "pts_h": 89.7,
      "pts_a": 88.2,
-     "margin": 1.46,
+     "margin": 1.49,
      "total": 177.9,
      "p_home": 0.551
     }
@@ -10004,10 +10014,10 @@
    "home_frac": 1.0,
    "pts_h": 91.4,
    "pts_a": 87.4,
-   "margin": 3.99,
+   "margin": 3.98,
    "total": 178.8,
    "poss": 76.0,
-   "p_home": 0.636,
+   "p_home": 0.635,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
@@ -10017,7 +10027,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 90.0,
+     "pts_h": 89.9,
      "pts_a": 85.9,
      "margin": 4.09,
      "total": 175.8,
@@ -10026,9 +10036,9 @@
     "fantasy (σκια)": {
      "pts_h": 91.5,
      "pts_a": 87.4,
-     "margin": 4.08,
+     "margin": 4.07,
      "total": 178.8,
-     "p_home": 0.639
+     "p_home": 0.638
     }
    }
   },
@@ -10046,10 +10056,10 @@
    "home_frac": 1.0,
    "pts_h": 80.8,
    "pts_a": 79.5,
-   "margin": 1.31,
+   "margin": 1.32,
    "total": 160.3,
    "poss": 72.2,
-   "p_home": 0.545,
+   "p_home": 0.546,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
@@ -10062,7 +10072,7 @@
      "pts_h": 79.2,
      "pts_a": 77.5,
      "margin": 1.69,
-     "total": 156.7,
+     "total": 156.8,
      "p_home": 0.558
     },
     "fantasy (σκια)": {
@@ -10088,7 +10098,7 @@
    "home_frac": 0.667,
    "pts_h": 86.9,
    "pts_a": 88.8,
-   "margin": -1.94,
+   "margin": -1.93,
    "total": 175.7,
    "poss": 74.8,
    "p_home": 0.433,
@@ -10098,7 +10108,9 @@
    "acrest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
    "total_base": 175.7,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 6ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
      "pts_h": 86.6,
@@ -10110,9 +10122,9 @@
     "fantasy (σκια)": {
      "pts_h": 86.9,
      "pts_a": 88.7,
-     "margin": -1.79,
+     "margin": -1.78,
      "total": 175.7,
-     "p_home": 0.438
+     "p_home": 0.439
     }
    }
   },
@@ -10130,10 +10142,10 @@
    "home_frac": 1.0,
    "pts_h": 92.5,
    "pts_a": 76.7,
-   "margin": 15.75,
+   "margin": 15.73,
    "total": 169.2,
    "poss": 74.3,
-   "p_home": 0.915,
+   "p_home": 0.914,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png",
@@ -10145,16 +10157,16 @@
     "v1": {
      "pts_h": 89.7,
      "pts_a": 76.4,
-     "margin": 13.29,
+     "margin": 13.27,
      "total": 166.1,
      "p_home": 0.876
     },
     "fantasy (σκια)": {
      "pts_h": 92.2,
      "pts_a": 77.0,
-     "margin": 15.18,
+     "margin": 15.16,
      "total": 169.2,
-     "p_home": 0.907
+     "p_home": 0.906
     }
    }
   },
@@ -10172,7 +10184,7 @@
    "home_frac": 1.0,
    "pts_h": 102.0,
    "pts_a": 84.9,
-   "margin": 17.06,
+   "margin": 17.04,
    "total": 186.9,
    "poss": 77.3,
    "p_home": 0.931,
@@ -10186,17 +10198,17 @@
    "versions": {
     "v1": {
      "pts_h": 100.0,
-     "pts_a": 84.2,
-     "margin": 15.86,
-     "total": 184.2,
+     "pts_a": 84.1,
+     "margin": 15.85,
+     "total": 184.1,
      "p_home": 0.916
     },
     "fantasy (σκια)": {
      "pts_h": 101.3,
      "pts_a": 85.6,
-     "margin": 15.76,
+     "margin": 15.73,
      "total": 186.9,
-     "p_home": 0.915
+     "p_home": 0.914
     }
    }
   },
@@ -10214,10 +10226,10 @@
    "home_frac": 1.0,
    "pts_h": 86.6,
    "pts_a": 85.8,
-   "margin": 0.76,
+   "margin": 0.8,
    "total": 172.4,
    "poss": 74.4,
-   "p_home": 0.526,
+   "p_home": 0.528,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
@@ -10227,18 +10239,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 84.6,
+     "pts_h": 84.7,
      "pts_a": 85.1,
-     "margin": -0.5,
+     "margin": -0.49,
      "total": 169.8,
      "p_home": 0.483
     },
     "fantasy (σκια)": {
      "pts_h": 87.0,
      "pts_a": 85.4,
-     "margin": 1.65,
+     "margin": 1.69,
      "total": 172.4,
-     "p_home": 0.557
+     "p_home": 0.558
     }
    }
   },
@@ -10256,7 +10268,7 @@
    "home_frac": 1.0,
    "pts_h": 97.1,
    "pts_a": 83.9,
-   "margin": 13.23,
+   "margin": 13.24,
    "total": 181.0,
    "poss": 76.8,
    "p_home": 0.875,
@@ -10271,7 +10283,7 @@
     "v1": {
      "pts_h": 95.3,
      "pts_a": 84.3,
-     "margin": 11.01,
+     "margin": 11.0,
      "total": 179.7,
      "p_home": 0.831
     },
@@ -10280,7 +10292,7 @@
      "pts_a": 84.7,
      "margin": 11.65,
      "total": 181.0,
-     "p_home": 0.845
+     "p_home": 0.844
     }
    }
   },
@@ -10298,7 +10310,7 @@
    "home_frac": 1.0,
    "pts_h": 80.9,
    "pts_a": 82.3,
-   "margin": -1.4,
+   "margin": -1.39,
    "total": 163.2,
    "poss": 72.1,
    "p_home": 0.452,
@@ -10313,7 +10325,7 @@
     "v1": {
      "pts_h": 78.7,
      "pts_a": 80.0,
-     "margin": -1.29,
+     "margin": -1.3,
      "total": 158.7,
      "p_home": 0.455
     },
@@ -10340,7 +10352,7 @@
    "home_frac": 1.0,
    "pts_h": 96.5,
    "pts_a": 88.4,
-   "margin": 8.07,
+   "margin": 8.08,
    "total": 184.9,
    "poss": 78.1,
    "p_home": 0.759,
@@ -10362,7 +10374,7 @@
     "fantasy (σκια)": {
      "pts_h": 97.2,
      "pts_a": 87.7,
-     "margin": 9.46,
+     "margin": 9.48,
      "total": 184.9,
      "p_home": 0.795
     }
@@ -10382,10 +10394,10 @@
    "home_frac": 1.0,
    "pts_h": 87.0,
    "pts_a": 85.0,
-   "margin": 1.97,
+   "margin": 2.0,
    "total": 171.9,
    "poss": 74.1,
-   "p_home": 0.568,
+   "p_home": 0.569,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
@@ -10404,9 +10416,9 @@
     "fantasy (σκια)": {
      "pts_h": 86.8,
      "pts_a": 85.1,
-     "margin": 1.68,
+     "margin": 1.7,
      "total": 171.9,
-     "p_home": 0.558
+     "p_home": 0.559
     }
    }
   },
@@ -10424,10 +10436,10 @@
    "home_frac": 1.0,
    "pts_h": 94.0,
    "pts_a": 87.7,
-   "margin": 6.23,
+   "margin": 6.26,
    "total": 181.7,
    "poss": 76.1,
-   "p_home": 0.706,
+   "p_home": 0.707,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -10441,16 +10453,16 @@
     "v1": {
      "pts_h": 92.0,
      "pts_a": 87.4,
-     "margin": 4.6,
+     "margin": 4.61,
      "total": 179.5,
-     "p_home": 0.655
+     "p_home": 0.656
     },
     "fantasy (σκια)": {
      "pts_h": 93.6,
      "pts_a": 88.1,
-     "margin": 5.41,
+     "margin": 5.44,
      "total": 181.7,
-     "p_home": 0.681
+     "p_home": 0.682
     }
    }
   },
@@ -10468,7 +10480,7 @@
    "home_frac": 1.0,
    "pts_h": 90.2,
    "pts_a": 83.6,
-   "margin": 6.65,
+   "margin": 6.64,
    "total": 173.8,
    "poss": 75.3,
    "p_home": 0.718,
@@ -10490,7 +10502,7 @@
     "fantasy (σκια)": {
      "pts_h": 90.2,
      "pts_a": 83.6,
-     "margin": 6.58,
+     "margin": 6.57,
      "total": 173.8,
      "p_home": 0.716
     }
@@ -10525,14 +10537,14 @@
     "v1": {
      "pts_h": 92.4,
      "pts_a": 81.0,
-     "margin": 11.43,
+     "margin": 11.42,
      "total": 173.5,
      "p_home": 0.84
     },
     "fantasy (σκια)": {
      "pts_h": 94.7,
      "pts_a": 84.2,
-     "margin": 10.54,
+     "margin": 10.53,
      "total": 178.9,
      "p_home": 0.82
     }
@@ -10552,10 +10564,10 @@
    "home_frac": 1.0,
    "pts_h": 84.9,
    "pts_a": 90.2,
-   "margin": -5.28,
+   "margin": -5.26,
    "total": 175.1,
    "poss": 75.5,
-   "p_home": 0.323,
+   "p_home": 0.324,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png",
@@ -10567,16 +10579,16 @@
     "v1": {
      "pts_h": 84.8,
      "pts_a": 88.3,
-     "margin": -3.5,
+     "margin": -3.49,
      "total": 173.2,
-     "p_home": 0.38
+     "p_home": 0.381
     },
     "fantasy (σκια)": {
-     "pts_h": 84.9,
+     "pts_h": 85.0,
      "pts_a": 90.1,
-     "margin": -5.19,
+     "margin": -5.17,
      "total": 175.1,
-     "p_home": 0.326
+     "p_home": 0.327
     }
    }
   },
@@ -10593,11 +10605,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 91.7,
-   "pts_a": 93.0,
-   "margin": -1.28,
+   "pts_a": 92.9,
+   "margin": -1.24,
    "total": 184.7,
    "poss": 76.5,
-   "p_home": 0.456,
+   "p_home": 0.457,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
@@ -10609,16 +10621,16 @@
     "v1": {
      "pts_h": 88.5,
      "pts_a": 92.4,
-     "margin": -3.92,
+     "margin": -3.91,
      "total": 180.9,
-     "p_home": 0.366
+     "p_home": 0.367
     },
     "fantasy (σκια)": {
      "pts_h": 91.9,
      "pts_a": 92.8,
-     "margin": -0.91,
+     "margin": -0.87,
      "total": 184.7,
-     "p_home": 0.469
+     "p_home": 0.47
     }
    }
   },
@@ -10636,7 +10648,7 @@
    "home_frac": 1.0,
    "pts_h": 92.9,
    "pts_a": 80.0,
-   "margin": 12.89,
+   "margin": 12.88,
    "total": 172.8,
    "poss": 74.0,
    "p_home": 0.869,
@@ -10651,14 +10663,14 @@
     "v1": {
      "pts_h": 91.2,
      "pts_a": 78.4,
-     "margin": 12.85,
+     "margin": 12.84,
      "total": 169.6,
      "p_home": 0.868
     },
     "fantasy (σκια)": {
      "pts_h": 92.3,
      "pts_a": 80.6,
-     "margin": 11.73,
+     "margin": 11.72,
      "total": 172.8,
      "p_home": 0.846
     }
@@ -10678,7 +10690,7 @@
    "home_frac": 1.0,
    "pts_h": 95.4,
    "pts_a": 91.8,
-   "margin": 3.57,
+   "margin": 3.56,
    "total": 187.2,
    "poss": 78.4,
    "p_home": 0.622,
@@ -10695,12 +10707,12 @@
      "pts_a": 89.1,
      "margin": 4.29,
      "total": 182.6,
-     "p_home": 0.646
+     "p_home": 0.645
     },
     "fantasy (σκια)": {
      "pts_h": 95.3,
      "pts_a": 91.9,
-     "margin": 3.37,
+     "margin": 3.36,
      "total": 187.2,
      "p_home": 0.615
     }
@@ -10720,10 +10732,10 @@
    "home_frac": 1.0,
    "pts_h": 89.4,
    "pts_a": 90.2,
-   "margin": -0.82,
+   "margin": -0.85,
    "total": 179.6,
    "poss": 75.8,
-   "p_home": 0.472,
+   "p_home": 0.471,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
@@ -10744,9 +10756,9 @@
     "fantasy (σκια)": {
      "pts_h": 89.2,
      "pts_a": 90.4,
-     "margin": -1.16,
+     "margin": -1.19,
      "total": 179.6,
-     "p_home": 0.46
+     "p_home": 0.459
     }
    }
   },
@@ -10763,11 +10775,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 87.6,
-   "pts_a": 86.1,
-   "margin": 1.46,
+   "pts_a": 86.2,
+   "margin": 1.45,
    "total": 173.8,
    "poss": 75.8,
-   "p_home": 0.551,
+   "p_home": 0.55,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png",
@@ -10786,7 +10798,7 @@
     "fantasy (σκια)": {
      "pts_h": 87.9,
      "pts_a": 85.9,
-     "margin": 1.98,
+     "margin": 1.96,
      "total": 173.8,
      "p_home": 0.568
     }
@@ -10806,7 +10818,7 @@
    "home_frac": 1.0,
    "pts_h": 88.7,
    "pts_a": 94.8,
-   "margin": -6.1,
+   "margin": -6.11,
    "total": 183.4,
    "poss": 76.6,
    "p_home": 0.298,
@@ -10816,19 +10828,21 @@
    "acrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
    "total_base": 183.4,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 7ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
      "pts_h": 88.6,
      "pts_a": 92.6,
-     "margin": -3.98,
+     "margin": -3.97,
      "total": 181.2,
      "p_home": 0.365
     },
     "fantasy (σκια)": {
      "pts_h": 89.0,
      "pts_a": 94.4,
-     "margin": -5.38,
+     "margin": -5.39,
      "total": 183.4,
      "p_home": 0.32
     }
@@ -10848,7 +10862,7 @@
    "home_frac": 1.0,
    "pts_h": 88.2,
    "pts_a": 79.7,
-   "margin": 8.52,
+   "margin": 8.53,
    "total": 167.8,
    "poss": 73.9,
    "p_home": 0.771,
@@ -10870,9 +10884,9 @@
     "fantasy (σκια)": {
      "pts_h": 88.2,
      "pts_a": 79.7,
-     "margin": 8.51,
+     "margin": 8.52,
      "total": 167.8,
-     "p_home": 0.77
+     "p_home": 0.771
     }
    }
   },
@@ -10890,10 +10904,10 @@
    "home_frac": 1.0,
    "pts_h": 88.0,
    "pts_a": 87.3,
-   "margin": 0.62,
+   "margin": 0.63,
    "total": 175.3,
    "poss": 74.4,
-   "p_home": 0.521,
+   "p_home": 0.522,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png",
@@ -10912,9 +10926,9 @@
     "fantasy (σκια)": {
      "pts_h": 87.8,
      "pts_a": 87.5,
-     "margin": 0.29,
+     "margin": 0.31,
      "total": 175.3,
-     "p_home": 0.51
+     "p_home": 0.511
     }
    }
   },
@@ -10934,7 +10948,7 @@
    "pts_a": 79.3,
    "margin": 3.36,
    "total": 161.9,
-   "poss": 72.3,
+   "poss": 72.4,
    "p_home": 0.615,
    "played": false,
    "version": "v4",
@@ -10948,7 +10962,7 @@
      "pts_h": 81.2,
      "pts_a": 77.5,
      "margin": 3.67,
-     "total": 158.7,
+     "total": 158.8,
      "p_home": 0.625
     },
     "fantasy (σκια)": {
@@ -10956,7 +10970,7 @@
      "pts_a": 79.0,
      "margin": 3.83,
      "total": 161.9,
-     "p_home": 0.631
+     "p_home": 0.63
     }
    }
   },
@@ -10972,12 +10986,12 @@
    "venue": "TURKCELL BASKETBALL DEVELOPMENT CENTER",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 88.3,
+   "pts_h": 88.2,
    "pts_a": 84.6,
-   "margin": 3.65,
+   "margin": 3.64,
    "total": 172.9,
    "poss": 74.7,
-   "p_home": 0.625,
+   "p_home": 0.624,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
@@ -10991,7 +11005,7 @@
     "v1": {
      "pts_h": 87.6,
      "pts_a": 83.2,
-     "margin": 4.37,
+     "margin": 4.36,
      "total": 170.8,
      "p_home": 0.648
     },
@@ -11018,10 +11032,10 @@
    "home_frac": 0.667,
    "pts_h": 91.4,
    "pts_a": 89.7,
-   "margin": 1.75,
+   "margin": 1.76,
    "total": 181.1,
    "poss": 76.1,
-   "p_home": 0.56,
+   "p_home": 0.561,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
@@ -11033,16 +11047,16 @@
     "v1": {
      "pts_h": 90.1,
      "pts_a": 88.6,
-     "margin": 1.52,
+     "margin": 1.53,
      "total": 178.7,
      "p_home": 0.553
     },
     "fantasy (σκια)": {
      "pts_h": 91.6,
      "pts_a": 89.5,
-     "margin": 2.15,
+     "margin": 2.17,
      "total": 181.1,
-     "p_home": 0.574
+     "p_home": 0.575
     }
    }
   },
@@ -11058,12 +11072,12 @@
    "venue": "TELEKOM CENTER ATHENS",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 89.7,
+   "pts_h": 89.8,
    "pts_a": 83.3,
-   "margin": 6.41,
+   "margin": 6.44,
    "total": 173.1,
    "poss": 73.7,
-   "p_home": 0.711,
+   "p_home": 0.712,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
@@ -11082,9 +11096,9 @@
     "fantasy (σκια)": {
      "pts_h": 89.6,
      "pts_a": 83.5,
-     "margin": 6.11,
+     "margin": 6.13,
      "total": 173.1,
-     "p_home": 0.702
+     "p_home": 0.703
     }
    }
   },
@@ -11102,7 +11116,7 @@
    "home_frac": 1.0,
    "pts_h": 83.9,
    "pts_a": 87.7,
-   "margin": -3.88,
+   "margin": -3.87,
    "total": 171.6,
    "poss": 74.8,
    "p_home": 0.368,
@@ -11117,14 +11131,14 @@
     "v1": {
      "pts_h": 83.3,
      "pts_a": 84.4,
-     "margin": -1.08,
+     "margin": -1.07,
      "total": 167.7,
-     "p_home": 0.462
+     "p_home": 0.463
     },
     "fantasy (σκια)": {
      "pts_h": 83.6,
      "pts_a": 88.0,
-     "margin": -4.38,
+     "margin": -4.39,
      "total": 171.6,
      "p_home": 0.351
     }
@@ -11144,10 +11158,10 @@
    "home_frac": 1.0,
    "pts_h": 85.1,
    "pts_a": 86.4,
-   "margin": -1.31,
+   "margin": -1.32,
    "total": 171.5,
    "poss": 74.9,
-   "p_home": 0.455,
+   "p_home": 0.454,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
@@ -11166,9 +11180,9 @@
     "fantasy (σκια)": {
      "pts_h": 84.9,
      "pts_a": 86.6,
-     "margin": -1.66,
+     "margin": -1.67,
      "total": 171.5,
-     "p_home": 0.443
+     "p_home": 0.442
     }
    }
   },
@@ -11186,9 +11200,9 @@
    "home_frac": 1.0,
    "pts_h": 97.3,
    "pts_a": 85.4,
-   "margin": 11.91,
+   "margin": 11.9,
    "total": 182.8,
-   "poss": 77.6,
+   "poss": 77.5,
    "p_home": 0.85,
    "played": false,
    "version": "v4",
@@ -11201,14 +11215,14 @@
     "v1": {
      "pts_h": 94.3,
      "pts_a": 84.0,
-     "margin": 10.29,
+     "margin": 10.28,
      "total": 178.3,
-     "p_home": 0.815
+     "p_home": 0.814
     },
     "fantasy (σκια)": {
      "pts_h": 97.5,
      "pts_a": 85.3,
-     "margin": 12.17,
+     "margin": 12.16,
      "total": 182.8,
      "p_home": 0.855
     }
@@ -11228,7 +11242,7 @@
    "home_frac": 0.667,
    "pts_h": 86.0,
    "pts_a": 89.7,
-   "margin": -3.74,
+   "margin": -3.71,
    "total": 175.7,
    "poss": 74.5,
    "p_home": 0.373,
@@ -11238,7 +11252,9 @@
    "acrest": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png",
    "total_base": 175.7,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 8ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
      "pts_h": 84.5,
@@ -11250,9 +11266,9 @@
     "fantasy (σκια)": {
      "pts_h": 86.4,
      "pts_a": 89.3,
-     "margin": -2.9,
+     "margin": -2.86,
      "total": 175.7,
-     "p_home": 0.401
+     "p_home": 0.402
     }
    }
   },
@@ -11270,10 +11286,10 @@
    "home_frac": 1.0,
    "pts_h": 88.4,
    "pts_a": 88.6,
-   "margin": -0.23,
+   "margin": -0.2,
    "total": 177.0,
    "poss": 75.5,
-   "p_home": 0.492,
+   "p_home": 0.493,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
@@ -11285,16 +11301,16 @@
     "v1": {
      "pts_h": 85.9,
      "pts_a": 88.9,
-     "margin": -2.94,
+     "margin": -2.93,
      "total": 174.8,
      "p_home": 0.399
     },
     "fantasy (σκια)": {
      "pts_h": 88.4,
      "pts_a": 88.6,
-     "margin": -0.18,
+     "margin": -0.14,
      "total": 177.0,
-     "p_home": 0.494
+     "p_home": 0.495
     }
    }
   },
@@ -11312,7 +11328,7 @@
    "home_frac": 1.0,
    "pts_h": 96.0,
    "pts_a": 82.8,
-   "margin": 13.19,
+   "margin": 13.18,
    "total": 178.8,
    "poss": 76.0,
    "p_home": 0.874,
@@ -11327,16 +11343,16 @@
     "v1": {
      "pts_h": 94.2,
      "pts_a": 82.2,
-     "margin": 12.0,
+     "margin": 11.99,
      "total": 176.4,
-     "p_home": 0.852
+     "p_home": 0.851
     },
     "fantasy (σκια)": {
      "pts_h": 95.5,
      "pts_a": 83.2,
-     "margin": 12.31,
+     "margin": 12.29,
      "total": 178.8,
-     "p_home": 0.858
+     "p_home": 0.857
     }
    }
   },
@@ -11378,7 +11394,7 @@
      "pts_a": 85.5,
      "margin": 6.72,
      "total": 177.7,
-     "p_home": 0.72
+     "p_home": 0.721
     }
    }
   },
@@ -11453,7 +11469,7 @@
     "v1": {
      "pts_h": 87.9,
      "pts_a": 82.1,
-     "margin": 5.83,
+     "margin": 5.82,
      "total": 170.0,
      "p_home": 0.694
     },
@@ -11480,10 +11496,10 @@
    "home_frac": 1.0,
    "pts_h": 95.2,
    "pts_a": 82.3,
-   "margin": 12.87,
+   "margin": 12.88,
    "total": 177.5,
    "poss": 75.3,
-   "p_home": 0.868,
+   "p_home": 0.869,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -11495,7 +11511,7 @@
     "v1": {
      "pts_h": 92.4,
      "pts_a": 82.8,
-     "margin": 9.53,
+     "margin": 9.52,
      "total": 175.2,
      "p_home": 0.796
     },
@@ -11522,10 +11538,10 @@
    "home_frac": 1.0,
    "pts_h": 99.6,
    "pts_a": 87.8,
-   "margin": 11.79,
+   "margin": 11.8,
    "total": 187.4,
    "poss": 79.1,
-   "p_home": 0.847,
+   "p_home": 0.848,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png",
@@ -11564,10 +11580,10 @@
    "home_frac": 1.0,
    "pts_h": 93.9,
    "pts_a": 80.3,
-   "margin": 13.55,
+   "margin": 13.51,
    "total": 174.2,
    "poss": 74.2,
-   "p_home": 0.881,
+   "p_home": 0.88,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png",
@@ -11579,16 +11595,16 @@
     "v1": {
      "pts_h": 92.8,
      "pts_a": 77.0,
-     "margin": 15.8,
+     "margin": 15.78,
      "total": 169.7,
      "p_home": 0.915
     },
     "fantasy (σκια)": {
      "pts_h": 93.5,
      "pts_a": 80.7,
-     "margin": 12.89,
+     "margin": 12.85,
      "total": 174.2,
-     "p_home": 0.869
+     "p_home": 0.868
     }
    }
   },
@@ -11606,7 +11622,7 @@
    "home_frac": 1.0,
    "pts_h": 81.9,
    "pts_a": 91.6,
-   "margin": -9.69,
+   "margin": -9.67,
    "total": 173.5,
    "poss": 75.1,
    "p_home": 0.2,
@@ -11621,16 +11637,16 @@
     "v1": {
      "pts_h": 82.2,
      "pts_a": 88.6,
-     "margin": -6.34,
+     "margin": -6.32,
      "total": 170.8,
      "p_home": 0.291
     },
     "fantasy (σκια)": {
      "pts_h": 82.6,
      "pts_a": 90.9,
-     "margin": -8.27,
+     "margin": -8.24,
      "total": 173.5,
-     "p_home": 0.236
+     "p_home": 0.237
     }
    }
   },
@@ -11648,10 +11664,10 @@
    "home_frac": 1.0,
    "pts_h": 83.6,
    "pts_a": 83.9,
-   "margin": -0.27,
+   "margin": -0.29,
    "total": 167.5,
    "poss": 73.5,
-   "p_home": 0.491,
+   "p_home": 0.49,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
@@ -11661,8 +11677,8 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 82.8,
-     "pts_a": 81.1,
+     "pts_h": 82.9,
+     "pts_a": 81.2,
      "margin": 1.7,
      "total": 164.0,
      "p_home": 0.559
@@ -11670,7 +11686,7 @@
     "fantasy (σκια)": {
      "pts_h": 83.1,
      "pts_a": 84.3,
-     "margin": -1.18,
+     "margin": -1.2,
      "total": 167.5,
      "p_home": 0.459
     }
@@ -11708,16 +11724,16 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 87.3,
+     "pts_h": 87.4,
      "pts_a": 87.5,
-     "margin": -0.13,
+     "margin": -0.12,
      "total": 174.8,
-     "p_home": 0.495
+     "p_home": 0.496
     },
     "fantasy (σκια)": {
      "pts_h": 87.5,
      "pts_a": 90.0,
-     "margin": -2.5,
+     "margin": -2.51,
      "total": 177.5,
      "p_home": 0.414
     }
@@ -11737,31 +11753,33 @@
    "home_frac": 1.0,
    "pts_h": 87.7,
    "pts_a": 82.7,
-   "margin": 4.97,
+   "margin": 4.95,
    "total": 170.4,
    "poss": 73.6,
-   "p_home": 0.667,
+   "p_home": 0.666,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
    "acrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
    "total_base": 170.4,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 9ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
      "pts_h": 85.4,
      "pts_a": 81.3,
-     "margin": 4.11,
+     "margin": 4.1,
      "total": 166.7,
      "p_home": 0.639
     },
     "fantasy (σκια)": {
      "pts_h": 86.9,
      "pts_a": 83.5,
-     "margin": 3.43,
+     "margin": 3.4,
      "total": 170.4,
-     "p_home": 0.617
+     "p_home": 0.616
     }
    }
   },
@@ -11777,12 +11795,12 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 94.8,
+   "pts_h": 94.7,
    "pts_a": 87.0,
-   "margin": 7.78,
+   "margin": 7.77,
    "total": 181.7,
    "poss": 76.2,
-   "p_home": 0.751,
+   "p_home": 0.75,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -11801,9 +11819,9 @@
     "fantasy (σκια)": {
      "pts_h": 94.6,
      "pts_a": 87.2,
-     "margin": 7.38,
+     "margin": 7.37,
      "total": 181.7,
-     "p_home": 0.74
+     "p_home": 0.739
     }
    }
   },
@@ -11821,31 +11839,33 @@
    "home_frac": 0.667,
    "pts_h": 94.5,
    "pts_a": 87.3,
-   "margin": 7.18,
+   "margin": 7.21,
    "total": 181.9,
    "poss": 76.2,
-   "p_home": 0.734,
+   "p_home": 0.735,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
    "acrest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
    "total_base": 181.9,
    "travel": null,
-   "coach_notes": null,
+   "coach_notes": [
+    "🔄 νεος προπονητης Hapoel IBI Tel Aviv: Scariolo, Sergio (απο 21/12) · 10ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
+   ],
    "versions": {
     "v1": {
-     "pts_h": 92.2,
+     "pts_h": 92.1,
      "pts_a": 85.9,
      "margin": 6.25,
      "total": 178.1,
      "p_home": 0.707
     },
     "fantasy (σκια)": {
-     "pts_h": 95.1,
+     "pts_h": 95.2,
      "pts_a": 86.7,
-     "margin": 8.42,
+     "margin": 8.46,
      "total": 181.9,
-     "p_home": 0.768
+     "p_home": 0.769
     }
    }
   },
@@ -11878,7 +11898,7 @@
     "v1": {
      "pts_h": 85.5,
      "pts_a": 87.8,
-     "margin": -2.23,
+     "margin": -2.22,
      "total": 173.3,
      "p_home": 0.423
     },
@@ -11905,10 +11925,10 @@
    "home_frac": 1.0,
    "pts_h": 85.3,
    "pts_a": 91.5,
-   "margin": -6.22,
+   "margin": -6.19,
    "total": 176.8,
    "poss": 74.7,
-   "p_home": 0.294,
+   "p_home": 0.295,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png",
@@ -11920,16 +11940,16 @@
     "v1": {
      "pts_h": 85.4,
      "pts_a": 88.5,
-     "margin": -3.1,
+     "margin": -3.09,
      "total": 173.9,
      "p_home": 0.394
     },
     "fantasy (σκια)": {
      "pts_h": 85.2,
      "pts_a": 91.7,
-     "margin": -6.52,
+     "margin": -6.5,
      "total": 176.8,
-     "p_home": 0.285
+     "p_home": 0.286
     }
    }
   },
@@ -11947,10 +11967,10 @@
    "home_frac": 1.0,
    "pts_h": 85.4,
    "pts_a": 81.0,
-   "margin": 4.39,
+   "margin": 4.38,
    "total": 166.5,
    "poss": 73.4,
-   "p_home": 0.649,
+   "p_home": 0.648,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
@@ -11961,7 +11981,7 @@
    "versions": {
     "v1": {
      "pts_h": 84.8,
-     "pts_a": 78.7,
+     "pts_a": 78.8,
      "margin": 6.1,
      "total": 163.6,
      "p_home": 0.702
@@ -12029,12 +12049,12 @@
    "venue": "UNIPOL HALL",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 94.2,
+   "pts_h": 94.1,
    "pts_a": 88.3,
-   "margin": 5.89,
+   "margin": 5.85,
    "total": 182.4,
    "poss": 76.2,
-   "p_home": 0.696,
+   "p_home": 0.695,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
@@ -12046,16 +12066,16 @@
     "v1": {
      "pts_h": 93.9,
      "pts_a": 84.9,
-     "margin": 9.07,
+     "margin": 9.05,
      "total": 178.8,
-     "p_home": 0.785
+     "p_home": 0.784
     },
     "fantasy (σκια)": {
      "pts_h": 94.2,
      "pts_a": 88.2,
-     "margin": 6.0,
+     "margin": 5.96,
      "total": 182.4,
-     "p_home": 0.699
+     "p_home": 0.698
     }
    }
   },
@@ -12095,7 +12115,7 @@
     "fantasy (σκια)": {
      "pts_h": 98.4,
      "pts_a": 91.6,
-     "margin": 6.78,
+     "margin": 6.77,
      "total": 190.1,
      "p_home": 0.722
     }
@@ -12130,7 +12150,7 @@
     "v1": {
      "pts_h": 84.6,
      "pts_a": 76.9,
-     "margin": 7.65,
+     "margin": 7.64,
      "total": 161.5,
      "p_home": 0.747
     },
@@ -12157,7 +12177,7 @@
    "home_frac": 1.0,
    "pts_h": 90.3,
    "pts_a": 91.9,
-   "margin": -1.66,
+   "margin": -1.65,
    "total": 182.2,
    "poss": 76.8,
    "p_home": 0.443,
@@ -12171,17 +12191,17 @@
    "versions": {
     "v1": {
      "pts_h": 90.1,
-     "pts_a": 90.4,
-     "margin": -0.25,
-     "total": 180.5,
-     "p_home": 0.491
+     "pts_a": 90.3,
+     "margin": -0.24,
+     "total": 180.4,
+     "p_home": 0.492
     },
     "fantasy (σκια)": {
-     "pts_h": 90.4,
+     "pts_h": 90.5,
      "pts_a": 91.8,
-     "margin": -1.32,
+     "margin": -1.31,
      "total": 182.2,
-     "p_home": 0.454
+     "p_home": 0.455
     }
    }
   },
@@ -12199,7 +12219,7 @@
    "home_frac": 1.0,
    "pts_h": 87.4,
    "pts_a": 81.6,
-   "margin": 5.8,
+   "margin": 5.79,
    "total": 169.0,
    "poss": 73.2,
    "p_home": 0.693,
@@ -12215,15 +12235,15 @@
      "pts_h": 86.0,
      "pts_a": 78.0,
      "margin": 8.01,
-     "total": 163.9,
+     "total": 164.0,
      "p_home": 0.757
     },
     "fantasy (σκια)": {
      "pts_h": 87.1,
-     "pts_a": 81.9,
-     "margin": 5.12,
+     "pts_a": 82.0,
+     "margin": 5.11,
      "total": 169.0,
-     "p_home": 0.672
+     "p_home": 0.671
     }
    }
   },
@@ -12256,7 +12276,7 @@
     "v1": {
      "pts_h": 90.7,
      "pts_a": 78.0,
-     "margin": 12.7,
+     "margin": 12.69,
      "total": 168.7,
      "p_home": 0.865
     },
@@ -12283,10 +12303,10 @@
    "home_frac": 1.0,
    "pts_h": 93.5,
    "pts_a": 90.7,
-   "margin": 2.79,
+   "margin": 2.76,
    "total": 184.2,
    "poss": 76.5,
-   "p_home": 0.596,
+   "p_home": 0.595,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
@@ -12299,15 +12319,15 @@
      "pts_h": 91.8,
      "pts_a": 88.8,
      "margin": 3.01,
-     "total": 180.7,
+     "total": 180.6,
      "p_home": 0.603
     },
     "fantasy (σκια)": {
-     "pts_h": 93.5,
-     "pts_a": 90.7,
-     "margin": 2.71,
+     "pts_h": 93.4,
+     "pts_a": 90.8,
+     "margin": 2.68,
      "total": 184.2,
-     "p_home": 0.593
+     "p_home": 0.592
     }
    }
   },
@@ -12325,10 +12345,10 @@
    "home_frac": 1.0,
    "pts_h": 95.3,
    "pts_a": 89.4,
-   "margin": 5.92,
+   "margin": 5.9,
    "total": 184.7,
    "poss": 76.3,
-   "p_home": 0.697,
+   "p_home": 0.696,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -12340,16 +12360,16 @@
     "v1": {
      "pts_h": 95.1,
      "pts_a": 86.5,
-     "margin": 8.65,
+     "margin": 8.64,
      "total": 181.6,
      "p_home": 0.774
     },
     "fantasy (σκια)": {
      "pts_h": 95.5,
      "pts_a": 89.2,
-     "margin": 6.26,
+     "margin": 6.24,
      "total": 184.7,
-     "p_home": 0.707
+     "p_home": 0.706
     }
    }
   },
@@ -12367,10 +12387,10 @@
    "home_frac": 1.0,
    "pts_h": 94.9,
    "pts_a": 88.9,
-   "margin": 6.05,
+   "margin": 6.04,
    "total": 183.8,
    "poss": 77.4,
-   "p_home": 0.701,
+   "p_home": 0.7,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
@@ -12384,12 +12404,12 @@
      "pts_a": 86.6,
      "margin": 6.65,
      "total": 179.9,
-     "p_home": 0.719
+     "p_home": 0.718
     },
     "fantasy (σκια)": {
      "pts_h": 94.8,
      "pts_a": 89.0,
-     "margin": 5.83,
+     "margin": 5.82,
      "total": 183.8,
      "p_home": 0.694
     }
@@ -12412,7 +12432,7 @@
    "margin": -1.11,
    "total": 169.5,
    "poss": 73.9,
-   "p_home": 0.462,
+   "p_home": 0.461,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
@@ -12451,10 +12471,10 @@
    "home_frac": 1.0,
    "pts_h": 86.6,
    "pts_a": 86.7,
-   "margin": -0.09,
+   "margin": -0.1,
    "total": 173.2,
    "poss": 73.4,
-   "p_home": 0.497,
+   "p_home": 0.496,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
@@ -12464,7 +12484,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 84.5,
+     "pts_h": 84.6,
      "pts_a": 84.5,
      "margin": 0.06,
      "total": 169.0,
@@ -12473,7 +12493,7 @@
     "fantasy (σκια)": {
      "pts_h": 87.1,
      "pts_a": 86.2,
-     "margin": 0.9,
+     "margin": 0.89,
      "total": 173.2,
      "p_home": 0.531
     }
@@ -12493,10 +12513,10 @@
    "home_frac": 1.0,
    "pts_h": 96.8,
    "pts_a": 85.4,
-   "margin": 11.35,
+   "margin": 11.37,
    "total": 182.2,
    "poss": 76.3,
-   "p_home": 0.838,
+   "p_home": 0.839,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
@@ -12507,7 +12527,7 @@
    "versions": {
     "v1": {
      "pts_h": 93.2,
-     "pts_a": 86.2,
+     "pts_a": 86.1,
      "margin": 7.09,
      "total": 179.4,
      "p_home": 0.731
@@ -12515,7 +12535,7 @@
     "fantasy (σκια)": {
      "pts_h": 96.3,
      "pts_a": 85.9,
-     "margin": 10.44,
+     "margin": 10.46,
      "total": 182.2,
      "p_home": 0.818
     }
@@ -12557,7 +12577,7 @@
     "fantasy (σκια)": {
      "pts_h": 85.6,
      "pts_a": 83.4,
-     "margin": 2.18,
+     "margin": 2.19,
      "total": 168.9,
      "p_home": 0.575
     }
@@ -12577,7 +12597,7 @@
    "home_frac": 1.0,
    "pts_h": 88.0,
    "pts_a": 91.5,
-   "margin": -3.53,
+   "margin": -3.54,
    "total": 179.5,
    "poss": 76.7,
    "p_home": 0.379,
@@ -12619,7 +12639,7 @@
    "home_frac": 1.0,
    "pts_h": 85.4,
    "pts_a": 81.2,
-   "margin": 4.18,
+   "margin": 4.17,
    "total": 166.6,
    "poss": 73.8,
    "p_home": 0.642,
@@ -12634,16 +12654,16 @@
     "v1": {
      "pts_h": 84.5,
      "pts_a": 79.4,
-     "margin": 5.15,
+     "margin": 5.14,
      "total": 163.9,
      "p_home": 0.673
     },
     "fantasy (σκια)": {
      "pts_h": 84.9,
      "pts_a": 81.7,
-     "margin": 3.26,
+     "margin": 3.25,
      "total": 166.6,
-     "p_home": 0.612
+     "p_home": 0.611
     }
    }
   },
@@ -12703,7 +12723,7 @@
    "home_frac": 1.0,
    "pts_h": 91.3,
    "pts_a": 85.3,
-   "margin": 5.96,
+   "margin": 5.97,
    "total": 176.6,
    "poss": 75.0,
    "p_home": 0.698,
@@ -12725,7 +12745,7 @@
     "fantasy (σκια)": {
      "pts_h": 90.9,
      "pts_a": 85.7,
-     "margin": 5.24,
+     "margin": 5.25,
      "total": 176.6,
      "p_home": 0.676
     }
@@ -12745,10 +12765,10 @@
    "home_frac": 1.0,
    "pts_h": 87.2,
    "pts_a": 86.3,
-   "margin": 0.89,
+   "margin": 0.91,
    "total": 173.6,
    "poss": 74.8,
-   "p_home": 0.531,
+   "p_home": 0.532,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
@@ -12759,17 +12779,17 @@
    "versions": {
     "v1": {
      "pts_h": 85.2,
-     "pts_a": 85.0,
-     "margin": 0.24,
-     "total": 170.2,
-     "p_home": 0.508
+     "pts_a": 84.9,
+     "margin": 0.25,
+     "total": 170.1,
+     "p_home": 0.509
     },
     "fantasy (σκια)": {
      "pts_h": 87.2,
      "pts_a": 86.4,
-     "margin": 0.85,
+     "margin": 0.87,
      "total": 173.6,
-     "p_home": 0.529
+     "p_home": 0.53
     }
    }
   },
@@ -12785,12 +12805,12 @@
    "venue": "SPYROS KYPRIANOU ATHLETIC CENTER",
    "neutral": true,
    "home_frac": 0.667,
-   "pts_h": 87.6,
+   "pts_h": 87.7,
    "pts_a": 88.6,
-   "margin": -0.97,
+   "margin": -0.96,
    "total": 176.3,
    "poss": 75.4,
-   "p_home": 0.466,
+   "p_home": 0.467,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
@@ -12809,7 +12829,7 @@
     "fantasy (σκια)": {
      "pts_h": 87.9,
      "pts_a": 88.3,
-     "margin": -0.41,
+     "margin": -0.39,
      "total": 176.3,
      "p_home": 0.486
     }
@@ -12871,10 +12891,10 @@
    "home_frac": 1.0,
    "pts_h": 85.1,
    "pts_a": 90.0,
-   "margin": -4.88,
+   "margin": -4.9,
    "total": 175.1,
    "poss": 75.0,
-   "p_home": 0.336,
+   "p_home": 0.335,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
@@ -12893,9 +12913,9 @@
     "fantasy (σκια)": {
      "pts_h": 84.5,
      "pts_a": 90.5,
-     "margin": -5.96,
+     "margin": -5.98,
      "total": 175.1,
-     "p_home": 0.302
+     "p_home": 0.301
     }
    }
   },
@@ -12913,9 +12933,9 @@
    "home_frac": 1.0,
    "pts_h": 97.6,
    "pts_a": 86.8,
-   "margin": 10.81,
+   "margin": 10.8,
    "total": 184.4,
-   "poss": 77.3,
+   "poss": 77.2,
    "p_home": 0.826,
    "played": false,
    "version": "v4",
@@ -12930,12 +12950,12 @@
      "pts_a": 86.8,
      "margin": 7.96,
      "total": 181.6,
-     "p_home": 0.756
+     "p_home": 0.755
     },
     "fantasy (σκια)": {
      "pts_h": 97.0,
      "pts_a": 87.4,
-     "margin": 9.56,
+     "margin": 9.54,
      "total": 184.4,
      "p_home": 0.797
     }
@@ -12977,7 +12997,7 @@
     "fantasy (σκια)": {
      "pts_h": 89.1,
      "pts_a": 85.0,
-     "margin": 4.09,
+     "margin": 4.08,
      "total": 174.1,
      "p_home": 0.639
     }
@@ -12997,10 +13017,10 @@
    "home_frac": 1.0,
    "pts_h": 94.1,
    "pts_a": 89.9,
-   "margin": 4.14,
+   "margin": 4.13,
    "total": 184.0,
    "poss": 75.7,
-   "p_home": 0.641,
+   "p_home": 0.64,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
@@ -13010,7 +13030,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 91.8,
+     "pts_h": 91.7,
      "pts_a": 88.5,
      "margin": 3.28,
      "total": 180.2,
@@ -13081,7 +13101,7 @@
    "home_frac": 1.0,
    "pts_h": 94.7,
    "pts_a": 87.0,
-   "margin": 7.67,
+   "margin": 7.68,
    "total": 181.7,
    "poss": 75.7,
    "p_home": 0.748,
@@ -13101,7 +13121,7 @@
     "v1": {
      "pts_h": 88.3,
      "pts_a": 89.7,
-     "margin": -1.46,
+     "margin": -1.45,
      "total": 178.0,
      "p_home": 0.45
     },
@@ -13141,16 +13161,16 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 93.9,
+     "pts_h": 93.8,
      "pts_a": 85.4,
-     "margin": 8.45,
+     "margin": 8.44,
      "total": 179.3,
      "p_home": 0.769
     },
     "fantasy (σκια)": {
      "pts_h": 95.7,
      "pts_a": 85.5,
-     "margin": 10.2,
+     "margin": 10.19,
      "total": 181.2,
      "p_home": 0.812
     }
@@ -13170,10 +13190,10 @@
    "home_frac": 1.0,
    "pts_h": 101.2,
    "pts_a": 84.3,
-   "margin": 16.83,
+   "margin": 16.85,
    "total": 185.5,
    "poss": 77.8,
-   "p_home": 0.928,
+   "p_home": 0.929,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png",
@@ -13197,7 +13217,7 @@
     "fantasy (σκια)": {
      "pts_h": 98.3,
      "pts_a": 87.2,
-     "margin": 11.15,
+     "margin": 11.16,
      "total": 185.5,
      "p_home": 0.834
     }
@@ -13217,10 +13237,10 @@
    "home_frac": 1.0,
    "pts_h": 89.2,
    "pts_a": 90.5,
-   "margin": -1.28,
+   "margin": -1.29,
    "total": 179.7,
    "poss": 76.6,
-   "p_home": 0.456,
+   "p_home": 0.455,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
@@ -13237,9 +13257,9 @@
      "p_home": 0.555
     },
     "fantasy (σκια)": {
-     "pts_h": 89.4,
+     "pts_h": 89.3,
      "pts_a": 90.4,
-     "margin": -1.01,
+     "margin": -1.02,
      "total": 179.7,
      "p_home": 0.465
     }
@@ -13261,7 +13281,7 @@
    "pts_a": 79.2,
    "margin": 4.74,
    "total": 163.1,
-   "poss": 72.7,
+   "poss": 72.8,
    "p_home": 0.66,
    "played": false,
    "version": "v4",
@@ -13274,16 +13294,16 @@
     "v1": {
      "pts_h": 82.4,
      "pts_a": 76.7,
-     "margin": 5.69,
+     "margin": 5.68,
      "total": 159.1,
-     "p_home": 0.69
+     "p_home": 0.689
     },
     "fantasy (σκια)": {
      "pts_h": 83.2,
      "pts_a": 79.9,
-     "margin": 3.36,
+     "margin": 3.35,
      "total": 163.1,
-     "p_home": 0.615
+     "p_home": 0.614
     }
    }
   },
@@ -13316,14 +13336,14 @@
     "v1": {
      "pts_h": 88.5,
      "pts_a": 83.9,
-     "margin": 4.59,
+     "margin": 4.58,
      "total": 172.3,
      "p_home": 0.655
     },
     "fantasy (σκια)": {
      "pts_h": 91.0,
      "pts_a": 85.7,
-     "margin": 5.37,
+     "margin": 5.36,
      "total": 176.7,
      "p_home": 0.68
     }
@@ -13341,9 +13361,9 @@
    "venue": "ZALGIRIO ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 90.8,
+   "pts_h": 90.9,
    "pts_a": 81.9,
-   "margin": 8.92,
+   "margin": 8.94,
    "total": 172.8,
    "poss": 74.3,
    "p_home": 0.781,
@@ -13363,14 +13383,14 @@
     "v1": {
      "pts_h": 87.1,
      "pts_a": 83.3,
-     "margin": 3.85,
+     "margin": 3.86,
      "total": 170.4,
      "p_home": 0.631
     },
     "fantasy (σκια)": {
      "pts_h": 88.7,
      "pts_a": 84.1,
-     "margin": 4.6,
+     "margin": 4.63,
      "total": 172.8,
      "p_home": 0.656
     }
@@ -13390,7 +13410,7 @@
    "home_frac": 1.0,
    "pts_h": 89.8,
    "pts_a": 86.6,
-   "margin": 3.11,
+   "margin": 3.12,
    "total": 176.4,
    "poss": 74.8,
    "p_home": 0.607,
@@ -13414,7 +13434,7 @@
      "pts_a": 86.8,
      "margin": 2.72,
      "total": 176.4,
-     "p_home": 0.593
+     "p_home": 0.594
     }
    }
   },
@@ -13432,7 +13452,7 @@
    "home_frac": 1.0,
    "pts_h": 95.6,
    "pts_a": 77.1,
-   "margin": 18.51,
+   "margin": 18.49,
    "total": 172.8,
    "poss": 74.2,
    "p_home": 0.946,
@@ -13447,14 +13467,14 @@
     "v1": {
      "pts_h": 92.2,
      "pts_a": 75.9,
-     "margin": 16.34,
-     "total": 168.1,
+     "margin": 16.33,
+     "total": 168.2,
      "p_home": 0.922
     },
     "fantasy (σκια)": {
      "pts_h": 95.3,
      "pts_a": 77.5,
-     "margin": 17.81,
+     "margin": 17.79,
      "total": 172.8,
      "p_home": 0.939
     }
@@ -13474,7 +13494,7 @@
    "home_frac": 1.0,
    "pts_h": 92.4,
    "pts_a": 85.1,
-   "margin": 7.3,
+   "margin": 7.31,
    "total": 177.4,
    "poss": 75.7,
    "p_home": 0.737,
@@ -13489,16 +13509,16 @@
     "v1": {
      "pts_h": 89.9,
      "pts_a": 83.3,
-     "margin": 6.63,
+     "margin": 6.62,
      "total": 173.2,
      "p_home": 0.718
     },
     "fantasy (σκια)": {
      "pts_h": 92.9,
      "pts_a": 84.5,
-     "margin": 8.36,
+     "margin": 8.38,
      "total": 177.4,
-     "p_home": 0.766
+     "p_home": 0.767
     }
    }
   },
@@ -13516,7 +13536,7 @@
    "home_frac": 1.0,
    "pts_h": 92.7,
    "pts_a": 84.0,
-   "margin": 8.67,
+   "margin": 8.66,
    "total": 176.7,
    "poss": 76.4,
    "p_home": 0.774,
@@ -13533,12 +13553,12 @@
      "pts_a": 81.5,
      "margin": 8.25,
      "total": 171.3,
-     "p_home": 0.764
+     "p_home": 0.763
     },
     "fantasy (σκια)": {
-     "pts_h": 92.3,
+     "pts_h": 92.2,
      "pts_a": 84.4,
-     "margin": 7.83,
+     "margin": 7.82,
      "total": 176.7,
      "p_home": 0.752
     }
@@ -13558,10 +13578,10 @@
    "home_frac": 0.667,
    "pts_h": 91.1,
    "pts_a": 93.1,
-   "margin": -2.02,
+   "margin": -2.01,
    "total": 184.2,
-   "poss": 76.3,
-   "p_home": 0.43,
+   "poss": 76.4,
+   "p_home": 0.431,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
@@ -13579,8 +13599,8 @@
     },
     "fantasy (σκια)": {
      "pts_h": 91.5,
-     "pts_a": 92.7,
-     "margin": -1.14,
+     "pts_a": 92.6,
+     "margin": -1.12,
      "total": 184.2,
      "p_home": 0.461
     }
@@ -13600,7 +13620,7 @@
    "home_frac": 1.0,
    "pts_h": 91.3,
    "pts_a": 83.2,
-   "margin": 8.12,
+   "margin": 8.11,
    "total": 174.5,
    "poss": 74.3,
    "p_home": 0.76,
@@ -13615,14 +13635,14 @@
     "v1": {
      "pts_h": 89.4,
      "pts_a": 81.6,
-     "margin": 7.8,
+     "margin": 7.79,
      "total": 170.9,
      "p_home": 0.751
     },
     "fantasy (σκια)": {
      "pts_h": 91.7,
      "pts_a": 82.8,
-     "margin": 8.85,
+     "margin": 8.84,
      "total": 174.5,
      "p_home": 0.779
     }
@@ -13642,10 +13662,10 @@
    "home_frac": 1.0,
    "pts_h": 99.3,
    "pts_a": 84.0,
-   "margin": 15.3,
+   "margin": 15.32,
    "total": 183.4,
    "poss": 77.5,
-   "p_home": 0.908,
+   "p_home": 0.909,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png",
@@ -13664,9 +13684,9 @@
     "fantasy (σκια)": {
      "pts_h": 99.3,
      "pts_a": 84.0,
-     "margin": 15.31,
+     "margin": 15.32,
      "total": 183.4,
-     "p_home": 0.908
+     "p_home": 0.909
     }
    }
   },
@@ -13684,10 +13704,10 @@
    "home_frac": 1.0,
    "pts_h": 88.6,
    "pts_a": 80.7,
-   "margin": 7.94,
+   "margin": 7.91,
    "total": 169.3,
    "poss": 73.3,
-   "p_home": 0.755,
+   "p_home": 0.754,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
@@ -13699,16 +13719,16 @@
     "v1": {
      "pts_h": 87.4,
      "pts_a": 77.5,
-     "margin": 9.88,
+     "margin": 9.86,
      "total": 164.9,
      "p_home": 0.805
     },
     "fantasy (σκια)": {
-     "pts_h": 88.0,
+     "pts_h": 87.9,
      "pts_a": 81.4,
-     "margin": 6.59,
+     "margin": 6.55,
      "total": 169.3,
-     "p_home": 0.717
+     "p_home": 0.716
     }
    }
   },
@@ -13726,10 +13746,10 @@
    "home_frac": 1.0,
    "pts_h": 89.0,
    "pts_a": 83.0,
-   "margin": 6.02,
+   "margin": 6.01,
    "total": 172.1,
    "poss": 73.7,
-   "p_home": 0.7,
+   "p_home": 0.699,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
@@ -13748,7 +13768,7 @@
     "fantasy (σκια)": {
      "pts_h": 89.6,
      "pts_a": 82.4,
-     "margin": 7.24,
+     "margin": 7.23,
      "total": 172.1,
      "p_home": 0.735
     }
@@ -13783,7 +13803,7 @@
     "v1": {
      "pts_h": 84.1,
      "pts_a": 84.4,
-     "margin": -0.32,
+     "margin": -0.31,
      "total": 168.5,
      "p_home": 0.489
     },
@@ -13810,10 +13830,10 @@
    "home_frac": 1.0,
    "pts_h": 90.2,
    "pts_a": 94.9,
-   "margin": -4.71,
+   "margin": -4.69,
    "total": 185.1,
    "poss": 77.1,
-   "p_home": 0.341,
+   "p_home": 0.342,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png",
@@ -13825,16 +13845,16 @@
     "v1": {
      "pts_h": 89.8,
      "pts_a": 92.2,
-     "margin": -2.41,
+     "margin": -2.4,
      "total": 182.0,
      "p_home": 0.417
     },
     "fantasy (σκια)": {
      "pts_h": 90.6,
      "pts_a": 94.5,
-     "margin": -3.9,
+     "margin": -3.88,
      "total": 185.1,
-     "p_home": 0.367
+     "p_home": 0.368
     }
    }
   },
@@ -13852,7 +13872,7 @@
    "home_frac": 1.0,
    "pts_h": 85.5,
    "pts_a": 86.6,
-   "margin": -1.08,
+   "margin": -1.09,
    "total": 172.2,
    "poss": 74.3,
    "p_home": 0.462,
@@ -13894,10 +13914,10 @@
    "home_frac": 1.0,
    "pts_h": 90.8,
    "pts_a": 87.9,
-   "margin": 2.94,
+   "margin": 2.91,
    "total": 178.7,
    "poss": 75.5,
-   "p_home": 0.601,
+   "p_home": 0.6,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png",
@@ -13914,11 +13934,11 @@
      "p_home": 0.617
     },
     "fantasy (σκια)": {
-     "pts_h": 90.8,
+     "pts_h": 90.7,
      "pts_a": 88.0,
-     "margin": 2.77,
+     "margin": 2.75,
      "total": 178.7,
-     "p_home": 0.595
+     "p_home": 0.594
     }
    }
   },
@@ -13936,7 +13956,7 @@
    "home_frac": 1.0,
    "pts_h": 95.2,
    "pts_a": 84.4,
-   "margin": 10.76,
+   "margin": 10.75,
    "total": 179.6,
    "poss": 75.2,
    "p_home": 0.825,
@@ -13952,7 +13972,7 @@
      "pts_h": 92.2,
      "pts_a": 83.4,
      "margin": 8.75,
-     "total": 175.5,
+     "total": 175.6,
      "p_home": 0.777
     },
     "fantasy (σκια)": {
@@ -13978,7 +13998,7 @@
    "home_frac": 1.0,
    "pts_h": 87.2,
    "pts_a": 84.2,
-   "margin": 3.0,
+   "margin": 3.01,
    "total": 171.3,
    "poss": 74.9,
    "p_home": 0.603,
@@ -14000,7 +14020,7 @@
     "fantasy (σκια)": {
      "pts_h": 87.2,
      "pts_a": 84.1,
-     "margin": 3.09,
+     "margin": 3.11,
      "total": 171.3,
      "p_home": 0.606
     }
@@ -14020,10 +14040,10 @@
    "home_frac": 0.667,
    "pts_h": 86.3,
    "pts_a": 87.2,
-   "margin": -0.94,
+   "margin": -0.91,
    "total": 173.5,
    "poss": 74.6,
-   "p_home": 0.467,
+   "p_home": 0.468,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
@@ -14035,16 +14055,16 @@
     "v1": {
      "pts_h": 85.0,
      "pts_a": 84.5,
-     "margin": 0.55,
+     "margin": 0.56,
      "total": 169.5,
      "p_home": 0.519
     },
     "fantasy (σκια)": {
      "pts_h": 86.6,
-     "pts_a": 86.9,
-     "margin": -0.23,
+     "pts_a": 86.8,
+     "margin": -0.2,
      "total": 173.5,
-     "p_home": 0.492
+     "p_home": 0.493
     }
    }
   },
@@ -14075,16 +14095,16 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 83.8,
+     "pts_h": 83.9,
      "pts_a": 89.6,
-     "margin": -5.73,
+     "margin": -5.71,
      "total": 173.4,
-     "p_home": 0.309
+     "p_home": 0.31
     },
     "fantasy (σκια)": {
      "pts_h": 83.7,
      "pts_a": 93.5,
-     "margin": -9.86,
+     "margin": -9.85,
      "total": 177.2,
      "p_home": 0.196
     }
@@ -14104,10 +14124,10 @@
    "home_frac": 1.0,
    "pts_h": 89.2,
    "pts_a": 82.8,
-   "margin": 6.38,
+   "margin": 6.39,
    "total": 172.0,
    "poss": 74.2,
-   "p_home": 0.71,
+   "p_home": 0.711,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
@@ -14119,7 +14139,7 @@
     "v1": {
      "pts_h": 86.6,
      "pts_a": 80.9,
-     "margin": 5.67,
+     "margin": 5.68,
      "total": 167.5,
      "p_home": 0.689
     },
@@ -14146,7 +14166,7 @@
    "home_frac": 1.0,
    "pts_h": 90.7,
    "pts_a": 87.5,
-   "margin": 3.21,
+   "margin": 3.22,
    "total": 178.3,
    "poss": 76.6,
    "p_home": 0.61,
@@ -14166,9 +14186,9 @@
      "p_home": 0.65
     },
     "fantasy (σκια)": {
-     "pts_h": 91.3,
+     "pts_h": 91.4,
      "pts_a": 86.9,
-     "margin": 4.42,
+     "margin": 4.44,
      "total": 178.3,
      "p_home": 0.65
     }
@@ -14188,7 +14208,7 @@
    "home_frac": 1.0,
    "pts_h": 93.0,
    "pts_a": 85.8,
-   "margin": 7.18,
+   "margin": 7.2,
    "total": 178.8,
    "poss": 75.1,
    "p_home": 0.734,
@@ -14210,7 +14230,7 @@
     "fantasy (σκια)": {
      "pts_h": 92.4,
      "pts_a": 86.4,
-     "margin": 5.97,
+     "margin": 5.98,
      "total": 178.8,
      "p_home": 0.698
     }
@@ -14230,9 +14250,9 @@
    "home_frac": 1.0,
    "pts_h": 88.8,
    "pts_a": 94.2,
-   "margin": -5.45,
+   "margin": -5.43,
    "total": 183.0,
-   "poss": 77.0,
+   "poss": 76.9,
    "p_home": 0.318,
    "played": false,
    "version": "v4",
@@ -14245,16 +14265,16 @@
     "v1": {
      "pts_h": 87.5,
      "pts_a": 92.3,
-     "margin": -4.78,
+     "margin": -4.77,
      "total": 179.8,
      "p_home": 0.339
     },
     "fantasy (σκια)": {
      "pts_h": 89.3,
      "pts_a": 93.7,
-     "margin": -4.39,
+     "margin": -4.36,
      "total": 183.0,
-     "p_home": 0.351
+     "p_home": 0.352
     }
    }
   },
@@ -14294,9 +14314,9 @@
     "fantasy (σκια)": {
      "pts_h": 91.4,
      "pts_a": 80.4,
-     "margin": 11.0,
+     "margin": 10.99,
      "total": 171.8,
-     "p_home": 0.831
+     "p_home": 0.83
     }
    }
   },
@@ -14314,7 +14334,7 @@
    "home_frac": 1.0,
    "pts_h": 99.2,
    "pts_a": 84.4,
-   "margin": 14.81,
+   "margin": 14.79,
    "total": 183.6,
    "poss": 76.5,
    "p_home": 0.901,
@@ -14329,16 +14349,16 @@
     "v1": {
      "pts_h": 96.5,
      "pts_a": 82.8,
-     "margin": 13.72,
+     "margin": 13.71,
      "total": 179.3,
-     "p_home": 0.884
+     "p_home": 0.883
     },
     "fantasy (σκια)": {
      "pts_h": 99.0,
      "pts_a": 84.6,
-     "margin": 14.39,
+     "margin": 14.37,
      "total": 183.6,
-     "p_home": 0.895
+     "p_home": 0.894
     }
    }
   },
@@ -14356,7 +14376,7 @@
    "home_frac": 1.0,
    "pts_h": 94.8,
    "pts_a": 79.6,
-   "margin": 15.25,
+   "margin": 15.26,
    "total": 174.4,
    "poss": 75.4,
    "p_home": 0.908,
@@ -14383,9 +14403,9 @@
     "fantasy (σκια)": {
      "pts_h": 92.1,
      "pts_a": 82.3,
-     "margin": 9.74,
+     "margin": 9.76,
      "total": 174.4,
-     "p_home": 0.801
+     "p_home": 0.802
     }
    }
   },
@@ -14401,12 +14421,12 @@
    "venue": "ARENA 8888 SOFIA",
    "neutral": true,
    "home_frac": 0.667,
-   "pts_h": 90.6,
+   "pts_h": 90.7,
    "pts_a": 90.2,
-   "margin": 0.45,
+   "margin": 0.49,
    "total": 180.8,
    "poss": 75.0,
-   "p_home": 0.516,
+   "p_home": 0.517,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
@@ -14425,9 +14445,9 @@
     "fantasy (σκια)": {
      "pts_h": 90.6,
      "pts_a": 90.3,
-     "margin": 0.29,
+     "margin": 0.33,
      "total": 180.8,
-     "p_home": 0.51
+     "p_home": 0.511
     }
    }
   },
@@ -14445,10 +14465,10 @@
    "home_frac": 1.0,
    "pts_h": 91.1,
    "pts_a": 96.6,
-   "margin": -5.53,
+   "margin": -5.52,
    "total": 187.7,
    "poss": 78.4,
-   "p_home": 0.315,
+   "p_home": 0.316,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png",
@@ -14460,14 +14480,14 @@
     "v1": {
      "pts_h": 90.1,
      "pts_a": 93.0,
-     "margin": -2.91,
-     "total": 183.2,
+     "margin": -2.9,
+     "total": 183.1,
      "p_home": 0.4
     },
     "fantasy (σκια)": {
      "pts_h": 91.4,
      "pts_a": 96.3,
-     "margin": -4.91,
+     "margin": -4.89,
      "total": 187.7,
      "p_home": 0.335
     }
@@ -14487,7 +14507,7 @@
    "home_frac": 1.0,
    "pts_h": 86.0,
    "pts_a": 78.4,
-   "margin": 7.61,
+   "margin": 7.62,
    "total": 164.3,
    "poss": 72.4,
    "p_home": 0.746,
@@ -14501,7 +14521,7 @@
    "versions": {
     "v1": {
      "pts_h": 82.8,
-     "pts_a": 76.4,
+     "pts_a": 76.5,
      "margin": 6.32,
      "total": 159.2,
      "p_home": 0.709
@@ -14509,7 +14529,7 @@
     "fantasy (σκια)": {
      "pts_h": 86.7,
      "pts_a": 77.7,
-     "margin": 8.98,
+     "margin": 9.0,
      "total": 164.3,
      "p_home": 0.783
     }
@@ -14529,7 +14549,7 @@
    "home_frac": 1.0,
    "pts_h": 88.9,
    "pts_a": 80.0,
-   "margin": 8.91,
+   "margin": 8.9,
    "total": 169.0,
    "poss": 74.0,
    "p_home": 0.781,
@@ -14542,18 +14562,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 86.4,
+     "pts_h": 86.3,
      "pts_a": 78.5,
-     "margin": 7.9,
+     "margin": 7.89,
      "total": 164.8,
      "p_home": 0.754
     },
     "fantasy (σκια)": {
      "pts_h": 88.7,
      "pts_a": 80.3,
-     "margin": 8.37,
+     "margin": 8.36,
      "total": 169.0,
-     "p_home": 0.767
+     "p_home": 0.766
     }
    }
   },
@@ -14570,11 +14590,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 92.5,
-   "pts_a": 87.6,
-   "margin": 4.94,
+   "pts_a": 87.5,
+   "margin": 4.95,
    "total": 180.0,
-   "poss": 75.3,
-   "p_home": 0.666,
+   "poss": 75.2,
+   "p_home": 0.667,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
@@ -14598,7 +14618,7 @@
     "fantasy (σκια)": {
      "pts_h": 90.6,
      "pts_a": 89.4,
-     "margin": 1.14,
+     "margin": 1.16,
      "total": 180.0,
      "p_home": 0.54
     }
@@ -14675,7 +14695,7 @@
     "v1": {
      "pts_h": 92.0,
      "pts_a": 80.4,
-     "margin": 11.6,
+     "margin": 11.61,
      "total": 172.3,
      "p_home": 0.844
     },
@@ -14702,7 +14722,7 @@
    "home_frac": 1.0,
    "pts_h": 89.5,
    "pts_a": 82.7,
-   "margin": 6.77,
+   "margin": 6.76,
    "total": 172.2,
    "poss": 74.3,
    "p_home": 0.722,
@@ -14718,13 +14738,13 @@
      "pts_h": 88.1,
      "pts_a": 81.6,
      "margin": 6.49,
-     "total": 169.6,
+     "total": 169.7,
      "p_home": 0.714
     },
     "fantasy (σκια)": {
      "pts_h": 88.8,
      "pts_a": 83.4,
-     "margin": 5.39,
+     "margin": 5.37,
      "total": 172.2,
      "p_home": 0.68
     }
@@ -14746,7 +14766,7 @@
    "pts_a": 81.1,
    "margin": 19.06,
    "total": 181.3,
-   "poss": 77.0,
+   "poss": 76.9,
    "p_home": 0.951,
    "played": false,
    "version": "v4",
@@ -14759,14 +14779,14 @@
     "v1": {
      "pts_h": 96.4,
      "pts_a": 81.7,
-     "margin": 14.64,
+     "margin": 14.63,
      "total": 178.1,
      "p_home": 0.898
     },
     "fantasy (σκια)": {
      "pts_h": 99.6,
      "pts_a": 81.7,
-     "margin": 17.95,
+     "margin": 17.94,
      "total": 181.3,
      "p_home": 0.941
     }
@@ -14786,7 +14806,7 @@
    "home_frac": 1.0,
    "pts_h": 83.3,
    "pts_a": 85.4,
-   "margin": -2.18,
+   "margin": -2.17,
    "total": 168.7,
    "poss": 73.6,
    "p_home": 0.425,
@@ -14801,14 +14821,14 @@
     "v1": {
      "pts_h": 80.6,
      "pts_a": 83.3,
-     "margin": -2.7,
+     "margin": -2.69,
      "total": 163.8,
      "p_home": 0.407
     },
     "fantasy (σκια)": {
      "pts_h": 83.6,
      "pts_a": 85.1,
-     "margin": -1.48,
+     "margin": -1.47,
      "total": 168.7,
      "p_home": 0.449
     }
@@ -14828,9 +14848,9 @@
    "home_frac": 1.0,
    "pts_h": 93.3,
    "pts_a": 88.5,
-   "margin": 4.79,
+   "margin": 4.78,
    "total": 181.8,
-   "poss": 75.6,
+   "poss": 75.5,
    "p_home": 0.661,
    "played": false,
    "version": "v4",
@@ -14845,14 +14865,14 @@
      "pts_a": 87.8,
      "margin": 2.99,
      "total": 178.7,
-     "p_home": 0.602
+     "p_home": 0.603
     },
     "fantasy (σκια)": {
      "pts_h": 92.8,
-     "pts_a": 88.9,
-     "margin": 3.9,
+     "pts_a": 89.0,
+     "margin": 3.89,
      "total": 181.8,
-     "p_home": 0.633
+     "p_home": 0.632
     }
    }
   },
@@ -14870,7 +14890,7 @@
    "home_frac": 1.0,
    "pts_h": 91.0,
    "pts_a": 89.5,
-   "margin": 1.47,
+   "margin": 1.46,
    "total": 180.5,
    "poss": 76.3,
    "p_home": 0.551,
@@ -14883,7 +14903,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 89.5,
+     "pts_h": 89.4,
      "pts_a": 88.0,
      "margin": 1.49,
      "total": 177.4,
@@ -14912,10 +14932,10 @@
    "home_frac": 0.667,
    "pts_h": 83.8,
    "pts_a": 87.1,
-   "margin": -3.33,
+   "margin": -3.32,
    "total": 170.9,
    "poss": 74.2,
-   "p_home": 0.386,
+   "p_home": 0.387,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
@@ -14927,14 +14947,14 @@
     "v1": {
      "pts_h": 82.6,
      "pts_a": 85.0,
-     "margin": -2.45,
+     "margin": -2.44,
      "total": 167.6,
      "p_home": 0.416
     },
     "fantasy (σκια)": {
      "pts_h": 84.3,
      "pts_a": 86.6,
-     "margin": -2.31,
+     "margin": -2.29,
      "total": 170.9,
      "p_home": 0.421
     }
@@ -14954,10 +14974,10 @@
    "home_frac": 1.0,
    "pts_h": 94.2,
    "pts_a": 94.2,
-   "margin": 0.07,
+   "margin": 0.06,
    "total": 188.4,
    "poss": 78.0,
-   "p_home": 0.503,
+   "p_home": 0.502,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -14970,15 +14990,15 @@
      "pts_h": 94.2,
      "pts_a": 90.3,
      "margin": 3.87,
-     "total": 184.6,
+     "total": 184.5,
      "p_home": 0.632
     },
     "fantasy (σκια)": {
      "pts_h": 94.6,
      "pts_a": 93.8,
-     "margin": 0.77,
+     "margin": 0.75,
      "total": 188.4,
-     "p_home": 0.527
+     "p_home": 0.526
     }
    }
   },
@@ -14995,11 +15015,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 92.0,
-   "pts_a": 79.6,
-   "margin": 12.4,
+   "pts_a": 79.7,
+   "margin": 12.39,
    "total": 171.7,
    "poss": 74.4,
-   "p_home": 0.86,
+   "p_home": 0.859,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
@@ -15011,16 +15031,16 @@
     "v1": {
      "pts_h": 89.1,
      "pts_a": 79.1,
-     "margin": 9.95,
+     "margin": 9.94,
      "total": 168.2,
      "p_home": 0.806
     },
     "fantasy (σκια)": {
      "pts_h": 91.6,
      "pts_a": 80.1,
-     "margin": 11.47,
+     "margin": 11.45,
      "total": 171.7,
-     "p_home": 0.841
+     "p_home": 0.84
     }
    }
   },
@@ -15038,7 +15058,7 @@
    "home_frac": 1.0,
    "pts_h": 92.8,
    "pts_a": 91.7,
-   "margin": 1.17,
+   "margin": 1.19,
    "total": 184.5,
    "poss": 76.8,
    "p_home": 0.541,
@@ -15060,7 +15080,7 @@
     "fantasy (σκια)": {
      "pts_h": 92.8,
      "pts_a": 91.7,
-     "margin": 1.12,
+     "margin": 1.14,
      "total": 184.5,
      "p_home": 0.539
     }
@@ -15080,7 +15100,7 @@
    "home_frac": 1.0,
    "pts_h": 85.2,
    "pts_a": 86.9,
-   "margin": -1.76,
+   "margin": -1.77,
    "total": 172.1,
    "poss": 74.2,
    "p_home": 0.439,
@@ -15095,16 +15115,16 @@
     "v1": {
      "pts_h": 84.5,
      "pts_a": 82.9,
-     "margin": 1.58,
-     "total": 167.3,
+     "margin": 1.59,
+     "total": 167.4,
      "p_home": 0.555
     },
     "fantasy (σκια)": {
      "pts_h": 85.2,
      "pts_a": 86.9,
-     "margin": -1.77,
+     "margin": -1.78,
      "total": 172.1,
-     "p_home": 0.439
+     "p_home": 0.438
     }
    }
   },
@@ -15122,10 +15142,10 @@
    "home_frac": 1.0,
    "pts_h": 91.9,
    "pts_a": 89.0,
-   "margin": 2.91,
+   "margin": 2.87,
    "total": 180.9,
    "poss": 75.9,
-   "p_home": 0.6,
+   "p_home": 0.599,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
@@ -15137,16 +15157,16 @@
     "v1": {
      "pts_h": 91.8,
      "pts_a": 84.4,
-     "margin": 7.4,
+     "margin": 7.39,
      "total": 176.2,
      "p_home": 0.74
     },
     "fantasy (σκια)": {
      "pts_h": 91.4,
      "pts_a": 89.5,
-     "margin": 1.86,
+     "margin": 1.81,
      "total": 180.9,
-     "p_home": 0.564
+     "p_home": 0.563
     }
    }
   },
@@ -15164,7 +15184,7 @@
    "home_frac": 1.0,
    "pts_h": 93.4,
    "pts_a": 78.4,
-   "margin": 15.0,
+   "margin": 14.99,
    "total": 171.9,
    "poss": 74.2,
    "p_home": 0.904,
@@ -15179,14 +15199,14 @@
     "v1": {
      "pts_h": 90.2,
      "pts_a": 77.8,
-     "margin": 12.42,
+     "margin": 12.4,
      "total": 168.0,
      "p_home": 0.86
     },
     "fantasy (σκια)": {
      "pts_h": 92.3,
      "pts_a": 79.6,
-     "margin": 12.75,
+     "margin": 12.72,
      "total": 171.9,
      "p_home": 0.866
     }
@@ -15206,7 +15226,7 @@
    "home_frac": 1.0,
    "pts_h": 88.2,
    "pts_a": 92.2,
-   "margin": -3.99,
+   "margin": -4.0,
    "total": 180.4,
    "poss": 75.7,
    "p_home": 0.364,
@@ -15221,16 +15241,16 @@
     "v1": {
      "pts_h": 87.2,
      "pts_a": 89.2,
-     "margin": -2.02,
+     "margin": -2.01,
      "total": 176.4,
-     "p_home": 0.43
+     "p_home": 0.431
     },
     "fantasy (σκια)": {
      "pts_h": 88.1,
      "pts_a": 92.3,
-     "margin": -4.13,
+     "margin": -4.14,
      "total": 180.4,
-     "p_home": 0.36
+     "p_home": 0.359
     }
    }
   },
@@ -15270,7 +15290,7 @@
     "fantasy (σκια)": {
      "pts_h": 84.1,
      "pts_a": 82.7,
-     "margin": 1.41,
+     "margin": 1.4,
      "total": 166.8,
      "p_home": 0.549
     }
@@ -15290,7 +15310,7 @@
    "home_frac": 1.0,
    "pts_h": 94.4,
    "pts_a": 94.0,
-   "margin": 0.43,
+   "margin": 0.42,
    "total": 188.4,
    "poss": 77.3,
    "p_home": 0.515,
@@ -15332,7 +15352,7 @@
    "home_frac": 1.0,
    "pts_h": 96.7,
    "pts_a": 86.6,
-   "margin": 10.15,
+   "margin": 10.13,
    "total": 183.3,
    "poss": 76.8,
    "p_home": 0.811,
@@ -15354,7 +15374,7 @@
     "fantasy (σκια)": {
      "pts_h": 95.7,
      "pts_a": 87.6,
-     "margin": 8.17,
+     "margin": 8.14,
      "total": 183.3,
      "p_home": 0.761
     }
@@ -15374,10 +15394,10 @@
    "home_frac": 1.0,
    "pts_h": 86.7,
    "pts_a": 86.0,
-   "margin": 0.72,
+   "margin": 0.7,
    "total": 172.7,
    "poss": 74.6,
-   "p_home": 0.525,
+   "p_home": 0.524,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
@@ -15394,11 +15414,11 @@
      "p_home": 0.64
     },
     "fantasy (σκια)": {
-     "pts_h": 86.7,
+     "pts_h": 86.6,
      "pts_a": 86.0,
-     "margin": 0.64,
+     "margin": 0.62,
      "total": 172.7,
-     "p_home": 0.522
+     "p_home": 0.521
     }
    }
   },
@@ -15416,7 +15436,7 @@
    "home_frac": 1.0,
    "pts_h": 93.3,
    "pts_a": 83.0,
-   "margin": 10.34,
+   "margin": 10.35,
    "total": 176.3,
    "poss": 76.0,
    "p_home": 0.816,
@@ -15436,11 +15456,11 @@
      "p_home": 0.777
     },
     "fantasy (σκια)": {
-     "pts_h": 93.2,
+     "pts_h": 93.3,
      "pts_a": 83.1,
-     "margin": 10.19,
+     "margin": 10.21,
      "total": 176.3,
-     "p_home": 0.812
+     "p_home": 0.813
     }
    }
   },
@@ -15458,10 +15478,10 @@
    "home_frac": 1.0,
    "pts_h": 91.7,
    "pts_a": 85.8,
-   "margin": 5.99,
+   "margin": 5.96,
    "total": 177.5,
    "poss": 75.2,
-   "p_home": 0.699,
+   "p_home": 0.698,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png",
@@ -15473,16 +15493,16 @@
     "v1": {
      "pts_h": 91.3,
      "pts_a": 81.9,
-     "margin": 9.39,
+     "margin": 9.38,
      "total": 173.2,
      "p_home": 0.793
     },
     "fantasy (σκια)": {
-     "pts_h": 91.8,
-     "pts_a": 85.7,
-     "margin": 6.01,
+     "pts_h": 91.7,
+     "pts_a": 85.8,
+     "margin": 5.98,
      "total": 177.5,
-     "p_home": 0.699
+     "p_home": 0.698
     }
    }
   },
@@ -15499,8 +15519,8 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 91.2,
-   "pts_a": 87.8,
-   "margin": 3.36,
+   "pts_a": 87.9,
+   "margin": 3.35,
    "total": 179.1,
    "poss": 77.0,
    "p_home": 0.615,
@@ -15542,7 +15562,7 @@
    "home_frac": 0.667,
    "pts_h": 84.0,
    "pts_a": 84.6,
-   "margin": -0.59,
+   "margin": -0.58,
    "total": 168.6,
    "poss": 73.2,
    "p_home": 0.48,
@@ -15557,16 +15577,16 @@
     "v1": {
      "pts_h": 82.5,
      "pts_a": 82.3,
-     "margin": 0.23,
+     "margin": 0.24,
      "total": 164.8,
      "p_home": 0.508
     },
     "fantasy (σκια)": {
      "pts_h": 84.9,
      "pts_a": 83.7,
-     "margin": 1.25,
+     "margin": 1.27,
      "total": 168.6,
-     "p_home": 0.543
+     "p_home": 0.544
     }
    }
   },
@@ -15584,10 +15604,10 @@
    "home_frac": 1.0,
    "pts_h": 92.4,
    "pts_a": 86.7,
-   "margin": 5.76,
+   "margin": 5.72,
    "total": 179.1,
    "poss": 74.5,
-   "p_home": 0.692,
+   "p_home": 0.691,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
@@ -15599,16 +15619,16 @@
     "v1": {
      "pts_h": 91.6,
      "pts_a": 84.5,
-     "margin": 7.12,
+     "margin": 7.11,
      "total": 176.1,
      "p_home": 0.732
     },
     "fantasy (σκια)": {
      "pts_h": 92.9,
      "pts_a": 86.2,
-     "margin": 6.8,
+     "margin": 6.77,
      "total": 179.1,
-     "p_home": 0.723
+     "p_home": 0.722
     }
    }
   },
@@ -15626,10 +15646,10 @@
    "home_frac": 0.667,
    "pts_h": 90.6,
    "pts_a": 89.1,
-   "margin": 1.47,
+   "margin": 1.5,
    "total": 179.7,
    "poss": 75.8,
-   "p_home": 0.551,
+   "p_home": 0.552,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
@@ -15641,16 +15661,16 @@
     "v1": {
      "pts_h": 89.1,
      "pts_a": 87.5,
-     "margin": 1.53,
+     "margin": 1.54,
      "total": 176.6,
      "p_home": 0.553
     },
     "fantasy (σκια)": {
      "pts_h": 90.7,
      "pts_a": 89.0,
-     "margin": 1.71,
+     "margin": 1.74,
      "total": 179.7,
-     "p_home": 0.559
+     "p_home": 0.56
     }
    }
   },
@@ -15668,10 +15688,10 @@
    "home_frac": 1.0,
    "pts_h": 84.8,
    "pts_a": 87.4,
-   "margin": -2.61,
+   "margin": -2.57,
    "total": 172.2,
    "poss": 74.3,
-   "p_home": 0.41,
+   "p_home": 0.412,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
@@ -15683,16 +15703,16 @@
     "v1": {
      "pts_h": 81.9,
      "pts_a": 85.8,
-     "margin": -3.84,
+     "margin": -3.83,
      "total": 167.7,
-     "p_home": 0.369
+     "p_home": 0.37
     },
     "fantasy (σκια)": {
      "pts_h": 85.1,
-     "pts_a": 87.2,
-     "margin": -2.09,
+     "pts_a": 87.1,
+     "margin": -2.04,
      "total": 172.2,
-     "p_home": 0.428
+     "p_home": 0.429
     }
    }
   },
@@ -15725,14 +15745,14 @@
     "v1": {
      "pts_h": 87.8,
      "pts_a": 95.2,
-     "margin": -7.4,
+     "margin": -7.39,
      "total": 183.0,
      "p_home": 0.26
     },
     "fantasy (σκια)": {
-     "pts_h": 87.4,
-     "pts_a": 98.3,
-     "margin": -10.81,
+     "pts_h": 87.5,
+     "pts_a": 98.2,
+     "margin": -10.8,
      "total": 185.7,
      "p_home": 0.174
     }
@@ -15752,7 +15772,7 @@
    "home_frac": 1.0,
    "pts_h": 94.1,
    "pts_a": 83.8,
-   "margin": 10.25,
+   "margin": 10.27,
    "total": 177.9,
    "poss": 75.3,
    "p_home": 0.814,
@@ -15772,9 +15792,9 @@
      "p_home": 0.754
     },
     "fantasy (σκια)": {
-     "pts_h": 94.0,
+     "pts_h": 94.1,
      "pts_a": 83.9,
-     "margin": 10.18,
+     "margin": 10.2,
      "total": 177.9,
      "p_home": 0.812
     }
@@ -15794,10 +15814,10 @@
    "home_frac": 1.0,
    "pts_h": 92.8,
    "pts_a": 86.5,
-   "margin": 6.35,
+   "margin": 6.34,
    "total": 179.3,
    "poss": 75.9,
-   "p_home": 0.71,
+   "p_home": 0.709,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -15816,7 +15836,7 @@
     "fantasy (σκια)": {
      "pts_h": 92.6,
      "pts_a": 86.7,
-     "margin": 5.93,
+     "margin": 5.92,
      "total": 179.3,
      "p_home": 0.697
     }
@@ -15851,14 +15871,14 @@
     "v1": {
      "pts_h": 88.3,
      "pts_a": 81.6,
-     "margin": 6.68,
+     "margin": 6.67,
      "total": 169.8,
      "p_home": 0.719
     },
     "fantasy (σκια)": {
      "pts_h": 91.5,
      "pts_a": 82.6,
-     "margin": 8.87,
+     "margin": 8.88,
      "total": 174.1,
      "p_home": 0.78
     }
@@ -15920,7 +15940,7 @@
    "home_frac": 1.0,
    "pts_h": 88.1,
    "pts_a": 89.6,
-   "margin": -1.54,
+   "margin": -1.53,
    "total": 177.7,
    "poss": 75.3,
    "p_home": 0.447,
@@ -15935,9 +15955,9 @@
     "v1": {
      "pts_h": 87.7,
      "pts_a": 86.7,
-     "margin": 1.05,
+     "margin": 1.06,
      "total": 174.4,
-     "p_home": 0.536
+     "p_home": 0.537
     },
     "fantasy (σκια)": {
      "pts_h": 87.8,
@@ -15962,10 +15982,10 @@
    "home_frac": 1.0,
    "pts_h": 92.4,
    "pts_a": 82.5,
-   "margin": 9.88,
+   "margin": 9.86,
    "total": 174.8,
    "poss": 74.0,
-   "p_home": 0.805,
+   "p_home": 0.804,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png",
@@ -15979,14 +15999,14 @@
      "pts_a": 79.5,
      "margin": 11.46,
      "total": 170.4,
-     "p_home": 0.841
+     "p_home": 0.84
     },
     "fantasy (σκια)": {
      "pts_h": 92.4,
      "pts_a": 82.5,
-     "margin": 9.92,
+     "margin": 9.89,
      "total": 174.8,
-     "p_home": 0.806
+     "p_home": 0.805
     }
    }
   },
@@ -16004,7 +16024,7 @@
    "home_frac": 1.0,
    "pts_h": 85.7,
    "pts_a": 83.0,
-   "margin": 2.67,
+   "margin": 2.69,
    "total": 168.7,
    "poss": 72.6,
    "p_home": 0.592,
@@ -16018,7 +16038,7 @@
    "versions": {
     "v1": {
      "pts_h": 83.6,
-     "pts_a": 80.6,
+     "pts_a": 80.7,
      "margin": 2.94,
      "total": 164.2,
      "p_home": 0.601
@@ -16026,7 +16046,7 @@
     "fantasy (σκια)": {
      "pts_h": 84.8,
      "pts_a": 83.8,
-     "margin": 1.0,
+     "margin": 1.01,
      "total": 168.7,
      "p_home": 0.535
     }
@@ -16046,10 +16066,10 @@
    "home_frac": 1.0,
    "pts_h": 86.5,
    "pts_a": 85.5,
-   "margin": 1.04,
+   "margin": 1.07,
    "total": 172.0,
    "poss": 74.1,
-   "p_home": 0.536,
+   "p_home": 0.537,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -16061,16 +16081,16 @@
     "v1": {
      "pts_h": 84.4,
      "pts_a": 83.9,
-     "margin": 0.51,
-     "total": 168.4,
+     "margin": 0.52,
+     "total": 168.3,
      "p_home": 0.518
     },
     "fantasy (σκια)": {
-     "pts_h": 86.4,
+     "pts_h": 86.5,
      "pts_a": 85.6,
-     "margin": 0.87,
+     "margin": 0.9,
      "total": 172.0,
-     "p_home": 0.53
+     "p_home": 0.531
     }
    }
   },
@@ -16087,11 +16107,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 90.1,
-   "pts_a": 85.8,
-   "margin": 4.3,
+   "pts_a": 85.9,
+   "margin": 4.29,
    "total": 176.0,
    "poss": 75.1,
-   "p_home": 0.646,
+   "p_home": 0.645,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
@@ -16104,13 +16124,13 @@
      "pts_h": 87.4,
      "pts_a": 84.6,
      "margin": 2.82,
-     "total": 172.0,
+     "total": 171.9,
      "p_home": 0.597
     },
     "fantasy (σκια)": {
      "pts_h": 90.1,
      "pts_a": 85.9,
-     "margin": 4.16,
+     "margin": 4.15,
      "total": 176.0,
      "p_home": 0.641
     }
@@ -16172,10 +16192,10 @@
    "home_frac": 0.667,
    "pts_h": 92.4,
    "pts_a": 87.7,
-   "margin": 4.69,
+   "margin": 4.71,
    "total": 180.0,
    "poss": 75.8,
-   "p_home": 0.658,
+   "p_home": 0.659,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
@@ -16194,7 +16214,7 @@
     "fantasy (σκια)": {
      "pts_h": 93.2,
      "pts_a": 86.9,
-     "margin": 6.26,
+     "margin": 6.28,
      "total": 180.0,
      "p_home": 0.707
     }
@@ -16229,14 +16249,14 @@
     "v1": {
      "pts_h": 88.5,
      "pts_a": 85.3,
-     "margin": 3.17,
+     "margin": 3.16,
      "total": 173.8,
      "p_home": 0.608
     },
     "fantasy (σκια)": {
      "pts_h": 90.9,
      "pts_a": 87.3,
-     "margin": 3.56,
+     "margin": 3.57,
      "total": 178.1,
      "p_home": 0.622
     }
@@ -16256,10 +16276,10 @@
    "home_frac": 1.0,
    "pts_h": 96.3,
    "pts_a": 89.6,
-   "margin": 6.72,
+   "margin": 6.69,
    "total": 185.8,
-   "poss": 77.6,
-   "p_home": 0.721,
+   "poss": 77.5,
+   "p_home": 0.72,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
@@ -16271,14 +16291,14 @@
     "v1": {
      "pts_h": 94.8,
      "pts_a": 85.1,
-     "margin": 9.71,
-     "total": 180.0,
+     "margin": 9.7,
+     "total": 179.9,
      "p_home": 0.801
     },
     "fantasy (σκια)": {
      "pts_h": 96.4,
      "pts_a": 89.4,
-     "margin": 7.03,
+     "margin": 7.0,
      "total": 185.8,
      "p_home": 0.729
     }
@@ -16297,8 +16317,8 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 99.3,
-   "pts_a": 82.6,
-   "margin": 16.63,
+   "pts_a": 82.7,
+   "margin": 16.61,
    "total": 181.9,
    "poss": 75.5,
    "p_home": 0.926,
@@ -16313,14 +16333,14 @@
     "v1": {
      "pts_h": 96.4,
      "pts_a": 82.3,
-     "margin": 14.07,
+     "margin": 14.06,
      "total": 178.7,
      "p_home": 0.889
     },
     "fantasy (σκια)": {
      "pts_h": 99.0,
      "pts_a": 82.9,
-     "margin": 16.08,
+     "margin": 16.05,
      "total": 181.9,
      "p_home": 0.919
     }
@@ -16340,7 +16360,7 @@
    "home_frac": 1.0,
    "pts_h": 89.5,
    "pts_a": 92.1,
-   "margin": -2.6,
+   "margin": -2.58,
    "total": 181.6,
    "poss": 76.2,
    "p_home": 0.411,
@@ -16355,16 +16375,16 @@
     "v1": {
      "pts_h": 88.4,
      "pts_a": 88.8,
-     "margin": -0.46,
+     "margin": -0.44,
      "total": 177.2,
-     "p_home": 0.484
+     "p_home": 0.485
     },
     "fantasy (σκια)": {
-     "pts_h": 89.4,
+     "pts_h": 89.5,
      "pts_a": 92.1,
-     "margin": -2.66,
+     "margin": -2.65,
      "total": 181.6,
-     "p_home": 0.408
+     "p_home": 0.409
     }
    }
   },
@@ -16382,7 +16402,7 @@
    "home_frac": 1.0,
    "pts_h": 94.4,
    "pts_a": 86.0,
-   "margin": 8.34,
+   "margin": 8.35,
    "total": 180.4,
    "poss": 75.2,
    "p_home": 0.766,
@@ -16422,7 +16442,7 @@
    "venue": "PALAU BLAUGRANA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 84.4,
+   "pts_h": 84.5,
    "pts_a": 82.5,
    "margin": 1.93,
    "total": 167.0,
@@ -16441,7 +16461,7 @@
      "pts_a": 79.2,
      "margin": 3.59,
      "total": 162.1,
-     "p_home": 0.622
+     "p_home": 0.623
     },
     "fantasy (σκια)": {
      "pts_h": 85.1,
@@ -16458,97 +16478,97 @@
    "code": "OLY",
    "name": "Olympiacos Piraeus",
    "O": 3.59,
-   "D": -5.73,
-   "net": 9.32,
-   "pace": -1.16,
+   "D": -5.72,
+   "net": 9.31,
+   "pace": -1.15,
    "games": 18
   },
   {
    "code": "MAD",
    "name": "Real Madrid",
    "O": 4.81,
-   "D": -4.33,
-   "net": 9.13,
-   "pace": 1.65,
+   "D": -4.34,
+   "net": 9.14,
+   "pace": 1.64,
    "games": 18
   },
   {
    "code": "PAN",
    "name": "Panathinaikos AKTOR Athens",
-   "O": 2.76,
+   "O": 2.77,
    "D": -4.34,
-   "net": 7.1,
-   "pace": -0.83,
+   "net": 7.11,
+   "pace": -0.82,
    "games": 18
   },
   {
    "code": "ULK",
    "name": "Fenerbahce Tarfin Istanbul",
    "O": 0.89,
-   "D": -5.03,
-   "net": 5.91,
+   "D": -5.01,
+   "net": 5.9,
    "pace": -1.03,
    "games": 18
   },
   {
    "code": "PAM",
    "name": "Valencia Basket",
-   "O": 3.68,
+   "O": 3.67,
    "D": -0.56,
-   "net": 4.24,
-   "pace": 1.17,
+   "net": 4.23,
+   "pace": 1.16,
    "games": 18
   },
   {
    "code": "DUB",
    "name": "Dubai Basketball",
-   "O": 3.97,
+   "O": 3.95,
    "D": -0.23,
-   "net": 4.21,
-   "pace": -0.66,
+   "net": 4.18,
+   "pace": -0.65,
    "games": 18
   },
   {
    "code": "RED",
    "name": "Crvena Zvezda Meridianbet Belgrade",
-   "O": 1.94,
-   "D": -1.07,
-   "net": 3.0,
+   "O": 1.93,
+   "D": -1.06,
+   "net": 2.99,
    "pace": 0.21,
    "games": 18
   },
   {
    "code": "PAR",
    "name": "Partizan Mozzart Bet Belgrade",
-   "O": -0.6,
-   "D": -3.15,
+   "O": -0.59,
+   "D": -3.14,
    "net": 2.55,
-   "pace": -1.99,
+   "pace": -1.98,
    "games": 18
   },
   {
    "code": "ZAL",
    "name": "Zalgiris Kaunas",
    "O": 2.23,
-   "D": 0.07,
-   "net": 2.16,
-   "pace": -0.04,
+   "D": 0.06,
+   "net": 2.18,
+   "pace": -0.05,
    "games": 18
   },
   {
    "code": "MIL",
    "name": "Armani Olimpia Milan",
    "O": -0.24,
-   "D": -2.03,
-   "net": 1.78,
+   "D": -2.01,
+   "net": 1.77,
    "pace": -0.88,
    "games": 18
   },
   {
    "code": "IST",
    "name": "Anadolu Efes Istanbul",
-   "O": -0.98,
-   "D": -2.6,
+   "O": -0.97,
+   "D": -2.59,
    "net": 1.62,
    "pace": -0.48,
    "games": 18
@@ -16557,8 +16577,8 @@
    "code": "HTA",
    "name": "Hapoel IBI Tel Aviv",
    "O": 2.15,
-   "D": 0.73,
-   "net": 1.42,
+   "D": 0.71,
+   "net": 1.44,
    "pace": 0.4,
    "games": 18
   },
@@ -16566,9 +16586,9 @@
    "code": "PRS",
    "name": "Paris Basketball",
    "O": -0.32,
-   "D": -0.92,
+   "D": -0.91,
    "net": 0.59,
-   "pace": 2.25,
+   "pace": 2.24,
    "games": 18
   },
   {
@@ -16583,10 +16603,10 @@
   {
    "code": "VIR",
    "name": "Virtus Bologna",
-   "O": 0.7,
-   "D": 0.96,
-   "net": -0.26,
-   "pace": 0.93,
+   "O": 0.68,
+   "D": 0.95,
+   "net": -0.27,
+   "pace": 0.92,
    "games": 18
   },
   {
@@ -16594,16 +16614,16 @@
    "name": "Maccabi Rapyd Tel Aviv",
    "O": 0.75,
    "D": 2.27,
-   "net": -1.53,
-   "pace": -0.03,
+   "net": -1.52,
+   "pace": -0.02,
    "games": 18
   },
   {
    "code": "MUN",
    "name": "FC Bayern Munich",
-   "O": -0.71,
-   "D": 1.62,
-   "net": -2.33,
+   "O": -0.7,
+   "D": 1.6,
+   "net": -2.29,
    "pace": 0.1,
    "games": 18
   },
@@ -16611,25 +16631,25 @@
    "code": "BAS",
    "name": "Kosner Baskonia Vitoria-Gasteiz",
    "O": -1.52,
-   "D": 2.27,
-   "net": -3.8,
+   "D": 2.29,
+   "net": -3.81,
    "pace": 0.63,
    "games": 18
   },
   {
    "code": "BES",
    "name": "Besiktas Fuzul Istanbul",
-   "O": -4.43,
+   "O": -4.42,
    "D": 3.95,
-   "net": -8.38,
+   "net": -8.37,
    "pace": 0.11,
    "games": 18
   },
   {
    "code": "ASV",
    "name": "LDLC ASVEL Villeurbanne",
-   "O": -4.28,
-   "D": 6.55,
+   "O": -4.29,
+   "D": 6.54,
    "net": -10.83,
    "pace": 0.96,
    "games": 18
