@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T00:19+00:00",
+ "generated": "2026-12-22T00:31+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -28591,12 +28591,12 @@
    "away": "Memphis Grizzlies",
    "hcode": "NOP",
    "acode": "MEM",
-   "margin": -4.21,
-   "total": 227.7,
+   "margin": -4.82,
+   "total": 227.4,
    "total_src": "μοντελο",
-   "pts_h": 111.7,
-   "pts_a": 115.9,
-   "p_home": 0.377,
+   "pts_h": 111.3,
+   "pts_a": 116.1,
+   "p_home": 0.36,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -28611,38 +28611,24 @@
    "rl_a": "2026-12-20",
    "margin_base": -5.37,
    "total_base": 227.8,
-   "abs_dm": 1.97,
-   "abs_dt": -0.18,
-   "abs_shadow": 0.2,
+   "abs_dm": 1.36,
+   "abs_dt": -0.43,
+   "abs_shadow": 0.0,
    "abs_h": [],
    "abs_a": [
-    [
-     "Boozer,Cameron",
-     30.6,
-     0,
-     "Questionable",
-     0.42
-    ],
     [
      "Jerome,Ty",
      27.8,
      0,
      "Out",
      1.0
-    ],
-    [
-     "Stewart,Isaiah",
-     20.3,
-     1,
-     "Questionable",
-     0.46
     ]
    ],
    "inj_src": "official",
    "abs_lo": 1.092,
    "abs_ld": 0.115,
-   "abs_lop": 0.944,
-   "abs_ldp": 0.29,
+   "abs_lop": 1.092,
+   "abs_ldp": 0.115,
    "trade_dm": -0.81,
    "trades": [
     [
