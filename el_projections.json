@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-23T18:31+00:00",
+ "generated": "2026-12-23T20:34+00:00",
  "season": "E2026",
  "model": "v4: χαντικαπ/1-2 = Β1 (0.5 ομαδα + 0.42 BasketNews · K12 · HL60 · εδρα 5/100 · ανοιγμα ×1.1 απο 7ο αγωνα · τυχη 3P/FT 50%) + προετοιμασια (φιλικα/Super Cups, κ 0.5) + φετινα εγχωρια απο τον 11ο αγωνα (κ 0.5, ταβανι 20) · συνολο = v2 (τυχη 25%, χωρις φθορα, επιπεδο λιγκας σταθερο) + καμπυλη σεζον 0.34+0.098×αγων (με παρατασεις) + ταση ποντων προετοιμασιας (κ 0.25, αγων 1-10) · ταξιδι 2ου ματς διαβολοβδομαδας (φιλοξ. ≥1000 χλμ, γηπ. σπιτι: +4.5/+6.6, μονο χαντικαπ) · νεες ομαδες κατω απο μεση · ουδετερο εκτος πολης",
  "sigma_margin": 11.5,
  "sigma_total": 16.7,
- "mu": 114.8,
- "pace": 75.25,
+ "mu": 114.77,
+ "pace": 75.28,
  "games": [
   {
    "code": 3,
@@ -8281,7 +8281,7 @@
    "total": 183.7,
    "poss": 76.3,
    "p_home": 0.586,
-   "played": false,
+   "played": true,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
    "acrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -8305,7 +8305,9 @@
      "total": 183.7,
      "p_home": 0.575
     }
-   }
+   },
+   "hs": 89,
+   "as_": 96
   },
   {
    "code": 186,
@@ -8493,7 +8495,7 @@
    "pts_a": 87.2,
    "margin": 5.57,
    "total": 180.0,
-   "poss": 75.8,
+   "poss": 75.7,
    "p_home": 0.686,
    "played": false,
    "version": "v4",
@@ -8534,11 +8536,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 91.0,
-   "pts_a": 93.6,
-   "margin": -2.57,
+   "pts_a": 93.7,
+   "margin": -2.71,
    "total": 184.6,
-   "poss": 77.0,
-   "p_home": 0.412,
+   "poss": 77.2,
+   "p_home": 0.407,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
@@ -8550,16 +8552,16 @@
     "v1": {
      "pts_h": 89.9,
      "pts_a": 91.0,
-     "margin": -1.05,
-     "total": 180.9,
-     "p_home": 0.464
+     "margin": -1.1,
+     "total": 181.0,
+     "p_home": 0.462
     },
     "fantasy (σκια)": {
-     "pts_h": 90.7,
-     "pts_a": 93.9,
-     "margin": -3.27,
+     "pts_h": 90.6,
+     "pts_a": 94.0,
+     "margin": -3.39,
      "total": 184.6,
-     "p_home": 0.388
+     "p_home": 0.384
     }
    }
   },
@@ -8575,12 +8577,12 @@
    "venue": "BELGRADE ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 86.2,
-   "pts_a": 82.2,
-   "margin": 3.98,
+   "pts_h": 86.3,
+   "pts_a": 82.1,
+   "margin": 4.12,
    "total": 168.4,
-   "poss": 73.3,
-   "p_home": 0.636,
+   "poss": 73.5,
+   "p_home": 0.64,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
@@ -8592,18 +8594,18 @@
    ],
    "versions": {
     "v1": {
-     "pts_h": 85.8,
+     "pts_h": 85.9,
      "pts_a": 80.5,
-     "margin": 5.34,
-     "total": 166.3,
-     "p_home": 0.679
+     "margin": 5.39,
+     "total": 166.4,
+     "p_home": 0.68
     },
     "fantasy (σκια)": {
      "pts_h": 85.9,
      "pts_a": 82.5,
-     "margin": 3.37,
+     "margin": 3.49,
      "total": 168.4,
-     "p_home": 0.615
+     "p_home": 0.619
     }
    }
   },
@@ -8685,7 +8687,7 @@
     "fantasy (σκια)": {
      "pts_h": 87.7,
      "pts_a": 82.0,
-     "margin": 5.63,
+     "margin": 5.64,
      "total": 169.7,
      "p_home": 0.688
     }
@@ -8762,7 +8764,7 @@
     "v1": {
      "pts_h": 81.6,
      "pts_a": 91.0,
-     "margin": -9.44,
+     "margin": -9.43,
      "total": 172.6,
      "p_home": 0.206
     },
@@ -8792,7 +8794,7 @@
    "margin": 2.96,
    "total": 175.4,
    "poss": 75.5,
-   "p_home": 0.601,
+   "p_home": 0.602,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
@@ -8875,7 +8877,7 @@
    "home_frac": 1.0,
    "pts_h": 92.6,
    "pts_a": 81.7,
-   "margin": 10.95,
+   "margin": 10.96,
    "total": 174.3,
    "poss": 75.2,
    "p_home": 0.83,
@@ -8917,7 +8919,7 @@
    "home_frac": 0.667,
    "pts_h": 83.8,
    "pts_a": 88.0,
-   "margin": -4.25,
+   "margin": -4.26,
    "total": 171.8,
    "poss": 74.3,
    "p_home": 0.356,
@@ -8939,7 +8941,7 @@
     "fantasy (σκια)": {
      "pts_h": 84.0,
      "pts_a": 87.8,
-     "margin": -3.79,
+     "margin": -3.8,
      "total": 171.8,
      "p_home": 0.371
     }
@@ -9001,10 +9003,10 @@
    "home_frac": 1.0,
    "pts_h": 94.7,
    "pts_a": 89.1,
-   "margin": 5.65,
+   "margin": 5.53,
    "total": 183.8,
-   "poss": 77.4,
-   "p_home": 0.688,
+   "poss": 77.5,
+   "p_home": 0.685,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -9018,16 +9020,16 @@
     "v1": {
      "pts_h": 92.4,
      "pts_a": 88.2,
-     "margin": 4.26,
+     "margin": 4.22,
      "total": 180.6,
-     "p_home": 0.644
+     "p_home": 0.643
     },
     "fantasy (σκια)": {
      "pts_h": 94.2,
-     "pts_a": 89.6,
-     "margin": 4.61,
+     "pts_a": 89.7,
+     "margin": 4.5,
      "total": 183.8,
-     "p_home": 0.656
+     "p_home": 0.652
     }
    }
   },
@@ -9043,12 +9045,12 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 89.8,
+   "pts_h": 89.9,
    "pts_a": 84.0,
-   "margin": 5.77,
+   "margin": 5.91,
    "total": 173.8,
-   "poss": 74.5,
-   "p_home": 0.692,
+   "poss": 74.7,
+   "p_home": 0.696,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -9058,18 +9060,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 88.8,
-     "pts_a": 81.4,
-     "margin": 7.39,
-     "total": 170.3,
-     "p_home": 0.74
+     "pts_h": 88.9,
+     "pts_a": 81.5,
+     "margin": 7.45,
+     "total": 170.4,
+     "p_home": 0.741
     },
     "fantasy (σκια)": {
      "pts_h": 90.3,
      "pts_a": 83.5,
-     "margin": 6.73,
+     "margin": 6.86,
      "total": 173.8,
-     "p_home": 0.721
+     "p_home": 0.724
     }
    }
   },
@@ -9087,7 +9089,7 @@
    "home_frac": 1.0,
    "pts_h": 89.1,
    "pts_a": 85.1,
-   "margin": 4.03,
+   "margin": 4.04,
    "total": 174.2,
    "poss": 74.9,
    "p_home": 0.637,
@@ -9105,7 +9107,7 @@
      "pts_h": 87.8,
      "pts_a": 84.5,
      "margin": 3.26,
-     "total": 172.4,
+     "total": 172.3,
      "p_home": 0.611
     },
     "fantasy (σκια)": {
@@ -9215,7 +9217,7 @@
    "home_frac": 1.0,
    "pts_h": 97.2,
    "pts_a": 81.7,
-   "margin": 15.54,
+   "margin": 15.55,
    "total": 178.9,
    "poss": 76.3,
    "p_home": 0.912,
@@ -9237,7 +9239,7 @@
     "fantasy (σκια)": {
      "pts_h": 96.8,
      "pts_a": 82.2,
-     "margin": 14.61,
+     "margin": 14.62,
      "total": 178.9,
      "p_home": 0.898
     }
@@ -9383,12 +9385,12 @@
    "venue": "LDLC ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 87.4,
+   "pts_h": 87.5,
    "pts_a": 93.9,
-   "margin": -6.51,
+   "margin": -6.4,
    "total": 181.3,
-   "poss": 76.0,
-   "p_home": 0.286,
+   "poss": 76.2,
+   "p_home": 0.289,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png",
@@ -9400,18 +9402,18 @@
    ],
    "versions": {
     "v1": {
-     "pts_h": 88.9,
+     "pts_h": 89.0,
      "pts_a": 91.2,
-     "margin": -2.27,
-     "total": 180.1,
-     "p_home": 0.422
+     "margin": -2.23,
+     "total": 180.2,
+     "p_home": 0.423
     },
     "fantasy (σκια)": {
-     "pts_h": 88.2,
+     "pts_h": 88.3,
      "pts_a": 93.1,
-     "margin": -4.91,
+     "margin": -4.81,
      "total": 181.3,
-     "p_home": 0.335
+     "p_home": 0.338
     }
    }
   },
@@ -9470,32 +9472,32 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 92.3,
-   "pts_a": 85.8,
-   "margin": 6.52,
-   "total": 178.1,
-   "poss": 75.4,
-   "p_home": 0.715,
+   "pts_a": 85.9,
+   "margin": 6.41,
+   "total": 178.2,
+   "poss": 75.6,
+   "p_home": 0.711,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
    "acrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
-   "total_base": 178.1,
+   "total_base": 178.2,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
      "pts_h": 89.0,
      "pts_a": 85.0,
-     "margin": 4.0,
-     "total": 173.9,
-     "p_home": 0.636
+     "margin": 3.96,
+     "total": 174.0,
+     "p_home": 0.635
     },
     "fantasy (σκια)": {
      "pts_h": 92.5,
-     "pts_a": 85.6,
-     "margin": 6.94,
-     "total": 178.1,
-     "p_home": 0.727
+     "pts_a": 85.7,
+     "margin": 6.85,
+     "total": 178.2,
+     "p_home": 0.724
     }
    }
   },
@@ -9526,7 +9528,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 90.9,
+     "pts_h": 90.8,
      "pts_a": 84.8,
      "margin": 6.03,
      "total": 175.7,
@@ -9642,7 +9644,7 @@
    "margin": -4.57,
    "total": 167.1,
    "poss": 73.7,
-   "p_home": 0.346,
+   "p_home": 0.345,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png",
@@ -9722,11 +9724,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 89.9,
-   "pts_a": 86.4,
-   "margin": 3.53,
+   "pts_a": 86.5,
+   "margin": 3.41,
    "total": 176.4,
-   "poss": 75.3,
-   "p_home": 0.621,
+   "poss": 75.5,
+   "p_home": 0.617,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -9738,18 +9740,18 @@
    ],
    "versions": {
     "v1": {
-     "pts_h": 88.4,
-     "pts_a": 86.9,
-     "margin": 1.5,
-     "total": 175.4,
-     "p_home": 0.552
+     "pts_h": 88.5,
+     "pts_a": 87.0,
+     "margin": 1.45,
+     "total": 175.5,
+     "p_home": 0.55
     },
     "fantasy (σκια)": {
      "pts_h": 89.6,
      "pts_a": 86.8,
-     "margin": 2.87,
+     "margin": 2.76,
      "total": 176.4,
-     "p_home": 0.598
+     "p_home": 0.595
     }
    }
   },
@@ -9765,12 +9767,12 @@
    "venue": "ARENA 8888 SOFIA",
    "neutral": true,
    "home_frac": 0.667,
-   "pts_h": 93.8,
-   "pts_a": 92.9,
-   "margin": 0.85,
+   "pts_h": 93.7,
+   "pts_a": 93.0,
+   "margin": 0.72,
    "total": 186.7,
-   "poss": 76.9,
-   "p_home": 0.529,
+   "poss": 77.1,
+   "p_home": 0.525,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
@@ -9783,17 +9785,17 @@
    "versions": {
     "v1": {
      "pts_h": 92.2,
-     "pts_a": 91.3,
-     "margin": 0.93,
-     "total": 183.5,
-     "p_home": 0.532
+     "pts_a": 91.4,
+     "margin": 0.88,
+     "total": 183.6,
+     "p_home": 0.531
     },
     "fantasy (σκια)": {
      "pts_h": 94.0,
      "pts_a": 92.7,
-     "margin": 1.35,
+     "margin": 1.24,
      "total": 186.7,
-     "p_home": 0.547
+     "p_home": 0.543
     }
    }
   },
@@ -9984,7 +9986,7 @@
    "home_frac": 1.0,
    "pts_h": 89.1,
    "pts_a": 88.8,
-   "margin": 0.29,
+   "margin": 0.3,
    "total": 177.8,
    "poss": 76.1,
    "p_home": 0.51,
@@ -9999,7 +10001,7 @@
     "v1": {
      "pts_h": 87.7,
      "pts_a": 86.8,
-     "margin": 0.96,
+     "margin": 0.97,
      "total": 174.5,
      "p_home": 0.533
     },
@@ -10039,7 +10041,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 90.8,
+     "pts_h": 90.7,
      "pts_a": 86.2,
      "margin": 4.55,
      "total": 177.0,
@@ -10110,7 +10112,7 @@
    "home_frac": 0.667,
    "pts_h": 86.9,
    "pts_a": 88.5,
-   "margin": -1.53,
+   "margin": -1.54,
    "total": 175.4,
    "poss": 74.8,
    "p_home": 0.447,
@@ -10194,33 +10196,33 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 101.9,
+   "pts_h": 102.0,
    "pts_a": 85.1,
-   "margin": 16.79,
-   "total": 187.0,
-   "poss": 77.2,
-   "p_home": 0.928,
+   "margin": 16.96,
+   "total": 187.1,
+   "poss": 77.4,
+   "p_home": 0.93,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
    "acrest": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png",
-   "total_base": 187.0,
+   "total_base": 187.1,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
      "pts_h": 100.0,
      "pts_a": 84.3,
-     "margin": 15.71,
-     "total": 184.2,
-     "p_home": 0.914
+     "margin": 15.78,
+     "total": 184.3,
+     "p_home": 0.915
     },
     "fantasy (σκια)": {
-     "pts_h": 101.3,
-     "pts_a": 85.8,
-     "margin": 15.52,
-     "total": 187.0,
-     "p_home": 0.911
+     "pts_h": 101.4,
+     "pts_a": 85.7,
+     "margin": 15.67,
+     "total": 187.1,
+     "p_home": 0.913
     }
    }
   },
@@ -10386,9 +10388,9 @@
     "fantasy (σκια)": {
      "pts_h": 97.2,
      "pts_a": 87.7,
-     "margin": 9.49,
+     "margin": 9.5,
      "total": 184.8,
-     "p_home": 0.795
+     "p_home": 0.796
     }
    }
   },
@@ -10408,7 +10410,7 @@
    "pts_a": 84.6,
    "margin": 1.94,
    "total": 171.2,
-   "poss": 74.0,
+   "poss": 73.9,
    "p_home": 0.567,
    "played": false,
    "version": "v4",
@@ -10447,11 +10449,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 94.1,
-   "pts_a": 88.3,
-   "margin": 5.79,
+   "pts_a": 88.4,
+   "margin": 5.67,
    "total": 182.5,
-   "poss": 76.3,
-   "p_home": 0.693,
+   "poss": 76.5,
+   "p_home": 0.689,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -10464,17 +10466,17 @@
    "versions": {
     "v1": {
      "pts_h": 92.4,
-     "pts_a": 88.1,
-     "margin": 4.26,
-     "total": 180.5,
-     "p_home": 0.645
+     "pts_a": 88.2,
+     "margin": 4.22,
+     "total": 180.6,
+     "p_home": 0.643
     },
     "fantasy (σκια)": {
      "pts_h": 93.7,
-     "pts_a": 88.7,
-     "margin": 5.0,
+     "pts_a": 88.8,
+     "margin": 4.9,
      "total": 182.5,
-     "p_home": 0.668
+     "p_home": 0.665
     }
    }
   },
@@ -10576,10 +10578,10 @@
    "home_frac": 1.0,
    "pts_h": 84.8,
    "pts_a": 90.2,
-   "margin": -5.36,
+   "margin": -5.37,
    "total": 175.0,
    "poss": 75.7,
-   "p_home": 0.321,
+   "p_home": 0.32,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png",
@@ -10616,33 +10618,33 @@
    "venue": "SAP GARDEN",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 91.4,
-   "pts_a": 92.8,
-   "margin": -1.45,
-   "total": 184.2,
-   "poss": 76.3,
-   "p_home": 0.45,
+   "pts_h": 91.3,
+   "pts_a": 92.9,
+   "margin": -1.58,
+   "total": 184.3,
+   "poss": 76.5,
+   "p_home": 0.445,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
    "acrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
-   "total_base": 184.2,
+   "total_base": 184.3,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
      "pts_h": 88.2,
      "pts_a": 92.3,
-     "margin": -4.05,
-     "total": 180.5,
-     "p_home": 0.363
+     "margin": -4.1,
+     "total": 180.6,
+     "p_home": 0.361
     },
     "fantasy (σκια)": {
-     "pts_h": 91.6,
+     "pts_h": 91.5,
      "pts_a": 92.7,
-     "margin": -1.1,
-     "total": 184.2,
-     "p_home": 0.462
+     "margin": -1.22,
+     "total": 184.3,
+     "p_home": 0.458
     }
    }
   },
@@ -10676,7 +10678,7 @@
      "pts_h": 91.1,
      "pts_a": 78.2,
      "margin": 12.94,
-     "total": 169.3,
+     "total": 169.2,
      "p_home": 0.87
     },
     "fantasy (σκια)": {
@@ -10717,7 +10719,7 @@
     "v1": {
      "pts_h": 94.1,
      "pts_a": 89.5,
-     "margin": 4.68,
+     "margin": 4.67,
      "total": 183.6,
      "p_home": 0.658
     },
@@ -10742,12 +10744,12 @@
    "venue": "BUESA ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 89.3,
+   "pts_h": 89.4,
    "pts_a": 90.2,
-   "margin": -0.88,
+   "margin": -0.76,
    "total": 179.6,
-   "poss": 75.8,
-   "p_home": 0.47,
+   "poss": 75.9,
+   "p_home": 0.474,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
@@ -10759,18 +10761,18 @@
    ],
    "versions": {
     "v1": {
-     "pts_h": 89.9,
-     "pts_a": 86.9,
-     "margin": 2.94,
-     "total": 176.8,
-     "p_home": 0.601
+     "pts_h": 90.0,
+     "pts_a": 87.0,
+     "margin": 2.99,
+     "total": 176.9,
+     "p_home": 0.603
     },
     "fantasy (σκια)": {
      "pts_h": 89.2,
      "pts_a": 90.4,
-     "margin": -1.22,
+     "margin": -1.12,
      "total": 179.6,
-     "p_home": 0.458
+     "p_home": 0.461
     }
    }
   },
@@ -10830,7 +10832,7 @@
    "home_frac": 1.0,
    "pts_h": 88.9,
    "pts_a": 95.2,
-   "margin": -6.27,
+   "margin": -6.26,
    "total": 184.1,
    "poss": 76.6,
    "p_home": 0.293,
@@ -10854,7 +10856,7 @@
     "fantasy (σκια)": {
      "pts_h": 89.3,
      "pts_a": 94.8,
-     "margin": -5.51,
+     "margin": -5.5,
      "total": 184.1,
      "p_home": 0.316
     }
@@ -10896,7 +10898,7 @@
     "fantasy (σκια)": {
      "pts_h": 87.8,
      "pts_a": 79.3,
-     "margin": 8.46,
+     "margin": 8.45,
      "total": 167.1,
      "p_home": 0.769
     }
@@ -10914,7 +10916,7 @@
    "venue": "PALAU BLAUGRANA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 87.6,
+   "pts_h": 87.5,
    "pts_a": 87.1,
    "margin": 0.41,
    "total": 174.7,
@@ -10998,17 +11000,17 @@
    "venue": "TURKCELL BASKETBALL DEVELOPMENT CENTER",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 88.2,
-   "pts_a": 84.6,
-   "margin": 3.63,
-   "total": 172.8,
-   "poss": 74.6,
-   "p_home": 0.624,
+   "pts_h": 88.3,
+   "pts_a": 84.5,
+   "margin": 3.77,
+   "total": 172.9,
+   "poss": 74.8,
+   "p_home": 0.628,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
    "acrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
-   "total_base": 172.8,
+   "total_base": 172.9,
    "travel": null,
    "coach_notes": [
     "🔄 νεος προπονητης Zalgiris Kaunas: Sernius, Mantas (απο 14/12) · 10ο ματς — ιστορικα picks ΥΠΕΡ της +36% (78) / ΚΑΤΑ +5% (53)· μονο ενδειξη"
@@ -11017,16 +11019,16 @@
     "v1": {
      "pts_h": 87.6,
      "pts_a": 83.2,
-     "margin": 4.36,
-     "total": 170.7,
-     "p_home": 0.648
+     "margin": 4.42,
+     "total": 170.8,
+     "p_home": 0.65
     },
     "fantasy (σκια)": {
-     "pts_h": 88.6,
+     "pts_h": 88.7,
      "pts_a": 84.2,
-     "margin": 4.39,
-     "total": 172.8,
-     "p_home": 0.649
+     "margin": 4.51,
+     "total": 172.9,
+     "p_home": 0.652
     }
    }
   },
@@ -11044,10 +11046,10 @@
    "home_frac": 0.667,
    "pts_h": 91.6,
    "pts_a": 90.3,
-   "margin": 1.29,
+   "margin": 1.28,
    "total": 181.8,
    "poss": 76.4,
-   "p_home": 0.545,
+   "p_home": 0.544,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
@@ -11152,7 +11154,7 @@
      "pts_a": 88.0,
      "margin": -4.54,
      "total": 171.6,
-     "p_home": 0.347
+     "p_home": 0.346
     }
    }
   },
@@ -11186,7 +11188,7 @@
      "pts_h": 85.7,
      "pts_a": 84.6,
      "margin": 1.1,
-     "total": 170.3,
+     "total": 170.2,
      "p_home": 0.538
     },
     "fantasy (σκια)": {
@@ -11254,7 +11256,7 @@
    "home_frac": 0.667,
    "pts_h": 86.1,
    "pts_a": 89.7,
-   "margin": -3.59,
+   "margin": -3.6,
    "total": 175.8,
    "poss": 74.5,
    "p_home": 0.377,
@@ -11278,7 +11280,7 @@
     "fantasy (σκια)": {
      "pts_h": 86.5,
      "pts_a": 89.3,
-     "margin": -2.83,
+     "margin": -2.84,
      "total": 175.8,
      "p_home": 0.403
     }
@@ -11298,7 +11300,7 @@
    "home_frac": 1.0,
    "pts_h": 88.1,
    "pts_a": 88.5,
-   "margin": -0.4,
+   "margin": -0.41,
    "total": 176.6,
    "poss": 75.4,
    "p_home": 0.486,
@@ -11380,12 +11382,12 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 91.9,
+   "pts_h": 92.0,
    "pts_a": 85.7,
-   "margin": 6.18,
+   "margin": 6.32,
    "total": 177.7,
-   "poss": 75.5,
-   "p_home": 0.704,
+   "poss": 75.7,
+   "p_home": 0.709,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -11395,18 +11397,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 91.1,
+     "pts_h": 91.2,
      "pts_a": 83.3,
-     "margin": 7.87,
-     "total": 174.4,
-     "p_home": 0.753
+     "margin": 7.94,
+     "total": 174.5,
+     "p_home": 0.755
     },
     "fantasy (σκια)": {
-     "pts_h": 92.2,
-     "pts_a": 85.5,
-     "margin": 6.71,
+     "pts_h": 92.3,
+     "pts_a": 85.4,
+     "margin": 6.84,
      "total": 177.7,
-     "p_home": 0.72
+     "p_home": 0.724
     }
    }
   },
@@ -11488,9 +11490,9 @@
     "fantasy (σκια)": {
      "pts_h": 89.2,
      "pts_a": 83.0,
-     "margin": 6.21,
+     "margin": 6.22,
      "total": 172.1,
-     "p_home": 0.705
+     "p_home": 0.706
     }
    }
   },
@@ -11506,12 +11508,12 @@
    "venue": "ZALGIRIO ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 95.3,
-   "pts_a": 82.2,
-   "margin": 13.02,
+   "pts_h": 95.2,
+   "pts_a": 82.3,
+   "margin": 12.93,
    "total": 177.5,
-   "poss": 75.4,
-   "p_home": 0.871,
+   "poss": 75.6,
+   "p_home": 0.87,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -11521,18 +11523,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 92.4,
+     "pts_h": 92.5,
      "pts_a": 82.7,
-     "margin": 9.75,
-     "total": 175.1,
-     "p_home": 0.802
+     "margin": 9.72,
+     "total": 175.2,
+     "p_home": 0.801
     },
     "fantasy (σκια)": {
      "pts_h": 94.9,
-     "pts_a": 82.6,
-     "margin": 12.29,
+     "pts_a": 82.7,
+     "margin": 12.2,
      "total": 177.5,
-     "p_home": 0.857
+     "p_home": 0.856
     }
    }
   },
@@ -11564,7 +11566,7 @@
    "versions": {
     "v1": {
      "pts_h": 96.8,
-     "pts_a": 87.8,
+     "pts_a": 87.7,
      "margin": 9.04,
      "total": 184.5,
      "p_home": 0.784
@@ -11607,7 +11609,7 @@
     "v1": {
      "pts_h": 92.5,
      "pts_a": 76.5,
-     "margin": 16.01,
+     "margin": 16.0,
      "total": 169.0,
      "p_home": 0.918
     },
@@ -11692,7 +11694,7 @@
      "pts_h": 82.4,
      "pts_a": 80.7,
      "margin": 1.66,
-     "total": 163.1,
+     "total": 163.0,
      "p_home": 0.557
     },
     "fantasy (σκια)": {
@@ -11718,7 +11720,7 @@
    "home_frac": 1.0,
    "pts_h": 91.3,
    "pts_a": 86.2,
-   "margin": 5.1,
+   "margin": 5.09,
    "total": 177.5,
    "poss": 76.0,
    "p_home": 0.671,
@@ -11765,7 +11767,7 @@
    "home_frac": 1.0,
    "pts_h": 87.9,
    "pts_a": 83.6,
-   "margin": 4.3,
+   "margin": 4.31,
    "total": 171.5,
    "poss": 73.9,
    "p_home": 0.646,
@@ -11791,7 +11793,7 @@
      "pts_a": 84.3,
      "margin": 2.87,
      "total": 171.5,
-     "p_home": 0.598
+     "p_home": 0.599
     }
    }
   },
@@ -11807,12 +11809,12 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 94.9,
-   "pts_a": 87.0,
-   "margin": 7.91,
+   "pts_h": 95.0,
+   "pts_a": 86.9,
+   "margin": 8.05,
    "total": 181.9,
-   "poss": 76.1,
-   "p_home": 0.754,
+   "poss": 76.3,
+   "p_home": 0.758,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -11822,18 +11824,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 93.1,
+     "pts_h": 93.2,
      "pts_a": 84.9,
-     "margin": 8.21,
+     "margin": 8.27,
      "total": 178.0,
-     "p_home": 0.762
+     "p_home": 0.764
     },
     "fantasy (σκια)": {
-     "pts_h": 94.7,
+     "pts_h": 94.8,
      "pts_a": 87.2,
-     "margin": 7.48,
+     "margin": 7.6,
      "total": 181.9,
-     "p_home": 0.742
+     "p_home": 0.746
     }
    }
   },
@@ -11919,7 +11921,7 @@
      "pts_a": 90.5,
      "margin": -5.17,
      "total": 175.8,
-     "p_home": 0.327
+     "p_home": 0.326
     }
    }
   },
@@ -11935,7 +11937,7 @@
    "venue": "TURKCELL BASKETBALL DEVELOPMENT CENTER",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 84.9,
+   "pts_h": 84.8,
    "pts_a": 91.2,
    "margin": -6.36,
    "total": 176.1,
@@ -11982,7 +11984,7 @@
    "margin": 4.7,
    "total": 167.0,
    "poss": 73.6,
-   "p_home": 0.658,
+   "p_home": 0.659,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
@@ -11995,7 +11997,7 @@
      "pts_h": 85.4,
      "pts_a": 79.0,
      "margin": 6.37,
-     "total": 164.4,
+     "total": 164.3,
      "p_home": 0.71
     },
     "fantasy (σκια)": {
@@ -12041,9 +12043,9 @@
      "p_home": 0.539
     },
     "fantasy (σκια)": {
-     "pts_h": 89.0,
+     "pts_h": 88.9,
      "pts_a": 86.8,
-     "margin": 2.19,
+     "margin": 2.18,
      "total": 175.7,
      "p_home": 0.575
     }
@@ -12103,33 +12105,33 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 98.7,
-   "pts_a": 91.3,
-   "margin": 7.45,
-   "total": 190.0,
-   "poss": 78.6,
-   "p_home": 0.741,
+   "pts_h": 98.8,
+   "pts_a": 91.2,
+   "margin": 7.6,
+   "total": 190.1,
+   "poss": 78.8,
+   "p_home": 0.746,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
    "acrest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
-   "total_base": 190.0,
+   "total_base": 190.1,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
      "pts_h": 96.6,
      "pts_a": 88.1,
-     "margin": 8.48,
+     "margin": 8.55,
      "total": 184.7,
-     "p_home": 0.77
+     "p_home": 0.771
     },
     "fantasy (σκια)": {
-     "pts_h": 98.4,
+     "pts_h": 98.5,
      "pts_a": 91.6,
-     "margin": 6.75,
-     "total": 190.0,
-     "p_home": 0.721
+     "margin": 6.88,
+     "total": 190.1,
+     "p_home": 0.725
     }
    }
   },
@@ -12188,11 +12190,11 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 90.9,
-   "pts_a": 92.0,
-   "margin": -1.12,
+   "pts_a": 92.1,
+   "margin": -1.25,
    "total": 183.0,
-   "poss": 77.0,
-   "p_home": 0.461,
+   "poss": 77.2,
+   "p_home": 0.457,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -12204,16 +12206,16 @@
     "v1": {
      "pts_h": 90.8,
      "pts_a": 90.7,
-     "margin": 0.14,
-     "total": 181.5,
-     "p_home": 0.505
+     "margin": 0.09,
+     "total": 181.6,
+     "p_home": 0.503
     },
     "fantasy (σκια)": {
-     "pts_h": 91.1,
-     "pts_a": 91.9,
-     "margin": -0.82,
+     "pts_h": 91.0,
+     "pts_a": 92.0,
+     "margin": -0.94,
      "total": 183.0,
-     "p_home": 0.472
+     "p_home": 0.468
     }
    }
   },
@@ -12276,7 +12278,7 @@
    "margin": 16.84,
    "total": 171.9,
    "poss": 74.5,
-   "p_home": 0.928,
+   "p_home": 0.929,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
@@ -12315,10 +12317,10 @@
    "home_frac": 1.0,
    "pts_h": 94.2,
    "pts_a": 91.3,
-   "margin": 2.92,
+   "margin": 2.93,
    "total": 185.5,
    "poss": 76.9,
-   "p_home": 0.6,
+   "p_home": 0.601,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
@@ -12337,7 +12339,7 @@
     "fantasy (σκια)": {
      "pts_h": 94.2,
      "pts_a": 91.3,
-     "margin": 2.86,
+     "margin": 2.87,
      "total": 185.5,
      "p_home": 0.598
     }
@@ -12355,33 +12357,33 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 95.3,
-   "pts_a": 89.4,
-   "margin": 5.86,
-   "total": 184.7,
-   "poss": 76.3,
-   "p_home": 0.695,
+   "pts_h": 95.5,
+   "pts_a": 89.3,
+   "margin": 6.14,
+   "total": 184.8,
+   "poss": 76.6,
+   "p_home": 0.703,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
    "acrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
-   "total_base": 184.7,
+   "total_base": 184.8,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 95.1,
-     "pts_a": 86.4,
-     "margin": 8.63,
-     "total": 181.5,
-     "p_home": 0.774
+     "pts_h": 95.2,
+     "pts_a": 86.5,
+     "margin": 8.76,
+     "total": 181.7,
+     "p_home": 0.777
     },
     "fantasy (σκια)": {
-     "pts_h": 95.4,
+     "pts_h": 95.6,
      "pts_a": 89.2,
-     "margin": 6.2,
-     "total": 184.7,
-     "p_home": 0.705
+     "margin": 6.46,
+     "total": 184.8,
+     "p_home": 0.713
     }
    }
   },
@@ -12399,10 +12401,10 @@
    "home_frac": 1.0,
    "pts_h": 94.9,
    "pts_a": 88.9,
-   "margin": 6.01,
+   "margin": 6.02,
    "total": 183.8,
    "poss": 77.4,
-   "p_home": 0.699,
+   "p_home": 0.7,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
@@ -12421,7 +12423,7 @@
     "fantasy (σκια)": {
      "pts_h": 94.8,
      "pts_a": 89.0,
-     "margin": 5.79,
+     "margin": 5.8,
      "total": 183.8,
      "p_home": 0.693
     }
@@ -12539,7 +12541,7 @@
    "versions": {
     "v1": {
      "pts_h": 93.0,
-     "pts_a": 86.2,
+     "pts_a": 86.1,
      "margin": 6.81,
      "total": 179.1,
      "p_home": 0.723
@@ -12567,7 +12569,7 @@
    "home_frac": 1.0,
    "pts_h": 85.3,
    "pts_a": 83.7,
-   "margin": 1.59,
+   "margin": 1.6,
    "total": 168.9,
    "poss": 74.5,
    "p_home": 0.555,
@@ -12651,7 +12653,7 @@
    "home_frac": 1.0,
    "pts_h": 85.4,
    "pts_a": 81.2,
-   "margin": 4.16,
+   "margin": 4.15,
    "total": 166.6,
    "poss": 73.8,
    "p_home": 0.641,
@@ -12668,7 +12670,7 @@
      "pts_a": 79.4,
      "margin": 5.14,
      "total": 163.9,
-     "p_home": 0.673
+     "p_home": 0.672
     },
     "fantasy (σκια)": {
      "pts_h": 84.9,
@@ -12734,32 +12736,32 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 91.4,
-   "pts_a": 85.3,
-   "margin": 6.15,
-   "total": 176.7,
-   "poss": 74.9,
-   "p_home": 0.704,
+   "pts_a": 85.4,
+   "margin": 6.04,
+   "total": 176.8,
+   "poss": 75.1,
+   "p_home": 0.7,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
    "acrest": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png",
-   "total_base": 176.7,
+   "total_base": 176.8,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 89.0,
+     "pts_h": 89.1,
      "pts_a": 84.9,
-     "margin": 4.14,
-     "total": 173.9,
-     "p_home": 0.641
+     "margin": 4.1,
+     "total": 174.0,
+     "p_home": 0.639
     },
     "fantasy (σκια)": {
-     "pts_h": 91.1,
+     "pts_h": 91.0,
      "pts_a": 85.7,
-     "margin": 5.39,
-     "total": 176.7,
-     "p_home": 0.68
+     "margin": 5.29,
+     "total": 176.8,
+     "p_home": 0.677
     }
    }
   },
@@ -12778,14 +12780,14 @@
    "pts_h": 86.9,
    "pts_a": 86.2,
    "margin": 0.68,
-   "total": 173.2,
+   "total": 173.1,
    "poss": 74.7,
-   "p_home": 0.524,
+   "p_home": 0.523,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
    "acrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
-   "total_base": 173.2,
+   "total_base": 173.1,
    "travel": null,
    "coach_notes": null,
    "versions": {
@@ -12800,7 +12802,7 @@
      "pts_h": 86.9,
      "pts_a": 86.3,
      "margin": 0.61,
-     "total": 173.2,
+     "total": 173.1,
      "p_home": 0.521
     }
    }
@@ -12841,7 +12843,7 @@
     "fantasy (σκια)": {
      "pts_h": 87.9,
      "pts_a": 88.3,
-     "margin": -0.35,
+     "margin": -0.36,
      "total": 176.2,
      "p_home": 0.488
     }
@@ -12925,7 +12927,7 @@
     "fantasy (σκια)": {
      "pts_h": 84.2,
      "pts_a": 90.1,
-     "margin": -5.95,
+     "margin": -5.96,
      "total": 174.3,
      "p_home": 0.302
     }
@@ -12947,7 +12949,7 @@
    "pts_a": 87.9,
    "margin": 9.97,
    "total": 185.7,
-   "poss": 77.7,
+   "poss": 77.6,
    "p_home": 0.807,
    "played": false,
    "version": "v4",
@@ -13028,32 +13030,32 @@
    "neutral": false,
    "home_frac": 1.0,
    "pts_h": 93.7,
-   "pts_a": 89.5,
-   "margin": 4.2,
-   "total": 183.2,
-   "poss": 75.6,
-   "p_home": 0.643,
+   "pts_a": 89.6,
+   "margin": 4.09,
+   "total": 183.3,
+   "poss": 75.8,
+   "p_home": 0.639,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
    "acrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
-   "total_base": 183.2,
+   "total_base": 183.3,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
      "pts_h": 91.2,
      "pts_a": 88.0,
-     "margin": 3.23,
-     "total": 179.2,
-     "p_home": 0.611
+     "margin": 3.19,
+     "total": 179.3,
+     "p_home": 0.609
     },
     "fantasy (σκια)": {
-     "pts_h": 94.1,
+     "pts_h": 94.0,
      "pts_a": 89.2,
-     "margin": 4.92,
-     "total": 183.2,
-     "p_home": 0.665
+     "margin": 4.82,
+     "total": 183.3,
+     "p_home": 0.662
     }
    }
   },
@@ -13113,7 +13115,7 @@
    "home_frac": 1.0,
    "pts_h": 94.5,
    "pts_a": 87.4,
-   "margin": 7.1,
+   "margin": 7.11,
    "total": 181.8,
    "poss": 75.7,
    "p_home": 0.732,
@@ -13133,14 +13135,14 @@
     "v1": {
      "pts_h": 88.3,
      "pts_a": 90.1,
-     "margin": -1.88,
+     "margin": -1.87,
      "total": 178.4,
      "p_home": 0.435
     },
     "fantasy (σκια)": {
      "pts_h": 91.1,
      "pts_a": 90.7,
-     "margin": 0.35,
+     "margin": 0.36,
      "total": 181.8,
      "p_home": 0.512
     }
@@ -13184,7 +13186,7 @@
      "pts_a": 85.7,
      "margin": 10.03,
      "total": 181.4,
-     "p_home": 0.809
+     "p_home": 0.808
     }
    }
   },
@@ -13307,7 +13309,7 @@
      "pts_h": 82.6,
      "pts_a": 77.2,
      "margin": 5.43,
-     "total": 159.9,
+     "total": 159.8,
      "p_home": 0.682
     },
     "fantasy (σκια)": {
@@ -13331,12 +13333,12 @@
    "venue": "ULKER SPORTS AND EVENT HALL",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 91.2,
-   "pts_a": 85.5,
-   "margin": 5.66,
+   "pts_h": 91.1,
+   "pts_a": 85.6,
+   "margin": 5.55,
    "total": 176.7,
-   "poss": 75.5,
-   "p_home": 0.689,
+   "poss": 75.7,
+   "p_home": 0.685,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png",
@@ -13347,17 +13349,17 @@
    "versions": {
     "v1": {
      "pts_h": 88.5,
-     "pts_a": 83.7,
-     "margin": 4.8,
-     "total": 172.2,
-     "p_home": 0.662
+     "pts_a": 83.8,
+     "margin": 4.77,
+     "total": 172.3,
+     "p_home": 0.661
     },
     "fantasy (σκια)": {
      "pts_h": 91.1,
      "pts_a": 85.6,
-     "margin": 5.52,
+     "margin": 5.42,
      "total": 176.7,
-     "p_home": 0.684
+     "p_home": 0.681
     }
    }
   },
@@ -13373,12 +13375,12 @@
    "venue": "ZALGIRIO ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 90.9,
-   "pts_a": 81.9,
-   "margin": 8.96,
+   "pts_h": 90.8,
+   "pts_a": 82.0,
+   "margin": 8.84,
    "total": 172.8,
-   "poss": 74.3,
-   "p_home": 0.782,
+   "poss": 74.4,
+   "p_home": 0.779,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -13393,18 +13395,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 87.1,
+     "pts_h": 87.2,
      "pts_a": 83.3,
-     "margin": 3.86,
-     "total": 170.4,
-     "p_home": 0.632
+     "margin": 3.82,
+     "total": 170.5,
+     "p_home": 0.63
     },
     "fantasy (σκια)": {
      "pts_h": 88.7,
      "pts_a": 84.1,
-     "margin": 4.65,
+     "margin": 4.55,
      "total": 172.8,
-     "p_home": 0.657
+     "p_home": 0.654
     }
    }
   },
@@ -13486,7 +13488,7 @@
     "fantasy (σκια)": {
      "pts_h": 95.3,
      "pts_a": 77.1,
-     "margin": 18.17,
+     "margin": 18.18,
      "total": 172.4,
      "p_home": 0.943
     }
@@ -13506,7 +13508,7 @@
    "home_frac": 1.0,
    "pts_h": 92.4,
    "pts_a": 85.2,
-   "margin": 7.14,
+   "margin": 7.15,
    "total": 177.6,
    "poss": 75.6,
    "p_home": 0.733,
@@ -13588,12 +13590,12 @@
    "venue": "SPYROS KYPRIANOU ATHLETIC CENTER",
    "neutral": true,
    "home_frac": 0.667,
-   "pts_h": 91.1,
+   "pts_h": 91.0,
    "pts_a": 93.1,
-   "margin": -1.97,
+   "margin": -2.1,
    "total": 184.2,
-   "poss": 76.3,
-   "p_home": 0.432,
+   "poss": 76.5,
+   "p_home": 0.427,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
@@ -13603,18 +13605,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 89.1,
-     "pts_a": 91.6,
-     "margin": -2.46,
-     "total": 180.7,
-     "p_home": 0.415
+     "pts_h": 89.2,
+     "pts_a": 91.7,
+     "margin": -2.51,
+     "total": 180.8,
+     "p_home": 0.414
     },
     "fantasy (σκια)": {
      "pts_h": 91.5,
-     "pts_a": 92.6,
-     "margin": -1.07,
+     "pts_a": 92.7,
+     "margin": -1.19,
      "total": 184.2,
-     "p_home": 0.463
+     "p_home": 0.459
     }
    }
   },
@@ -13630,33 +13632,33 @@
    "venue": "TELEKOM CENTER ATHENS",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 90.9,
+   "pts_h": 91.0,
    "pts_a": 82.8,
-   "margin": 8.03,
-   "total": 173.7,
-   "poss": 74.2,
-   "p_home": 0.758,
+   "margin": 8.18,
+   "total": 173.8,
+   "poss": 74.4,
+   "p_home": 0.761,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
    "acrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
-   "total_base": 173.7,
+   "total_base": 173.8,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
      "pts_h": 88.9,
-     "pts_a": 81.0,
-     "margin": 7.81,
-     "total": 169.9,
-     "p_home": 0.752
+     "pts_a": 81.1,
+     "margin": 7.88,
+     "total": 170.0,
+     "p_home": 0.753
     },
     "fantasy (σκια)": {
      "pts_h": 91.3,
-     "pts_a": 82.5,
-     "margin": 8.78,
-     "total": 173.7,
-     "p_home": 0.777
+     "pts_a": 82.4,
+     "margin": 8.91,
+     "total": 173.8,
+     "p_home": 0.781
     }
    }
   },
@@ -13690,7 +13692,7 @@
      "pts_h": 95.9,
      "pts_a": 85.0,
      "margin": 10.9,
-     "total": 180.9,
+     "total": 180.8,
      "p_home": 0.828
     },
     "fantasy (σκια)": {
@@ -13729,7 +13731,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 87.6,
+     "pts_h": 87.5,
      "pts_a": 77.8,
      "margin": 9.74,
      "total": 165.4,
@@ -13803,7 +13805,7 @@
    "margin": -4.23,
    "total": 171.9,
    "poss": 75.0,
-   "p_home": 0.357,
+   "p_home": 0.356,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png",
@@ -13822,7 +13824,7 @@
     "fantasy (σκια)": {
      "pts_h": 83.8,
      "pts_a": 88.1,
-     "margin": -4.25,
+     "margin": -4.26,
      "total": 171.9,
      "p_home": 0.356
     }
@@ -13842,7 +13844,7 @@
    "home_frac": 1.0,
    "pts_h": 90.5,
    "pts_a": 95.5,
-   "margin": -5.0,
+   "margin": -5.01,
    "total": 186.1,
    "poss": 77.2,
    "p_home": 0.332,
@@ -13884,7 +13886,7 @@
    "home_frac": 1.0,
    "pts_h": 85.2,
    "pts_a": 86.5,
-   "margin": -1.33,
+   "margin": -1.32,
    "total": 171.7,
    "poss": 74.2,
    "p_home": 0.454,
@@ -14052,7 +14054,7 @@
    "home_frac": 0.667,
    "pts_h": 86.6,
    "pts_a": 87.3,
-   "margin": -0.67,
+   "margin": -0.68,
    "total": 174.0,
    "poss": 74.9,
    "p_home": 0.477,
@@ -14118,7 +14120,7 @@
      "pts_a": 93.1,
      "margin": -9.62,
      "total": 176.6,
-     "p_home": 0.202
+     "p_home": 0.201
     }
    }
   },
@@ -14191,7 +14193,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 89.0,
+     "pts_h": 88.9,
      "pts_a": 84.5,
      "margin": 4.42,
      "total": 173.5,
@@ -14218,12 +14220,12 @@
    "venue": "ZALGIRIO ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 93.0,
-   "pts_a": 85.8,
-   "margin": 7.19,
+   "pts_h": 92.9,
+   "pts_a": 85.9,
+   "margin": 7.08,
    "total": 178.8,
-   "poss": 75.1,
-   "p_home": 0.734,
+   "poss": 75.3,
+   "p_home": 0.731,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -14233,18 +14235,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 91.3,
-     "pts_a": 85.3,
-     "margin": 6.0,
+     "pts_h": 91.4,
+     "pts_a": 85.4,
+     "margin": 5.97,
      "total": 176.7,
-     "p_home": 0.699
+     "p_home": 0.698
     },
     "fantasy (σκια)": {
-     "pts_h": 92.4,
-     "pts_a": 86.4,
-     "margin": 5.97,
+     "pts_h": 92.3,
+     "pts_a": 86.5,
+     "margin": 5.87,
      "total": 178.8,
-     "p_home": 0.698
+     "p_home": 0.695
     }
    }
   },
@@ -14262,7 +14264,7 @@
    "home_frac": 1.0,
    "pts_h": 89.1,
    "pts_a": 94.3,
-   "margin": -5.14,
+   "margin": -5.15,
    "total": 183.4,
    "poss": 77.1,
    "p_home": 0.327,
@@ -14344,33 +14346,33 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 99.2,
+   "pts_h": 99.3,
    "pts_a": 84.3,
-   "margin": 14.9,
-   "total": 183.5,
-   "poss": 76.6,
-   "p_home": 0.902,
+   "margin": 15.06,
+   "total": 183.6,
+   "poss": 76.8,
+   "p_home": 0.905,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
    "acrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png",
-   "total_base": 183.5,
+   "total_base": 183.6,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 96.5,
+     "pts_h": 96.6,
      "pts_a": 82.6,
-     "margin": 13.94,
+     "margin": 14.02,
      "total": 179.2,
-     "p_home": 0.887
+     "p_home": 0.889
     },
     "fantasy (σκια)": {
-     "pts_h": 99.0,
+     "pts_h": 99.1,
      "pts_a": 84.5,
-     "margin": 14.5,
-     "total": 183.5,
-     "p_home": 0.896
+     "margin": 14.65,
+     "total": 183.6,
+     "p_home": 0.899
     }
    }
   },
@@ -14451,13 +14453,13 @@
      "pts_h": 89.6,
      "pts_a": 87.4,
      "margin": 2.18,
-     "total": 177.1,
+     "total": 177.0,
      "p_home": 0.575
     },
     "fantasy (σκια)": {
      "pts_h": 90.6,
      "pts_a": 90.0,
-     "margin": 0.57,
+     "margin": 0.56,
      "total": 180.6,
      "p_home": 0.52
     }
@@ -14493,13 +14495,13 @@
      "pts_h": 90.2,
      "pts_a": 93.0,
      "margin": -2.78,
-     "total": 183.3,
+     "total": 183.2,
      "p_home": 0.404
     },
     "fantasy (σκια)": {
      "pts_h": 91.6,
      "pts_a": 96.3,
-     "margin": -4.7,
+     "margin": -4.71,
      "total": 187.9,
      "p_home": 0.341
     }
@@ -14603,10 +14605,10 @@
    "home_frac": 1.0,
    "pts_h": 92.2,
    "pts_a": 87.4,
-   "margin": 4.71,
+   "margin": 4.83,
    "total": 179.6,
-   "poss": 75.1,
-   "p_home": 0.659,
+   "poss": 75.3,
+   "p_home": 0.663,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
@@ -14621,18 +14623,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 88.2,
-     "pts_a": 88.2,
-     "margin": -0.03,
-     "total": 176.4,
-     "p_home": 0.499
+     "pts_h": 88.3,
+     "pts_a": 88.3,
+     "margin": 0.01,
+     "total": 176.5,
+     "p_home": 0.5
     },
     "fantasy (σκια)": {
      "pts_h": 90.3,
-     "pts_a": 89.4,
-     "margin": 0.89,
+     "pts_a": 89.3,
+     "margin": 1.01,
      "total": 179.6,
-     "p_home": 0.531
+     "p_home": 0.535
     }
    }
   },
@@ -14650,10 +14652,10 @@
    "home_frac": 1.0,
    "pts_h": 93.0,
    "pts_a": 89.9,
-   "margin": 3.17,
+   "margin": 3.05,
    "total": 182.9,
-   "poss": 76.6,
-   "p_home": 0.608,
+   "poss": 76.7,
+   "p_home": 0.605,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
@@ -14665,16 +14667,16 @@
     "v1": {
      "pts_h": 91.6,
      "pts_a": 87.9,
-     "margin": 3.69,
+     "margin": 3.65,
      "total": 179.5,
-     "p_home": 0.626
+     "p_home": 0.624
     },
     "fantasy (σκια)": {
      "pts_h": 93.2,
-     "pts_a": 89.7,
-     "margin": 3.49,
+     "pts_a": 89.8,
+     "margin": 3.39,
      "total": 182.9,
-     "p_home": 0.619
+     "p_home": 0.616
     }
    }
   },
@@ -14798,7 +14800,7 @@
     "fantasy (σκια)": {
      "pts_h": 99.8,
      "pts_a": 82.2,
-     "margin": 17.68,
+     "margin": 17.69,
      "total": 182.0,
      "p_home": 0.938
     }
@@ -14858,12 +14860,12 @@
    "venue": "ZALGIRIO ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 93.4,
-   "pts_a": 88.9,
-   "margin": 4.46,
+   "pts_h": 93.3,
+   "pts_a": 89.0,
+   "margin": 4.34,
    "total": 182.3,
-   "poss": 75.7,
-   "p_home": 0.651,
+   "poss": 75.9,
+   "p_home": 0.647,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -14874,17 +14876,17 @@
    "versions": {
     "v1": {
      "pts_h": 91.1,
-     "pts_a": 88.3,
-     "margin": 2.72,
-     "total": 179.4,
-     "p_home": 0.593
+     "pts_a": 88.4,
+     "margin": 2.67,
+     "total": 179.5,
+     "p_home": 0.592
     },
     "fantasy (σκια)": {
-     "pts_h": 93.0,
-     "pts_a": 89.3,
-     "margin": 3.62,
+     "pts_h": 92.9,
+     "pts_a": 89.4,
+     "margin": 3.51,
      "total": 182.3,
-     "p_home": 0.623
+     "p_home": 0.62
     }
    }
   },
@@ -14924,7 +14926,7 @@
     "fantasy (σκια)": {
      "pts_h": 91.7,
      "pts_a": 89.6,
-     "margin": 2.11,
+     "margin": 2.1,
      "total": 181.3,
      "p_home": 0.573
     }
@@ -14944,7 +14946,7 @@
    "home_frac": 0.667,
    "pts_h": 83.7,
    "pts_a": 87.1,
-   "margin": -3.4,
+   "margin": -3.41,
    "total": 170.9,
    "poss": 74.3,
    "p_home": 0.384,
@@ -14984,12 +14986,12 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 94.9,
+   "pts_h": 95.0,
    "pts_a": 94.3,
-   "margin": 0.57,
+   "margin": 0.7,
    "total": 189.2,
-   "poss": 78.2,
-   "p_home": 0.52,
+   "poss": 78.4,
+   "p_home": 0.524,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -14999,18 +15001,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 94.9,
+     "pts_h": 95.0,
      "pts_a": 90.7,
-     "margin": 4.26,
-     "total": 185.6,
-     "p_home": 0.644
+     "margin": 4.32,
+     "total": 185.7,
+     "p_home": 0.646
     },
     "fantasy (σκια)": {
-     "pts_h": 95.2,
-     "pts_a": 94.0,
-     "margin": 1.23,
+     "pts_h": 95.3,
+     "pts_a": 93.9,
+     "margin": 1.34,
      "total": 189.2,
-     "p_home": 0.542
+     "p_home": 0.547
     }
    }
   },
@@ -15178,7 +15180,7 @@
      "pts_a": 89.2,
      "margin": 2.04,
      "total": 180.5,
-     "p_home": 0.571
+     "p_home": 0.57
     }
    }
   },
@@ -15260,7 +15262,7 @@
     "fantasy (σκια)": {
      "pts_h": 88.2,
      "pts_a": 92.7,
-     "margin": -4.58,
+     "margin": -4.57,
      "total": 180.9,
      "p_home": 0.345
     }
@@ -15320,12 +15322,12 @@
    "venue": "UNIPOL HALL",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 95.1,
-   "pts_a": 94.1,
-   "margin": 0.96,
+   "pts_h": 95.0,
+   "pts_a": 94.2,
+   "margin": 0.83,
    "total": 189.2,
-   "poss": 77.5,
-   "p_home": 0.533,
+   "poss": 77.7,
+   "p_home": 0.529,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
@@ -15336,17 +15338,17 @@
    "versions": {
     "v1": {
      "pts_h": 92.8,
-     "pts_a": 91.8,
-     "margin": 0.96,
-     "total": 184.6,
-     "p_home": 0.533
+     "pts_a": 91.9,
+     "margin": 0.91,
+     "total": 184.7,
+     "p_home": 0.531
     },
     "fantasy (σκια)": {
      "pts_h": 95.3,
-     "pts_a": 93.9,
-     "margin": 1.4,
+     "pts_a": 94.0,
+     "margin": 1.29,
      "total": 189.2,
-     "p_home": 0.549
+     "p_home": 0.545
     }
    }
   },
@@ -15409,7 +15411,7 @@
    "margin": 0.74,
    "total": 171.9,
    "poss": 74.5,
-   "p_home": 0.525,
+   "p_home": 0.526,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
@@ -15512,7 +15514,7 @@
     "fantasy (σκια)": {
      "pts_h": 91.7,
      "pts_a": 85.6,
-     "margin": 6.08,
+     "margin": 6.09,
      "total": 177.2,
      "p_home": 0.702
     }
@@ -15614,33 +15616,33 @@
    "venue": "COCA-COLA ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 92.0,
-   "pts_a": 86.3,
-   "margin": 5.76,
-   "total": 178.3,
-   "poss": 74.4,
-   "p_home": 0.692,
+   "pts_h": 92.1,
+   "pts_a": 86.2,
+   "margin": 5.89,
+   "total": 178.4,
+   "poss": 74.5,
+   "p_home": 0.696,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
    "acrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
-   "total_base": 178.3,
+   "total_base": 178.4,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
      "pts_h": 91.1,
      "pts_a": 84.0,
-     "margin": 7.05,
-     "total": 175.1,
-     "p_home": 0.73
+     "margin": 7.11,
+     "total": 175.2,
+     "p_home": 0.732
     },
     "fantasy (σκια)": {
      "pts_h": 92.6,
-     "pts_a": 85.8,
-     "margin": 6.79,
-     "total": 178.3,
-     "p_home": 0.723
+     "pts_a": 85.7,
+     "margin": 6.92,
+     "total": 178.4,
+     "p_home": 0.726
     }
    }
   },
@@ -15661,7 +15663,7 @@
    "margin": 1.87,
    "total": 180.2,
    "poss": 76.0,
-   "p_home": 0.565,
+   "p_home": 0.564,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
@@ -15680,9 +15682,9 @@
     "fantasy (σκια)": {
      "pts_h": 91.1,
      "pts_a": 89.1,
-     "margin": 2.05,
+     "margin": 2.04,
      "total": 180.2,
-     "p_home": 0.571
+     "p_home": 0.57
     }
    }
   },
@@ -15824,12 +15826,12 @@
    "venue": "ROIG ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 92.8,
-   "pts_a": 86.5,
-   "margin": 6.3,
+   "pts_h": 92.9,
+   "pts_a": 86.4,
+   "margin": 6.44,
    "total": 179.3,
-   "poss": 75.9,
-   "p_home": 0.708,
+   "poss": 76.0,
+   "p_home": 0.712,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
@@ -15839,18 +15841,18 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 91.7,
+     "pts_h": 91.8,
      "pts_a": 83.0,
-     "margin": 8.71,
-     "total": 174.7,
-     "p_home": 0.776
+     "margin": 8.77,
+     "total": 174.8,
+     "p_home": 0.777
     },
     "fantasy (σκια)": {
-     "pts_h": 92.6,
+     "pts_h": 92.7,
      "pts_a": 86.7,
-     "margin": 5.88,
+     "margin": 6.01,
      "total": 179.3,
-     "p_home": 0.696
+     "p_home": 0.699
     }
    }
   },
@@ -15881,7 +15883,7 @@
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 88.3,
+     "pts_h": 88.2,
      "pts_a": 81.6,
      "margin": 6.67,
      "total": 169.8,
@@ -15966,15 +15968,15 @@
    "versions": {
     "v1": {
      "pts_h": 87.6,
-     "pts_a": 86.8,
+     "pts_a": 86.7,
      "margin": 0.85,
-     "total": 174.4,
+     "total": 174.3,
      "p_home": 0.529
     },
     "fantasy (σκια)": {
      "pts_h": 87.7,
      "pts_a": 89.9,
-     "margin": -2.16,
+     "margin": -2.15,
      "total": 177.7,
      "p_home": 0.426
     }
@@ -15992,33 +15994,33 @@
    "venue": "PEACE AND FRIENDSHIP STADIUM",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 92.2,
-   "pts_a": 82.2,
-   "margin": 10.05,
-   "total": 174.4,
-   "poss": 73.9,
-   "p_home": 0.809,
+   "pts_h": 92.3,
+   "pts_a": 82.1,
+   "margin": 10.2,
+   "total": 174.5,
+   "poss": 74.1,
+   "p_home": 0.812,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png",
    "acrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
-   "total_base": 174.4,
+   "total_base": 174.5,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 90.8,
+     "pts_h": 90.9,
      "pts_a": 79.2,
-     "margin": 11.57,
-     "total": 170.0,
-     "p_home": 0.843
+     "margin": 11.64,
+     "total": 170.1,
+     "p_home": 0.844
     },
     "fantasy (σκια)": {
-     "pts_h": 92.3,
-     "pts_a": 82.2,
-     "margin": 10.12,
-     "total": 174.4,
-     "p_home": 0.81
+     "pts_h": 92.4,
+     "pts_a": 82.1,
+     "margin": 10.25,
+     "total": 174.5,
+     "p_home": 0.814
     }
    }
   },
@@ -16037,14 +16039,14 @@
    "pts_h": 85.4,
    "pts_a": 83.1,
    "margin": 2.32,
-   "total": 168.5,
+   "total": 168.4,
    "poss": 72.6,
    "p_home": 0.58,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
    "acrest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
-   "total_base": 168.5,
+   "total_base": 168.4,
    "travel": null,
    "coach_notes": null,
    "versions": {
@@ -16052,14 +16054,14 @@
      "pts_h": 83.4,
      "pts_a": 80.7,
      "margin": 2.72,
-     "total": 164.1,
+     "total": 164.0,
      "p_home": 0.593
     },
     "fantasy (σκια)": {
      "pts_h": 84.6,
      "pts_a": 83.9,
      "margin": 0.7,
-     "total": 168.5,
+     "total": 168.4,
      "p_home": 0.524
     }
    }
@@ -16076,12 +16078,12 @@
    "venue": "ZALGIRIO ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 86.5,
-   "pts_a": 85.5,
-   "margin": 0.98,
+   "pts_h": 86.4,
+   "pts_a": 85.6,
+   "margin": 0.86,
    "total": 172.0,
-   "poss": 74.3,
-   "p_home": 0.534,
+   "poss": 74.4,
+   "p_home": 0.53,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -16093,16 +16095,16 @@
     "v1": {
      "pts_h": 84.3,
      "pts_a": 84.0,
-     "margin": 0.32,
-     "total": 168.2,
-     "p_home": 0.511
+     "margin": 0.27,
+     "total": 168.3,
+     "p_home": 0.509
     },
     "fantasy (σκια)": {
      "pts_h": 86.4,
-     "pts_a": 85.6,
-     "margin": 0.79,
+     "pts_a": 85.7,
+     "margin": 0.68,
      "total": 172.0,
-     "p_home": 0.527
+     "p_home": 0.524
     }
    }
   },
@@ -16270,7 +16272,7 @@
      "pts_a": 87.1,
      "margin": 4.01,
      "total": 178.1,
-     "p_home": 0.637
+     "p_home": 0.636
     }
    }
   },
@@ -16286,7 +16288,7 @@
    "venue": "ADIDAS ARENA",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 96.1,
+   "pts_h": 96.2,
    "pts_a": 89.2,
    "margin": 6.91,
    "total": 185.4,
@@ -16345,7 +16347,7 @@
     "v1": {
      "pts_h": 95.8,
      "pts_a": 82.0,
-     "margin": 13.87,
+     "margin": 13.86,
      "total": 177.8,
      "p_home": 0.886
     },
@@ -16412,33 +16414,33 @@
    "venue": "PEACE AND FRIENDSHIP STADIUM",
    "neutral": false,
    "home_frac": 1.0,
-   "pts_h": 94.3,
+   "pts_h": 94.2,
    "pts_a": 85.7,
-   "margin": 8.58,
-   "total": 179.9,
-   "poss": 75.1,
-   "p_home": 0.772,
+   "margin": 8.48,
+   "total": 180.0,
+   "poss": 75.3,
+   "p_home": 0.769,
    "played": false,
    "version": "v4",
    "hcrest": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png",
    "acrest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
-   "total_base": 179.9,
+   "total_base": 180.0,
    "travel": null,
    "coach_notes": null,
    "versions": {
     "v1": {
-     "pts_h": 90.9,
+     "pts_h": 91.0,
      "pts_a": 83.1,
-     "margin": 7.84,
-     "total": 174.0,
+     "margin": 7.81,
+     "total": 174.1,
      "p_home": 0.752
     },
     "fantasy (σκια)": {
      "pts_h": 94.1,
-     "pts_a": 85.8,
-     "margin": 8.31,
-     "total": 179.9,
-     "p_home": 0.765
+     "pts_a": 85.9,
+     "margin": 8.21,
+     "total": 180.0,
+     "p_home": 0.762
     }
    }
   },
@@ -16489,181 +16491,181 @@
   {
    "code": "OLY",
    "name": "Olympiacos Piraeus",
-   "O": 3.7,
-   "D": -5.89,
+   "O": 3.71,
+   "D": -5.87,
    "net": 9.59,
-   "pace": -1.28,
+   "pace": -1.29,
    "games": 19
   },
   {
    "code": "MAD",
    "name": "Real Madrid",
-   "O": 4.83,
-   "D": -3.7,
+   "O": 4.84,
+   "D": -3.68,
    "net": 8.52,
-   "pace": 1.88,
+   "pace": 1.86,
    "games": 19
   },
   {
    "code": "PAN",
    "name": "Panathinaikos AKTOR Athens",
-   "O": 2.28,
-   "D": -4.76,
+   "O": 2.3,
+   "D": -4.75,
    "net": 7.05,
-   "pace": -0.96,
+   "pace": -0.98,
    "games": 19
   },
   {
    "code": "ULK",
    "name": "Fenerbahce Tarfin Istanbul",
-   "O": 0.65,
-   "D": -5.38,
+   "O": 0.66,
+   "D": -5.37,
    "net": 6.02,
-   "pace": -0.9,
-   "games": 19
-  },
-  {
-   "code": "DUB",
-   "name": "Dubai Basketball",
-   "O": 3.51,
-   "D": -0.75,
-   "net": 4.25,
-   "pace": -0.79,
+   "pace": -0.91,
    "games": 19
   },
   {
    "code": "PAM",
    "name": "Valencia Basket",
-   "O": 3.65,
-   "D": -0.55,
-   "net": 4.21,
-   "pace": 1.13,
-   "games": 18
+   "O": 3.6,
+   "D": -0.76,
+   "net": 4.36,
+   "pace": 1.29,
+   "games": 19
+  },
+  {
+   "code": "DUB",
+   "name": "Dubai Basketball",
+   "O": 3.52,
+   "D": -0.73,
+   "net": 4.26,
+   "pace": -0.81,
+   "games": 19
   },
   {
    "code": "RED",
    "name": "Crvena Zvezda Meridianbet Belgrade",
-   "O": 1.93,
-   "D": -1.04,
+   "O": 1.95,
+   "D": -1.03,
    "net": 2.97,
-   "pace": 0.18,
-   "games": 18
-  },
-  {
-   "code": "ZAL",
-   "name": "Zalgiris Kaunas",
-   "O": 2.24,
-   "D": 0.05,
-   "net": 2.19,
-   "pace": -0.08,
+   "pace": 0.16,
    "games": 18
   },
   {
    "code": "PAR",
    "name": "Partizan Mozzart Bet Belgrade",
-   "O": -0.58,
-   "D": -2.73,
+   "O": -0.56,
+   "D": -2.72,
    "net": 2.15,
-   "pace": -1.84,
+   "pace": -1.86,
+   "games": 19
+  },
+  {
+   "code": "ZAL",
+   "name": "Zalgiris Kaunas",
+   "O": 2.04,
+   "D": -0.01,
+   "net": 2.04,
+   "pace": 0.07,
    "games": 19
   },
   {
    "code": "HTA",
    "name": "Hapoel IBI Tel Aviv",
-   "O": 2.57,
-   "D": 0.7,
+   "O": 2.58,
+   "D": 0.72,
    "net": 1.86,
-   "pace": 0.53,
+   "pace": 0.51,
    "games": 19
   },
   {
    "code": "MIL",
    "name": "Armani Olimpia Milan",
-   "O": -0.22,
-   "D": -1.99,
+   "O": -0.21,
+   "D": -1.97,
    "net": 1.77,
-   "pace": -0.89,
+   "pace": -0.91,
    "games": 18
   },
   {
    "code": "IST",
    "name": "Anadolu Efes Istanbul",
-   "O": -0.95,
-   "D": -2.58,
-   "net": 1.63,
-   "pace": -0.51,
+   "O": -0.93,
+   "D": -2.57,
+   "net": 1.64,
+   "pace": -0.53,
    "games": 18
   },
   {
    "code": "PRS",
    "name": "Paris Basketball",
-   "O": -0.32,
-   "D": -0.9,
+   "O": -0.31,
+   "D": -0.89,
    "net": 0.58,
-   "pace": 2.21,
+   "pace": 2.2,
    "games": 18
   },
   {
    "code": "VIR",
    "name": "Virtus Bologna",
-   "O": 1.3,
-   "D": 0.97,
+   "O": 1.31,
+   "D": 0.98,
    "net": 0.33,
-   "pace": 1.16,
+   "pace": 1.15,
    "games": 19
   },
   {
    "code": "BAR",
    "name": "FC Barcelona",
-   "O": -0.6,
-   "D": -0.35,
+   "O": -0.59,
+   "D": -0.34,
    "net": -0.25,
-   "pace": -0.27,
+   "pace": -0.28,
    "games": 19
   },
   {
    "code": "TEL",
    "name": "Maccabi Rapyd Tel Aviv",
-   "O": 0.77,
-   "D": 2.27,
+   "O": 0.78,
+   "D": 2.28,
    "net": -1.5,
-   "pace": -0.04,
+   "pace": -0.06,
    "games": 18
   },
   {
    "code": "MUN",
    "name": "FC Bayern Munich",
-   "O": -0.86,
-   "D": 1.7,
+   "O": -0.85,
+   "D": 1.72,
    "net": -2.57,
-   "pace": -0.03,
+   "pace": -0.05,
    "games": 19
   },
   {
    "code": "BAS",
    "name": "Kosner Baskonia Vitoria-Gasteiz",
-   "O": -1.53,
-   "D": 2.29,
+   "O": -1.52,
+   "D": 2.31,
    "net": -3.83,
-   "pace": 0.62,
+   "pace": 0.6,
    "games": 18
   },
   {
    "code": "BES",
    "name": "Besiktas Fuzul Istanbul",
-   "O": -4.78,
-   "D": 3.72,
+   "O": -4.77,
+   "D": 3.73,
    "net": -8.5,
-   "pace": 0.24,
+   "pace": 0.22,
    "games": 19
   },
   {
    "code": "ASV",
    "name": "LDLC ASVEL Villeurbanne",
-   "O": -3.93,
-   "D": 6.65,
+   "O": -3.92,
+   "D": 6.66,
    "net": -10.58,
-   "pace": 0.85,
+   "pace": 0.83,
    "games": 19
   }
  ]
