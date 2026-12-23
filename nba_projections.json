@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-23T23:42+00:00",
+ "generated": "2026-12-23T23:54+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
  "sigma_margin": 13.5,
  "sigma_total": 18.0,
  "res_t": -0.9047577921549479,
- "res_t_alt": -0.3736754104940299,
+ "res_t_alt": -0.3736754104940087,
  "games": [
   {
    "code": "pin1633801637",
@@ -29914,7 +29914,7 @@
    "gp_a": 29,
    "rl_h": "2026-12-21",
    "rl_a": "2026-12-22",
-   "margin_base": -4.55,
+   "margin_base": -4.54,
    "total_base": 227.0,
    "abs_dm": 4.3,
    "abs_dt": 1.27,
@@ -30016,12 +30016,12 @@
    "away": "Toronto Raptors",
    "hcode": "MEM",
    "acode": "TOR",
-   "margin": 9.29,
-   "total": 220.9,
+   "margin": 10.22,
+   "total": 221.4,
    "total_src": "μοντελο",
-   "pts_h": 115.1,
-   "pts_a": 105.8,
-   "p_home": 0.754,
+   "pts_h": 115.8,
+   "pts_a": 105.6,
+   "p_home": 0.775,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -30036,9 +30036,9 @@
    "rl_a": "2026-12-22",
    "margin_base": 5.67,
    "total_base": 220.9,
-   "abs_dm": 3.14,
-   "abs_dt": -0.05,
-   "abs_shadow": -0.01,
+   "abs_dm": 4.07,
+   "abs_dt": 0.48,
+   "abs_shadow": -0.05,
    "abs_h": [
     [
      "Coward,Cedric",
@@ -30074,8 +30074,8 @@
      "Battle,Jamison",
      23.9,
      1,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ],
     [
      "Leonard,Kawhi",
@@ -30088,15 +30088,15 @@
      "Poeltl,Jakob",
      28.4,
      0,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 4.753,
-   "abs_ld": 2.002,
-   "abs_lop": 4.933,
-   "abs_ldp": 2.419,
+   "abs_lo": 4.658,
+   "abs_ld": 2.933,
+   "abs_lop": 4.882,
+   "abs_ldp": 2.922,
    "trade_dm": 0.48,
    "trades": [
     [
@@ -30405,7 +30405,7 @@
    "away": "Golden State Warriors",
    "hcode": "LAC",
    "acode": "GSW",
-   "margin": -0.17,
+   "margin": -0.18,
    "total": 221.4,
    "total_src": "μοντελο",
    "pts_h": 110.6,
@@ -30510,7 +30510,7 @@
   {
    "code": "ATL",
    "name": "Atlanta Hawks",
-   "net": 4.88,
+   "net": 4.87,
    "O": 0.91,
    "D": -3.97,
    "pace": 2.16,
@@ -30539,7 +30539,7 @@
    "name": "Chicago Bulls",
    "net": -0.5,
    "O": 0.42,
-   "D": 0.92,
+   "D": 0.93,
    "pace": 2.47,
    "games": 29
   },
@@ -30591,7 +30591,7 @@
   {
    "code": "GSW",
    "name": "Golden State Warriors",
-   "net": 0.89,
+   "net": 0.9,
    "O": 1.01,
    "D": 0.11,
    "pace": -0.16,
@@ -30674,7 +30674,7 @@
    "name": "New Orleans Pelicans",
    "net": -4.3,
    "O": -2.2,
-   "D": 2.11,
+   "D": 2.1,
    "pace": 1.58,
    "games": 31
   },
@@ -30726,8 +30726,8 @@
   {
    "code": "POR",
    "name": "Portland Trail Blazers",
-   "net": 4.26,
-   "O": 0.17,
+   "net": 4.25,
+   "O": 0.16,
    "D": -4.09,
    "pace": 0.95,
    "games": 29
