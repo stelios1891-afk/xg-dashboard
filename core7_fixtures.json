@@ -1,6 +1,6 @@
 {
 "SerieA": {
-"fetched_at": "2026-12-23T11:24:19+00:00",
+"fetched_at": "2026-12-23T11:26:22+00:00",
 "fx": [
 {
 "gw": 17,
@@ -1985,7 +1985,7 @@
 ]
 },
 "Eredivisie": {
-"fetched_at": "2026-12-23T11:24:20+00:00",
+"fetched_at": "2026-12-23T11:26:23+00:00",
 "fx": [
 {
 "gw": 18,
@@ -2070,15 +2070,6 @@
 },
 {
 "gw": 19,
-"utc": "2027-01-15T19:00:00Z",
-"fid": 5781864,
-"home_name": "SC Heerenveen",
-"home_id": 10228,
-"away_name": "Sparta Rotterdam",
-"away_id": 8614
-},
-{
-"gw": 19,
 "utc": "2027-01-16T15:30:00Z",
 "fid": 5781865,
 "home_name": "Telstar",
@@ -2103,6 +2094,15 @@
 "home_id": 10217,
 "away_name": "PEC Zwolle",
 "away_id": 6413
+},
+{
+"gw": 19,
+"utc": "2027-01-16T19:00:00Z",
+"fid": 5781864,
+"home_name": "SC Heerenveen",
+"home_id": 10228,
+"away_name": "Sparta Rotterdam",
+"away_id": 8614
 },
 {
 "gw": 19,
@@ -2169,30 +2169,12 @@
 },
 {
 "gw": 20,
-"utc": "2027-01-23T17:45:00Z",
-"fid": 5781867,
-"home_name": "Feyenoord",
-"home_id": 10235,
-"away_name": "PEC Zwolle",
-"away_id": 6413
-},
-{
-"gw": 20,
 "utc": "2027-01-23T19:00:00Z",
 "fid": 5781875,
 "home_name": "FC Twente",
 "home_id": 8611,
 "away_name": "SC Heerenveen",
 "away_id": 10228
-},
-{
-"gw": 20,
-"utc": "2027-01-23T20:00:00Z",
-"fid": 5781871,
-"home_name": "PSV Eindhoven",
-"home_id": 8640,
-"away_name": "ADO Den Haag",
-"away_id": 10217
 },
 {
 "gw": 20,
@@ -2206,15 +2188,6 @@
 {
 "gw": 20,
 "utc": "2027-01-24T13:30:00Z",
-"fid": 5781873,
-"home_name": "NEC Nijmegen",
-"home_id": 8464,
-"away_name": "Willem II",
-"away_id": 8525
-},
-{
-"gw": 20,
-"utc": "2027-01-24T13:30:00Z",
 "fid": 5781869,
 "home_name": "Sparta Rotterdam",
 "home_id": 8614,
@@ -2224,11 +2197,11 @@
 {
 "gw": 20,
 "utc": "2027-01-24T15:45:00Z",
-"fid": 5781874,
-"home_name": "AZ Alkmaar",
-"home_id": 10229,
-"away_name": "FC Utrecht",
-"away_id": 9908
+"fid": 5781873,
+"home_name": "NEC Nijmegen",
+"home_id": 8464,
+"away_name": "Willem II",
+"away_id": 8525
 },
 {
 "gw": 21,
@@ -2313,7 +2286,7 @@
 },
 {
 "gw": 16,
-"utc": "2027-02-06T19:00:00Z",
+"utc": "2027-02-05T17:45:00Z",
 "fid": 5781838,
 "home_name": "FC Twente",
 "home_id": 8611,
@@ -2321,8 +2294,53 @@
 "away_id": 8614
 },
 {
+"gw": 15,
+"utc": "2027-02-05T20:00:00Z",
+"fid": 5781825,
+"home_name": "ADO Den Haag",
+"home_id": 10217,
+"away_name": "Excelsior",
+"away_id": 10218
+},
+{
+"gw": 20,
+"utc": "2027-02-07T13:30:00Z",
+"fid": 5781867,
+"home_name": "Feyenoord",
+"home_id": 10235,
+"away_name": "PEC Zwolle",
+"away_id": 6413
+},
+{
+"gw": 20,
+"utc": "2027-02-07T15:45:00Z",
+"fid": 5781874,
+"home_name": "AZ Alkmaar",
+"home_id": 10229,
+"away_name": "FC Utrecht",
+"away_id": 9908
+},
+{
+"gw": 23,
+"utc": "2027-02-09T19:00:00Z",
+"fid": 5781899,
+"home_name": "NEC Nijmegen",
+"home_id": 8464,
+"away_name": "Sparta Rotterdam",
+"away_id": 8614
+},
+{
+"gw": 20,
+"utc": "2027-02-10T19:00:00Z",
+"fid": 5781871,
+"home_name": "PSV Eindhoven",
+"home_id": 8640,
+"away_name": "ADO Den Haag",
+"away_id": 10217
+},
+{
 "gw": 22,
-"utc": "2027-02-13T19:00:00Z",
+"utc": "2027-02-12T19:00:00Z",
 "fid": 5781885,
 "home_name": "Cambuur",
 "home_id": 7788,
@@ -2331,25 +2349,7 @@
 },
 {
 "gw": 22,
-"utc": "2027-02-13T19:00:00Z",
-"fid": 5781893,
-"home_name": "Excelsior",
-"home_id": 10218,
-"away_name": "Ajax",
-"away_id": 8593
-},
-{
-"gw": 22,
-"utc": "2027-02-13T19:00:00Z",
-"fid": 5781891,
-"home_name": "FC Groningen",
-"home_id": 8674,
-"away_name": "AZ Alkmaar",
-"away_id": 10229
-},
-{
-"gw": 22,
-"utc": "2027-02-13T19:00:00Z",
+"utc": "2027-02-13T15:30:00Z",
 "fid": 5781888,
 "home_name": "Feyenoord",
 "home_id": 10235,
@@ -2358,21 +2358,12 @@
 },
 {
 "gw": 22,
-"utc": "2027-02-13T19:00:00Z",
-"fid": 5781890,
-"home_name": "Fortuna Sittard",
-"home_id": 6422,
-"away_name": "ADO Den Haag",
-"away_id": 10217
-},
-{
-"gw": 22,
-"utc": "2027-02-13T19:00:00Z",
-"fid": 5781892,
-"home_name": "Go Ahead Eagles",
-"home_id": 6433,
-"away_name": "PEC Zwolle",
-"away_id": 6413
+"utc": "2027-02-13T17:45:00Z",
+"fid": 5781891,
+"home_name": "FC Groningen",
+"home_id": 8674,
+"away_name": "AZ Alkmaar",
+"away_id": 10229
 },
 {
 "gw": 22,
@@ -2385,16 +2376,34 @@
 },
 {
 "gw": 22,
-"utc": "2027-02-13T19:00:00Z",
-"fid": 5781886,
-"home_name": "Telstar",
-"home_id": 6414,
-"away_name": "SC Heerenveen",
-"away_id": 10228
+"utc": "2027-02-13T20:00:00Z",
+"fid": 5781890,
+"home_name": "Fortuna Sittard",
+"home_id": 6422,
+"away_name": "ADO Den Haag",
+"away_id": 10217
 },
 {
 "gw": 22,
-"utc": "2027-02-13T19:00:00Z",
+"utc": "2027-02-14T11:15:00Z",
+"fid": 5781892,
+"home_name": "Go Ahead Eagles",
+"home_id": 6433,
+"away_name": "PEC Zwolle",
+"away_id": 6413
+},
+{
+"gw": 22,
+"utc": "2027-02-14T13:30:00Z",
+"fid": 5781893,
+"home_name": "Excelsior",
+"home_id": 10218,
+"away_name": "Ajax",
+"away_id": 8593
+},
+{
+"gw": 22,
+"utc": "2027-02-14T13:30:00Z",
 "fid": 5781889,
 "home_name": "Willem II",
 "home_id": 8525,
@@ -2402,22 +2411,40 @@
 "away_id": 8614
 },
 {
-"gw": 23,
-"utc": "2027-02-20T19:00:00Z",
-"fid": 5781896,
-"home_name": "Ajax",
-"home_id": 8593,
-"away_name": "Go Ahead Eagles",
-"away_id": 6433
+"gw": 22,
+"utc": "2027-02-14T15:45:00Z",
+"fid": 5781886,
+"home_name": "Telstar",
+"home_id": 6414,
+"away_name": "SC Heerenveen",
+"away_id": 10228
 },
 {
 "gw": 23,
-"utc": "2027-02-20T19:00:00Z",
-"fid": 5781901,
-"home_name": "AZ Alkmaar",
-"home_id": 10229,
-"away_name": "Fortuna Sittard",
-"away_id": 6422
+"utc": "2027-02-19T19:00:00Z",
+"fid": 5781902,
+"home_name": "PEC Zwolle",
+"home_id": 6413,
+"away_name": "FC Groningen",
+"away_id": 8674
+},
+{
+"gw": 23,
+"utc": "2027-02-20T15:30:00Z",
+"fid": 5781897,
+"home_name": "PSV Eindhoven",
+"home_id": 8640,
+"away_name": "Cambuur",
+"away_id": 7788
+},
+{
+"gw": 23,
+"utc": "2027-02-20T17:45:00Z",
+"fid": 5781894,
+"home_name": "Feyenoord",
+"home_id": 10235,
+"away_name": "Telstar",
+"away_id": 6414
 },
 {
 "gw": 23,
@@ -2430,7 +2457,16 @@
 },
 {
 "gw": 23,
-"utc": "2027-02-20T19:00:00Z",
+"utc": "2027-02-20T20:00:00Z",
+"fid": 5781898,
+"home_name": "SC Heerenveen",
+"home_id": 10228,
+"away_name": "Willem II",
+"away_id": 8525
+},
+{
+"gw": 23,
+"utc": "2027-02-21T11:15:00Z",
 "fid": 5781895,
 "home_name": "FC Utrecht",
 "home_id": 9908,
@@ -2439,48 +2475,48 @@
 },
 {
 "gw": 23,
-"utc": "2027-02-20T19:00:00Z",
-"fid": 5781894,
-"home_name": "Feyenoord",
-"home_id": 10235,
-"away_name": "Telstar",
-"away_id": 6414
+"utc": "2027-02-21T13:30:00Z",
+"fid": 5781896,
+"home_name": "Ajax",
+"home_id": 8593,
+"away_name": "Go Ahead Eagles",
+"away_id": 6433
 },
 {
 "gw": 23,
-"utc": "2027-02-20T19:00:00Z",
-"fid": 5781899,
-"home_name": "NEC Nijmegen",
-"home_id": 8464,
-"away_name": "Sparta Rotterdam",
-"away_id": 8614
+"utc": "2027-02-21T15:45:00Z",
+"fid": 5781901,
+"home_name": "AZ Alkmaar",
+"home_id": 10229,
+"away_name": "Fortuna Sittard",
+"away_id": 6422
 },
 {
-"gw": 23,
-"utc": "2027-02-20T19:00:00Z",
-"fid": 5781902,
-"home_name": "PEC Zwolle",
-"home_id": 6413,
-"away_name": "FC Groningen",
-"away_id": 8674
+"gw": 24,
+"utc": "2027-02-26T19:00:00Z",
+"fid": 5781911,
+"home_name": "Fortuna Sittard",
+"home_id": 6422,
+"away_name": "FC Utrecht",
+"away_id": 9908
 },
 {
-"gw": 23,
-"utc": "2027-02-20T19:00:00Z",
-"fid": 5781897,
-"home_name": "PSV Eindhoven",
-"home_id": 8640,
-"away_name": "Cambuur",
-"away_id": 7788
+"gw": 24,
+"utc": "2027-02-27T15:30:00Z",
+"fid": 5781907,
+"home_name": "Excelsior",
+"home_id": 10218,
+"away_name": "SC Heerenveen",
+"away_id": 10228
 },
 {
-"gw": 23,
-"utc": "2027-02-20T19:00:00Z",
-"fid": 5781898,
-"home_name": "SC Heerenveen",
-"home_id": 10228,
-"away_name": "Willem II",
-"away_id": 8525
+"gw": 24,
+"utc": "2027-02-27T17:45:00Z",
+"fid": 5781904,
+"home_name": "Telstar",
+"home_id": 6414,
+"away_name": "Go Ahead Eagles",
+"away_id": 6433
 },
 {
 "gw": 24,
@@ -2493,52 +2529,16 @@
 },
 {
 "gw": 24,
-"utc": "2027-02-27T19:00:00Z",
-"fid": 5781903,
-"home_name": "Ajax",
-"home_id": 8593,
-"away_name": "Feyenoord",
-"away_id": 10235
+"utc": "2027-02-27T20:00:00Z",
+"fid": 5781909,
+"home_name": "Willem II",
+"home_id": 8525,
+"away_name": "FC Groningen",
+"away_id": 8674
 },
 {
 "gw": 24,
-"utc": "2027-02-27T19:00:00Z",
-"fid": 5781906,
-"home_name": "Cambuur",
-"home_id": 7788,
-"away_name": "PEC Zwolle",
-"away_id": 6413
-},
-{
-"gw": 24,
-"utc": "2027-02-27T19:00:00Z",
-"fid": 5781907,
-"home_name": "Excelsior",
-"home_id": 10218,
-"away_name": "SC Heerenveen",
-"away_id": 10228
-},
-{
-"gw": 24,
-"utc": "2027-02-27T19:00:00Z",
-"fid": 5781911,
-"home_name": "Fortuna Sittard",
-"home_id": 6422,
-"away_name": "FC Utrecht",
-"away_id": 9908
-},
-{
-"gw": 24,
-"utc": "2027-02-27T19:00:00Z",
-"fid": 5781910,
-"home_name": "NEC Nijmegen",
-"home_id": 8464,
-"away_name": "AZ Alkmaar",
-"away_id": 10229
-},
-{
-"gw": 24,
-"utc": "2027-02-27T19:00:00Z",
+"utc": "2027-02-28T11:15:00Z",
 "fid": 5781905,
 "home_name": "Sparta Rotterdam",
 "home_id": 8614,
@@ -2547,30 +2547,57 @@
 },
 {
 "gw": 24,
-"utc": "2027-02-27T19:00:00Z",
-"fid": 5781904,
-"home_name": "Telstar",
-"home_id": 6414,
-"away_name": "Go Ahead Eagles",
-"away_id": 6433
+"utc": "2027-02-28T13:30:00Z",
+"fid": 5781903,
+"home_name": "Ajax",
+"home_id": 8593,
+"away_name": "Feyenoord",
+"away_id": 10235
 },
 {
 "gw": 24,
-"utc": "2027-02-27T19:00:00Z",
-"fid": 5781909,
-"home_name": "Willem II",
-"home_id": 8525,
-"away_name": "FC Groningen",
-"away_id": 8674
+"utc": "2027-02-28T13:30:00Z",
+"fid": 5781906,
+"home_name": "Cambuur",
+"home_id": 7788,
+"away_name": "PEC Zwolle",
+"away_id": 6413
+},
+{
+"gw": 24,
+"utc": "2027-02-28T15:45:00Z",
+"fid": 5781910,
+"home_name": "NEC Nijmegen",
+"home_id": 8464,
+"away_name": "AZ Alkmaar",
+"away_id": 10229
 },
 {
 "gw": 25,
-"utc": "2027-03-06T19:00:00Z",
-"fid": 5781914,
-"home_name": "ADO Den Haag",
-"home_id": 10217,
-"away_name": "Ajax",
-"away_id": 8593
+"utc": "2027-03-05T19:00:00Z",
+"fid": 5781916,
+"home_name": "Go Ahead Eagles",
+"home_id": 6433,
+"away_name": "Excelsior",
+"away_id": 10218
+},
+{
+"gw": 25,
+"utc": "2027-03-06T15:30:00Z",
+"fid": 5781912,
+"home_name": "PSV Eindhoven",
+"home_id": 8640,
+"away_name": "FC Utrecht",
+"away_id": 9908
+},
+{
+"gw": 25,
+"utc": "2027-03-06T17:45:00Z",
+"fid": 5781919,
+"home_name": "FC Twente",
+"home_id": 8611,
+"away_name": "AZ Alkmaar",
+"away_id": 10229
 },
 {
 "gw": 25,
@@ -2583,16 +2610,7 @@
 },
 {
 "gw": 25,
-"utc": "2027-03-06T19:00:00Z",
-"fid": 5781919,
-"home_name": "FC Twente",
-"home_id": 8611,
-"away_name": "AZ Alkmaar",
-"away_id": 10229
-},
-{
-"gw": 25,
-"utc": "2027-03-06T19:00:00Z",
+"utc": "2027-03-06T20:00:00Z",
 "fid": 5781917,
 "home_name": "Feyenoord",
 "home_id": 10235,
@@ -2601,25 +2619,16 @@
 },
 {
 "gw": 25,
-"utc": "2027-03-06T19:00:00Z",
-"fid": 5781920,
-"home_name": "Fortuna Sittard",
-"home_id": 6422,
-"away_name": "NEC Nijmegen",
-"away_id": 8464
+"utc": "2027-03-07T11:15:00Z",
+"fid": 5781914,
+"home_name": "ADO Den Haag",
+"home_id": 10217,
+"away_name": "Ajax",
+"away_id": 8593
 },
 {
 "gw": 25,
-"utc": "2027-03-06T19:00:00Z",
-"fid": 5781916,
-"home_name": "Go Ahead Eagles",
-"home_id": 6433,
-"away_name": "Excelsior",
-"away_id": 10218
-},
-{
-"gw": 25,
-"utc": "2027-03-06T19:00:00Z",
+"utc": "2027-03-07T13:30:00Z",
 "fid": 5781915,
 "home_name": "PEC Zwolle",
 "home_id": 6413,
@@ -2628,16 +2637,7 @@
 },
 {
 "gw": 25,
-"utc": "2027-03-06T19:00:00Z",
-"fid": 5781912,
-"home_name": "PSV Eindhoven",
-"home_id": 8640,
-"away_name": "FC Utrecht",
-"away_id": 9908
-},
-{
-"gw": 25,
-"utc": "2027-03-06T19:00:00Z",
+"utc": "2027-03-07T13:30:00Z",
 "fid": 5781918,
 "home_name": "Sparta Rotterdam",
 "home_id": 8614,
@@ -2645,62 +2645,17 @@
 "away_id": 7788
 },
 {
-"gw": 26,
-"utc": "2027-03-13T19:00:00Z",
-"fid": 5781922,
-"home_name": "Ajax",
-"home_id": 8593,
-"away_name": "PEC Zwolle",
-"away_id": 6413
-},
-{
-"gw": 26,
-"utc": "2027-03-13T19:00:00Z",
-"fid": 5781929,
-"home_name": "AZ Alkmaar",
-"home_id": 10229,
-"away_name": "Sparta Rotterdam",
-"away_id": 8614
-},
-{
-"gw": 26,
-"utc": "2027-03-13T19:00:00Z",
-"fid": 5781924,
-"home_name": "Cambuur",
-"home_id": 7788,
-"away_name": "ADO Den Haag",
-"away_id": 10217
-},
-{
-"gw": 26,
-"utc": "2027-03-13T19:00:00Z",
-"fid": 5781926,
-"home_name": "Excelsior",
-"home_id": 10218,
+"gw": 25,
+"utc": "2027-03-07T15:45:00Z",
+"fid": 5781920,
+"home_name": "Fortuna Sittard",
+"home_id": 6422,
 "away_name": "NEC Nijmegen",
 "away_id": 8464
 },
 {
 "gw": 26,
-"utc": "2027-03-13T19:00:00Z",
-"fid": 5781923,
-"home_name": "FC Utrecht",
-"home_id": 9908,
-"away_name": "FC Groningen",
-"away_id": 8674
-},
-{
-"gw": 26,
-"utc": "2027-03-13T19:00:00Z",
-"fid": 5781921,
-"home_name": "Go Ahead Eagles",
-"home_id": 6433,
-"away_name": "Feyenoord",
-"away_id": 10235
-},
-{
-"gw": 26,
-"utc": "2027-03-13T19:00:00Z",
+"utc": "2027-03-12T19:00:00Z",
 "fid": 5781927,
 "home_name": "SC Heerenveen",
 "home_id": 10228,
@@ -2709,7 +2664,25 @@
 },
 {
 "gw": 26,
-"utc": "2027-03-13T19:00:00Z",
+"utc": "2027-03-13T15:30:00Z",
+"fid": 5781923,
+"home_name": "FC Utrecht",
+"home_id": 9908,
+"away_name": "FC Groningen",
+"away_id": 8674
+},
+{
+"gw": 26,
+"utc": "2027-03-13T17:45:00Z",
+"fid": 5781921,
+"home_name": "Go Ahead Eagles",
+"home_id": 6433,
+"away_name": "Feyenoord",
+"away_id": 10235
+},
+{
+"gw": 26,
+"utc": "2027-03-13T20:00:00Z",
 "fid": 5781925,
 "home_name": "Telstar",
 "home_id": 6414,
@@ -2718,7 +2691,43 @@
 },
 {
 "gw": 26,
-"utc": "2027-03-13T19:00:00Z",
+"utc": "2027-03-14T11:15:00Z",
+"fid": 5781924,
+"home_name": "Cambuur",
+"home_id": 7788,
+"away_name": "ADO Den Haag",
+"away_id": 10217
+},
+{
+"gw": 26,
+"utc": "2027-03-14T13:30:00Z",
+"fid": 5781929,
+"home_name": "AZ Alkmaar",
+"home_id": 10229,
+"away_name": "Sparta Rotterdam",
+"away_id": 8614
+},
+{
+"gw": 26,
+"utc": "2027-03-14T13:30:00Z",
+"fid": 5781926,
+"home_name": "Excelsior",
+"home_id": 10218,
+"away_name": "NEC Nijmegen",
+"away_id": 8464
+},
+{
+"gw": 26,
+"utc": "2027-03-14T15:45:00Z",
+"fid": 5781922,
+"home_name": "Ajax",
+"home_id": 8593,
+"away_name": "PEC Zwolle",
+"away_id": 6413
+},
+{
+"gw": 26,
+"utc": "2027-03-14T19:00:00Z",
 "fid": 5781928,
 "home_name": "Willem II",
 "home_id": 8525,
@@ -2727,7 +2736,16 @@
 },
 {
 "gw": 27,
-"utc": "2027-03-20T19:00:00Z",
+"utc": "2027-03-19T19:00:00Z",
+"fid": 5781930,
+"home_name": "FC Utrecht",
+"home_id": 9908,
+"away_name": "Sparta Rotterdam",
+"away_id": 8614
+},
+{
+"gw": 27,
+"utc": "2027-03-20T15:30:00Z",
 "fid": 5781933,
 "home_name": "ADO Den Haag",
 "home_id": 10217,
@@ -2736,12 +2754,12 @@
 },
 {
 "gw": 27,
-"utc": "2027-03-20T19:00:00Z",
-"fid": 5781932,
-"home_name": "AZ Alkmaar",
-"home_id": 10229,
-"away_name": "Excelsior",
-"away_id": 10218
+"utc": "2027-03-20T17:45:00Z",
+"fid": 5781935,
+"home_name": "Telstar",
+"home_id": 6414,
+"away_name": "Fortuna Sittard",
+"away_id": 6422
 },
 {
 "gw": 27,
@@ -2754,43 +2772,7 @@
 },
 {
 "gw": 27,
-"utc": "2027-03-20T19:00:00Z",
-"fid": 5781936,
-"home_name": "FC Twente",
-"home_id": 8611,
-"away_name": "Go Ahead Eagles",
-"away_id": 6433
-},
-{
-"gw": 27,
-"utc": "2027-03-20T19:00:00Z",
-"fid": 5781930,
-"home_name": "FC Utrecht",
-"home_id": 9908,
-"away_name": "Sparta Rotterdam",
-"away_id": 8614
-},
-{
-"gw": 27,
-"utc": "2027-03-20T19:00:00Z",
-"fid": 5781938,
-"home_name": "Feyenoord",
-"home_id": 10235,
-"away_name": "Cambuur",
-"away_id": 7788
-},
-{
-"gw": 27,
-"utc": "2027-03-20T19:00:00Z",
-"fid": 5781931,
-"home_name": "NEC Nijmegen",
-"home_id": 8464,
-"away_name": "Ajax",
-"away_id": 8593
-},
-{
-"gw": 27,
-"utc": "2027-03-20T19:00:00Z",
+"utc": "2027-03-20T20:00:00Z",
 "fid": 5781937,
 "home_name": "PEC Zwolle",
 "home_id": 6413,
@@ -2799,21 +2781,57 @@
 },
 {
 "gw": 27,
-"utc": "2027-03-20T19:00:00Z",
-"fid": 5781935,
-"home_name": "Telstar",
-"home_id": 6414,
-"away_name": "Fortuna Sittard",
-"away_id": 6422
+"utc": "2027-03-21T11:15:00Z",
+"fid": 5781938,
+"home_name": "Feyenoord",
+"home_id": 10235,
+"away_name": "Cambuur",
+"away_id": 7788
+},
+{
+"gw": 27,
+"utc": "2027-03-21T13:30:00Z",
+"fid": 5781932,
+"home_name": "AZ Alkmaar",
+"home_id": 10229,
+"away_name": "Excelsior",
+"away_id": 10218
+},
+{
+"gw": 27,
+"utc": "2027-03-21T13:30:00Z",
+"fid": 5781936,
+"home_name": "FC Twente",
+"home_id": 8611,
+"away_name": "Go Ahead Eagles",
+"away_id": 6433
+},
+{
+"gw": 27,
+"utc": "2027-03-21T15:45:00Z",
+"fid": 5781931,
+"home_name": "NEC Nijmegen",
+"home_id": 8464,
+"away_name": "Ajax",
+"away_id": 8593
 },
 {
 "gw": 28,
-"utc": "2027-04-03T18:00:00Z",
-"fid": 5781942,
-"home_name": "Ajax",
-"home_id": 8593,
-"away_name": "FC Twente",
-"away_id": 8611
+"utc": "2027-04-03T14:30:00Z",
+"fid": 5781947,
+"home_name": "Fortuna Sittard",
+"home_id": 6422,
+"away_name": "Feyenoord",
+"away_id": 10235
+},
+{
+"gw": 28,
+"utc": "2027-04-03T16:45:00Z",
+"fid": 5781945,
+"home_name": "Go Ahead Eagles",
+"home_id": 6433,
+"away_name": "NEC Nijmegen",
+"away_id": 8464
 },
 {
 "gw": 28,
@@ -2827,33 +2845,6 @@
 {
 "gw": 28,
 "utc": "2027-04-03T18:00:00Z",
-"fid": 5781941,
-"home_name": "Excelsior",
-"home_id": 10218,
-"away_name": "PEC Zwolle",
-"away_id": 6413
-},
-{
-"gw": 28,
-"utc": "2027-04-03T18:00:00Z",
-"fid": 5781947,
-"home_name": "Fortuna Sittard",
-"home_id": 6422,
-"away_name": "Feyenoord",
-"away_id": 10235
-},
-{
-"gw": 28,
-"utc": "2027-04-03T18:00:00Z",
-"fid": 5781945,
-"home_name": "Go Ahead Eagles",
-"home_id": 6433,
-"away_name": "NEC Nijmegen",
-"away_id": 8464
-},
-{
-"gw": 28,
-"utc": "2027-04-03T18:00:00Z",
 "fid": 5781943,
 "home_name": "PSV Eindhoven",
 "home_id": 8640,
@@ -2862,7 +2853,25 @@
 },
 {
 "gw": 28,
-"utc": "2027-04-03T18:00:00Z",
+"utc": "2027-04-03T19:00:00Z",
+"fid": 5781941,
+"home_name": "Excelsior",
+"home_id": 10218,
+"away_name": "PEC Zwolle",
+"away_id": 6413
+},
+{
+"gw": 28,
+"utc": "2027-04-04T10:15:00Z",
+"fid": 5781939,
+"home_name": "Willem II",
+"home_id": 8525,
+"away_name": "FC Utrecht",
+"away_id": 9908
+},
+{
+"gw": 28,
+"utc": "2027-04-04T12:30:00Z",
 "fid": 5781944,
 "home_name": "SC Heerenveen",
 "home_id": 10228,
@@ -2871,7 +2880,7 @@
 },
 {
 "gw": 28,
-"utc": "2027-04-03T18:00:00Z",
+"utc": "2027-04-04T12:30:00Z",
 "fid": 5781940,
 "home_name": "Sparta Rotterdam",
 "home_id": 8614,
@@ -2880,34 +2889,16 @@
 },
 {
 "gw": 28,
-"utc": "2027-04-03T18:00:00Z",
-"fid": 5781939,
-"home_name": "Willem II",
-"home_id": 8525,
-"away_name": "FC Utrecht",
-"away_id": 9908
+"utc": "2027-04-04T14:45:00Z",
+"fid": 5781942,
+"home_name": "Ajax",
+"home_id": 8593,
+"away_name": "FC Twente",
+"away_id": 8611
 },
 {
 "gw": 29,
-"utc": "2027-04-10T18:00:00Z",
-"fid": 5781955,
-"home_name": "ADO Den Haag",
-"home_id": 10217,
-"away_name": "Feyenoord",
-"away_id": 10235
-},
-{
-"gw": 29,
-"utc": "2027-04-10T18:00:00Z",
-"fid": 5781954,
-"home_name": "Cambuur",
-"home_id": 7788,
-"away_name": "Fortuna Sittard",
-"away_id": 6422
-},
-{
-"gw": 29,
-"utc": "2027-04-10T18:00:00Z",
+"utc": "2027-04-09T18:00:00Z",
 "fid": 5781948,
 "home_name": "FC Groningen",
 "home_id": 8674,
@@ -2916,25 +2907,16 @@
 },
 {
 "gw": 29,
-"utc": "2027-04-10T18:00:00Z",
-"fid": 5781956,
-"home_name": "FC Utrecht",
-"home_id": 9908,
-"away_name": "Ajax",
-"away_id": 8593
+"utc": "2027-04-10T14:30:00Z",
+"fid": 5781954,
+"home_name": "Cambuur",
+"home_id": 7788,
+"away_name": "Fortuna Sittard",
+"away_id": 6422
 },
 {
 "gw": 29,
-"utc": "2027-04-10T18:00:00Z",
-"fid": 5781949,
-"home_name": "NEC Nijmegen",
-"home_id": 8464,
-"away_name": "SC Heerenveen",
-"away_id": 10228
-},
-{
-"gw": 29,
-"utc": "2027-04-10T18:00:00Z",
+"utc": "2027-04-10T16:45:00Z",
 "fid": 5781951,
 "home_name": "PEC Zwolle",
 "home_id": 6413,
@@ -2943,7 +2925,7 @@
 },
 {
 "gw": 29,
-"utc": "2027-04-10T18:00:00Z",
+"utc": "2027-04-10T19:00:00Z",
 "fid": 5781952,
 "home_name": "Sparta Rotterdam",
 "home_id": 8614,
@@ -2952,16 +2934,34 @@
 },
 {
 "gw": 29,
-"utc": "2027-04-10T18:00:00Z",
-"fid": 5781950,
-"home_name": "Telstar",
-"home_id": 6414,
-"away_name": "FC Twente",
-"away_id": 8611
+"utc": "2027-04-11T10:15:00Z",
+"fid": 5781955,
+"home_name": "ADO Den Haag",
+"home_id": 10217,
+"away_name": "Feyenoord",
+"away_id": 10235
 },
 {
 "gw": 29,
-"utc": "2027-04-10T18:00:00Z",
+"utc": "2027-04-11T12:30:00Z",
+"fid": 5781956,
+"home_name": "FC Utrecht",
+"home_id": 9908,
+"away_name": "Ajax",
+"away_id": 8593
+},
+{
+"gw": 29,
+"utc": "2027-04-11T12:30:00Z",
+"fid": 5781949,
+"home_name": "NEC Nijmegen",
+"home_id": 8464,
+"away_name": "SC Heerenveen",
+"away_id": 10228
+},
+{
+"gw": 29,
+"utc": "2027-04-11T14:45:00Z",
 "fid": 5781953,
 "home_name": "Willem II",
 "home_id": 8525,
@@ -2969,8 +2969,26 @@
 "away_id": 10229
 },
 {
+"gw": 29,
+"utc": "2027-04-11T18:00:00Z",
+"fid": 5781950,
+"home_name": "Telstar",
+"home_id": 6414,
+"away_name": "FC Twente",
+"away_id": 8611
+},
+{
 "gw": 30,
-"utc": "2027-04-24T18:00:00Z",
+"utc": "2027-04-23T18:00:00Z",
+"fid": 5781958,
+"home_name": "FC Twente",
+"home_id": 8611,
+"away_name": "NEC Nijmegen",
+"away_id": 8464
+},
+{
+"gw": 30,
+"utc": "2027-04-24T14:30:00Z",
 "fid": 5781957,
 "home_name": "AZ Alkmaar",
 "home_id": 10229,
@@ -2979,21 +2997,12 @@
 },
 {
 "gw": 30,
-"utc": "2027-04-24T18:00:00Z",
-"fid": 5781959,
-"home_name": "Excelsior",
-"home_id": 10218,
-"away_name": "Willem II",
-"away_id": 8525
-},
-{
-"gw": 30,
-"utc": "2027-04-24T18:00:00Z",
-"fid": 5781958,
-"home_name": "FC Twente",
-"home_id": 8611,
-"away_name": "NEC Nijmegen",
-"away_id": 8464
+"utc": "2027-04-24T16:45:00Z",
+"fid": 5781965,
+"home_name": "Fortuna Sittard",
+"home_id": 6422,
+"away_name": "FC Groningen",
+"away_id": 8674
 },
 {
 "gw": 30,
@@ -3006,25 +3015,7 @@
 },
 {
 "gw": 30,
-"utc": "2027-04-24T18:00:00Z",
-"fid": 5781965,
-"home_name": "Fortuna Sittard",
-"home_id": 6422,
-"away_name": "FC Groningen",
-"away_id": 8674
-},
-{
-"gw": 30,
-"utc": "2027-04-24T18:00:00Z",
-"fid": 5781960,
-"home_name": "Go Ahead Eagles",
-"home_id": 6433,
-"away_name": "FC Utrecht",
-"away_id": 9908
-},
-{
-"gw": 30,
-"utc": "2027-04-24T18:00:00Z",
+"utc": "2027-04-24T19:00:00Z",
 "fid": 5781963,
 "home_name": "PEC Zwolle",
 "home_id": 6413,
@@ -3033,7 +3024,25 @@
 },
 {
 "gw": 30,
-"utc": "2027-04-24T18:00:00Z",
+"utc": "2027-04-25T10:15:00Z",
+"fid": 5781960,
+"home_name": "Go Ahead Eagles",
+"home_id": 6433,
+"away_name": "FC Utrecht",
+"away_id": 9908
+},
+{
+"gw": 30,
+"utc": "2027-04-25T12:30:00Z",
+"fid": 5781959,
+"home_name": "Excelsior",
+"home_id": 10218,
+"away_name": "Willem II",
+"away_id": 8525
+},
+{
+"gw": 30,
+"utc": "2027-04-25T12:30:00Z",
 "fid": 5781962,
 "home_name": "PSV Eindhoven",
 "home_id": 8640,
@@ -3042,7 +3051,7 @@
 },
 {
 "gw": 30,
-"utc": "2027-04-24T18:00:00Z",
+"utc": "2027-04-25T14:45:00Z",
 "fid": 5781961,
 "home_name": "SC Heerenveen",
 "home_id": 10228,
@@ -3051,16 +3060,7 @@
 },
 {
 "gw": 31,
-"utc": "2027-05-01T18:00:00Z",
-"fid": 5781967,
-"home_name": "Ajax",
-"home_id": 8593,
-"away_name": "Fortuna Sittard",
-"away_id": 6422
-},
-{
-"gw": 31,
-"utc": "2027-05-01T18:00:00Z",
+"utc": "2027-04-30T18:00:00Z",
 "fid": 5781974,
 "home_name": "Excelsior",
 "home_id": 10218,
@@ -3069,21 +3069,21 @@
 },
 {
 "gw": 31,
-"utc": "2027-05-01T18:00:00Z",
-"fid": 5781970,
-"home_name": "FC Groningen",
-"home_id": 8674,
-"away_name": "ADO Den Haag",
-"away_id": 10217
-},
-{
-"gw": 31,
-"utc": "2027-05-01T18:00:00Z",
+"utc": "2027-05-01T14:30:00Z",
 "fid": 5781971,
 "home_name": "Feyenoord",
 "home_id": 10235,
 "away_name": "Willem II",
 "away_id": 8525
+},
+{
+"gw": 31,
+"utc": "2027-05-01T16:45:00Z",
+"fid": 5781966,
+"home_name": "SC Heerenveen",
+"home_id": 10228,
+"away_name": "FC Utrecht",
+"away_id": 9908
 },
 {
 "gw": 31,
@@ -3096,7 +3096,7 @@
 },
 {
 "gw": 31,
-"utc": "2027-05-01T18:00:00Z",
+"utc": "2027-05-01T19:00:00Z",
 "fid": 5781972,
 "home_name": "NEC Nijmegen",
 "home_id": 8464,
@@ -3105,16 +3105,25 @@
 },
 {
 "gw": 31,
-"utc": "2027-05-01T18:00:00Z",
-"fid": 5781966,
-"home_name": "SC Heerenveen",
-"home_id": 10228,
-"away_name": "FC Utrecht",
-"away_id": 9908
+"utc": "2027-05-02T10:15:00Z",
+"fid": 5781969,
+"home_name": "Telstar",
+"home_id": 6414,
+"away_name": "AZ Alkmaar",
+"away_id": 10229
 },
 {
 "gw": 31,
-"utc": "2027-05-01T18:00:00Z",
+"utc": "2027-05-02T12:30:00Z",
+"fid": 5781970,
+"home_name": "FC Groningen",
+"home_id": 8674,
+"away_name": "ADO Den Haag",
+"away_id": 10217
+},
+{
+"gw": 31,
+"utc": "2027-05-02T12:30:00Z",
 "fid": 5781968,
 "home_name": "Sparta Rotterdam",
 "home_id": 8614,
@@ -3123,16 +3132,16 @@
 },
 {
 "gw": 31,
-"utc": "2027-05-01T18:00:00Z",
-"fid": 5781969,
-"home_name": "Telstar",
-"home_id": 6414,
-"away_name": "AZ Alkmaar",
-"away_id": 10229
+"utc": "2027-05-02T14:45:00Z",
+"fid": 5781967,
+"home_name": "Ajax",
+"home_id": 8593,
+"away_name": "Fortuna Sittard",
+"away_id": 6422
 },
 {
 "gw": 32,
-"utc": "2027-05-08T18:00:00Z",
+"utc": "2027-05-08T14:30:00Z",
 "fid": 5781976,
 "home_name": "ADO Den Haag",
 "home_id": 10217,
@@ -3141,52 +3150,7 @@
 },
 {
 "gw": 32,
-"utc": "2027-05-08T18:00:00Z",
-"fid": 5781975,
-"home_name": "AZ Alkmaar",
-"home_id": 10229,
-"away_name": "Ajax",
-"away_id": 8593
-},
-{
-"gw": 32,
-"utc": "2027-05-08T18:00:00Z",
-"fid": 5781982,
-"home_name": "Cambuur",
-"home_id": 7788,
-"away_name": "SC Heerenveen",
-"away_id": 10228
-},
-{
-"gw": 32,
-"utc": "2027-05-08T18:00:00Z",
-"fid": 5781978,
-"home_name": "FC Twente",
-"home_id": 8611,
-"away_name": "FC Groningen",
-"away_id": 8674
-},
-{
-"gw": 32,
-"utc": "2027-05-08T18:00:00Z",
-"fid": 5781981,
-"home_name": "FC Utrecht",
-"home_id": 9908,
-"away_name": "Feyenoord",
-"away_id": 10235
-},
-{
-"gw": 32,
-"utc": "2027-05-08T18:00:00Z",
-"fid": 5781980,
-"home_name": "Fortuna Sittard",
-"home_id": 6422,
-"away_name": "Go Ahead Eagles",
-"away_id": 6433
-},
-{
-"gw": 32,
-"utc": "2027-05-08T18:00:00Z",
+"utc": "2027-05-08T16:45:00Z",
 "fid": 5781977,
 "home_name": "PEC Zwolle",
 "home_id": 6413,
@@ -3210,6 +3174,51 @@
 "home_id": 8525,
 "away_name": "Telstar",
 "away_id": 6414
+},
+{
+"gw": 32,
+"utc": "2027-05-08T19:00:00Z",
+"fid": 5781980,
+"home_name": "Fortuna Sittard",
+"home_id": 6422,
+"away_name": "Go Ahead Eagles",
+"away_id": 6433
+},
+{
+"gw": 32,
+"utc": "2027-05-09T10:15:00Z",
+"fid": 5781981,
+"home_name": "FC Utrecht",
+"home_id": 9908,
+"away_name": "Feyenoord",
+"away_id": 10235
+},
+{
+"gw": 32,
+"utc": "2027-05-09T12:30:00Z",
+"fid": 5781975,
+"home_name": "AZ Alkmaar",
+"home_id": 10229,
+"away_name": "Ajax",
+"away_id": 8593
+},
+{
+"gw": 32,
+"utc": "2027-05-09T12:30:00Z",
+"fid": 5781982,
+"home_name": "Cambuur",
+"home_id": 7788,
+"away_name": "SC Heerenveen",
+"away_id": 10228
+},
+{
+"gw": 32,
+"utc": "2027-05-09T14:45:00Z",
+"fid": 5781978,
+"home_name": "FC Twente",
+"home_id": 8611,
+"away_name": "FC Groningen",
+"away_id": 8674
 },
 {
 "gw": 33,
@@ -3376,7 +3385,7 @@
 ]
 },
 "EPL": {
-"fetched_at": "2026-12-23T11:24:18+00:00",
+"fetched_at": "2026-12-23T11:26:22+00:00",
 "fx": [
 {
 "gw": 17,
@@ -5361,7 +5370,7 @@
 ]
 },
 "Ligue1": {
-"fetched_at": "2026-12-23T11:24:20+00:00",
+"fetched_at": "2026-12-23T11:26:23+00:00",
 "fx": [
 {
 "gw": 15,
@@ -6986,7 +6995,7 @@
 ]
 },
 "LaLiga": {
-"fetched_at": "2026-12-23T11:24:19+00:00",
+"fetched_at": "2026-12-23T11:26:22+00:00",
 "fx": [
 {
 "gw": 18,
@@ -7107,15 +7116,6 @@
 },
 {
 "gw": 19,
-"utc": "2027-01-09T17:30:00Z",
-"fid": 5868200,
-"home_name": "Valencia",
-"home_id": 10267,
-"away_name": "Málaga",
-"away_id": 9864
-},
-{
-"gw": 19,
 "utc": "2027-01-09T20:00:00Z",
 "fid": 5868198,
 "home_name": "Real Madrid",
@@ -7140,6 +7140,15 @@
 "home_id": 8558,
 "away_name": "Real Betis",
 "away_id": 8603
+},
+{
+"gw": 19,
+"utc": "2027-01-10T15:15:00Z",
+"fid": 5868200,
+"home_name": "Valencia",
+"home_id": 10267,
+"away_name": "Málaga",
+"away_id": 9864
 },
 {
 "gw": 19,
@@ -8863,7 +8872,7 @@
 ]
 },
 "Bundesliga": {
-"fetched_at": "2026-12-23T11:24:19+00:00",
+"fetched_at": "2026-12-23T11:26:23+00:00",
 "fx": [
 {
 "gw": 15,
@@ -10488,7 +10497,7 @@
 ]
 },
 "PrimeiraLiga": {
-"fetched_at": "2026-12-23T11:24:20+00:00",
+"fetched_at": "2026-12-23T11:26:23+00:00",
 "fx": [
 {
 "gw": 16,
