@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T22:49+00:00",
+ "generated": "2026-12-23T23:00+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -29394,12 +29394,12 @@
    "away": "Cleveland Cavaliers",
    "hcode": "WAS",
    "acode": "CLE",
-   "margin": -4.8,
-   "total": 228.0,
+   "margin": -5.83,
+   "total": 228.3,
    "total_src": "μοντελο",
-   "pts_h": 111.6,
-   "pts_a": 116.4,
-   "p_home": 0.361,
+   "pts_h": 111.2,
+   "pts_a": 117.1,
+   "p_home": 0.333,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -29414,16 +29414,16 @@
    "rl_a": "2026-12-21",
    "margin_base": -4.78,
    "total_base": 227.7,
-   "abs_dm": -0.02,
-   "abs_dt": 0.29,
-   "abs_shadow": 0.51,
+   "abs_dm": -1.05,
+   "abs_dt": 0.65,
+   "abs_shadow": 1.22,
    "abs_h": [
     [
      "Davis,Anthony",
      35.6,
      1,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -29443,10 +29443,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.242,
-   "abs_ld": 0.063,
-   "abs_lop": 0.435,
-   "abs_ldp": 0.51,
+   "abs_lo": 0.76,
+   "abs_ld": 0.944,
+   "abs_lop": 0.735,
+   "abs_ldp": 1.021,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
