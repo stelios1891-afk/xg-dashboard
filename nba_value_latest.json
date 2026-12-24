@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-24T11:43+00:00",
+ "scanned_at": "2026-12-24T11:49+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 2,
  "n_changed": 0,
  "picks": [
   {
@@ -36,6 +36,39 @@
    "move_note": "ανοιγμα Boston Celtics -6.5 @1.94 → τωρα -6.5 @1.99 · αγορα 0.4 π. ΚΟΝΤΡΑ μας",
    "move_pts": -0.4,
    "hrs_birth": 39.9
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "Los Angeles Lakers",
+   "away": "Philadelphia 76ers",
+   "hcode": "LAL",
+   "acode": "PHI",
+   "code": "pin1641442244",
+   "round": 10,
+   "group": null,
+   "when": "2026-12-25T22:10",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "hcap",
+   "side": 1,
+   "hcap": -3.5,
+   "odds": 1.909,
+   "edge": 0.3215,
+   "proj_odds": 1.44,
+   "model_line": -10.3,
+   "mkt_line": -3.5,
+   "first": {
+    "line": -3.5,
+    "oh": 1.909,
+    "oa": 1.98,
+    "seen": "2026-12-24T11:49+00:00"
+   },
+   "move_note": "ανοιγμα Los Angeles Lakers -3.5 @1.91 → τωρα -3.5 @1.91 · ουσιαστικα ιδια",
+   "move_pts": 0.0,
+   "fat_note": "😴 76ers: αλλαγη ωρας 3ω −2.0 · καθαρο 2.0 π. ΥΠΕΡ μας",
+   "fat_pts": 2.04,
+   "hrs_birth": 34.4
   },
   {
    "lg": "NBA",
@@ -90,6 +123,33 @@
    "mkt_line": 214.5,
    "gno": 33,
    "hrs_birth": 37.3
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "Golden State Warriors",
+   "away": "Denver Nuggets",
+   "hcode": "GSW",
+   "acode": "DEN",
+   "code": "pin1641448432",
+   "round": 10,
+   "group": null,
+   "when": "2026-12-26T03:40",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "total",
+   "side": 0,
+   "hcap": 236.5,
+   "bet": "Under 236.5",
+   "odds": 1.935,
+   "edge": 0.2722,
+   "proj_odds": 1.52,
+   "model_total": 229.2,
+   "mix_total": 229.2,
+   "mkt_total": 236.5,
+   "mkt_line": 236.5,
+   "gno": 30,
+   "hrs_birth": 39.9
   }
  ]
 }
