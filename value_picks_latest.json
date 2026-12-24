@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-24T08:49",
+ "scanned_at": "2026-12-24T08:51",
  "ratings_season": "2526",
  "gross": 0.3668018698771769,
  "scale": 0.545253490847715,
@@ -7,7 +7,7 @@
  "credits_remaining": null,
  "credits_cost": 0,
  "n_new": 0,
- "n_changed": 1,
+ "n_changed": 0,
  "picks": [
   {
    "lg": "EPL",
@@ -58,29 +58,6 @@
   {
    "lg": "LaLiga",
    "home": "Real Madrid",
-   "away": "Levante",
-   "home_id": 8633,
-   "away_id": 8581,
-   "when": "2027-01-09T20:00",
-   "md": 18,
-   "role": "dog",
-   "mxh": 3.133,
-   "mxa": 0.674,
-   "side": -1,
-   "hcap": 3.0,
-   "odds": 2.03,
-   "pw": 0.5330183547193224,
-   "pp": 0.18827258971948047,
-   "edge": 0.25382958263887767,
-   "proj_odds": 1.5228882891058417,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.0308045609998638,
-   "stake_final": 0.016796294419207117
-  },
-  {
-   "lg": "LaLiga",
-   "home": "Real Madrid",
    "away": "Getafe",
    "home_id": 8633,
    "away_id": 8305,
@@ -100,6 +77,29 @@
    "anote": "",
    "stake": 0.032207320081252995,
    "stake_final": 0.017561153705152908
+  },
+  {
+   "lg": "LaLiga",
+   "home": "Real Madrid",
+   "away": "Levante",
+   "home_id": 8633,
+   "away_id": 8581,
+   "when": "2027-01-09T20:00",
+   "md": 18,
+   "role": "dog",
+   "mxh": 3.133,
+   "mxa": 0.674,
+   "side": -1,
+   "hcap": 3.0,
+   "odds": 2.03,
+   "pw": 0.5330183547193224,
+   "pp": 0.18827258971948047,
+   "edge": 0.25382958263887767,
+   "proj_odds": 1.5228882891058417,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.0308045609998638,
+   "stake_final": 0.016796294419207117
   },
   {
    "lg": "SerieA",
@@ -149,6 +149,38 @@
   },
   {
    "lg": "Bundesliga",
+   "home": "1. FC Köln",
+   "away": "Borussia Dortmund",
+   "home_id": 8722,
+   "away_id": 9789,
+   "when": "2027-01-12T19:30",
+   "md": 15,
+   "role": "dog",
+   "mxh": 1.255,
+   "mxa": 1.42,
+   "side": 1,
+   "hcap": 0.5,
+   "odds": 1.885,
+   "pw": 0.5950116922179736,
+   "pp": 0.0,
+   "edge": 0.10579947940249301,
+   "proj_odds": 1.6806392430245978,
+   "hnote": "",
+   "anote": "",
+   "anchor": {
+    "o_h": -0.121,
+    "o_a": -0.024,
+    "shift": -0.097,
+    "xg_raw": [
+     1.304,
+     1.371
+    ]
+   },
+   "stake": 0.01494342929413743,
+   "stake_final": 0.008147956987864441
+  },
+  {
+   "lg": "Bundesliga",
    "home": "Freiburg",
    "away": "Hamburger SV",
    "home_id": 8358,
@@ -192,38 +224,6 @@
    "anote": "",
    "stake": 0.02224412031415947,
    "stake_final": 0.01212868425213202
-  },
-  {
-   "lg": "Bundesliga",
-   "home": "1. FC Köln",
-   "away": "Borussia Dortmund",
-   "home_id": 8722,
-   "away_id": 9789,
-   "when": "2027-01-12T19:30",
-   "md": 15,
-   "role": "dog",
-   "mxh": 1.255,
-   "mxa": 1.42,
-   "side": 1,
-   "hcap": 0.5,
-   "odds": 1.885,
-   "pw": 0.5950116922179736,
-   "pp": 0.0,
-   "edge": 0.10579947940249301,
-   "proj_odds": 1.6806392430245978,
-   "hnote": "",
-   "anote": "",
-   "anchor": {
-    "o_h": -0.121,
-    "o_a": -0.024,
-    "shift": -0.097,
-    "xg_raw": [
-     1.304,
-     1.371
-    ]
-   },
-   "stake": 0.01494342929413743,
-   "stake_final": 0.008147956987864441
   },
   {
    "lg": "Ligue1",
