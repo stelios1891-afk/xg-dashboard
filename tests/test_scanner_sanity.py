@@ -471,6 +471,55 @@ def test_c_kickoff_in_future_not_inplay():
     assert not bad, 'picks σε ματς που εχει ηδη αρχισει/τελειωσει:\n' + '\n'.join(bad)
 
 
+def test_c_one_side_per_match_in_file():
+    """26/12/2026 (Στελιος, Μαλαγα–Μπαρτσελονα 12/12): ποτε picks και στις ΔΥΟ πλευρες του ιδιου ματς."""
+    _, P = _picks()
+    sides = {}
+    for p in P:
+        sides.setdefault((p['lg'], p['home'], p['away']), set()).add(p['side'])
+    bad = [f'[{m[0]}] {m[1]}-{m[2]}' for m, s in sides.items() if len(s) > 1]
+    assert not bad, 'picks και στις δυο πλευρες του ιδιου ματς (toa_live.one_side_per_match δεν εφαρμοστηκε):\n' + '\n'.join(bad)
+
+
+def test_d_one_side_per_match_rule():
+    """26/12/2026: Α = η πλευρα που εχει ηδη σταλει κλειδωνει το ματς · Β = και οι δυο μαζι χωρις κλειδωμα → καμια."""
+    import toa_live
+    def P(lg, home, away, side, hcap, role):
+        return dict(lg=lg, home=home, away=away, when='2026-12-12T17:30', md=16, side=side, hcap=hcap, odds=1.95, edge=0.11, role=role)
+    dog = P('LaLiga', 'Málaga', 'Barcelona', 1, 2.25, 'dog'); fav = P('LaLiga', 'Málaga', 'Barcelona', -1, -2.25, 'fav')
+    other = P('EPL', 'Hull City', 'Liverpool', 1, 1.25, 'dog'); m = ('LaLiga', 'Málaga', 'Barcelona')
+    keep, cut = toa_live.one_side_per_match([dog, fav, other], {})                 # Β
+    assert keep == [other] and len(cut) == 2 and {c['why'] for c in cut} == {'both'}, (keep, cut)
+    keep, cut = toa_live.one_side_per_match([dog, fav, other], {m: 1})             # Α: μενει η κλειδωμενη
+    assert keep == [dog, other] and len(cut) == 1 and cut[0]['why'] == 'locked' and cut[0]['side'] == -1, (keep, cut)
+    keep, cut = toa_live.one_side_per_match([fav, other], {m: 1})                  # Α: μονη της η αλλη πλευρα → κοβεται
+    assert keep == [other] and len(cut) == 1 and cut[0]['why'] == 'locked', (keep, cut)
+    keep, cut = toa_live.one_side_per_match([dog, other], {m: 1})                  # η κλειδωμενη πλευρα περναει
+    assert keep == [dog, other] and not cut, (keep, cut)
+    keep, cut = toa_live.one_side_per_match([fav], None)                           # μια πλευρα, χωρις κλειδωμα → περναει
+    assert keep == [fav] and not cut, (keep, cut)
+    src = open(os.path.join(ROOT, 'toa_live.py'), encoding='utf-8').read()
+    assert 0 < src.find('all_picks, side_cut = one_side_per_match(all_picks, locked)') < src.find('KELLY_FRAC = 0.125'), \
+        'toa_live: το «μια πλευρα ανα ματς» πρεπει να εφαρμοζεται ΠΡΙΝ τα πονταρισματα'
+    src = open(os.path.join(ROOT, 'scan_value.py'), encoding='utf-8').read()
+    assert 'locked=locked_sides(state)' in src, 'scan_value: δεν περναει το κλειδωμα πλευρας στο toa_live'
+
+
+def test_d_new_alert_per_match_and_team():
+    """26/12/2026: Telegram «ΝΕΟ» ανα ματς+ομαδα (οχι ανα γραμμη)· παλιες εγγραφες χωρις tg = σταλμενες· tg=False = μονο καταγραφη."""
+    import scan_value as sv
+    st = {'EPL|Hull City|Liverpool|1|1': dict(odds=2.08, edge=.24, when='2026-12-26T17:30', first_seen='2026-12-13T20:45'),
+          'LaLiga|Málaga|Barcelona|-1|-2.25': dict(odds=2.0, edge=.117, when='2026-12-12T17:30', first_seen='2026-12-12T06:12', tg=True),
+          'LaLiga|Málaga|Barcelona|1|2.5': dict(odds=1.93, edge=.106, when='2026-12-12T17:30', first_seen='2026-12-09T18:59', tg=True),
+          'Ligue1|Lens|Paris Saint-Germain|1|1': dict(odds=1.86, edge=.17, when='2027-01-03T19:45', first_seen='2026-12-09T15:41', tg=False)}
+    assert sv.match_side('EPL|Hull City|Liverpool|1|1.25') == 'EPL|Hull City|Liverpool|1'
+    assert sv.match_side('LaLiga|Málaga|Barcelona|-1|-2.25') == 'LaLiga|Málaga|Barcelona|-1'
+    sent = sv.sent_match_sides(st)
+    assert 'EPL|Hull City|Liverpool|1' in sent and 'Ligue1|Lens|Paris Saint-Germain|1' not in sent, sent
+    lk = sv.locked_sides(st)
+    assert lk == {('EPL', 'Hull City', 'Liverpool'): 1, ('LaLiga', 'Málaga', 'Barcelona'): 1}, lk
+
+
 def test_c_stakes_kelly_and_cap():
     d, P = _picks()
     assert _approx(d.get('cap'), STAKE_CAP), f'value_picks_latest.cap={d.get("cap")} (περιμενα 0.20)'

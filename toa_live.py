@@ -165,7 +165,32 @@ def fetch_all(leagues):
 def _al(n):
     return TOA_ALIAS.get(n, n)
 
-def compute_picks_toa(leagues, ratings_season, current_season=None):
+def one_side_per_match(picks, locked=None):
+    """26/12/2026 (Στελιος «περασε και τα 2», Μαλαγα–Μπαρτσελονα 12/12: πρωτα Μαλαγα +2.5, μετα Μπαρτσελονα −2.25):
+    ΜΙΑ ΠΛΕΥΡΑ ΑΝΑ ΜΑΤΣ. Ο κανονας αουτσαιντερ (μηχανη χωρις αγκυρα στις βαθιες γραμμες) και ο κανονας φαβορι
+    (αγκυρα αγορας .7) βλεπουν διαφορετικη υπεροχη για το ιδιο ματς και μπορουν να βγαλουν pick ο καθενας στη δικη του πλευρα.
+      Α. locked[(lg, home, away)] = πλευρα που εχει ΗΔΗ σταλει για το ματς → η αλλη πλευρα δεν γινεται ποτε pick.
+      Β. καμια πλευρα σταλμενη και βγαινουν ΚΑΙ ΟΙ ΔΥΟ στον ιδιο ελεγχο → κανενα pick σε αυτο το ματς.
+    Επιστρεφει (picks που μενουν, picks που κοπηκαν με why = locked / both)."""
+    locked = locked or {}
+    sides = {}
+    for p in picks:
+        sides.setdefault((p['lg'], p['home'], p['away']), set()).add(p['side'])
+    keep, cut = [], []
+    for p in picks:
+        m = (p['lg'], p['home'], p['away']); lk = locked.get(m)
+        if lk is not None and p['side'] != lk:
+            why = 'locked'
+        elif lk is None and len(sides[m]) > 1:
+            why = 'both'
+        else:
+            keep.append(p); continue
+        cut.append(dict(lg=p['lg'], home=p['home'], away=p['away'], when=p.get('when'), md=p.get('md'), side=p['side'],
+                        hcap=p['hcap'], odds=p['odds'], edge=round(float(p['edge']), 4), role=p.get('role', 'dog'), why=why))
+    return keep, cut
+
+
+def compute_picks_toa(leagues, ratings_season, current_season=None, locked=None):
     """Structured value picks απο TOA — ιδια εξοδος με live_odds.compute_picks (+credits).
     Ratings = warm-start blend K=8 (φετινο in-season + περσινο prior· βλ. build_data.league_ratings)."""
     if current_season is None:
@@ -304,6 +329,10 @@ def compute_picks_toa(leagues, ratings_season, current_season=None):
                                      for (_sd, _rl), _v in _rows.items()])
             except Exception as _ex:
                 print(f'  σερι εκτος σφαλμα (μη κρισιμο): {type(_ex).__name__}: {_ex}')
+    all_picks, side_cut = one_side_per_match(all_picks, locked)   # 26/12/2026: μια πλευρα ανα ματς (ΠΡΙΝ τα πονταρισματα)
+    for _c in side_cut:
+        print(f"  μια πλευρα ανα ματς: ΚΟΠΗΚΕ [{_c['lg']}] {_c['home']}-{_c['away']} side={_c['side']} {_c['hcap']:+g} "
+              f"@{_c['odds']} edge {_c['edge']:.3f} ({_c['why']})")
     KELLY_FRAC = 0.125; CAP = 0.20
     for p in all_picks:
         p['stake'] = KELLY_FRAC * p['edge'] / (p['odds'] - 1)
@@ -313,7 +342,7 @@ def compute_picks_toa(leagues, ratings_season, current_season=None):
         p['stake_final'] = p['stake'] * scale
     return dict(picks=all_picks, blocked=all_blocked, norating=all_norating,
                 gross=gross, scale=scale, cap=CAP, credits_remaining=rem, credits_cost=cost,
-                market_1x2=market_1x2, odds_rows=odds_rows, fav714=fav714)
+                market_1x2=market_1x2, odds_rows=odds_rows, fav714=fav714, side_cut=side_cut)
 
 if __name__ == '__main__':
     res = compute_picks_toa(list(SPORT), sys.argv[1] if len(sys.argv) > 1 else '2526')

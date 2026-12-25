@@ -40,6 +40,31 @@ def _save(path, obj):
 def pick_key(p):
     return f"{p['lg']}|{p['home']}|{p['away']}|{p['side']}|{p['hcap']:g}"
 
+# 26/12/2026 (Στελιος «περασε και τα 2»): το Telegram «ΝΕΟ pick» μετριεται ανα ΜΑΤΣ + ΟΜΑΔΑ, οχι ανα γραμμη.
+# Πριν: καθε αλλαγη γραμμης της αγορας (Hull +1 → +1.25) εφτιαχνε νεο κλειδι → το ιδιο pick ξαναερχοταν ως «ΝΕΟ»
+# (25/11-26/12: 45 απο τα 104 ματς πηραν πανω απο ενα). Το state κραταει ακομα ενα κλειδι ανα γραμμη (καταγραφη)·
+# το πεδιο tg λεει αν εχει σταλει Telegram για αυτο το ματς+ομαδα. Παλιες εγγραφες χωρις tg = θεωρουνται σταλμενες.
+def match_side(k):
+    """κλειδι state "lg|home|away|side|hcap" → "lg|home|away|side" (ματς + ομαδα, χωρις τη γραμμη)."""
+    return k.rsplit('|', 1)[0]
+
+def sent_match_sides(state):
+    """ματς+ομαδα για τα οποια εχει ηδη σταλει Telegram."""
+    return {match_side(k) for k, v in state.items() if v.get('tg', True)}
+
+def locked_sides(state):
+    """(lg, home, away) → πλευρα του ΠΡΩΤΟΥ pick που σταλθηκε για το ματς (κλειδωνει το ματς, βλ. toa_live.one_side_per_match)."""
+    first = {}
+    for k, v in state.items():
+        if not v.get('tg', True):
+            continue
+        lg, home, away, side, _ = k.split('|')
+        t = v.get('first_seen') or ''
+        m = (lg, home, away)
+        if m not in first or t < first[m][0]:
+            first[m] = (t, int(side))
+    return {m: s for m, (t, s) in first.items()}
+
 _DAYS = ['Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ', 'Κυρ']
 
 def _local(when):
@@ -114,7 +139,9 @@ def log_odds_history(odds_rows, now_utc):
 
 def scan(notify_tg=True):
     import toa_live
-    res = toa_live.compute_picks_toa(list(toa_live.SPORT), RATINGS_SEASON)   # The Odds API (πληρωμενο)
+    state = _load(STATE_F, {})
+    # 26/12/2026: μια πλευρα ανα ματς — η πλευρα που εχει ηδη σταλει κλειδωνει το ματς (η αλλη δεν γινεται pick)
+    res = toa_live.compute_picks_toa(list(toa_live.SPORT), RATINGS_SEASON, locked=locked_sides(state))   # The Odds API (πληρωμενο)
     picks = res['picks']
     now = datetime.datetime.now().isoformat(timespec='minutes')
     now_utc = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='minutes')
@@ -123,19 +150,30 @@ def scan(notify_tg=True):
         print(f"odds_history: {n_hist} αλλαγες καταγραφηκαν ({len(res.get('odds_rows', []))} fixtures)")
     except Exception as e:
         print(f"odds_history ΣΦΑΛΜΑ (μη κρισιμο): {type(e).__name__}: {e}")
-    state = _load(STATE_F, {})
+    def _tg_ok(p):
+        # 10/10/2026 (Στελιος): ΟΧΙ πια οι καταγραφες (αγωνιστικες 1-14 = paper) στο Telegram· 25/10: ουτε τα κοντα φαβορι 7-14.
+        md = p.get('md')
+        if p.get('rule') == 'fav714':
+            return False
+        return md is None or md >= 15
 
     new_alerts, changed_alerts = [], []
+    tg_new, tg_keys = [], []
     cur_keys = set()
+    seen_ms = {match_side(k) for k in state}          # ματς+ομαδα που υπαρχει ηδη (σε οποιαδηποτε γραμμη)
+    sent_ms = sent_match_sides(state)                 # ματς+ομαδα με Telegram ηδη σταλμενο
     for p in picks:
-        k = pick_key(p); cur_keys.add(k)
+        k = pick_key(p); cur_keys.add(k); ms = match_side(k)
         prev = state.get(k)
         if prev is None:
-            new_alerts.append(p)
-            state[k] = dict(odds=p['odds'], edge=p['edge'], when=p.get('when'), first_seen=now)
+            if ms not in seen_ms:                     # 26/12: «νεο» = νεο ματς+ομαδα· αλλη γραμμη του ιδιου pick ΔΕΝ ειναι νεο
+                new_alerts.append(p); seen_ms.add(ms)
+            state[k] = dict(odds=p['odds'], edge=p['edge'], when=p.get('when'), first_seen=now, tg=(ms in sent_ms))
         elif abs(p['odds'] - prev.get('odds', p['odds'])) >= ODDS_DELTA:
             changed_alerts.append((p, prev.get('odds')))
             state[k].update(odds=p['odds'], edge=p['edge'])
+        if _tg_ok(p) and ms not in sent_ms:           # πρωτη φορα που ειναι κανονικο pick (και οσα πρωτοφανηκαν ως καταγραφη πριν τη 15η)
+            tg_new.append(p); tg_keys.append(k); sent_ms.add(ms)
 
     # prune: πεταξε keys που το ματς τους περασε (η δεν εμφανιζονται εδω & πολυ παλια)
     today = now[:10]
@@ -214,11 +252,11 @@ def scan(notify_tg=True):
     except Exception as e:
         print(f"fav714 σκια ΣΦΑΛΜΑ (μη κρισιμο): {type(e).__name__}: {e}")
 
-    _save(STATE_F, state)
     _save(LATEST_F, dict(scanned_at=now, ratings_season=RATINGS_SEASON,
                          gross=res['gross'], scale=res['scale'], cap=res['cap'],
                          credits_remaining=res.get('credits_remaining'), credits_cost=res.get('credits_cost'),
-                         n_new=len(new_alerts), n_changed=len(changed_alerts), picks=picks))
+                         n_new=len(new_alerts), n_changed=len(changed_alerts), picks=picks,
+                         side_cut=res.get('side_cut', [])))   # 26/12: picks που κοπηκαν απο το «μια πλευρα ανα ματς» (καταγραφη)
     _save(MARKET_F, dict(scanned_at=now, odds=res.get('market_1x2', {})))   # market 1X2 -> dashboard cards
 
     # ---- Telegram ----
@@ -227,22 +265,23 @@ def scan(notify_tg=True):
     # Ολα τα αλλα γραφονται κανονικα σε value_picks_latest / clv_bets (καταγραφη), απλως χωρις ειδοποιηση.
     # 10/10 (Στελιος «περνα το», core7_714_homeaway/core7_home_refit): κοντα φαβορι 7-14 ΜΟΝΟ ΕΝΤΟΣ στο Telegram — τα εκτος
     # (Pinnacle −12.5%, χειροτερα απο τα τυφλα) γινονται καταγραφη: γραφονται κανονικα (picks/ledger/σκια), χωρις ειδοποιηση.
-    def _tg_ok(p):
-        md = p.get('md')
-        if p.get('rule') == 'fav714':      # 25/10/2026 (Στελιος «βρες τα κοντα φαβορι ... αφαιρεσε τα απο παντου»): κανενα Telegram
-            return False
-        return md is None or md >= 15
-    tg_new = [p for p in new_alerts if _tg_ok(p)]
+    # (το _tg_ok οριζεται πιο πανω· 25/10/2026 Στελιος «βρες τα κοντα φαβορι ... αφαιρεσε τα απο παντου»: κανενα Telegram για fav714)
+    # 26/12/2026: tg_new = πρωτη φορα που το ματς+ομαδα ειναι κανονικο pick (οχι ξανα σε αλλαγη γραμμης)
     tg_changed = []  # 11/12/2026 (Στελιος «κοψτα τελειως»): οχι πια Telegram «ΑΛΛΑΞΑΝ odds» — μενουν νεα / ΔΕΝ ισχυει πια / ΞΑΝΑ PICK
+    tg_done = True
     if notify_tg and (tg_new or tg_changed):
         try:
             import notify
-            notify.send(_build_msg(tg_new, tg_changed))
+            tg_done = bool(notify.send(_build_msg(tg_new, tg_changed)))   # False = δεν σταλθηκε → δεν σημειωνεται, ξαναδοκιμαζει στον επομενο ελεγχο
         except Exception as e:
+            tg_done = False
             print("Telegram σφαλμα:", e)
-    if len(tg_new) + len(tg_changed) < len(new_alerts) + len(changed_alerts):
-        print(f"Telegram: σταλθηκαν {len(tg_new)} νεα / {len(tg_changed)} αλλαγες · καταγραφη χωρις ειδοποιηση "
-              f"{len(new_alerts) - len(tg_new)} / {len(changed_alerts) - len(tg_changed)}")
+    if tg_done:
+        for k in tg_keys:
+            state[k]['tg'] = True
+    _save(STATE_F, state)
+    print(f"Telegram: {len(tg_new)} νεα (ανα ματς+ομαδα) · νεα ματς+ομαδα στην καταγραφη {len(new_alerts)} · "
+          f"κοπηκαν απο «μια πλευρα ανα ματς» {len(res.get('side_cut', []))}")
 
     print(f"[{now}] {len(picks)} picks total · {len(new_alerts)} νεα · {len(changed_alerts)} changed")
     return new_alerts, changed_alerts
