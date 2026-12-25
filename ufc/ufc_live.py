@@ -7,11 +7,12 @@
 συμπληρώνεται αυτόματα από το ESPN (9/12).
 Έξοδος ufc/live/: ufc_live_board.csv (όλοι οι αγώνες που δεν έχουν κριθεί, τελευταία τιμή) · ufc_live_ledger.csv (1η φορά που βγήκε pick, ποτέ δεν ξαναγράφεται).
 
-Χρήση: python ufc/ufc_live.py [--notify] [--refresh] [--check] [--verify]
+Χρήση: python ufc/ufc_live.py [--notify] [--refresh] [--check] [--verify] [--test-pick]
   --notify   στέλνει τα νέα picks στο Telegram picks bot (ετικέτα UFC_MODE, default «ΠΡΟΒΑ»)
   --refresh  ΠΡΩΤΑ γράφει τα picks, μετά ΑΝ ο Greco έχει νέα βραδιά: νέα αποτελέσματα + νέοι μαχητές Sherdog, με ελέγχους
              (βάρη ±.03, κανένας μαχητής Sherdog/αγώνας λιγότερος, --check 0)· αν αποτύχει ένας, επαναφέρει τα παλιά αρχεία (exit 2)
   --check    συγκρίνει τα στοιχεία αυτής της ροής με των τεστ σε παλιά βραδιά και σταματά
+  --test-pick  δοκιμαστικό μήνυμα στο picks bot (παλιό pick, ετικέτα ΔΟΚΙΜΗ) και σταματά
   --verify   τυπώνει JSON {βάρη, μαχητές Sherdog, αγώνες, διαφορά --check} (για τους ελέγχους του --refresh)
 """
 import difflib
@@ -22,6 +23,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -53,9 +55,22 @@ MODE = os.environ.get("UFC_MODE", "ΠΡΟΒΑ (χωρίς χρήματα)")
 dec = lambda a: 1 + a / 100 if a > 0 else 1 + 100 / abs(a)
 
 
+def get_retry(url, timeout, tries=4):
+    """Λήψη με έως 4 προσπάθειες (αναμονή 5, 15, 30″) — 26/12: μία μόνο αποτυχία του GitHub έριχνε όλη τη ροή."""
+    for i in range(tries):
+        try:
+            r = requests.get(url, timeout=timeout)
+            r.raise_for_status()
+            return r
+        except requests.RequestException as e:
+            if i == tries - 1:
+                raise
+            print(f"λήψη απέτυχε ({type(e).__name__}: {str(e)[:120]}), προσπάθεια {i + 2}/{tries}", file=sys.stderr)
+            time.sleep((5, 15, 30)[min(i, 2)])
+
+
 def pin_rows():
-    r = requests.get(LOG_URL, timeout=30)
-    r.raise_for_status()
+    r = get_retry(LOG_URL, 30)
     R = pd.DataFrame([json.loads(x) for x in r.text.splitlines() if x.strip()])
     R = R[(R.type == "moneyline") & (R.key == "s;0;m") & R.f_home.notna() & R.home.notna() & R.away.notna()].copy()
     if "special" in R:
@@ -215,6 +230,8 @@ def weights(o, D, w, y):
 
 
 def main():
+    if "--test-pick" in sys.argv:
+        return test_pick()
     o, D, w = load("ufc_features_causal.csv")
     y = o.y.values
     if "--check" in sys.argv:
@@ -304,10 +321,10 @@ def athens(ts):
         return pd.Timestamp(ts) + pd.Timedelta(hours=2)
 
 
-def notify_picks(N, T, x, now):
+def notify_picks(N, T, x, now, mode=MODE):
     """Ένα μήνυμα στο picks bot με όλα τα νέα picks αυτού του τρεξίματος (ώρες Ελλάδας)."""
     import notify
-    lines = [f"🥊 UFC — {MODE}", f"νέα picks: {len(N)}", ""]
+    lines = [f"🥊 UFC — {mode}", f"νέα picks: {len(N)}", ""]
     for r in N.itertuples():
         st, pt = athens(r.έναρξη), athens(r.ώρα_τιμής)
         cur = T[((T.f1 == r.pick) & (T.f2 == r.αντίπαλος)) | ((T.f2 == r.pick) & (T.f1 == r.αντίπαλος))]
@@ -324,12 +341,26 @@ def notify_picks(N, T, x, now):
             lines.append(f"   ⚠️ γράφτηκε εκ των υστέρων (η τιμή είναι {late:.0f} ώρες πριν)")
         lines.append("")
     lines.append("1 μονάδα ανά pick · ισοπαλία = επιστροφή")
-    notify.send("\n".join(lines), channel="picks")
+    for i in range(3):
+        if notify.send("\n".join(lines), channel="picks"):
+            return
+        if i < 2:
+            time.sleep(10)
+    # το pick είναι ήδη στο ημερολόγιο και δεν θα ξανασταλεί: η ροή βγαίνει αποτυχημένη ώστε να έρθει ειδοποίηση στο info bot
+    raise RuntimeError("δεν στάλθηκε στο Telegram νέο pick: " + ", ".join(N["pick"]))
+
+
+def test_pick():
+    """--test-pick: στέλνει στο picks bot το τελευταίο παλιό pick του ημερολογίου ως ΔΟΚΙΜΗ (ίδιος κώδικας με τα αληθινά). Δεν γράφει τίποτα."""
+    N = pd.read_csv(LEDGER).tail(1)
+    notify_picks(N, pd.DataFrame(columns=["f1", "f2"]), None, datetime.now(timezone.utc),
+                 mode="ΔΟΚΙΜΗ ΑΠΟΣΤΟΛΗΣ — ΔΕΝ ΕΙΝΑΙ PICK (παλιός αγώνας)")
+    print("δοκιμαστικό μήνυμα στάλθηκε")
 
 
 def greco_latest():
     import io
-    E = pd.read_csv(io.StringIO(requests.get(GRECO_EVENTS, timeout=60).text))
+    E = pd.read_csv(io.StringIO(get_retry(GRECO_EVENTS, 60).text))
     return pd.to_datetime(E.DATE.str.strip(), errors="coerce").max()
 
 

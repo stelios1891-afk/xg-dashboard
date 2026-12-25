@@ -58,7 +58,14 @@ jobs:
           python ufc/ufc_data_bundle.py unpack "$RUNNER_TEMP/ufc_data.tar.gz" "$UFC_DATA"
       - name: Picks (+ ανανεωση)
         run: |
-          if [ "$DO_REFRESH" = "true" ]; then python ufc/ufc_live.py --notify --refresh; else python ufc/ufc_live.py --notify; fi
+          A="--notify"; if [ "$DO_REFRESH" = "true" ]; then A="--notify --refresh"; fi
+          rc=0; python ufc/ufc_live.py $A 2> "$RUNNER_TEMP/err.txt" || rc=$?
+          cat "$RUNNER_TEMP/err.txt" >&2
+          if [ $rc -ne 0 ]; then echo "::error::$(tail -n 1 "$RUNNER_TEMP/err.txt" | cut -c1-300)"; fi   # 26/12: η αιτια φαινεται και στο info bot
+          exit $rc
+      - name: Δοκιμαστικο μηνυμα στο picks bot (μονο σε push με [ufc-test] στο commit)
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ufc-test]')
+        run: python ufc/ufc_live.py --test-pick
       - name: Τιμες «με κριτες» για τα picks (τεστ 21 μερος 2 · BestFightOdds)
         run: cd ufc && python ufc_dec_log.py || echo "καταγραφη «με κριτες» απετυχε, συνεχιζω"
       - name: Πινακας ανοιγματος & οριων Pinnacle (9/12)
@@ -94,4 +101,10 @@ jobs:
           if [ "$(git rev-list --count origin/main..HEAD)" != "0" ]; then echo "ΔΕΝ ανεβηκε το ημερολογιο"; exit 1; fi
       - name: Ειδοποιηση αποτυχιας
         if: failure()
-        run: python -c "import notify; notify.send('⚠ UFC — η ροη picks (ufc-live) ΑΠΕΤΥΧΕ · δες GitHub Actions', channel='info')" || true
+        run: |
+          python - <<'PY' || true
+          import os, notify
+          p = os.path.join(os.environ['RUNNER_TEMP'], 'err.txt')
+          L = [l for l in open(p, encoding='utf-8') if l.strip()] if os.path.exists(p) else []
+          notify.send('⚠ UFC — η ροη picks (ufc-live) ΑΠΕΤΥΧΕ · δες GitHub Actions' + ('\n' + L[-1].strip()[:300] if L else ''), channel='info')
+          PY
