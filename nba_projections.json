@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T20:21+00:00",
+ "generated": "2026-12-25T20:32+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -30786,12 +30786,12 @@
    "away": "Denver Nuggets",
    "hcode": "GSW",
    "acode": "DEN",
-   "margin": -4.44,
-   "total": 228.6,
+   "margin": -3.51,
+   "total": 228.4,
    "total_src": "μοντελο",
-   "pts_h": 112.1,
-   "pts_a": 116.5,
-   "p_home": 0.371,
+   "pts_h": 112.5,
+   "pts_a": 116.0,
+   "p_home": 0.397,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -30806,9 +30806,9 @@
    "rl_a": "2026-12-23",
    "margin_base": -1.49,
    "total_base": 228.7,
-   "abs_dm": -2.1,
-   "abs_dt": -0.06,
-   "abs_shadow": 0.05,
+   "abs_dm": -1.5,
+   "abs_dt": -0.25,
+   "abs_shadow": -0.19,
    "abs_h": [
     [
      "Curry,Stephen",
@@ -30832,23 +30832,26 @@
      1.0
     ]
    ],
-   "abs_a": [],
+   "abs_a": [
+    [
+     "Hachimura,Rui",
+     28.3,
+     1,
+     "Out",
+     1.0
+    ]
+   ],
    "inj_src": "official",
-   "abs_lo": 0.18,
-   "abs_ld": 0.555,
-   "abs_lop": 1.062,
-   "abs_ldp": 0.474,
-   "trade_dm": -0.84,
+   "abs_lo": 0.181,
+   "abs_ld": 0.367,
+   "abs_lop": 1.063,
+   "abs_ldp": 0.286,
+   "trade_dm": -0.52,
    "trades": [
     [
      "DEN",
      "Derrick Jones Jr.",
      1.04
-    ],
-    [
-     "DEN",
-     "Rui Hachimura",
-     0.32
     ],
     [
      "DEN",
