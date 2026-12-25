@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T01:02+00:00",
+ "generated": "2026-12-25T01:22+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -30599,12 +30599,12 @@
    "away": "Philadelphia 76ers",
    "hcode": "LAL",
    "acode": "PHI",
-   "margin": 8.64,
-   "total": 225.1,
+   "margin": 5.51,
+   "total": 223.6,
    "total_src": "μοντελο",
-   "pts_h": 116.9,
-   "pts_a": 108.2,
-   "p_home": 0.739,
+   "pts_h": 114.6,
+   "pts_a": 109.1,
+   "p_home": 0.659,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -30619,10 +30619,18 @@
    "rl_a": "2026-12-23",
    "margin_base": 7.57,
    "total_base": 225.6,
-   "abs_dm": 1.55,
-   "abs_dt": -0.43,
-   "abs_shadow": 0.0,
-   "abs_h": [],
+   "abs_dm": -1.58,
+   "abs_dt": -1.93,
+   "abs_shadow": 0.89,
+   "abs_h": [
+    [
+     "Doncic,Luka",
+     35.2,
+     1,
+     "Out",
+     1.0
+    ]
+   ],
    "abs_a": [
     [
      "Embiid,Joel",
@@ -30639,11 +30647,11 @@
      0.04
     ]
    ],
-   "inj_src": "espn",
-   "abs_lo": 1.407,
-   "abs_ld": 0.286,
-   "abs_lop": 1.462,
-   "abs_ldp": 0.302,
+   "inj_src": "official",
+   "abs_lo": 4.83,
+   "abs_ld": 0.498,
+   "abs_lop": 4.884,
+   "abs_ldp": 0.513,
    "trade_dm": -0.48,
    "trades": [
     [
