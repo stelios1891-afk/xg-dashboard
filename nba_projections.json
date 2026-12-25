@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T00:27+00:00",
+ "generated": "2026-12-25T00:38+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -30769,12 +30769,12 @@
    "away": "Denver Nuggets",
    "hcode": "GSW",
    "acode": "DEN",
-   "margin": -3.31,
-   "total": 229.2,
+   "margin": -4.44,
+   "total": 228.6,
    "total_src": "μοντελο",
-   "pts_h": 112.9,
-   "pts_a": 116.2,
-   "p_home": 0.403,
+   "pts_h": 112.1,
+   "pts_a": 116.5,
+   "p_home": 0.371,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -30789,12 +30789,26 @@
    "rl_a": "2026-12-23",
    "margin_base": -1.5,
    "total_base": 228.7,
-   "abs_dm": -0.96,
-   "abs_dt": 0.47,
-   "abs_shadow": 0.0,
+   "abs_dm": -2.1,
+   "abs_dt": -0.06,
+   "abs_shadow": 0.05,
    "abs_h": [
     [
-     "De'Anthony Melton",
+     "Curry,Stephen",
+     28.0,
+     1,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Green,Draymond",
+     26.7,
+     1,
+     "Probable",
+     0.07
+    ],
+    [
+     "Melton,De'Anthony",
      25.0,
      0,
      "Out",
@@ -30802,11 +30816,11 @@
     ]
    ],
    "abs_a": [],
-   "inj_src": "espn",
+   "inj_src": "official",
    "abs_lo": 0.18,
    "abs_ld": 0.555,
-   "abs_lop": 0.18,
-   "abs_ldp": 0.555,
+   "abs_lop": 1.062,
+   "abs_ldp": 0.474,
    "trade_dm": -0.84,
    "trades": [
     [
