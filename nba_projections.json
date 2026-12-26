@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T16:56+00:00",
+ "generated": "2026-12-26T17:07+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -30871,12 +30871,12 @@
    "away": "Portland Trail Blazers",
    "hcode": "WAS",
    "acode": "POR",
-   "margin": -4.65,
-   "total": 221.1,
+   "margin": -6.3,
+   "total": 221.7,
    "total_src": "μοντελο",
-   "pts_h": 108.2,
-   "pts_a": 112.9,
-   "p_home": 0.365,
+   "pts_h": 107.7,
+   "pts_a": 114.0,
+   "p_home": 0.32,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -30891,23 +30891,23 @@
    "rl_a": "2026-12-23",
    "margin_base": -5.04,
    "total_base": 222.2,
-   "abs_dm": 0.39,
-   "abs_dt": -1.12,
-   "abs_shadow": 0.13,
+   "abs_dm": -1.27,
+   "abs_dt": -0.57,
+   "abs_shadow": 0.31,
    "abs_h": [
     [
      "Davis,Anthony",
      35.6,
      0,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ],
     [
      "George,Kyshawn",
      33.6,
      1,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -30920,10 +30920,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 2.09,
-   "abs_ld": -0.478,
-   "abs_lop": 2.251,
-   "abs_ldp": 0.002,
+   "abs_lo": 2.474,
+   "abs_ld": 0.665,
+   "abs_lop": 2.474,
+   "abs_ldp": 0.665,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
