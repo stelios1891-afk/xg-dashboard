@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T20:55+00:00",
+ "generated": "2026-12-27T21:07+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -32464,12 +32464,12 @@
    "away": "Memphis Grizzlies",
    "hcode": "LAL",
    "acode": "MEM",
-   "margin": 1.53,
-   "total": 223.5,
+   "margin": 1.82,
+   "total": 223.9,
    "total_src": "μοντελο",
-   "pts_h": 112.5,
+   "pts_h": 112.8,
    "pts_a": 111.0,
-   "p_home": 0.545,
+   "p_home": 0.554,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -32484,9 +32484,9 @@
    "rl_a": "2026-12-26",
    "margin_base": 4.13,
    "total_base": 225.4,
-   "abs_dm": -1.65,
-   "abs_dt": -1.88,
-   "abs_shadow": 0.0,
+   "abs_dm": -1.36,
+   "abs_dt": -1.54,
+   "abs_shadow": 0.32,
    "abs_h": [
     [
      "Doncic,Luka",
@@ -32498,18 +32498,25 @@
    ],
    "abs_a": [
     [
-     "Ty Jerome",
+     "Jerome,Ty",
      27.8,
      0,
      "Out",
      1.0
+    ],
+    [
+     "Murray,Kris",
+     26.3,
+     1,
+     "Questionable",
+     0.46
     ]
    ],
    "inj_src": "official",
    "abs_lo": 1.092,
    "abs_ld": 0.115,
-   "abs_lop": 4.395,
-   "abs_ldp": 0.318,
+   "abs_lop": 4.259,
+   "abs_ldp": 0.584,
    "trade_dm": -0.95,
    "trades": [
     [
@@ -32548,12 +32555,12 @@
    "away": "Philadelphia 76ers",
    "hcode": "LAC",
    "acode": "PHI",
-   "margin": -8.62,
-   "total": 220.2,
+   "margin": -6.88,
+   "total": 219.9,
    "total_src": "μοντελο",
-   "pts_h": 105.8,
-   "pts_a": 114.4,
-   "p_home": 0.262,
+   "pts_h": 106.5,
+   "pts_a": 113.4,
+   "p_home": 0.305,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -32568,9 +32575,9 @@
    "rl_a": "2026-12-25",
    "margin_base": -8.53,
    "total_base": 221.0,
-   "abs_dm": 0.96,
-   "abs_dt": -0.82,
-   "abs_shadow": 0.0,
+   "abs_dm": 2.71,
+   "abs_dt": -1.12,
+   "abs_shadow": 0.74,
    "abs_h": [
     [
      "Darius Garland",
@@ -32587,13 +32594,20 @@
      0,
      "Doubtful",
      0.965
+    ],
+    [
+     "James,LeBron",
+     33.4,
+     1,
+     "Out",
+     1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0,
-   "abs_ld": 0,
-   "abs_lop": 1.909,
-   "abs_ldp": 0.134,
+   "abs_lo": 1.369,
+   "abs_ld": 0.383,
+   "abs_lop": 3.278,
+   "abs_ldp": 0.517,
    "trade_dm": -1.05,
    "trades": [
     [
