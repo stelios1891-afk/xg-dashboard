@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T19:59+00:00",
+ "generated": "2026-12-27T20:11+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -32244,12 +32244,12 @@
    "away": "Indiana Pacers",
    "hcode": "DEN",
    "acode": "IND",
-   "margin": 8.43,
-   "total": 227.9,
+   "margin": 10.7,
+   "total": 227.3,
    "total_src": "μοντελο",
-   "pts_h": 118.2,
-   "pts_a": 109.7,
-   "p_home": 0.734,
+   "pts_h": 119.0,
+   "pts_a": 108.3,
+   "p_home": 0.786,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -32264,9 +32264,9 @@
    "rl_a": "2026-12-26",
    "margin_base": 5.68,
    "total_base": 229.1,
-   "abs_dm": 2.11,
-   "abs_dt": -1.2,
-   "abs_shadow": 0.0,
+   "abs_dm": 4.38,
+   "abs_dt": -1.84,
+   "abs_shadow": 0.39,
    "abs_h": [
     [
      "Hachimura,Rui",
@@ -32278,25 +32278,39 @@
    ],
    "abs_a": [
     [
-     "Tyrese Haliburton",
+     "Haliburton,Tyrese",
      26.8,
      0,
      "Out",
      1.0
     ],
     [
-     "Quenton Jackson",
+     "Jackson,Quenton",
      20.2,
      0,
+     "Out",
+     1.0
+    ],
+    [
+     "Nesmith,Aaron",
+     30.9,
+     1,
+     "Out",
+     1.0
+    ],
+    [
+     "Siakam,Pascal",
+     30.6,
+     1,
      "Out",
      1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 2.267,
-   "abs_ld": 0.118,
-   "abs_lop": 2.269,
-   "abs_ldp": -0.063,
+   "abs_lo": 3.735,
+   "abs_ld": 0.214,
+   "abs_lop": 3.737,
+   "abs_ldp": 0.032,
    "trade_dm": 0.64,
    "trades": [
     [
