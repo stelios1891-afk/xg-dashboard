@@ -211,7 +211,8 @@ def run(now=None, verbose=False, arch='match_projections_archive.json', log_f=LO
             Lc, oc, uc = pre[-1][1]; pc = oc if e['side'] == 'over' else uc
             mv = (Lc - e['line']) if e['side'] == 'over' else (e['line'] - Lc)
             e.update(close_line=Lc, close_odds=pc, close_t=pre[-1][0].isoformat()[:16], clv_line=round(mv, 2),
-                     clv_price=round(e['odds'] / pc - 1, 4) if abs(Lc - e['line']) < .01 else None, close_lim=pre[-1][2])
+                     clv_price=round(e['odds'] / pc - 1, 4) if abs(Lc - e['line']) < .01 else None, close_lim=pre[-1][2],
+                     close_ou=[Lc, oc, uc])       # 28/12: και οι δυο τιμες κλεισιματος → Pick History (CLV και οταν η γραμμη εκλεισε αλλου)
         if not r['score'] and r['ko'] < now - dt.timedelta(days=3) and 'tg' not in e:
             e['void'] = True                                          # αναβολη / χωρις σκορ → ακυρο (δεν μετραει)
         if r['score'] and 'tg' not in e and abs((r['ko'] - utc(e['ko'])).total_seconds()) > 3 * 86400:

@@ -74,7 +74,7 @@ def prepare(current_season):
             except Exception:
                 pass
     settled, pending = _first_alert(settled), _first_alert(pending)
-    for fn in (_intl_rows, _euro_rows, _el_rows, lambda: _el_rows('BCL'), lambda: _el_rows('NBA')):     # 1/10: + EuroCup
+    for fn in (_intl_rows, _euro_rows, _el_rows, lambda: _el_rows('BCL'), lambda: _el_rows('NBA'), lambda: _c7tot_rows(xgi)):     # 1/10: + EuroCup · 28/12: + συνολα εγχωριων
         try:
             s_i, p_i = fn()
             settled += s_i; pending += p_i
@@ -183,6 +183,61 @@ def _intl_close(r, c):
 
 
 # ---------- ΕΥΡΩΠΑΪΚΑ (26/9/2026, Στελιος): euro_picks_ledger.jsonl — ιδιος κανονας εισοδου ≤72ω, κλεισιμο/σκορ/xG στο ιδιο το αρχειο ----------
+def _c7tot_rows(xgi=None):
+    """28/12/2026 (Στελιος: «τα πικ συνολων πρεπει να εμφανιζονται σαν κανονικα πικς οπως και τα χαντικαπ»): τα LIVE picks συνολων 5 ημερων
+    των εγχωριων (core7_totals_picks.json — core7_totals_shadow.live_run) στο ιδιο ιστορικο. Ενα pick ανα ματς = η στιγμη του μηνυματος·
+    κλεισιμο / σκορ / αποτελεσμα τα γραφει ο scanner στο ιδιο αρχειο· xG value = Poisson με το συνολο των ΤΕΛΙΚΩΝ xG (οπως τα αλλα συνολα)."""
+    try:
+        with open(os.path.join(ROOT, 'core7_totals_picks.json'), encoding='utf-8') as fh:
+            d = json.load(fh)
+    except Exception:
+        return [], []
+    settled, pending = [], []
+    for p in (d or {}).values():
+        try:
+            if p.get('paper') or p.get('void'):
+                continue
+            over = p['side'] == 'over'
+            hid, aid = [int(x) if str(x).isdigit() else x for x in (p.get('hid'), p.get('aid'))]
+            r = dict(lg=p['lg'], home=p['home'], away=p['away'], hid=hid, aid=aid, ko=p['ko'], c7tot=True, mkt='OVER' if over else 'UNDER', side=0,
+                     hcap=float(p['line']), odds=float(p['odds']), edge=p.get('edge'), seen=p.get('seen'), md=p.get('gw'), window=p.get('window'),
+                     hours_before=p.get('hours_before'), role='total', bet_label=f"{'Over' if over else 'Under'} {float(p['line']):g}",
+                     score=(p.get('score') or '').replace('-', ' - ') or None, pnl=p.get('pnl'), xg_h=None, xg_a=None, xg_fair=None, xg_value=None)
+            if p.get('pnl') is None:
+                pending.append(r); continue
+            r['close_odds'] = r['clv'] = None
+            c = p.get('close_ou')
+            try:
+                if c:
+                    _intl_close(r, dict(ou_line=c[0], over=c[1], under=c[2]))
+                elif p.get('close_line') is not None and p.get('close_odds'):
+                    r['close_line'] = float(p['close_line']); r['close_odds'] = float(p['close_odds'])
+                    if abs(r['close_line'] - r['hcap']) < 0.01:
+                        r['clv'] = round(r['odds'] - r['close_odds'], 3); r['clv_pct'] = round(r['odds'] / r['close_odds'] - 1, 4)
+            except Exception:
+                r['close_odds'] = None; r['clv'] = None
+            if p.get('pnl_close') is not None:
+                r['pnl_close'] = p['pnl_close']
+            xg = None
+            for off in (0, 1, -1):
+                try:
+                    dd = (datetime.date.fromisoformat(str(p['ko'])[:10]) + datetime.timedelta(days=off)).isoformat()
+                    xg = (xgi or {}).get((hid, aid, dd))
+                except Exception:
+                    xg = None
+                if xg:
+                    break
+            if xg:
+                try:
+                    _intl_xg_value(r, xg)
+                except Exception:
+                    pass
+            settled.append(r)
+        except Exception:
+            continue
+    return settled, pending
+
+
 EURO_LG = {'ChampionsLeague': 'UCL', 'EuropaLeague': 'UEL', 'ConferenceLeague': 'UECL'}
 
 
@@ -608,7 +663,9 @@ def enrich(rows, played=None):
             rule = f"Εθνικές · {r['_mkt'].lower()}"
         else:
             w = r.get('window') or ''
-            if r.get('rule') == 'fav714':
+            if r.get('c7tot'):                                   # 28/12: LIVE συνολα 5 ημερων εγχωριων
+                rule = 'Σύνολα 5 ημερών 15+'
+            elif r.get('rule') == 'fav714':
                 rule = 'Κοντά φαβορί 7-14 ' + ('εντός' if r.get('side') == 1 else 'εκτός')
             elif w == '15+':
                 rule = 'Φαβορί 15+' if r.get('role') == 'fav' else 'Dogs 15+'

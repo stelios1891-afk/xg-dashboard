@@ -854,7 +854,7 @@ def _ledger_data(stamp_key=None):
 
 def _ledger_all():
     """Pick History (settled, pending) — κοινο για Pick History και My Bets (3/12)."""
-    return _ledger_data(_stamp('clv_ledger.jsonl', 'clv_bets.jsonl', 'intl_picks_ledger.jsonl', 'intl_closing.jsonl',
+    return _ledger_data(_stamp('clv_ledger.jsonl', 'clv_bets.jsonl', 'core7_totals_picks.json', 'intl_picks_ledger.jsonl', 'intl_closing.jsonl',
                                                'euro_picks_ledger.jsonl', 'el_clv_bets.jsonl', 'el_projections.json', 'el_odds_hist.jsonl', 'ec_clv_bets.jsonl', 'ec_projections.json', 'ec_odds_hist.jsonl', 'bcl_clv_bets.jsonl', 'bcl_projections.json', 'bcl_odds_hist.jsonl', 'nba_clv_bets.jsonl', 'nba_projections.json', 'nba_odds_hist.jsonl',
                                                'dashboard/ledger_view.py'))
 

@@ -550,6 +550,28 @@ def test_d_totals_pick_now_status_and_cards():
     assert 'fb_value.totals_cards(' in src, 'streamlit_app: τα picks συνολων δεν μπαινουν στο Value Picks'
 
 
+def test_d_totals_in_pick_history(tmp_path, monkeypatch):
+    """28/12/2026: τα LIVE picks συνολων εγχωριων μπαινουν στο Pick History (ανοιχτα + κριμενα με κλεισιμο/CLV/αποτελεσμα)."""
+    import ledger_view as lv
+    e = dict(seen='2026-12-27T16:37', lg='Ligue1', gw=15, home='Paris FC', away='Le Havre', ko='2027-01-03T16:15', side='under', line=3.0, odds=2.0,
+             edge=0.1686, lim=1000, paper=False, window='15+', hid='6379', aid='9746', hours_before=167.6)
+    same = dict(e, home='Toulouse', close_line=3.0, close_odds=1.8, close_ou=[3.0, 2.1, 1.8], score='2-2', tg=4, pnl=-1.0, pnl_close=-1.0)
+    moved = dict(e, home='Lens', close_line=2.75, close_odds=1.93, close_ou=[2.75, 1.95, 1.93], score='1-1', tg=2, pnl=1.0, pnl_close=0.93)
+    (tmp_path / 'core7_totals_picks.json').write_text(json.dumps({'1': e, '2': same, '3': moved, '4': dict(e, paper=True), '5': dict(e, void=True)}), encoding='utf-8')
+    monkeypatch.setattr(lv, 'ROOT', str(tmp_path))
+    s, p = lv._c7tot_rows({})
+    assert len(p) == 1 and len(s) == 2, (s, p)                       # καταγραφη (paper) / ακυρο δεν μπαινουν
+    lv.enrich(s + p, {})
+    assert p[0]['bet_label'] == 'Under 3' and p[0]['_mkt'] == 'Σύνολα' and p[0]['_side'] == 'Under' and p[0]['_status'] == 'Κανονικό' \
+        and p[0]['_rule'] == 'Σύνολα 5 ημερών 15+', p[0]
+    a = [r for r in s if r['home'] == 'Toulouse'][0]; b = [r for r in s if r['home'] == 'Lens'][0]
+    assert _approx(a['clv_pct'], 2.0 / 1.8 - 1, 1e-4) and a['_pnl_close'] == -1.0 and a['score'] == '2 - 2', a
+    assert b.get('clv_pct') is None and b['clv_est_pct'] > 0 and b['_pnl_close'] == 0.93, b      # under 3.0 που εκλεισε 2.75 = κινηση υπερ μας
+    assert 'Under 3' in lv.table_html(s, p)
+    src = open(os.path.join(ROOT, 'dashboard', 'ledger_view.py'), encoding='utf-8').read()
+    assert '_c7tot_rows(xgi)' in src, 'ledger_view.prepare: τα συνολα εγχωριων δεν μπαινουν στο Pick History'
+
+
 def test_c_stakes_kelly_and_cap():
     d, P = _picks()
     assert _approx(d.get('cap'), STAKE_CAP), f'value_picks_latest.cap={d.get("cap")} (περιμενα 0.20)'
