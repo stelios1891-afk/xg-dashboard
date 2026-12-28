@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T02:19+00:00",
+ "generated": "2026-12-28T02:31+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -32625,6 +32625,106 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+  },
+  {
+   "code": "pin1642509066",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-29T00:40:00Z",
+   "home": "Toronto Raptors",
+   "away": "New Orleans Pelicans",
+   "hcode": "TOR",
+   "acode": "NOP",
+   "margin": 3.91,
+   "total": 225.4,
+   "total_src": "μοντελο",
+   "pts_h": 114.7,
+   "pts_a": 110.7,
+   "p_home": 0.614,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 33,
+   "gp_h": 31,
+   "gp_a": 33,
+   "rl_h": "2026-12-26",
+   "rl_a": "2026-12-26",
+   "margin_base": 8.4,
+   "total_base": 225.3,
+   "abs_dm": -4.82,
+   "abs_dt": 0.07,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Barnes,Scottie",
+     36.2,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Battle,Jamison",
+     23.9,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Leonard,Kawhi",
+     26.0,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [],
+   "inj_src": "official",
+   "abs_lo": 3.661,
+   "abs_ld": 1.888,
+   "abs_lop": 3.601,
+   "abs_ldp": 1.867,
+   "trade_dm": 0.34,
+   "trades": [
+    [
+     "NOP",
+     "Michael Porter Jr.",
+     1.51
+    ],
+    [
+     "NOP",
+     "Trey Murphy III",
+     -1.18
+    ],
+    [
+     "NOP",
+     "Dejounte Murray",
+     -1.19
+    ],
+    [
+     "NOP",
+     "Jordan Poole",
+     -0.29
+    ],
+    [
+     "NOP",
+     "Jalen Green",
+     0.79
+    ],
+    [
+     "NOP",
+     "Terance Mann",
+     0.04
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
   }
  ],
  "ratings": [
