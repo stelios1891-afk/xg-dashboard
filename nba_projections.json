@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T23:52+00:00",
+ "generated": "2026-12-28T00:03+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -32231,12 +32231,12 @@
    "away": "Indiana Pacers",
    "hcode": "DEN",
    "acode": "IND",
-   "margin": 10.37,
+   "margin": 10.34,
    "total": 227.4,
    "total_src": "μοντελο",
    "pts_h": 118.9,
    "pts_a": 108.5,
-   "p_home": 0.779,
+   "p_home": 0.778,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -32251,7 +32251,7 @@
    "rl_a": "2026-12-26",
    "margin_base": 5.68,
    "total_base": 229.2,
-   "abs_dm": 4.38,
+   "abs_dm": 4.35,
    "abs_dt": -1.84,
    "abs_shadow": 0.39,
    "abs_h": [
@@ -32259,8 +32259,8 @@
      "Hachimura,Rui",
      28.3,
      0,
-     "Doubtful",
-     0.963
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -32294,10 +32294,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 3.735,
-   "abs_ld": 0.214,
+   "abs_lo": 3.737,
+   "abs_ld": 0.025,
    "abs_lop": 3.737,
-   "abs_ldp": 0.032,
+   "abs_ldp": 0.025,
    "trade_dm": 0.31,
    "trades": [
     [
@@ -32439,12 +32439,12 @@
    "away": "Memphis Grizzlies",
    "hcode": "LAL",
    "acode": "MEM",
-   "margin": 1.84,
-   "total": 224.0,
+   "margin": 1.08,
+   "total": 223.7,
    "total_src": "μοντελο",
-   "pts_h": 112.9,
-   "pts_a": 111.1,
-   "p_home": 0.554,
+   "pts_h": 112.4,
+   "pts_a": 111.3,
+   "p_home": 0.532,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -32459,9 +32459,9 @@
    "rl_a": "2026-12-26",
    "margin_base": 4.15,
    "total_base": 225.6,
-   "abs_dm": -1.36,
-   "abs_dt": -1.54,
-   "abs_shadow": 0.32,
+   "abs_dm": -2.12,
+   "abs_dt": -1.87,
+   "abs_shadow": 0.47,
    "abs_h": [
     [
      "Doncic,Luka",
@@ -32469,6 +32469,13 @@
      0,
      "Doubtful",
      0.965
+    ],
+    [
+     "Reaves,Austin",
+     35.9,
+     1,
+     "Questionable",
+     0.42
     ]
    ],
    "abs_a": [
@@ -32490,8 +32497,8 @@
    "inj_src": "official",
    "abs_lo": 1.092,
    "abs_ld": 0.115,
-   "abs_lop": 4.259,
-   "abs_ldp": 0.584,
+   "abs_lop": 4.964,
+   "abs_ldp": 0.609,
    "trade_dm": -0.95,
    "trades": [
     [
