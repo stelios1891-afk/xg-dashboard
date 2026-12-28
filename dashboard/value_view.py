@@ -193,6 +193,8 @@ def pick_card(p):
         a = p['anchor']
         tags += (f'<span class="tag eu" title="Αγκυρα αγορας (15η+{", ×" + format(a["w"], "g") + " φαβορι" if a.get("w") else ", κοντη γραμμη"}): διορθωση υπεροχης {a.get("shift", 0):+.2f} γκολ '
                  f'(γηπ {a.get("o_h", 0):+.2f} · φιλ {a.get("o_a", 0):+.2f})">⚓ αγκυρα {a.get("shift", 0):+.2f}</span>')
+    if p.get('tot'):                   # 28/12: LIVE σύνολα 5 ημερών (core7_totals_picks) — κανονικο pick οπως τα χαντικαπ
+        tags += f'<span class="tag eu" title="{_h.escape(p.get("tot_tip") or "")}">⚽ {_h.escape(p.get("tot_note") or "σύνολα")}</span>'
     if p.get('tag75'):
         tags += '<span class="tag t75">🎯 −0.75</span>'
     if p.get('gone'):                    # 1/10: μπασκετ — βγηκε pick, τωρα ΟΧΙ (επεσε η αποδοση/αλλαξε η γραμμη)· μενει ως το τζαμπολ
@@ -223,7 +225,7 @@ def pick_card(p):
     if p.get('stale'):
         stake_k, stake_v = 'Ποντ.', '— (αναμονη ανανεωσης)'
     if p.get('gone'):
-        stake_k, stake_v = 'Ποντ.', '— (δες 🧮)'
+        stake_k, stake_v = 'Ποντ.', ('—' if p.get('tot') else '— (δες 🧮)')
     pk = _h.escape(f"{p['lg']}|{p['home']}|{p['away']}|{p.get('mkt') or ''}|{str(p.get('bet') or side).split(' ')[0]}|{(p.get('when') or '')[:10]}", quote=True)   # 7/10: χωρις γραμμη (ιδια πλευρα = ιδιο pick)
     if p.get('first_note'):
         tags += f'<span class="tag" title="η γραμμη αλλαξε απο τοτε — ιδιο pick">{_h.escape(p["first_note"])}</span>'
@@ -236,7 +238,7 @@ def pick_card(p):
     badge = ('<span style="background:#123d27;color:#4ee28f;border:1px solid #2f9d5e;border-radius:6px;padding:1px 7px;'
              'font-weight:700;font-size:11px;margin-right:6px">✅ ΠΑΙΖΕΤΑΙ</span>') if _ok else             (f'<span style="background:#4a1518;color:#ff7b82;border:1px solid #b23a42;border-radius:6px;padding:1px 7px;'
              f'font-weight:700;font-size:11px;margin-right:6px" title="{_h.escape(_why)}">⛔ ΔΕΝ ΠΑΙΖΕΤΑΙ · {_h.escape(_why)}</span>')
-    if not _ok and stake_v not in ('— (καταγραφη)', '— (σκια)', '— (αναμονη ανανεωσης)', '— (δες 🧮)', '— (αναμονη 12-36ω)'):
+    if not _ok and stake_v not in ('— (καταγραφη)', '— (σκια)', '— (αναμονη ανανεωσης)', '— (δες 🧮)', '— (αναμονη 12-36ω)', '—'):
         stake_k, stake_v = 'Ποντ.', '— (καταγραφη)'
     return f"""
 <div class="pc {hi} {'np' if not _ok else ''}" data-pv="{'ok' if _ok else ('gone' if p.get('gone') else 'sh')}" data-k="{pk}" data-day="{_when_ath(p.get('when'))[:10]}">

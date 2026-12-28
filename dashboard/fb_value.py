@@ -203,3 +203,46 @@ def intl_gone(active):
             q['gone_now'] = dict(lab=lab, odds=od, edge=None, need=None)
         out.append(q)
     return out
+
+
+def totals_cards(scale=1.0, picks=None):
+    """28/12/2026 (Στελιος: «τα πικ συνολων πρεπει να εμφανιζονται σαν κανονικα πικς οπως και τα χαντικαπ»): τα LIVE picks συνολων 5 ημερων
+    (core7_totals_picks.json, core7_totals_shadow.live_run) → καρτες Value Picks, ως τη σεντρα.
+      · ισχυει ακομα (now.ok: edge ≥10% & 1.70-2.10 στην ΤΩΡΙΝΗ γραμμη, με το μοντελο της στιγμης του pick) → κανονικη καρτα με τωρινη γραμμη/τιμη/edge
+      · δεν ισχυει → «⚠ δεν ισχυει πια» με το pick οπως σταλθηκε + τωρινη γραμμη/τιμη/edge και την τιμη που χρειαζεται
+      · χωρις «now» ακομα (ο scanner δεν εχει περασει) → το pick οπως σταλθηκε.
+    Ποντ. = ⅛ Kelly × η ιδια μειωση (scale) με τα χαντικαπ του τελευταιου scan (ΔΕΝ μπαινει στο αθροισμα της εκθεσης των χαντικαπ)."""
+    d = _load('core7_totals_picks.json', {}) if picks is None else picks
+    now = dt.datetime.now(dt.timezone.utc); out = []
+    for e in (d or {}).values():
+        try:
+            if e.get('paper') or e.get('void') or e.get('tg') is not None or _ko(e['ko']) <= now:
+                continue
+            W = 'Over' if e['side'] == 'over' else 'Under'
+            n = e.get('now') or {}
+            try:
+                sd = dt.datetime.fromisoformat(str(e['seen'])[:16]).replace(tzinfo=dt.timezone.utc)
+                try:
+                    from zoneinfo import ZoneInfo
+                    sd = sd.astimezone(ZoneInfo('Europe/Athens'))
+                except Exception:
+                    sd = sd + dt.timedelta(hours=2)
+                sent_d = f'{sd:%d/%m}'
+            except Exception:
+                sent_d = ''
+            sent = f"{W} {e['line']:g} @{e['odds']:.2f}"
+            q = dict(lg=e['lg'], home=e['home'], away=e['away'], home_id=e.get('hid'), away_id=e.get('aid'), when=str(e['ko'])[:16],
+                     side=0, mkt='total', tot=True, md=e.get('gw'), role='total',
+                     tot_note=(f"σύνολα · στάλθηκε {sent_d} {sent}" + (f" · παίζεται ως @{e['min_odds']:.2f}" if e.get('min_odds') else '')),
+                     tot_tip=f"Μοντέλο {e.get('T_anchor', 0):.2f} γκολ (με άγκυρα) · αγορά {e.get('T_market', 0):.2f} τη στιγμή του pick · όριο Pinnacle {int(e.get('lim') or 0)}")
+            if n and not n.get('ok'):
+                q.update(hcap=e['line'], odds=e['odds'], edge=e['edge'], bet=f"{W} {e['line']:g}", proj_odds=None, stake_final=0.0, gone=True,
+                         gone_now=dict(lab=f"{W} {n['line']:g}", odds=n.get('odds'), edge=n.get('edge'), need=n.get('need')))
+            else:
+                L, o, ed = (n['line'], n['odds'], n['edge']) if n else (e['line'], e['odds'], e['edge'])
+                q.update(hcap=L, odds=o, edge=ed, bet=f"{W} {L:g}", proj_odds=n.get('fair'),
+                         stake_final=(0.125 * ed / (o - 1) * float(scale or 1.0)) if o > 1 else 0.0)
+            out.append(q)
+        except Exception:
+            continue
+    return out

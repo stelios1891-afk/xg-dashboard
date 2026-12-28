@@ -520,6 +520,36 @@ def test_d_new_alert_per_match_and_team():
     assert lk == {('EPL', 'Hull City', 'Liverpool'): 1, ('LaLiga', 'Málaga', 'Barcelona'): 1}, lk
 
 
+def test_d_totals_pick_now_status_and_cards():
+    """28/12/2026 (Στελιος: «τα πικ συνολων να εμφανιζονται σαν κανονικα πικς οπως τα χαντικαπ»): τωρινη κατασταση pick συνολων + καρτες Value Picks."""
+    import core7_totals_shadow as c, fb_value
+    e = dict(seen='2026-12-27T16:37', lg='Ligue1', gw=15, home='Paris FC', away='Le Havre', ko='2099-01-03T16:15', side='under', line=3.0, odds=2.0,
+             edge=0.1686, lim=1000, T_anchor=2.753, T_market=3.22, s_model=1.011, paper=False, fid='1', hid='6379', aid='9746')
+    mn = c.min_odds(e)
+    a = c.now_status(e, (3.0, 1.87, 2.0), 1000)                      # ιδια γραμμη/τιμη με τη στιγμη του pick
+    assert a['ok'] is True and a['line'] == 3.0 and a['odds'] == 2.0 and _approx(a['need'], round(mn, 3), 1e-9), a
+    assert _approx(a['edge'], c.edge(c.tdist((2.753 + 1.011) / 2, (2.753 - 1.011) / 2), 3.0, False, 2.0), 1e-4), a
+    b = c.now_status(e, (3.0, 2.2, mn - 0.03), 1000)                 # η τιμη επεσε κατω απο το «παιζεται ως» → δεν ισχυει
+    assert b['ok'] is False and b['edge'] < c.EDGE and _approx(b['need'], round(mn, 3), 1e-9), b
+    w = c.now_status(e, (2.75, 1.9, 1.95), 1000)                     # χειροτερη γραμμη για το under → μικροτερο edge απο την ιδια τιμη στο 3.0
+    assert w['edge'] < c.now_status(e, (3.0, 1.9, 1.95), 1000)['edge'], w
+    assert all(type(v) in (float, bool, type(None)) for v in a.values()), {k: type(v).__name__ for k, v in a.items()}   # οχι numpy τυποι στο JSON
+    json.dumps(a)
+    ok = dict(e, now=a, min_odds=round(mn, 3)); gone = dict(e, fid='2', home='Benfica', away='Sporting CP', now=b)
+    done = dict(e, fid='3', tg=2, pnl=1.0); old = dict(e, fid='4', ko='2020-01-01T10:00')
+    cards = fb_value.totals_cards(0.5, picks={'1': ok, '2': gone, '3': done, '4': old})
+    assert len(cards) == 2, cards                                    # κριμενο / περασμενο ματς δεν δειχνεται
+    k1 = [q for q in cards if q['home'] == 'Paris FC'][0]; k2 = [q for q in cards if q['home'] == 'Benfica'][0]
+    assert k1['side'] == 0 and k1['bet'] == 'Under 3' and k1['odds'] == 2.0 and not k1.get('gone') and k1['tot'], k1
+    assert _approx(k1['stake_final'], 0.125 * k1['edge'] / (k1['odds'] - 1) * 0.5, 1e-9), k1
+    assert k2.get('gone') and k2['gone_now']['odds'] == b['odds'] and k2['odds'] == 2.0, k2
+    import value_view
+    h = value_view.picks_html(cards)
+    assert h.count('✅ ΠΑΙΖΕΤΑΙ') == 1 and 'δεν ισχυει πια' in h and 'Under 3' in h, 'καρτες συνολων δεν ζωγραφιζονται σωστα'
+    src = open(os.path.join(ROOT, 'dashboard', 'streamlit_app.py'), encoding='utf-8').read()
+    assert 'fb_value.totals_cards(' in src, 'streamlit_app: τα picks συνολων δεν μπαινουν στο Value Picks'
+
+
 def test_c_stakes_kelly_and_cap():
     d, P = _picks()
     assert _approx(d.get('cap'), STAKE_CAP), f'value_picks_latest.cap={d.get("cap")} (περιμενα 0.20)'

@@ -191,7 +191,7 @@ def run(now=None, verbose=False, arch='match_projections_archive.json', log_f=LO
                                      anchor=[round(oh, 3), round(oa, 3)], T_market=round(t_mkt(L, o, u, r['s']), 3),
                                      paper=not live, window='8-14' if r['gw'] <= 14 else '15+')
                 if live:
-                    log[r['fid']].update(fid=r['fid'], s_model=round(r['s'], 3), tg_sent=False)
+                    log[r['fid']].update(fid=r['fid'], s_model=round(r['s'], 3), tg_sent=False, hid=r['hid'], aid=r['aid'])
                 n_new += 1
                 break
     # ---- κλεισιμο / αποτελεσμα ----
@@ -200,6 +200,12 @@ def run(now=None, verbose=False, arch='match_projections_archive.json', log_f=LO
         r = byfid.get(fid)
         if not r:
             continue
+        if live and 's_model' in e and r['ko'] > now and r['seq']:
+            # 28/12/2026 (Στελιος: «τα πικ συνολων πρεπει να εμφανιζονται σαν κανονικα πικς οπως και τα χαντικαπ»): η ΤΩΡΙΝΗ γραμμη/τιμη
+            # του pick → καρτα στο Value Picks (dashboard/fb_value.totals_cards). Χωρις ωρα μεσα → αλλαζει μονο οταν αλλαξει η αγορα.
+            e.setdefault('hid', r['hid']); e.setdefault('aid', r['aid'])
+            e['min_odds'] = round(float(min_odds(e)), 3)
+            e['now'] = now_status(e, r['seq'][-1][1], r['seq'][-1][2])
         pre = [x for x in r['seq'] if x[0] < r['ko']]
         if pre and r['ko'] <= now:
             Lc, oc, uc = pre[-1][1]; pc = oc if e['side'] == 'over' else uc
@@ -230,14 +236,31 @@ def run(now=None, verbose=False, arch='match_projections_archive.json', log_f=LO
     return log
 
 
-def min_odds(e):
-    """η χαμηλοτερη αποδοση στην ΙΔΙΑ γραμμη οπου το edge μενει ≥10% (το edge ειναι γραμμικο στην αποδοση)· ποτε κατω απο OMIN."""
-    Tp, s, L, over = e['T_anchor'], e['s_model'], e['line'], e['side'] == 'over'
+def min_odds(e, L=None):
+    """η χαμηλοτερη αποδοση στην ΙΔΙΑ γραμμη (ή στη γραμμη L) οπου το edge μενει ≥10% (το edge ειναι γραμμικο στην αποδοση)· ποτε κατω απο OMIN."""
+    Tp, s, over = e['T_anchor'], e['s_model'], e['side'] == 'over'
+    L = e['line'] if L is None else L
     d = tdist((Tp + s) / 2, (Tp - s) / 2); pw = lose = 0.0
     for x in _parts(L):
         w = d[(KS > x + .01) if over else (KS < x - .01)].sum(); pp = d[np.abs(KS - x) < .01].sum()
         pw += w / len(_parts(L)); lose += (1 - w - pp) / len(_parts(L))
     return max(OMIN, 1 + (EDGE + lose) / (pw * (1 - picks.MARGIN)))
+
+
+def now_status(e, cur, lim=None):
+    """28/12/2026: το pick συνολων e στην ΤΩΡΙΝΗ κυρια γραμμη Pinnacle cur = (γραμμη, over, under), με το μοντελο της στιγμης του pick
+    (T_anchor, s_model — το ιδιο που δινει το «παιζεται ως @» του μηνυματος). → dict(line, odds, edge, need, fair, ok, lim)·
+    ok = ιδιος κανονας με το pick (edge ≥10%, αποδοση 1.70-2.10) · need = η χαμηλοτερη αποδοση για 10% στην τωρινη γραμμη · fair = τιμη χωρις edge."""
+    L, o, u = [float(x) for x in cur[:3]]
+    over = e['side'] == 'over'; p = o if over else u
+    Tp, s = e['T_anchor'], e['s_model']
+    d = tdist((Tp + s) / 2, (Tp - s) / 2)
+    ed = edge(d, L, over, p); pw = pp = 0.0
+    for x in _parts(L):
+        pw += float(d[(KS > x + .01) if over else (KS < x - .01)].sum()) / len(_parts(L)); pp += float(d[np.abs(KS - x) < .01].sum()) / len(_parts(L))
+    return dict(line=L, odds=round(p, 3), edge=round(float(ed), 4), need=round(float(min_odds(e, L)), 3),
+                fair=(round((1 - pp) / pw, 3) if pw > 0 else None), ok=bool(ed >= EDGE and OMIN <= p <= OMAX),
+                lim=(None if lim is None else float(lim)))
 
 
 DAYS_GR = ['Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ', 'Κυρ']

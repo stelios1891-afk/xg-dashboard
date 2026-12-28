@@ -684,6 +684,14 @@ def render_value(league):
         gone_fb = fb_value.core7_gone(picks) + fb_value.euro_gone(eu_picks) + fb_value.intl_gone(in_picks)
     except Exception:
         gone_fb = []
+    # 28/12/2026 (Στελιος: «τα πικ συνολων πρεπει να εμφανιζονται σαν κανονικα πικς οπως και τα χαντικαπ»): LIVE σύνολα 5 ημερών εγχωρίων
+    try:
+        import fb_value
+        tot_picks = [p for p in fb_value.totals_cards(res.get('scale', 1.0)) if _upcoming(p)]
+    except Exception:
+        tot_picks = []
+    picks = picks + [p for p in tot_picks if not p.get('gone')]
+    gone_fb = gone_fb + [p for p in tot_picks if p.get('gone')]
     eu_picks = eu_picks + in_picks + el_picks + ec_picks + bcl_picks + nba_picks      # 25/9: εθνικες (συναινεση) στην ιδια λιστα, ιδιο stake με τα ευρωπαϊκα
     if not res:
         st.info("Δεν υπαρχει ακομα scan. Τρεξε `python scan_value.py` (η το Task Scheduler) για να γεμισει.")
