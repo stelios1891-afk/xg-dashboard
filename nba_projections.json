@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T00:26+00:00",
+ "generated": "2026-12-28T00:38+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -32341,12 +32341,12 @@
    "away": "Minnesota Timberwolves",
    "hcode": "GSW",
    "acode": "MIN",
-   "margin": 3.35,
-   "total": 223.1,
+   "margin": 3.51,
+   "total": 223.2,
    "total_src": "μοντελο",
-   "pts_h": 113.2,
-   "pts_a": 109.9,
-   "p_home": 0.598,
+   "pts_h": 113.3,
+   "pts_a": 109.8,
+   "p_home": 0.603,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -32361,17 +32361,10 @@
    "rl_a": "2026-12-25",
    "margin_base": -0.72,
    "total_base": 223.8,
-   "abs_dm": 4.07,
-   "abs_dt": -0.77,
+   "abs_dm": 4.23,
+   "abs_dt": -0.67,
    "abs_shadow": 0.81,
    "abs_h": [
-    [
-     "Curry,Stephen",
-     27.4,
-     1,
-     "Probable",
-     0.07
-    ],
     [
      "Melton,De'Anthony",
      25.0,
@@ -32420,8 +32413,8 @@
    "inj_src": "official",
    "abs_lo": 3.473,
    "abs_ld": 0.981,
-   "abs_lop": 3.65,
-   "abs_ldp": 1.059,
+   "abs_lop": 3.512,
+   "abs_ldp": 1.082,
    "trade_dm": 0.0,
    "trades": [],
    "roster_dm": 0.0,
@@ -32537,12 +32530,12 @@
    "away": "Philadelphia 76ers",
    "hcode": "LAC",
    "acode": "PHI",
-   "margin": -8.31,
-   "total": 219.2,
+   "margin": -9.27,
+   "total": 219.5,
    "total_src": "μοντελο",
-   "pts_h": 105.5,
-   "pts_a": 113.8,
-   "p_home": 0.269,
+   "pts_h": 105.1,
+   "pts_a": 114.4,
+   "p_home": 0.246,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -32557,8 +32550,8 @@
    "rl_a": "2026-12-25",
    "margin_base": -8.52,
    "total_base": 221.1,
-   "abs_dm": 1.26,
-   "abs_dt": -1.87,
+   "abs_dm": 0.29,
+   "abs_dt": -1.64,
    "abs_shadow": 0.89,
    "abs_h": [
     [
@@ -32579,8 +32572,8 @@
      "Miller,Baba",
      20.2,
      1,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -32588,8 +32581,8 @@
      "Embiid,Joel",
      32.2,
      0,
-     "Doubtful",
-     0.965
+     "Questionable",
+     0.42
     ],
     [
      "James,LeBron",
@@ -32602,8 +32595,8 @@
    "inj_src": "official",
    "abs_lo": 3.148,
    "abs_ld": 0.11,
-   "abs_lop": 4.506,
-   "abs_ldp": 0.387,
+   "abs_lop": 3.739,
+   "abs_ldp": 0.231,
    "trade_dm": -1.05,
    "trades": [
     [
