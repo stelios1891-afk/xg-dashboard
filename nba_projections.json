@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T20:43+00:00",
+ "generated": "2026-12-29T21:02+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -33563,12 +33563,12 @@
    "away": "Philadelphia 76ers",
    "hcode": "SAC",
    "acode": "PHI",
-   "margin": -6.16,
-   "total": 226.0,
+   "margin": -5.52,
+   "total": 225.5,
    "total_src": "μοντελο",
-   "pts_h": 109.9,
-   "pts_a": 116.1,
-   "p_home": 0.324,
+   "pts_h": 110.0,
+   "pts_a": 115.5,
+   "p_home": 0.341,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -33583,9 +33583,9 @@
    "rl_a": "2026-12-27",
    "margin_base": -7.36,
    "total_base": 226.2,
-   "abs_dm": 1.29,
-   "abs_dt": -0.2,
-   "abs_shadow": 0.33,
+   "abs_dm": 1.93,
+   "abs_dt": -0.68,
+   "abs_shadow": 0.4,
    "abs_h": [
     [
      "Murray,Keegan",
@@ -33600,8 +33600,8 @@
      "Brown,Jaylen",
      29.2,
      1,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ],
     [
      "Embiid,Joel",
@@ -33619,10 +33619,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.04,
-   "abs_ld": 0.52,
-   "abs_lop": 1.915,
-   "abs_ldp": 0.752,
+   "abs_lo": 1.585,
+   "abs_ld": 0.415,
+   "abs_lop": 2.749,
+   "abs_ldp": 0.696,
    "trade_dm": -0.08,
    "trades": [
     [
@@ -33646,12 +33646,12 @@
    "away": "Brooklyn Nets",
    "hcode": "POR",
    "acode": "BRK",
-   "margin": 6.36,
-   "total": 218.9,
+   "margin": 7.09,
+   "total": 219.6,
    "total_src": "μοντελο",
-   "pts_h": 112.6,
+   "pts_h": 113.4,
    "pts_a": 106.3,
-   "p_home": 0.681,
+   "p_home": 0.7,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -33666,21 +33666,14 @@
    "rl_a": "2026-12-27",
    "margin_base": 7.46,
    "total_base": 219.1,
-   "abs_dm": -1.13,
-   "abs_dt": -0.14,
+   "abs_dm": -0.4,
+   "abs_dt": 0.56,
    "abs_shadow": 0.65,
    "abs_h": [
     [
      "Clingan,Donovan",
      26.8,
      1,
-     "Questionable",
-     0.46
-    ],
-    [
-     "Lillard,Damian",
-     29.5,
-     0,
      "Questionable",
      0.46
     ]
@@ -33697,8 +33690,8 @@
    "inj_src": "official",
    "abs_lo": -0.492,
    "abs_ld": -0.045,
-   "abs_lop": 0.697,
-   "abs_ldp": 0.213,
+   "abs_lop": -0.264,
+   "abs_ldp": 0.433,
    "trade_dm": 0.03,
    "trades": [
     [
