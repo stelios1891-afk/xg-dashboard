@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-29T17:56+00:00",
+ "scanned_at": "2026-12-29T18:02+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
   {
@@ -38,6 +38,37 @@
    "fat_note": "😴 Heat: αλλαγη ωρας 1ω −0.7 · καθαρο 0.7 π. ΥΠΕΡ μας",
    "fat_pts": 0.68,
    "hrs_birth": 21.8
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "Sacramento Kings",
+   "away": "Philadelphia 76ers",
+   "hcode": "SAC",
+   "acode": "PHI",
+   "code": "pin1642528375",
+   "round": 11,
+   "group": null,
+   "when": "2026-12-30T03:10",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "hcap",
+   "side": 1,
+   "hcap": 9.5,
+   "odds": 1.98,
+   "edge": 0.1835,
+   "proj_odds": 1.67,
+   "model_line": 6.2,
+   "mkt_line": 9.5,
+   "first": {
+    "line": 8.0,
+    "oh": 1.98,
+    "oa": 1.909,
+    "seen": "2026-12-29T03:20+00:00"
+   },
+   "move_note": "ανοιγμα Sacramento Kings +8 @1.98 → τωρα +9.5 @1.98 · αγορα 1.5 π. ΚΟΝΤΡΑ μας",
+   "move_pts": -1.5,
+   "hrs_birth": 9.1
   },
   {
    "lg": "NBA",
