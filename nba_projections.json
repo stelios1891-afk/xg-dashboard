@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T21:56+00:00",
+ "generated": "2026-12-30T22:09+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -33741,12 +33741,12 @@
    "away": "New Orleans Pelicans",
    "hcode": "DET",
    "acode": "NOP",
-   "margin": 10.76,
-   "total": 221.6,
+   "margin": 13.08,
+   "total": 221.0,
    "total_src": "μοντελο",
-   "pts_h": 116.2,
-   "pts_a": 105.4,
-   "p_home": 0.787,
+   "pts_h": 117.1,
+   "pts_a": 104.0,
+   "p_home": 0.834,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -33761,9 +33761,9 @@
    "rl_a": "2026-12-28",
    "margin_base": 12.18,
    "total_base": 222.7,
-   "abs_dm": -1.76,
-   "abs_dt": -1.13,
-   "abs_shadow": -0.32,
+   "abs_dm": -0.95,
+   "abs_dt": -1.71,
+   "abs_shadow": -0.4,
    "abs_h": [
     [
      "Collins,John",
@@ -33792,22 +33792,17 @@
      "PorterJr.,Michael",
      30.6,
      1,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 3.365,
-   "abs_ld": 0.982,
-   "abs_lop": 3.966,
-   "abs_ldp": 0.857,
-   "trade_dm": 0.34,
+   "abs_lo": 4.796,
+   "abs_ld": 0.684,
+   "abs_lop": 4.796,
+   "abs_ldp": 0.684,
+   "trade_dm": 1.85,
    "trades": [
-    [
-     "NOP",
-     "Michael Porter Jr.",
-     1.51
-    ],
     [
      "NOP",
      "Trey Murphy III",
