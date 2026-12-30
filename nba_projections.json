@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T03:06+00:00",
+ "generated": "2026-12-30T03:18+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -33519,7 +33519,7 @@
    "pts_h": 109.4,
    "pts_a": 116.2,
    "p_home": 0.307,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -33588,7 +33588,7 @@
    "pts_h": 113.4,
    "pts_a": 105.6,
    "p_home": 0.718,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -33718,6 +33718,173 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+  },
+  {
+   "code": "pin1642561461",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-31T00:40:00Z",
+   "home": "Toronto Raptors",
+   "away": "Washington Wizards",
+   "hcode": "TOR",
+   "acode": "WAS",
+   "margin": 5.78,
+   "total": 222.1,
+   "total_src": "μοντελο",
+   "pts_h": 113.9,
+   "pts_a": 108.1,
+   "p_home": 0.666,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 33,
+   "gp_h": 32,
+   "gp_a": 33,
+   "rl_h": "2026-12-28",
+   "rl_a": "2026-12-27",
+   "margin_base": 7.27,
+   "total_base": 221.5,
+   "abs_dm": -3.09,
+   "abs_dt": 0.52,
+   "abs_shadow": 1.17,
+   "abs_h": [
+    [
+     "Barnes,Scottie",
+     36.2,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Leonard,Kawhi",
+     26.0,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Quickley,Immanuel",
+     31.6,
+     1,
+     "Questionable",
+     0.42
+    ]
+   ],
+   "abs_a": [
+    [
+     "Davis,Anthony",
+     35.3,
+     1,
+     "Out",
+     1.0
+    ],
+    [
+     "George,Kyshawn",
+     33.6,
+     0,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Riley,Will",
+     24.7,
+     1,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 4.175,
+   "abs_ld": 2.761,
+   "abs_lop": 4.531,
+   "abs_ldp": 2.782,
+   "trade_dm": 1.59,
+   "trades": [
+    [
+     "WAS",
+     "Anthony Davis",
+     -1.59
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+  },
+  {
+   "code": "pin1642560691",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2026-12-31T02:10:00Z",
+   "home": "Utah Jazz",
+   "away": "New York Knicks",
+   "hcode": "UTA",
+   "acode": "NYK",
+   "margin": -4.45,
+   "total": 222.4,
+   "total_src": "μοντελο",
+   "pts_h": 109.0,
+   "pts_a": 113.4,
+   "p_home": 0.371,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 0,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 33,
+   "gp_h": 33,
+   "gp_a": 32,
+   "rl_h": "2026-12-27",
+   "rl_a": "2026-12-27",
+   "margin_base": -2.8,
+   "total_base": 221.4,
+   "abs_dm": -1.65,
+   "abs_dt": 0.92,
+   "abs_shadow": 0.02,
+   "abs_h": [
+    [
+     "Nurkic,Jusuf",
+     21.4,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Peterson,Darryn",
+     30.6,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Shamet,Landry",
+     30.3,
+     1,
+     "Probable",
+     0.04
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": -0.283,
+   "abs_ld": 0.777,
+   "abs_lop": -0.262,
+   "abs_ldp": 0.792,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
   }
  ],
  "ratings": [
