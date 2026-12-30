@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-30T12:06+00:00",
+ "scanned_at": "2026-12-30T12:12+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
   {
@@ -63,6 +63,33 @@
    "mkt_line": 226.0,
    "gno": 33,
    "hrs_birth": 22.9
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "Golden State Warriors",
+   "away": "Houston Rockets",
+   "hcode": "GSW",
+   "acode": "HOU",
+   "code": "pin1642563210",
+   "round": 11,
+   "group": null,
+   "when": "2026-12-31T03:10",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "total",
+   "side": 0,
+   "hcap": 220.0,
+   "bet": "Over 220",
+   "odds": 1.935,
+   "edge": 0.2609,
+   "proj_odds": 1.53,
+   "model_total": 227.0,
+   "mix_total": 227.0,
+   "mkt_total": 220.0,
+   "mkt_line": 220.0,
+   "gno": 33,
+   "hrs_birth": 15.0
   }
  ]
 }
