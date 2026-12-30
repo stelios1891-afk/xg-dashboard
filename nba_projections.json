@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T01:13+00:00",
+ "generated": "2026-12-30T01:32+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -33590,12 +33590,12 @@
    "away": "Brooklyn Nets",
    "hcode": "POR",
    "acode": "BRK",
-   "margin": 7.1,
-   "total": 219.6,
+   "margin": 7.78,
+   "total": 219.3,
    "total_src": "μοντελο",
-   "pts_h": 113.4,
-   "pts_a": 106.3,
-   "p_home": 0.7,
+   "pts_h": 113.5,
+   "pts_a": 105.7,
+   "p_home": 0.718,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -33610,18 +33610,10 @@
    "rl_a": "2026-12-27",
    "margin_base": 7.46,
    "total_base": 219.1,
-   "abs_dm": -0.4,
-   "abs_dt": 0.56,
-   "abs_shadow": 0.65,
-   "abs_h": [
-    [
-     "Clingan,Donovan",
-     26.8,
-     1,
-     "Questionable",
-     0.46
-    ]
-   ],
+   "abs_dm": 0.29,
+   "abs_dt": 0.2,
+   "abs_shadow": 0.0,
+   "abs_h": [],
    "abs_a": [
     [
      "Traore,Nolan",
@@ -33634,8 +33626,8 @@
    "inj_src": "official",
    "abs_lo": -0.492,
    "abs_ld": -0.045,
-   "abs_lop": -0.264,
-   "abs_ldp": 0.433,
+   "abs_lop": -0.492,
+   "abs_ldp": -0.045,
    "trade_dm": 0.03,
    "trades": [
     [
