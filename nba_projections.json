@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T16:54+00:00",
+ "generated": "2026-12-30T17:14+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -33741,12 +33741,12 @@
    "away": "New Orleans Pelicans",
    "hcode": "DET",
    "acode": "NOP",
-   "margin": 9.67,
-   "total": 222.4,
+   "margin": 10.76,
+   "total": 221.6,
    "total_src": "μοντελο",
-   "pts_h": 116.0,
-   "pts_a": 106.4,
-   "p_home": 0.763,
+   "pts_h": 116.2,
+   "pts_a": 105.4,
+   "p_home": 0.787,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -33761,9 +33761,9 @@
    "rl_a": "2026-12-28",
    "margin_base": 12.18,
    "total_base": 222.7,
-   "abs_dm": -2.85,
-   "abs_dt": -0.35,
-   "abs_shadow": -0.13,
+   "abs_dm": -1.76,
+   "abs_dt": -1.13,
+   "abs_shadow": -0.32,
    "abs_h": [
     [
      "Collins,John",
@@ -33785,15 +33785,22 @@
      "Bey,Saddiq",
      24.0,
      1,
+     "Out",
+     1.0
+    ],
+    [
+     "PorterJr.,Michael",
+     30.6,
+     1,
      "Questionable",
-     0.46
+     0.42
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 2.686,
-   "abs_ld": 1.29,
-   "abs_lop": 2.998,
-   "abs_ldp": 1.148,
+   "abs_lo": 3.365,
+   "abs_ld": 0.982,
+   "abs_lop": 3.966,
+   "abs_ldp": 0.857,
    "trade_dm": 0.34,
    "trades": [
     [
