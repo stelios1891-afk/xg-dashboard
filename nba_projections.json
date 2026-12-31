@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T18:04+00:00",
+ "generated": "2026-12-31T18:15+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -34261,7 +34261,7 @@
    "pts_h": 101.4,
    "pts_a": 107.3,
    "p_home": 0.331,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -34734,12 +34734,12 @@
    "away": "Brooklyn Nets",
    "hcode": "SAC",
    "acode": "BRK",
-   "margin": -5.13,
-   "total": 223.2,
+   "margin": -5.27,
+   "total": 222.9,
    "total_src": "μοντελο",
-   "pts_h": 109.0,
-   "pts_a": 114.2,
-   "p_home": 0.352,
+   "pts_h": 108.8,
+   "pts_a": 114.1,
+   "p_home": 0.348,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -34754,23 +34754,16 @@
    "rl_a": "2026-12-29",
    "margin_base": -4.88,
    "total_base": 222.8,
-   "abs_dm": -0.24,
-   "abs_dt": 0.38,
-   "abs_shadow": 0.02,
+   "abs_dm": -0.38,
+   "abs_dt": 0.13,
+   "abs_shadow": 0.04,
    "abs_h": [
     [
      "Hunter,De'Andre",
      33.3,
      1,
-     "Questionable",
-     0.42
-    ],
-    [
-     "Murray,Keegan",
-     32.9,
-     0,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -34783,10 +34776,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": -0.492,
-   "abs_ld": -0.045,
-   "abs_lop": -0.409,
-   "abs_ldp": 0.179,
+   "abs_lo": -0.334,
+   "abs_ld": -0.033,
+   "abs_lop": -0.334,
+   "abs_ldp": -0.033,
    "trade_dm": -0.01,
    "trades": [
     [
