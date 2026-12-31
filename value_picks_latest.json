@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-31T01:57",
+ "scanned_at": "2026-12-31T02:08",
  "ratings_season": "2526",
  "gross": 0.42072556888597623,
  "scale": 0.47536925442770844,
@@ -9,6 +9,42 @@
  "n_new": 0,
  "n_changed": 0,
  "picks": [
+  {
+   "lg": "EPL",
+   "home": "Brighton & Hove Albion",
+   "away": "Manchester United",
+   "home_id": 10204,
+   "away_id": 10260,
+   "when": "2027-01-02T12:30",
+   "md": 18,
+   "coach_notes": [
+    "Manchester United: νεος προπονητης Mauricio Pochettino απο 2026-11-22 — 8ο ματς · πριν: ατυχη (αποτελεσματα χειροτερα απο τα data)"
+   ],
+   "mxh": 2.201,
+   "mxa": 1.097,
+   "side": 1,
+   "hcap": -0.75,
+   "odds": 2.04,
+   "pw": 0.5089193479581606,
+   "pp": 0.11269052902741723,
+   "edge": 0.1350077152057703,
+   "role": "fav",
+   "proj_odds": 1.7435168745943028,
+   "hnote": "low-confidence",
+   "anote": "",
+   "anchor": {
+    "o_h": 0.091,
+    "o_a": 0.11,
+    "w": 0.7,
+    "shift": -0.013,
+    "xg_raw": [
+     2.208,
+     1.09
+    ]
+   },
+   "stake": 0.01622688884684739,
+   "stake_final": 0.007713764052807141
+  },
   {
    "lg": "EPL",
    "home": "Arsenal",
@@ -57,42 +93,6 @@
    "anote": "",
    "stake": 0.019464760148766722,
    "stake_final": 0.009252948519533408
-  },
-  {
-   "lg": "EPL",
-   "home": "Brighton & Hove Albion",
-   "away": "Manchester United",
-   "home_id": 10204,
-   "away_id": 10260,
-   "when": "2027-01-02T12:30",
-   "md": 18,
-   "coach_notes": [
-    "Manchester United: νεος προπονητης Mauricio Pochettino απο 2026-11-22 — 8ο ματς · πριν: ατυχη (αποτελεσματα χειροτερα απο τα data)"
-   ],
-   "mxh": 2.201,
-   "mxa": 1.097,
-   "side": 1,
-   "hcap": -0.75,
-   "odds": 2.04,
-   "pw": 0.5089193479581606,
-   "pp": 0.11269052902741723,
-   "edge": 0.1350077152057703,
-   "role": "fav",
-   "proj_odds": 1.7435168745943028,
-   "hnote": "low-confidence",
-   "anote": "",
-   "anchor": {
-    "o_h": 0.091,
-    "o_a": 0.11,
-    "w": 0.7,
-    "shift": -0.013,
-    "xg_raw": [
-     2.208,
-     1.09
-    ]
-   },
-   "stake": 0.01622688884684739,
-   "stake_final": 0.007713764052807141
   },
   {
    "lg": "LaLiga",
@@ -211,29 +211,6 @@
   },
   {
    "lg": "Bundesliga",
-   "home": "Freiburg",
-   "away": "Hamburger SV",
-   "home_id": 8358,
-   "away_id": 9790,
-   "when": "2027-01-13T19:30",
-   "md": 15,
-   "role": "dog",
-   "mxh": 2.007,
-   "mxa": 0.765,
-   "side": -1,
-   "hcap": 1.25,
-   "odds": 1.909,
-   "pw": 0.5853495886055098,
-   "pp": 0.0,
-   "edge": 0.10146988136664592,
-   "proj_odds": 1.7083808026282556,
-   "hnote": "",
-   "anote": "",
-   "stake": 0.013953504038317644,
-   "stake_final": 0.006633066811349077
-  },
-  {
-   "lg": "Bundesliga",
    "home": "Hamburger SV",
    "away": "Bayer Leverkusen",
    "home_id": 9790,
@@ -254,6 +231,29 @@
    "anote": "",
    "stake": 0.02560363185755965,
    "stake_final": 0.012171179386769655
+  },
+  {
+   "lg": "Bundesliga",
+   "home": "Freiburg",
+   "away": "Hamburger SV",
+   "home_id": 8358,
+   "away_id": 9790,
+   "when": "2027-01-13T19:30",
+   "md": 15,
+   "role": "dog",
+   "mxh": 2.007,
+   "mxa": 0.765,
+   "side": -1,
+   "hcap": 1.25,
+   "odds": 1.909,
+   "pw": 0.5853495886055098,
+   "pp": 0.0,
+   "edge": 0.10146988136664592,
+   "proj_odds": 1.7083808026282556,
+   "hnote": "",
+   "anote": "",
+   "stake": 0.013953504038317644,
+   "stake_final": 0.006633066811349077
   },
   {
    "lg": "Bundesliga",
