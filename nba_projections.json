@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T19:52+00:00",
+ "generated": "2026-12-31T20:03+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -35002,12 +35002,12 @@
    "away": "New York Knicks",
    "hcode": "PHO",
    "acode": "NYK",
-   "margin": -1.01,
-   "total": 213.3,
+   "margin": 2.32,
+   "total": 213.6,
    "total_src": "μοντελο",
-   "pts_h": 106.2,
-   "pts_a": 107.2,
-   "p_home": 0.47,
+   "pts_h": 107.9,
+   "pts_a": 105.6,
+   "p_home": 0.568,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -35022,9 +35022,9 @@
    "rl_a": "2026-12-30",
    "margin_base": -0.58,
    "total_base": 213.5,
-   "abs_dm": -0.84,
-   "abs_dt": -0.18,
-   "abs_shadow": 0.0,
+   "abs_dm": 2.49,
+   "abs_dt": 0.05,
+   "abs_shadow": 2.42,
    "abs_h": [
     [
      "Dillon Brooks",
@@ -35034,12 +35034,34 @@
      1.0
     ]
    ],
-   "abs_a": [],
+   "abs_a": [
+    [
+     "Anunoby,OG",
+     32.8,
+     1,
+     "Out",
+     1.0
+    ],
+    [
+     "Brunson,Jalen",
+     37.5,
+     1,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Shamet,Landry",
+     28.9,
+     1,
+     "Out",
+     1.0
+    ]
+   ],
    "inj_src": "official",
-   "abs_lo": 0.47,
-   "abs_ld": 0.057,
-   "abs_lop": 0.47,
-   "abs_ldp": 0.057,
+   "abs_lo": 1.832,
+   "abs_ld": 1.745,
+   "abs_lop": 3.073,
+   "abs_ldp": 1.584,
    "trade_dm": 0.41,
    "trades": [
     [
