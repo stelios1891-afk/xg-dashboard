@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-31T05:09+00:00",
+ "generated": "2026-12-31T05:18+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
  "sigma_margin": 13.5,
  "sigma_total": 18.0,
- "res_t": -1.136534220377604,
- "res_t_alt": -0.5792681102825666,
+ "res_t": -1.1078201293945313,
+ "res_t_alt": -0.5766815422820118,
  "games": [
   {
    "code": "pin1633801637",
@@ -34059,7 +34059,9 @@
    "roster_dm": 0.0,
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
-   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+   "hs": 111,
+   "as_": 115
   },
   {
    "code": "pin1642563213",
@@ -34269,7 +34271,7 @@
    "gp_a": 36,
    "rl_h": "2026-12-29",
    "rl_a": "2026-12-29",
-   "margin_base": -6.17,
+   "margin_base": -6.16,
    "total_base": 209.8,
    "abs_dm": 0.85,
    "abs_dt": -1.21,
@@ -34418,7 +34420,7 @@
    "away": "Los Angeles Clippers",
    "hcode": "CLE",
    "acode": "LAC",
-   "margin": 10.93,
+   "margin": 10.94,
    "total": 225.9,
    "total_src": "μοντελο",
    "pts_h": 118.4,
@@ -34436,7 +34438,7 @@
    "gp_a": 32,
    "rl_h": "2026-12-28",
    "rl_a": "2026-12-29",
-   "margin_base": 9.51,
+   "margin_base": 9.52,
    "total_base": 226.4,
    "abs_dm": 0.37,
    "abs_dt": -0.48,
@@ -34527,7 +34529,7 @@
    "hcode": "IND",
    "acode": "ORL",
    "margin": 2.72,
-   "total": 217.2,
+   "total": 217.3,
    "total_src": "μοντελο",
    "pts_h": 110.0,
    "pts_a": 107.3,
@@ -34545,7 +34547,7 @@
    "rl_h": "2026-12-29",
    "rl_a": "2026-12-29",
    "margin_base": 1.27,
-   "total_base": 217.8,
+   "total_base": 217.9,
    "abs_dm": 1.24,
    "abs_dt": -0.6,
    "abs_shadow": 0.0,
@@ -34798,7 +34800,7 @@
    "away": "Los Angeles Lakers",
    "hcode": "NOP",
    "acode": "LAL",
-   "margin": -9.31,
+   "margin": -9.3,
    "total": 228.0,
    "total_src": "μοντελο",
    "pts_h": 109.4,
@@ -34816,7 +34818,7 @@
    "gp_a": 33,
    "rl_h": "2026-12-30",
    "rl_a": "2026-12-29",
-   "margin_base": -9.45,
+   "margin_base": -9.44,
    "total_base": 228.0,
    "abs_dm": 0.0,
    "abs_dt": 0.0,
@@ -34884,7 +34886,7 @@
    "net": 4.35,
    "O": 1.0,
    "D": -3.35,
-   "pace": 2.16,
+   "pace": 2.15,
    "games": 32
   },
   {
@@ -34893,7 +34895,7 @@
    "net": 11.22,
    "O": 3.95,
    "D": -7.27,
-   "pace": -2.06,
+   "pace": -2.07,
    "games": 34
   },
   {
@@ -34902,23 +34904,23 @@
    "net": -1.59,
    "O": -0.54,
    "D": 1.05,
-   "pace": -1.03,
+   "pace": -1.04,
    "games": 33
   },
   {
    "code": "CHI",
    "name": "Chicago Bulls",
-   "net": 0.52,
+   "net": 0.53,
    "O": 0.85,
-   "D": 0.33,
+   "D": 0.32,
    "pace": 2.49,
    "games": 33
   },
   {
    "code": "CHO",
    "name": "Charlotte Hornets",
-   "net": 0.91,
-   "O": 0.66,
+   "net": 0.92,
+   "O": 0.67,
    "D": -0.25,
    "pace": -4.03,
    "games": 32
@@ -34929,16 +34931,16 @@
    "net": 2.46,
    "O": 3.94,
    "D": 1.48,
-   "pace": 0.45,
+   "pace": 0.44,
    "games": 33
   },
   {
    "code": "DAL",
    "name": "Dallas Mavericks",
-   "net": 3.98,
+   "net": 3.97,
    "O": 3.12,
    "D": -0.86,
-   "pace": -0.01,
+   "pace": -0.02,
    "games": 31
   },
   {
@@ -34946,14 +34948,14 @@
    "name": "Denver Nuggets",
    "net": 4.63,
    "O": 3.56,
-   "D": -1.08,
+   "D": -1.07,
    "pace": 0.59,
    "games": 31
   },
   {
    "code": "DET",
    "name": "Detroit Pistons",
-   "net": 5.85,
+   "net": 5.86,
    "O": 1.96,
    "D": -3.9,
    "pace": -1.22,
@@ -34974,7 +34976,7 @@
    "net": 7.47,
    "O": 5.22,
    "D": -2.24,
-   "pace": -0.96,
+   "pace": -0.97,
    "games": 32
   },
   {
@@ -34983,14 +34985,14 @@
    "net": 2.13,
    "O": 1.35,
    "D": -0.78,
-   "pace": 0.55,
+   "pace": 0.54,
    "games": 33
   },
   {
    "code": "LAC",
    "name": "Los Angeles Clippers",
-   "net": -5.02,
-   "O": -3.42,
+   "net": -5.03,
+   "O": -3.43,
    "D": 1.6,
    "pace": 0.11,
    "games": 32
@@ -34998,8 +35000,8 @@
   {
    "code": "LAL",
    "name": "Los Angeles Lakers",
-   "net": 4.61,
-   "O": 3.55,
+   "net": 4.6,
+   "O": 3.54,
    "D": -1.06,
    "pace": -0.1,
    "games": 33
@@ -35017,8 +35019,8 @@
    "code": "MIA",
    "name": "Miami Heat",
    "net": 1.59,
-   "O": 2.06,
-   "D": 0.48,
+   "O": 2.07,
+   "D": 0.47,
    "pace": 2.16,
    "games": 33
   },
@@ -35035,9 +35037,9 @@
    "code": "MIN",
    "name": "Minnesota Timberwolves",
    "net": 5.07,
-   "O": 0.52,
+   "O": 0.51,
    "D": -4.56,
-   "pace": 1.21,
+   "pace": 1.2,
    "games": 34
   },
   {
@@ -35052,11 +35054,11 @@
   {
    "code": "NYK",
    "name": "New York Knicks",
-   "net": 3.32,
-   "O": 0.55,
-   "D": -2.77,
-   "pace": -2.8,
-   "games": 32
+   "net": 3.38,
+   "O": 0.59,
+   "D": -2.8,
+   "pace": -2.73,
+   "games": 33
   },
   {
    "code": "OKC",
@@ -35070,7 +35072,7 @@
   {
    "code": "ORL",
    "name": "Orlando Magic",
-   "net": 2.83,
+   "net": 2.84,
    "O": -0.32,
    "D": -3.16,
    "pace": -1.73,
@@ -35091,7 +35093,7 @@
    "net": 0.76,
    "O": 1.31,
    "D": 0.55,
-   "pace": -1.51,
+   "pace": -1.52,
    "games": 33
   },
   {
@@ -35100,7 +35102,7 @@
    "net": 4.56,
    "O": 0.06,
    "D": -4.5,
-   "pace": 1.4,
+   "pace": 1.39,
    "games": 33
   },
   {
@@ -35127,22 +35129,22 @@
    "net": 2.84,
    "O": 1.21,
    "D": -1.63,
-   "pace": -0.84,
+   "pace": -0.85,
    "games": 33
   },
   {
    "code": "UTA",
    "name": "Utah Jazz",
-   "net": -1.44,
-   "O": 0.01,
-   "D": 1.45,
-   "pace": 1.96,
-   "games": 33
+   "net": -1.5,
+   "O": -0.02,
+   "D": 1.48,
+   "pace": 2.03,
+   "games": 34
   },
   {
    "code": "WAS",
    "name": "Washington Wizards",
-   "net": -2.91,
+   "net": -2.9,
    "O": -1.72,
    "D": 1.19,
    "pace": 0.79,
