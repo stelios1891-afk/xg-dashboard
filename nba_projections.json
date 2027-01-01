@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T12:26+00:00",
+ "generated": "2027-01-01T12:37+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -35080,6 +35080,399 @@
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
    "hs": 121,
    "as_": 102
+  },
+  {
+   "code": "pin1642575589",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2027-01-01T22:10:00Z",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "hcode": "WAS",
+   "acode": "SAS",
+   "margin": -11.74,
+   "total": 221.0,
+   "total_src": "μοντελο",
+   "pts_h": 104.6,
+   "pts_a": 116.4,
+   "p_home": 0.192,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 37,
+   "gp_h": 34,
+   "gp_a": 37,
+   "rl_h": "2026-12-30",
+   "rl_a": "2026-12-31",
+   "margin_base": -8.46,
+   "total_base": 220.4,
+   "abs_dm": -1.68,
+   "abs_dt": 0.62,
+   "abs_shadow": 0.14,
+   "abs_h": [
+    [
+     "Davis,Anthony",
+     35.3,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "George,Kyshawn",
+     33.6,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Riley,Will",
+     24.7,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Sarr,Alex",
+     28.6,
+     1,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "abs_a": [
+    [
+     "Keldon Johnson",
+     22.5,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "De'Aaron Fox",
+     30.1,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 1.576,
+   "abs_ld": 1.554,
+   "abs_lop": 1.655,
+   "abs_ldp": 1.45,
+   "trade_dm": -1.59,
+   "trades": [
+    [
+     "WAS",
+     "Anthony Davis",
+     -1.59
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+  },
+  {
+   "code": "pin1642575042",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2027-01-02T00:40:00Z",
+   "home": "Detroit Pistons",
+   "away": "Orlando Magic",
+   "hcode": "DET",
+   "acode": "ORL",
+   "margin": 7.94,
+   "total": 214.5,
+   "total_src": "μοντελο",
+   "pts_h": 111.2,
+   "pts_a": 103.3,
+   "p_home": 0.722,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 33,
+   "gp_h": 33,
+   "gp_a": 33,
+   "rl_h": "2026-12-30",
+   "rl_a": "2026-12-31",
+   "margin_base": 7.28,
+   "total_base": 214.1,
+   "abs_dm": 0.66,
+   "abs_dt": 0.36,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Collins,John",
+     24.6,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Cunningham,Cade",
+     35.1,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Goga Bitadze",
+     27.6,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Paolo Banchero",
+     33.5,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Franz Wagner",
+     33.9,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 4.981,
+   "abs_ld": 2.849,
+   "abs_lop": 4.981,
+   "abs_ldp": 2.849,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+  },
+  {
+   "code": "pin1642575043",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2027-01-02T00:40:00Z",
+   "home": "Toronto Raptors",
+   "away": "Los Angeles Clippers",
+   "hcode": "TOR",
+   "acode": "LAC",
+   "margin": 8.26,
+   "total": 221.1,
+   "total_src": "μοντελο",
+   "pts_h": 114.7,
+   "pts_a": 106.4,
+   "p_home": 0.73,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 0.0,
+   "gno": 33,
+   "gp_h": 33,
+   "gp_a": 33,
+   "rl_h": "2026-12-30",
+   "rl_a": "2026-12-31",
+   "margin_base": 12.89,
+   "total_base": 220.7,
+   "abs_dm": -5.69,
+   "abs_dt": 0.4,
+   "abs_shadow": 0.57,
+   "abs_h": [
+    [
+     "Barnes,Scottie",
+     36.2,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Leonard,Kawhi",
+     26.0,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Poeltl,Jakob",
+     27.8,
+     1,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Quickley,Immanuel",
+     31.6,
+     0,
+     "Questionable",
+     0.42
+    ]
+   ],
+   "abs_a": [
+    [
+     "Baba Miller",
+     21.6,
+     0,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 3.661,
+   "abs_ld": 1.888,
+   "abs_lop": 4.159,
+   "abs_ldp": 2.477,
+   "trade_dm": 1.05,
+   "trades": [
+    [
+     "LAC",
+     "Derrick Jones Jr.",
+     -1.04
+    ],
+    [
+     "LAC",
+     "Rui Hachimura",
+     -0.32
+    ],
+    [
+     "LAC",
+     "Kris Dunn",
+     -0.74
+    ],
+    [
+     "LAC",
+     "Aaron Gordon",
+     1.23
+    ],
+    [
+     "LAC",
+     "Zeke Nnaji",
+     0.03
+    ],
+    [
+     "LAC",
+     "Blake Wesley",
+     -0.21
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+  },
+  {
+   "code": "pin1642575041",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2027-01-02T01:10:00Z",
+   "home": "Milwaukee Bucks",
+   "away": "Philadelphia 76ers",
+   "hcode": "MIL",
+   "acode": "PHI",
+   "margin": -11.37,
+   "total": 227.5,
+   "total_src": "μοντελο",
+   "pts_h": 108.1,
+   "pts_a": 119.4,
+   "p_home": 0.2,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 1,
+   "b2b_a": 0,
+   "tz_h": 1.0,
+   "tz_a": 1.0,
+   "gno": 35,
+   "gp_h": 35,
+   "gp_a": 34,
+   "rl_h": "2026-12-31",
+   "rl_a": "2026-12-30",
+   "margin_base": -10.1,
+   "total_base": 226.9,
+   "abs_dm": -1.31,
+   "abs_dt": 0.65,
+   "abs_shadow": 0.26,
+   "abs_h": [
+    [
+     "Ryan Rollins",
+     27.8,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Kyle Kuzma",
+     28.2,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Jaime Jaquez",
+     27.4,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Myles Turner",
+     25.0,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Caldwell-Pope,Kentavious",
+     20.9,
+     1,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Edgecombe,VJ",
+     33.4,
+     1,
+     "Questionable",
+     0.42
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 0.011,
+   "abs_ld": 0.627,
+   "abs_lop": 0.221,
+   "abs_ldp": 0.761,
+   "trade_dm": 0.04,
+   "trades": [
+    [
+     "MIL",
+     "Gary Trent Jr.",
+     0.04
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
   },
   {
    "code": "pin1642575604",
