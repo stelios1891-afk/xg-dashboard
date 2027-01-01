@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T01:03+00:00",
+ "generated": "2027-01-01T01:23+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -34825,7 +34825,7 @@
    "pts_h": 115.5,
    "pts_a": 113.8,
    "p_home": 0.551,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -34900,7 +34900,7 @@
    "pts_h": 107.4,
    "pts_a": 119.8,
    "p_home": 0.18,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 1,
@@ -35000,12 +35000,12 @@
    "away": "New York Knicks",
    "hcode": "PHO",
    "acode": "NYK",
-   "margin": 1.28,
-   "total": 215.1,
+   "margin": -0.25,
+   "total": 215.2,
    "total_src": "μοντελο",
-   "pts_h": 108.2,
-   "pts_a": 106.9,
-   "p_home": 0.538,
+   "pts_h": 107.5,
+   "pts_a": 107.7,
+   "p_home": 0.493,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -35020,9 +35020,9 @@
    "rl_a": "2026-12-30",
    "margin_base": -0.55,
    "total_base": 214.3,
-   "abs_dm": 1.43,
-   "abs_dt": 0.88,
-   "abs_shadow": 2.63,
+   "abs_dm": 1.09,
+   "abs_dt": 0.94,
+   "abs_shadow": 2.88,
    "abs_h": [
     [
      "Brooks,Dillon",
@@ -35035,8 +35035,8 @@
      "Murray,Dejounte",
      24.3,
      1,
-     "Questionable",
-     0.46
+     "Out",
+     1.0
     ]
    ],
    "abs_a": [
@@ -35056,17 +35056,12 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 1.832,
-   "abs_ld": 1.745,
-   "abs_lop": 2.019,
-   "abs_ldp": 1.89,
-   "trade_dm": 0.41,
+   "abs_lo": 2.238,
+   "abs_ld": 2.062,
+   "abs_lop": 2.238,
+   "abs_ldp": 2.062,
+   "trade_dm": -0.79,
    "trades": [
-    [
-     "PHO",
-     "Dejounte Murray",
-     1.19
-    ],
     [
      "PHO",
      "Jalen Green",
