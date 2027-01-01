@@ -1,9 +1,9 @@
 {
- "scanned_at": "2027-01-01T14:57+00:00",
+ "scanned_at": "2027-01-01T15:03+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
   {
@@ -75,6 +75,39 @@
   {
    "lg": "NBA",
    "paper": false,
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "hcode": "WAS",
+   "acode": "SAS",
+   "code": "pin1642575589",
+   "round": 11,
+   "group": null,
+   "when": "2027-01-01T22:10",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "hcap",
+   "side": 1,
+   "hcap": 13.0,
+   "odds": 1.926,
+   "edge": 0.1327,
+   "proj_odds": 1.69,
+   "model_line": 10.0,
+   "mkt_line": 13.0,
+   "first": {
+    "line": 13.0,
+    "oh": 1.971,
+    "oa": 1.917,
+    "seen": "2027-01-01T12:37+00:00"
+   },
+   "move_note": "ανοιγμα Washington Wizards +13 @1.97 → τωρα +13 @1.93 · αγορα 0.4 π. ΥΠΕΡ μας",
+   "move_pts": 0.4,
+   "fat_note": "😴 Spurs: back-to-back −3 · καθαρο 3.0 π. ΥΠΕΡ μας",
+   "fat_pts": 3.0,
+   "hrs_birth": 7.1
+  },
+  {
+   "lg": "NBA",
+   "paper": false,
    "home": "Houston Rockets",
    "away": "Dallas Mavericks",
    "hcode": "HOU",
@@ -125,33 +158,6 @@
    "mkt_line": 210.5,
    "gno": 33,
    "hrs_birth": 12.1
-  },
-  {
-   "lg": "NBA",
-   "paper": false,
-   "home": "Washington Wizards",
-   "away": "San Antonio Spurs",
-   "hcode": "WAS",
-   "acode": "SAS",
-   "code": "pin1642575589",
-   "round": 11,
-   "group": null,
-   "when": "2027-01-01T22:10",
-   "nba": true,
-   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
-   "mkt": "total",
-   "side": 0,
-   "hcap": 218.0,
-   "bet": "Over 218",
-   "odds": 1.917,
-   "edge": 0.0862,
-   "proj_odds": 1.76,
-   "model_total": 221.0,
-   "mix_total": 221.0,
-   "mkt_total": 218.2,
-   "mkt_line": 218.0,
-   "gno": 37,
-   "hrs_birth": 9.6
   }
  ]
 }
