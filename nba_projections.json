@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T00:06+00:00",
+ "generated": "2027-01-01T00:17+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -34894,12 +34894,12 @@
    "away": "Los Angeles Lakers",
    "hcode": "NOP",
    "acode": "LAL",
-   "margin": -10.44,
-   "total": 227.5,
+   "margin": -12.76,
+   "total": 226.9,
    "total_src": "μοντελο",
-   "pts_h": 108.5,
-   "pts_a": 119.0,
-   "p_home": 0.22,
+   "pts_h": 107.1,
+   "pts_a": 119.8,
+   "p_home": 0.172,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -34914,8 +34914,8 @@
    "rl_a": "2026-12-29",
    "margin_base": -9.39,
    "total_base": 228.7,
-   "abs_dm": -1.19,
-   "abs_dt": -1.21,
+   "abs_dm": -2.0,
+   "abs_dt": -1.8,
    "abs_shadow": 0.65,
    "abs_h": [
     [
@@ -34929,8 +34929,8 @@
      "PorterJr.,Michael",
      30.6,
      0,
-     "Questionable",
-     0.42
+     "Out",
+     1.0
     ],
     [
      "Williamson,Zion",
@@ -34950,17 +34950,12 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 1.547,
-   "abs_ld": 0.288,
-   "abs_lop": 2.46,
-   "abs_ldp": 0.021,
-   "trade_dm": 0.14,
+   "abs_lo": 2.977,
+   "abs_ld": -0.009,
+   "abs_lop": 3.29,
+   "abs_ldp": -0.151,
+   "trade_dm": -1.37,
    "trades": [
-    [
-     "NOP",
-     "Michael Porter Jr.",
-     1.51
-    ],
     [
      "NOP",
      "Trey Murphy III",
@@ -35012,12 +35007,12 @@
    "away": "New York Knicks",
    "hcode": "PHO",
    "acode": "NYK",
-   "margin": 1.57,
+   "margin": 1.28,
    "total": 215.1,
    "total_src": "μοντελο",
-   "pts_h": 108.3,
-   "pts_a": 106.8,
-   "p_home": 0.546,
+   "pts_h": 108.2,
+   "pts_a": 106.9,
+   "p_home": 0.538,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -35032,9 +35027,9 @@
    "rl_a": "2026-12-30",
    "margin_base": -0.55,
    "total_base": 214.3,
-   "abs_dm": 1.72,
-   "abs_dt": 0.83,
-   "abs_shadow": 2.41,
+   "abs_dm": 1.43,
+   "abs_dt": 0.88,
+   "abs_shadow": 2.63,
    "abs_h": [
     [
      "Brooks,Dillon",
@@ -35042,6 +35037,13 @@
      0,
      "Out",
      1.0
+    ],
+    [
+     "Murray,Dejounte",
+     24.3,
+     1,
+     "Questionable",
+     0.46
     ]
    ],
    "abs_a": [
@@ -35063,8 +35065,8 @@
    "inj_src": "official",
    "abs_lo": 1.832,
    "abs_ld": 1.745,
-   "abs_lop": 1.832,
-   "abs_ldp": 1.745,
+   "abs_lop": 2.019,
+   "abs_ldp": 1.89,
    "trade_dm": 0.41,
    "trades": [
     [
