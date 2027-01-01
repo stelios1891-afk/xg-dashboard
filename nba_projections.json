@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T17:03+00:00",
+ "generated": "2027-01-01T17:15+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -35091,12 +35091,12 @@
    "away": "San Antonio Spurs",
    "hcode": "WAS",
    "acode": "SAS",
-   "margin": -10.01,
-   "total": 220.4,
+   "margin": -6.7,
+   "total": 221.0,
    "total_src": "μοντελο",
-   "pts_h": 105.2,
-   "pts_a": 115.2,
-   "p_home": 0.229,
+   "pts_h": 107.2,
+   "pts_a": 113.8,
+   "p_home": 0.31,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -35111,9 +35111,9 @@
    "rl_a": "2026-12-31",
    "margin_base": -8.46,
    "total_base": 220.4,
-   "abs_dm": 0.04,
-   "abs_dt": 0.01,
-   "abs_shadow": 0.14,
+   "abs_dm": 3.36,
+   "abs_dt": 0.62,
+   "abs_shadow": 2.4,
    "abs_h": [
     [
      "George,Kyshawn",
@@ -35139,25 +35139,39 @@
    ],
    "abs_a": [
     [
-     "Keldon Johnson",
-     22.5,
-     0,
-     "Questionable",
-     0.46
+     "Castle,Stephon",
+     32.3,
+     1,
+     "Out",
+     1.0
     ],
     [
-     "De'Aaron Fox",
+     "Champagnie,Julian",
+     31.6,
+     1,
+     "Out",
+     1.0
+    ],
+    [
+     "Fox,De'Aaron",
      30.1,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Johnson,Keldon",
+     22.5,
      0,
      "Out",
      1.0
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 1.062,
-   "abs_ld": 0.68,
-   "abs_lop": 1.141,
-   "abs_ldp": 0.576,
+   "abs_lo": 3.172,
+   "abs_ld": 2.263,
+   "abs_lop": 3.036,
+   "abs_ldp": 2.139,
    "trade_dm": -1.59,
    "trades": [
     [
