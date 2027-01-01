@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T18:48+00:00",
+ "generated": "2027-01-01T19:09+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -35401,12 +35401,12 @@
    "away": "Philadelphia 76ers",
    "hcode": "MIL",
    "acode": "PHI",
-   "margin": -11.37,
-   "total": 227.5,
+   "margin": -11.62,
+   "total": 227.4,
    "total_src": "μοντελο",
-   "pts_h": 108.1,
-   "pts_a": 119.4,
-   "p_home": 0.2,
+   "pts_h": 107.9,
+   "pts_a": 119.5,
+   "p_home": 0.195,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -35421,33 +35421,33 @@
    "rl_a": "2026-12-30",
    "margin_base": -10.1,
    "total_base": 226.9,
-   "abs_dm": -1.31,
-   "abs_dt": 0.65,
+   "abs_dm": -1.55,
+   "abs_dt": 0.53,
    "abs_shadow": 0.26,
    "abs_h": [
     [
-     "Ryan Rollins",
-     27.8,
-     0,
-     "Questionable",
-     0.46
-    ],
-    [
-     "Kyle Kuzma",
-     28.2,
-     0,
-     "Questionable",
-     0.46
-    ],
-    [
-     "Jaime Jaquez",
+     "JaquezJr.,Jaime",
      27.4,
      0,
      "Out",
      1.0
     ],
     [
-     "Myles Turner",
+     "Kuzma,Kyle",
+     28.2,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Rollins,Ryan",
+     27.8,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Turner,Myles",
      25.0,
      0,
      "Out",
@@ -35471,10 +35471,10 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.011,
-   "abs_ld": 0.627,
-   "abs_lop": 0.221,
-   "abs_ldp": 0.761,
+   "abs_lo": -0.199,
+   "abs_ld": 0.296,
+   "abs_lop": 0.108,
+   "abs_ldp": 0.582,
    "trade_dm": 0.04,
    "trades": [
     [
