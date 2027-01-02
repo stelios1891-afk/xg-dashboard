@@ -1,11 +1,44 @@
 {
- "scanned_at": "2027-01-02T02:45+00:00",
+ "scanned_at": "2027-01-02T02:55+00:00",
  "hc_min": 0.08,
  "tot_min": 0.08,
  "tot_w": 1.0,
- "n_new": 0,
+ "n_new": 1,
  "n_changed": 0,
  "picks": [
+  {
+   "lg": "NBA",
+   "paper": false,
+   "home": "Denver Nuggets",
+   "away": "New York Knicks",
+   "hcode": "DEN",
+   "acode": "NYK",
+   "code": "pin1642625060",
+   "round": 11,
+   "group": null,
+   "when": "2027-01-02T22:10",
+   "nba": true,
+   "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B",
+   "mkt": "hcap",
+   "side": -1,
+   "hcap": 5.0,
+   "odds": 1.901,
+   "edge": 0.1598,
+   "proj_odds": 1.63,
+   "model_line": -1.2,
+   "mkt_line": -5.0,
+   "first": {
+    "line": -5.0,
+    "oh": 1.952,
+    "oa": 1.935,
+    "seen": "2027-01-02T02:02+00:00"
+   },
+   "move_note": "ανοιγμα New York Knicks +5 @1.94 → τωρα +5 @1.90 · αγορα 0.3 π. ΥΠΕΡ μας",
+   "move_pts": 0.3,
+   "fat_note": "😴 Nuggets: αλλαγη ωρας 1ω −0.7 · καθαρο 0.7 π. ΥΠΕΡ μας",
+   "fat_pts": 0.68,
+   "hrs_birth": 19.2
+  },
   {
    "lg": "NBA",
    "paper": false,
@@ -55,8 +88,8 @@
    "mkt": "hcap",
    "side": 1,
    "hcap": 7.0,
-   "odds": 1.926,
-   "edge": 0.2078,
+   "odds": 1.943,
+   "edge": 0.2182,
    "proj_odds": 1.59,
    "model_line": 2.6,
    "mkt_line": 7.0,
@@ -66,8 +99,8 @@
     "oa": 1.962,
     "seen": "2027-01-02T02:13+00:00"
    },
-   "move_note": "ανοιγμα Chicago Bulls +7 @1.93 → τωρα +7 @1.93 · ουσιαστικα ιδια",
-   "move_pts": 0.0,
+   "move_note": "ανοιγμα Chicago Bulls +7 @1.93 → τωρα +7 @1.94 · ουσιαστικα ιδια",
+   "move_pts": -0.2,
    "hrs_birth": 22.9
   },
   {

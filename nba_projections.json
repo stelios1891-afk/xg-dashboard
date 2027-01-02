@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T02:37+00:00",
+ "generated": "2027-01-02T02:55+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -35583,7 +35583,7 @@
    "pts_h": 107.3,
    "pts_a": 117.6,
    "p_home": 0.222,
-   "played": false,
+   "played": true,
    "version": "nba1",
    "venue": "",
    "b2b_h": 0,
@@ -35738,12 +35738,12 @@
    "away": "New York Knicks",
    "hcode": "DEN",
    "acode": "NYK",
-   "margin": 3.0,
-   "total": 222.6,
+   "margin": 1.25,
+   "total": 223.6,
    "total_src": "μοντελο",
-   "pts_h": 112.8,
-   "pts_a": 109.8,
-   "p_home": 0.588,
+   "pts_h": 112.4,
+   "pts_a": 111.2,
+   "p_home": 0.537,
    "played": false,
    "version": "nba1",
    "venue": "",
@@ -35758,10 +35758,17 @@
    "rl_a": "2026-12-31",
    "margin_base": 3.31,
    "total_base": 221.8,
-   "abs_dm": 0.21,
-   "abs_dt": 0.78,
-   "abs_shadow": 0.0,
+   "abs_dm": -0.8,
+   "abs_dt": 1.77,
+   "abs_shadow": 1.09,
    "abs_h": [
+    [
+     "Dunn,Kris",
+     24.7,
+     1,
+     "Out",
+     1.0
+    ],
     [
      "Hachimura,Rui",
      28.3,
@@ -35794,17 +35801,12 @@
     ]
    ],
    "inj_src": "official",
-   "abs_lo": 0.12,
-   "abs_ld": 0.358,
-   "abs_lop": 0.964,
-   "abs_ldp": 1.261,
-   "trade_dm": -0.52,
+   "abs_lo": -0.091,
+   "abs_ld": 1.242,
+   "abs_lop": 0.753,
+   "abs_ldp": 2.145,
+   "trade_dm": -1.26,
    "trades": [
-    [
-     "DEN",
-     "Kris Dunn",
-     0.74
-    ],
     [
      "DEN",
      "Aaron Gordon",
