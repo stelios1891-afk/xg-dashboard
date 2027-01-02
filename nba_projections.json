@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T12:53+00:00",
+ "generated": "2027-01-02T13:05+00:00",
  "season": 2027,
  "comp": "NBA",
  "model": "NBA: χαντικαπ (0.8, 8, 60, 0.75, 5.0, 1.0, 0.75, 0.25) + B2B 3.0 + ζωνη ωρας 0.68/ωρα (προηγ. ματς ≤2μ) + αφετηρια ανα ομαδα √μεριδιου · συνολα (0.7, 6, 45, 0.5, 5.0, 0.0, 0.0, 0.0) τυχη αμυνας 0.25 + Φ3",
@@ -36039,6 +36039,104 @@
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
   },
   {
+   "code": "pin1642628612",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2027-01-03T00:40:00Z",
+   "home": "Atlanta Hawks",
+   "away": "Dallas Mavericks",
+   "hcode": "ATL",
+   "acode": "DAL",
+   "margin": 7.07,
+   "total": 230.8,
+   "total_src": "μοντελο",
+   "pts_h": 119.0,
+   "pts_a": 111.9,
+   "p_home": 0.7,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 33,
+   "gp_h": 33,
+   "gp_a": 32,
+   "rl_h": "2026-12-31",
+   "rl_a": "2027-01-01",
+   "margin_base": 5.65,
+   "total_base": 229.8,
+   "abs_dm": 1.42,
+   "abs_dt": 1.01,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Johnson,Jalen",
+     31.6,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Wiggins,Aaron",
+     24.8,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Caleb Martin",
+     25.7,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Daniel Gafford",
+     30.3,
+     0,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Cooper Flagg",
+     38.1,
+     0,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Kyrie Irving",
+     31.3,
+     0,
+     "Questionable",
+     0.42
+    ],
+    [
+     "P.J. Washington",
+     28.5,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 0.637,
+   "abs_ld": 1.069,
+   "abs_lop": 1.331,
+   "abs_ldp": 1.678,
+   "trade_dm": 0.0,
+   "trades": [],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+  },
+  {
    "code": "pin1642625094",
    "round": 11,
    "phase": "RS",
@@ -36118,6 +36216,110 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+  },
+  {
+   "code": "pin1642623981",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2027-01-03T01:10:00Z",
+   "home": "Oklahoma City Thunder",
+   "away": "Utah Jazz",
+   "hcode": "OKC",
+   "acode": "UTA",
+   "margin": 10.5,
+   "total": 229.3,
+   "total_src": "μοντελο",
+   "pts_h": 119.9,
+   "pts_a": 109.4,
+   "p_home": 0.782,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 35,
+   "gp_h": 34,
+   "gp_a": 35,
+   "rl_h": "2026-12-31",
+   "rl_a": "2027-01-01",
+   "margin_base": 13.33,
+   "total_base": 227.5,
+   "abs_dm": -2.91,
+   "abs_dt": 1.79,
+   "abs_shadow": 0.0,
+   "abs_h": [
+    [
+     "Holmgren,Chet",
+     30.0,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Mitchell,Ajay",
+     30.9,
+     0,
+     "Out",
+     1.0
+    ],
+    [
+     "Williams,Jalen",
+     31.7,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "abs_a": [
+    [
+     "Ace Bailey",
+     30.9,
+     0,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Jusuf Nurkic",
+     21.4,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Jaxson Hayes",
+     22.7,
+     0,
+     "Questionable",
+     0.46
+    ],
+    [
+     "Darryn Peterson",
+     30.6,
+     0,
+     "Out",
+     1.0
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 2.728,
+   "abs_ld": 2.727,
+   "abs_lop": 2.607,
+   "abs_ldp": 3.093,
+   "trade_dm": 0.08,
+   "trades": [
+    [
+     "OKC",
+     "Nique Clifford",
+     0.08
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
   },
   {
    "code": "pin1642623983",
@@ -36300,6 +36502,89 @@
    "roster_now": [],
    "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
    "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+  },
+  {
+   "code": "pin1642623980",
+   "round": 11,
+   "phase": "RS",
+   "group": null,
+   "utc": "2027-01-03T03:10:00Z",
+   "home": "Portland Trail Blazers",
+   "away": "Boston Celtics",
+   "hcode": "POR",
+   "acode": "BOS",
+   "margin": 0.39,
+   "total": 217.2,
+   "total_src": "μοντελο",
+   "pts_h": 108.8,
+   "pts_a": 108.4,
+   "p_home": 0.511,
+   "played": false,
+   "version": "nba1",
+   "venue": "",
+   "b2b_h": 0,
+   "b2b_a": 1,
+   "tz_h": 0.0,
+   "tz_a": 1.0,
+   "gno": 35,
+   "gp_h": 33,
+   "gp_a": 35,
+   "rl_h": "2026-12-29",
+   "rl_a": "2027-01-01",
+   "margin_base": -1.12,
+   "total_base": 217.0,
+   "abs_dm": 1.54,
+   "abs_dt": 0.21,
+   "abs_shadow": 0.57,
+   "abs_h": [
+    [
+     "Morant,Ja",
+     33.6,
+     1,
+     "Questionable",
+     0.42
+    ]
+   ],
+   "abs_a": [
+    [
+     "Jayson Tatum",
+     36.2,
+     0,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Paul George",
+     32.1,
+     1,
+     "Questionable",
+     0.42
+    ],
+    [
+     "Mitchell Robinson",
+     21.7,
+     0,
+     "Questionable",
+     0.46
+    ]
+   ],
+   "inj_src": "official",
+   "abs_lo": 0,
+   "abs_ld": 0,
+   "abs_lop": 1.542,
+   "abs_ldp": 0.978,
+   "trade_dm": -0.04,
+   "trades": [
+    [
+     "POR",
+     "Gary Trent Jr.",
+     -0.04
+    ]
+   ],
+   "roster_dm": 0.0,
+   "roster_now": [],
+   "hcrest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+   "acrest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
   }
  ],
  "ratings": [
